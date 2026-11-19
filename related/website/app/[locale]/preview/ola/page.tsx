@@ -34,7 +34,8 @@ export default async function OlaPreviewPage() {
             background:cms.url("/assets/subpage-backgrounds-20260915/products.webp"),
             family:cms.url("/assets/ola-scenes-20261103/adult-senior-companion.webp"),
             conversation:cms.url("/assets/western-scenes-20260908/ola-family-kitchen-v2.webp"),
-            reminder:cms.url("/assets/western-scenes-20260908/ola-senior-reminder-v2.webp"),
+            work:cms.url("/assets/ola-scenes-20261119/ola-work-companion.png"),
+            reading:cms.url("/assets/ola-scenes-20261119/ola-reading-companion.png"),
           }}/>
       </CartProvider>
     </SiteContentProvider>

@@ -93,7 +93,7 @@
 .sceneCaption p { font-size:14px; line-height:21px; color:var(--muted); }
 .galleryControls { display:flex; gap:12px; align-items:center; max-width:1280px; margin:24px auto 0; }
 .galleryProgress { width:130px; height:2px; background:#dedce1; overflow:hidden; margin-right:auto; }
-.galleryProgress > span { display:block; width:33.333%; height:100%; background:var(--ink); transition:transform 220ms var(--ease-in-out); }
+.galleryProgress > span { display:block; height:100%; background:var(--ink); transition:transform 220ms var(--ease-in-out); }
 .counter { font-size:12px; font-variant-numeric:tabular-nums; margin-right:18px; }
 .counter > span { margin-left:12px; color:#96909a; }
 .galleryControls button { display:grid; place-items:center; width:42px; height:42px; border:1px solid var(--line); border-radius:50%; color:var(--ink); background:transparent; transition:transform 140ms var(--ease-out),background 180ms ease,opacity 180ms ease; }

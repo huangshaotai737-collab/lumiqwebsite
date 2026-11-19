@@ -9,7 +9,7 @@ import styles from "./OlaPreview.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Assets = Record<"logoWhite"|"ola"|"olaHero"|"olaAngle"|"living"|"go"|"background"|"family"|"conversation"|"reminder",string>;
+type Assets = Record<"logoWhite"|"ola"|"olaHero"|"olaAngle"|"living"|"go"|"background"|"family"|"conversation"|"work"|"reading",string>;
 const conversations = [
   {question:"今天過得怎麼樣？",answer:"想聊聊剛才發生的事。",note:"聊聊今天，也聊聊心裡的小事。"},
   {question:"今天有什麼期待的事？",answer:"下午想去公園走一走。",note:"一個話題，就能打開日常的對話。"},
@@ -35,7 +35,8 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
   const scenes = [
     {image:assets.family,title:"讓相聚，多一點話題。",label:"一起聊聊",body:"和家人坐下來，分享今天發生的事。"},
     {image:assets.conversation,title:"日常的小事，都值得聊。",label:"日常對話",body:"餐桌邊、午後時，和熟悉的角色說說話。"},
-    {image:assets.reminder,title:"留意生活裡的小安排。",label:"貼心提醒",body:"把行程與日常小事，放進熟悉的生活節奏。"},
+    {image:assets.work,title:"專注時，也有陪伴。",label:"工作日常",body:"忙完手邊的事，和熟悉的角色聊兩句。"},
+    {image:assets.reading,title:"留一點時間，慢慢讀。",label:"片刻放鬆",body:"翻幾頁書，享受有人陪著的安靜。"},
   ];
 
   useEffect(() => {
@@ -172,7 +173,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       <div className={styles.rail} ref={rail} tabIndex={0} role="region" aria-label="日常陪伴場景，橫向滑動查看更多">
         {scenes.map((item,index)=><article key={item.label} className={styles.scene}><figure><Image src={item.image} alt={item.title} width={1448} height={1086} sizes="(max-width:700px) 84vw, 760px"/><span className={styles.sceneLabel}>{item.label}</span></figure><div className={styles.sceneCaption}><span>0{index+1}</span><div><h3>{item.title}</h3><p>{item.body}</p></div></div></article>)}
       </div>
-      <div className={styles.galleryControls}><div className={styles.galleryProgress} aria-hidden="true"><span style={{transform:`translateX(${scene*100}%)`}}/></div><span className={styles.counter} aria-live="polite">0{scene+1}<span>/ 03</span></span><button disabled={scene===0} aria-label="上一個生活場景" onClick={event=>moveScene(scene-1,event)}><ArrowLeft size={20}/></button><button disabled={scene===2} aria-label="下一個生活場景" onClick={event=>moveScene(scene+1,event)}><ArrowRight size={20}/></button></div>
+      <div className={styles.galleryControls}><div className={styles.galleryProgress} aria-hidden="true"><span style={{width:`${100/scenes.length}%`,transform:`translateX(${scene*100}%)`}}/></div><span className={styles.counter} aria-live="polite">0{scene+1}<span>/ {String(scenes.length).padStart(2,"0")}</span></span><button disabled={scene===0} aria-label="上一個生活場景" onClick={event=>moveScene(scene-1,event)}><ArrowLeft size={20}/></button><button disabled={scene===scenes.length-1} aria-label="下一個生活場景" onClick={event=>moveScene(scene+1,event)}><ArrowRight size={20}/></button></div>
     </section>
 
     <section id="olago" className={styles.pairing} aria-labelledby="pairing-title">
