@@ -9,7 +9,7 @@ import styles from "./OlaPreview.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Assets = Record<"logoWhite"|"ola"|"olaAngle"|"living"|"go"|"background"|"family"|"conversation"|"reminder",string>;
+type Assets = Record<"logoWhite"|"ola"|"olaHero"|"olaAngle"|"living"|"go"|"background"|"family"|"conversation"|"reminder",string>;
 const conversations = [
   {question:"今天過得怎麼樣？",answer:"想聊聊剛才發生的事。",note:"聊聊今天，也聊聊心裡的小事。"},
   {question:"今天有什麼期待的事？",answer:"下午想去公園走一走。",note:"一個話題，就能打開日常的對話。"},
@@ -130,7 +130,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       <div className={styles.heroHeading}><p className={styles.productName}>LumiqOla</p><h1 id="ola-title">把陪伴，放進日常。</h1></div>
       <div className={styles.heroStage}>
         <p className={styles.heroAside}><span>全息陪伴裝置</span>為成人與長輩的日常而設計。</p>
-        <figure className={styles.heroPortrait} data-hero-portrait=""><Image src={assets.ola} width={1800} height={2411} alt="LumiqOla 香檳金主機與虛擬角色" priority sizes="(max-width:900px) 90vw, 520px"/></figure>
+        <figure className={styles.heroPortrait} data-hero-portrait=""><Image src={assets.olaHero} width={1728} height={2304} alt="LumiqOla 香檳金主機與虛擬角色" priority sizes="(max-width:900px) 90vw, 520px"/></figure>
         <div className={styles.heroPurchase}><div className={styles.price}><span>建議售價</span><strong>USD {price}</strong><small><span>VIP 起價</span>USD 539</small></div><a href={waitlist} className={styles.primary}>加入候補名單<ArrowUpRight size={15}/></a></div>
       </div>
       <a href="#design" className={styles.scrollCue} aria-label="探索產品細節"><ArrowDown size={17}/></a>

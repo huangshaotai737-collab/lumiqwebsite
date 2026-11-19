@@ -27,6 +27,7 @@ export default async function OlaPreviewPage() {
           assets={{
             logoWhite:cms.url("/assets/brand/lumiq-logo-white-transparent-v2.png"),
             ola:cms.url("/assets/web/ola-hero-front.webp"),
+            olaHero:cms.url("/assets/ola-detail/generated/ola-hero-b-20261119.png"),
             olaAngle:cms.url("/assets/ola-detail/original-20260915/ola-high-angle-crop.png"),
             living:cms.url("/assets/western-scenes-20260908/ola-bedtime-story-v2.webp"),
             go:cms.url("/assets/products/lumiq-ola-go.png"),
