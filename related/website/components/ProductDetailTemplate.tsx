@@ -87,10 +87,12 @@ export default function ProductDetailTemplate({
   preload("/assets/fonts/barlow-condensed-semibold.ttf", {
     as: "font", type: "font/ttf", crossOrigin: "anonymous",
   });
-  const price = <p className={`pd-price${compactHeroPriceLabel ? " pd-price--compact" : ""}`}>
+  const usdPrice = priceLabel.startsWith("USD ");
+  if (usdPrice && !priceQualifier) priceQualifier = prices("hardware.msrp");
+  const price = <p className={`pd-price${usdPrice ? " pd-price--usd" : ""}${compactHeroPriceLabel ? " pd-price--compact" : ""}`}>
     {priceQualifier && <span className="pd-price-qualifier">{priceQualifier}</span>}
-    {priceLabel}
-    {vip && <span className="pd-vip-price">{prices("hardware.vip")} USD {vip}</span>}
+    <span className="pd-price-value">{priceLabel}</span>
+    {vip && <span className="pd-vip-price"><span>{prices("hardware.vip")}</span><span>USD {vip}</span></span>}
   </p>;
 
   return <ProductPageFrame slug={slug} accent={accent}>
