@@ -43,10 +43,10 @@ export function ProductPageFrame({slug, accent, children}: {slug:string; accent:
   </main>;
 }
 
-export function ProductHero({name, title, image, backLabel, actions, options, highlights=[], preservePunctuation}: {
-  name:string; title:string; image:ProductVisual; backLabel:string; actions:ReactNode; options?:ReactNode; highlights?:string[]; preservePunctuation?:boolean;
+export function ProductHero({name, title, image, backLabel, actions, options, highlights=[], preservePunctuation, sideActions=false}: {
+  name:string; title:string; image:ProductVisual; backLabel:string; actions:ReactNode; options?:ReactNode; highlights?:string[]; preservePunctuation?:boolean; sideActions?:boolean;
 }) {
-  return <section className={styles.hero} data-product-hero="" aria-labelledby="product-title">
+  return <section className={`${styles.hero}${sideActions ? ` ${styles.heroSideActions}` : ""}`} data-product-hero="" aria-labelledby="product-title">
     <Link href="/products" className={styles.back}>{backLabel}</Link>
     <div className={styles.heroStage}>
       <header className={styles.heroCopy} data-hero-copy="">

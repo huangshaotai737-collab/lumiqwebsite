@@ -44,8 +44,8 @@ export function ProductFeatureHeading({id,eyebrow,title,intro,preserveTitlePunct
 export function ProductFeatureRows({items,navigationLabel}:{items:ProductIndexItem[];navigationLabel?:string}) {
   const rows = <ul className={styles.detailGrid}>
     {items.map((item,index)=><li key={`${item.title}-${index}`}>
-      {item.href ? <a className={styles.detailLink} href={item.href}>{item.title}<span aria-hidden="true">↗</span></a>
-        : <details><summary><span>{item.title}</span><span aria-hidden="true">+</span></summary>
+      {item.href ? <a className={styles.detailLink} href={item.href}><span className={styles.detailTitle}>{item.title}</span><svg className={styles.detailArrow} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        : <details><summary><span className={styles.detailTitle}>{item.title}</span><span className={styles.expandIcon} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" focusable="false"><circle cx="12" cy="12" r="11.5" strokeOpacity=".2"/><path d="M12 7v10M7 12h10" strokeWidth="1.3" strokeLinecap="round"/></svg></span></summary>
           <div className={styles.detailBody}>{item.eyebrow && <p>{item.eyebrow}</p>}{item.body}</div>
         </details>}
     </li>)}

@@ -29,7 +29,7 @@
 .highlights li+li { position:relative; }
 .highlights li+li::before { content:""; position:absolute; left:-12px; top:50%; width:3px; height:3px; border-radius:50%; background:currentColor; }
 .scrollCue { display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--product-line); border-radius:50%; color:#172438; text-decoration:none; font-size:18px; }
-.chapter { max-width:1400px; margin:0 auto; padding:110px 48px 60px; scroll-margin-top:120px; }
+.root .chapter { max-width:1400px; margin:0 auto; padding:110px 48px 60px; scroll-margin-top:120px; }
 .chapterHeading { max-width:850px; margin:0 auto 46px; text-align:center; }
 .eyebrow { margin:0 0 14px; font-size:14px; font-weight:600; color:var(--product-muted); }
 .root.root h2.chapterTitle,.root.root h2.closingTitle { margin:0; font-size:clamp(30px,4.1vw,60px) !important; line-height:1.18 !important; font-weight:700; letter-spacing:-.04em; text-wrap:balance; }
@@ -44,12 +44,15 @@
 .root.root .chapterMedia :global(.orb-device-scene) { width:100%; border-radius:24px; }
 .root.root .chapterMedia :global(.orb-finish-product) { max-width:850px; margin:0 auto; }
 .root.root .chapterMedia :global(.orb-finish-product) img { width:100%; max-height:640px; object-fit:contain; }
-.detailGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 32px; list-style:none; padding:0; margin:30px auto 0; max-width:1080px; align-items:start; }
-.detailGrid > li { min-width:0; border-bottom:1px solid var(--product-line); }
-.detailGrid summary,.detailLink { display:flex; justify-content:space-between; align-items:center; gap:18px; min-height:70px; padding:16px 0; list-style:none; font-size:16px; line-height:1.4; font-weight:600; cursor:pointer; color:inherit; text-decoration:none; }
-.detailGrid summary::-webkit-details-marker { display:none; }
-.detailGrid summary > span:last-child { display:grid; place-items:center; flex-shrink:0; width:24px; height:24px; border-radius:50%; border:1px solid var(--product-line); font-size:18px; font-weight:400; transition:transform 200ms ease; }
-.detailGrid details[open] summary > span:last-child { transform:rotate(45deg); }
+.root .detailGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 32px; list-style:none; padding:0; margin:30px auto 0; max-width:1080px; align-items:stretch; }
+.root .detailGrid > li { min-width:0; margin:0; padding:0; text-align:left; border-bottom:1px solid var(--product-line); }
+.root .detailGrid summary,.root .detailLink { display:grid; grid-template-columns:minmax(0,1fr) 24px; align-items:start; column-gap:18px; min-height:72px; padding:24px 0; margin:0; list-style:none; font-size:16px; line-height:24px; font-weight:600; cursor:pointer; color:inherit; text-decoration:none; }
+.root .detailGrid summary::-webkit-details-marker { display:none; }
+.detailTitle { min-width:0; text-align:left; line-height:24px; overflow-wrap:anywhere; }
+.expandIcon,.detailArrow { display:block; width:24px; height:24px; flex-shrink:0; }
+.expandIcon { line-height:0; transform-origin:center; transition:transform 200ms ease; }
+.expandIcon svg { display:block; width:100%; height:100%; }
+.root .detailGrid details[open] .expandIcon { transform:rotate(45deg); }
 .detailBody { padding:0 0 22px; font-size:15px; line-height:1.7; color:var(--product-muted); }
 .detailBody p { margin:0; }
 .sectionOptions { display:grid; justify-items:center; margin-top:28px; }
@@ -62,7 +65,7 @@
 .root.root :global(.tablet-data-note) p { font-size:13px; }
 @media(hover:hover) and (pointer:fine) {
   .root.root :global(.pd-primary-action):hover { background:#334157; transform:translateY(-2px); }
-  .detailGrid summary:hover,.detailLink:hover { color:var(--product-accent); }
+  .root .detailGrid summary:hover,.detailLink:hover { color:var(--product-accent); }
   .scrollCue:hover { transform:translateY(2px); }
 }
 .root :global(.pd-primary-action):active { transform:scale(.97); }
@@ -72,10 +75,10 @@
   .heroStage { position:relative; top:auto; height:auto; min-height:calc(100svh - 150px); grid-template-rows:auto minmax(280px,48svh) auto; padding:0 20px 30px; }
   .root.root h1.heroTitle { font-size:clamp(30px,5.5vw,48px) !important; max-width:650px; }
   .root .productName { font-size:19px; margin-bottom:10px; }
-  .chapter { padding:80px 24px 30px; }
+  .root .chapter { padding:80px 24px 30px; }
   .chapterHeading { margin-bottom:30px; }
   .root.root h2.chapterTitle,.root.root h2.closingTitle { font-size:clamp(30px,5vw,46px) !important; }
-  .detailGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; margin-top:22px; }
+  .root .detailGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; margin-top:22px; }
   .intro { font-size:16px; margin-top:18px; }
   .root .closing { padding:90px 24px 70px; }
   .closingActions { gap:24px 30px; }
@@ -90,12 +93,12 @@
   .actions { gap:10px 14px; }
   .highlights { font-size:12px; gap:6px 16px; }
   .highlights li+li::before { left:-9px; }
-  .chapter { padding:65px 20px 24px; }
+  .root .chapter { padding:65px 20px 24px; }
   .chapterHeading { margin-bottom:24px; }
   .root.root h2.chapterTitle,.root.root h2.closingTitle { font-size:30px !important; }
   .root.root .chapterMedia :global(.product-scene-image),.root.root .chapterMedia :global(.orb-device-scene) { border-radius:14px; }
-  .detailGrid { grid-template-columns:1fr; gap:0; margin-top:14px; }
-  .detailGrid summary,.detailLink { min-height:60px; font-size:15px; }
+  .root .detailGrid { grid-template-columns:1fr; gap:0; margin-top:14px; }
+  .root .detailGrid summary,.root .detailLink { min-height:64px; padding-block:20px; font-size:15px; }
   .intro { font-size:15px; line-height:1.65; }
   .root.root .closingProduct { height:240px; margin:32px auto 40px; }
   .closingActions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; max-width:440px; }
@@ -117,4 +120,9 @@
   .hero { height:auto; min-height:100svh; }
   .heroStage { position:relative; top:0; }
   .root *, .root *::before { scroll-behavior:auto !important; transition:none !important; }
+}
+
+@media(min-width:1200px) and (min-aspect-ratio:6/5) {
+  /* Retain the original grid space so only the controls move, not the product. */
+  .heroSideActions .actions { transform:translate(calc(50% + min(clamp(210px,25svh,330px),calc(50vw - 380px))),calc(-100% - 40px)); }
 }
