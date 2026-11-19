@@ -3,12 +3,11 @@ import {useTranslations} from "next-intl";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {useCartCopy} from "@/components/content/useCartCopy";
 import {isProductId} from "@/lib/cart";
-import Heading from "@/components/Heading";
+import {ProductPageFrame, ProductHero, ProductClosing} from "@/components/ProductPresentation";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 
 
-import { type CSSProperties, type ReactNode } from "react";
-import Image from "@/components/content/ContentImage";
+import { type ReactNode } from "react";
 import { preload } from "react-dom";
 import { Link } from "@/i18n/navigation";
 
@@ -48,43 +47,13 @@ type ProductDetailTemplateProps = {
   afterContent?:ReactNode;
 };
 
-function ProductImage({
-  visual,
-  sizes,
-  priority = false,
-}: {
-  visual: ProductVisual;
-  sizes: string;
-  priority?: boolean;
-}) {
-  return (
-    <Image
-      src={visual.src}
-      alt={visual.alt}
-      width={1600}
-      height={1200}
-      sizes={sizes}
-      priority={priority}
-      unoptimized={visual.unoptimized}
-      style={{
-        width: "100%",
-        height: "100%",
-        objectFit: visual.fit ?? "cover",
-        objectPosition: visual.position ?? "center",
-      }}
-    />
-  );
-}
-
 export default function ProductDetailTemplate({
   slug,
   accent,
-  accentSoft,
   backLabel,
   productName,
   title,
   preserveTitlePunctuation,
-  lede,
   conceptNotice,
   priceLabel,
   priceQualifier,
@@ -102,7 +71,6 @@ export default function ProductDetailTemplate({
   secondaryAction,
   afterFeatures,
   hideDarkSection = false,
-  afterFeaturesCount = 1,
   afterContent,
 }: ProductDetailTemplateProps) {
   const cms = useContentAdapter();
@@ -119,90 +87,30 @@ export default function ProductDetailTemplate({
   preload("/assets/fonts/barlow-condensed-semibold.ttf", {
     as: "font", type: "font/ttf", crossOrigin: "anonymous",
   });
-  const style = {
-    "--pd-accent": accent,
-    "--pd-accent-soft": accentSoft,
-  } as CSSProperties;
+  const price = <p className={`pd-price${compactHeroPriceLabel ? " pd-price--compact" : ""}`}>
+    {priceQualifier && <span className="pd-price-qualifier">{priceQualifier}</span>}
+    {priceLabel}
+    {vip && <span className="pd-vip-price">{prices("hardware.vip")} USD {vip}</span>}
+  </p>;
 
-  return (
-    <main className={`product-detail-light pd-${slug}`} style={style}>
-      <section
-        className="pd-hero-floor"
-        data-no-word-reveal=""
-      >
-        <div className="pd-shell pd-hero-grid">
-          <div className="pd-hero-copy">
-            <Link href="/products" className="pd-back-link">
-              {backLabel}
-            </Link>
-            <div className="pd-hero-display-title" aria-hidden="true">
-              {productName}
-            </div>
-            <Heading as="h1" preservePunctuation={preserveTitlePunctuation}>
-              <span className="pd-product-name">{productName}</span>
-              <span className="pd-product-tagline">{title}</span>
-            </Heading>
-            <p className="pd-hero-lede">{lede}</p>
-            {conceptNotice && <p className="pd-concept-note">{conceptNotice}</p>}
-            <div className="pd-hero-actions">
-              <div className="pd-price-row">
-                <p className={`pd-price${compactHeroPriceLabel ? " pd-price--compact" : ""}`}>
-                  {priceQualifier && <span className="pd-price-qualifier">{priceQualifier}</span>}
-                  {priceLabel}
-                  {vip && <span className="pd-vip-price">{prices("hardware.vip")} USD {vip}</span>}
-                </p>
-                <Link href="/prelaunch" className="pd-primary-action">
-                  {ctaLabel}
-                </Link>
-              </div>
-              <div className="pd-cart-action"><AddToCartButton productId={slug} /></div>
-            </div>
-            {heroOptions && <div className="pd-hero-options">{heroOptions}</div>}
-          </div>
-
-          <figure className="pd-hero-visual">
-            <ProductImage
-              visual={heroImage}
-              sizes="(max-width: 900px) 100vw, 56vw"
-              priority
-            />
-          </figure>
-        </div>
-      </section>
-
-      <ProductFeatureSection className="pd-story-floor" {...story} intro={story.body} mediaLeft />
-      {scenes.map((scene,index)=><ProductFeatureSection key={scene.title} className="pd-scenes-floor" {...scene} intro={scene.body} mediaLeft={index%2===1} />)}
-      <ProductFeatureSection className="pd-feature-floor" {...features} mediaLeft={scenes.length%2===1}/>
-      {afterFeatures}
-      {darkSection && !hideDarkSection && <ProductFeatureSection className="pd-dark-floor" {...darkSection} mediaLeft={(scenes.length+3+(afterFeatures?afterFeaturesCount:0))%2===1}/>}
-      {extraSection && <ProductFeatureSection className="pd-extra-floor" {...extraSection} mediaLeft={(scenes.length+3+(afterFeatures?afterFeaturesCount:0)+(darkSection && !hideDarkSection?1:0))%2===1}/>}
-
-      <section className="pd-final-floor">
-        <div className="pd-shell pd-final-inner">
-          <div>
-            <p className="pd-eyebrow">{productName}</p>
-            <Heading as="h2" preservePunctuation={preserveTitlePunctuation}>{finalTitle}</Heading>
-            <p>{finalBody}</p>
-          </div>
-          <div className={`pd-final-actions${compactHeroPriceLabel ? " is-compact-price" : ""}`}>
-            <p className="pd-price">
-              {priceQualifier && <span className="pd-price-qualifier">{priceQualifier}</span>}
-              {priceLabel}
-              {vip && <span className="pd-vip-price">{prices("hardware.vip")} USD {vip}</span>}
-            </p>
-            <Link href="/prelaunch" className="pd-primary-action">
-              {ctaLabel}
-            </Link>
-            <AddToCartButton productId={slug} />
-            {secondaryAction && (
-              <Link href={secondaryAction.href} className="pd-secondary-action">
-                {secondaryAction.label}
-              </Link>
-            )}
-          </div>
-        </div>
-      </section>
-      {afterContent}
-    </main>
-  );
+  return <ProductPageFrame slug={slug} accent={accent}>
+    <ProductHero name={productName} title={title} image={heroImage} backLabel={backLabel}
+      preservePunctuation={preserveTitlePunctuation} options={heroOptions}
+      highlights={features.items.map(item=>item.title)}
+      actions={<>{price}<Link href="/prelaunch" className="pd-primary-action">{ctaLabel}</Link></>}/>
+    <ProductFeatureSection id="product-explore" {...story} intro={story.body}/>
+    {scenes.map(scene=><ProductFeatureSection key={scene.title} {...scene} intro={scene.body}/>)}
+    <ProductFeatureSection {...features}/>
+    {afterFeatures}
+    {darkSection && !hideDarkSection && <ProductFeatureSection {...darkSection}/>}
+    {extraSection && <ProductFeatureSection {...extraSection}/>}
+    <ProductClosing name={productName} title={finalTitle} image={heroImage}
+      body={<>{finalBody}{conceptNotice && <p>{conceptNotice}</p>}</>}>
+      {price}
+      <Link href="/prelaunch" className="pd-primary-action">{ctaLabel}</Link>
+      <AddToCartButton productId={slug}/>
+      {secondaryAction && <Link href={secondaryAction.href} className="pd-secondary-action">{secondaryAction.label}</Link>}
+    </ProductClosing>
+    {afterContent}
+  </ProductPageFrame>;
 }

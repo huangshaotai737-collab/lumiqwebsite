@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
-import Heading from "@/components/Heading";
+import {ProductPageFrame, ProductHero, ProductClosing} from "@/components/ProductPresentation";
 import OrbDeviceScene from "@/components/OrbDeviceScene";
 import {orbProductFocus} from "@/lib/content/product-scene-focus";
 import ProductSceneFigure from "@/components/ProductSceneFigure";
@@ -55,24 +55,14 @@ export default function NestProductPage() {
   ] as const;
   const [finish, setFinish] = useState<(typeof finishes)[number]["id"]>("oak");
   const selected = finishes.find((item) => item.id === finish) ?? finishes[0];
-  const style = { "--pd-accent": "#596f60", "--pd-accent-soft": "#e8eee8" } as CSSProperties;
+  const heroImage = {src:selected.image, alt:t("finishes.alt", {name:selected.name,productName}), fit:"contain" as const, unoptimized:true};
 
   return (
-    <main className="product-detail-light pd-nest orb-page" style={style}>
-      <section className="orb-hero" aria-labelledby="orb-title" data-no-word-reveal="">
-        <div className="pd-shell orb-hero-grid">
-          <div className="orb-hero-copy">
-            <Link href="/products" className="pd-back-link">{t("allProducts")}</Link>
-            <p className="orb-eyebrow"><span className="orb-product-name">{productName}</span> · {t("hero.eyebrow")}</p>
-            <Heading as="h1" id="orb-title">{t("hero.title")}</Heading>
-            <p className="orb-lede">{t("hero.body")}</p>
-            <Link href="/prelaunch" className="pd-primary-action">{t("waitlist")}</Link>
-          </div>
-          <figure className="orb-hero-visual">
-            <Image src={selected.image} alt={t("finishes.alt", { name: selected.name, productName })} width={1600} height={1200} sizes="(max-width: 900px) 100vw, 54vw" priority unoptimized />
-          </figure>
-        </div>
-      </section>
+    <ProductPageFrame slug="nest" accent="#596f60">
+      <ProductHero name={productName} title={t("hero.title")} image={heroImage} backLabel={t("allProducts")}
+        highlights={featureSections.map(feature=>t(`${feature.key}.label`))}
+        actions={<Link href="/prelaunch" className="pd-primary-action">{t("waitlist")}</Link>}/>
+      <div id="product-explore"/>
 
       <ProductFeatureSection id="orb-overview" className="orb-overview" eyebrow={t("overview.eyebrow")} title={t("overview.title")} intro={t("overview.body")}
         mediaLeft navigationLabel={t("overview.navigation")}
@@ -81,8 +71,8 @@ export default function NestProductPage() {
           <OrbDeviceScene screen={cms.url("/assets/orb-ui-20261102/calendar.webp")} label={update("screens.calendar")} scene="overview"/>
         </ProductSceneFigure>}/>
 
-      {featureSections.map((feature,sectionIndex)=><ProductFeatureSection key={feature.key} id={feature.id} className={`orb-detail orb-detail--${feature.key}`}
-        eyebrow={t(`${feature.key}.label`)} title={t(`${feature.key}.title`)} intro={t(`${feature.key}.body`)} mediaLeft={sectionIndex%2===1}
+      {featureSections.map((feature)=><ProductFeatureSection key={feature.key} id={feature.id} className={`orb-detail orb-detail--${feature.key}`}
+        eyebrow={t(`${feature.key}.label`)} title={t(`${feature.key}.title`)} intro={t(`${feature.key}.body`)}
         items={feature.details.map(number=>({title:t(`${feature.key}.detail${number}Title`),body:t(`${feature.key}.detail${number}Body`)}))}
         media={<ProductSceneFigure caption={t(`${feature.key}.label`)} focus={orbProductFocus[scenes[feature.key]]} detailViews={screenshots[feature.key].map(name=>({label:update(`screens.${name}`),content:<OrbDeviceScene screen={screenUrl(name)} label={update(`screens.${name}`)} scene={scenes[feature.key]}/>}))}>
           <OrbDeviceScene screen={screenUrl(screenshots[feature.key][0])} label={update(`screens.${screenshots[feature.key][0]}`)} scene={scenes[feature.key]}/>
@@ -103,14 +93,9 @@ export default function NestProductPage() {
                 </div>
               </div>
       </ProductFeatureSection>
-      <section className="orb-final orb-floor" aria-labelledby="orb-final-title">
-        <div className="pd-shell orb-final-inner">
-          <p className="orb-eyebrow orb-product-name">{productName}</p>
-          <Heading as="h2" id="orb-final-title">{t("final.title")}</Heading>
-          <p className="orb-final-body">{t("final.body", { productName })}</p>
-          <Link href="/prelaunch" className="pd-primary-action">{t("waitlist")}</Link>
-        </div>
-      </section>
-    </main>
+      <ProductClosing name={productName} title={t("final.title")} body={t("final.body", {productName})} image={heroImage}>
+        <Link href="/prelaunch" className="pd-primary-action">{t("waitlist")}</Link>
+      </ProductClosing>
+    </ProductPageFrame>
   );
 }

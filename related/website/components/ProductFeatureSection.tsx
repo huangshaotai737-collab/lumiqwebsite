@@ -1,6 +1,7 @@
 import type {ReactNode} from "react";
 import Heading from "@/components/Heading";
 import ProductSceneFigure from "@/components/ProductSceneFigure";
+import styles from "./ProductPresentation.module.css";
 
 export type ProductVisual = {
   src: string;
@@ -32,50 +33,33 @@ export type ProductFeatureProps = {
 };
 
 export function ProductFeatureHeading({id,eyebrow,title,intro,preserveTitlePunctuation}:Pick<ProductFeatureProps,"id"|"eyebrow"|"title"|"intro"|"preserveTitlePunctuation">) {
-  return <header className="pd-section-heading pd-feature-heading is-center">
-    {eyebrow && <p className="pd-eyebrow">{eyebrow}</p>}
-    <Heading as="h2" id={id} preservePunctuation={preserveTitlePunctuation}>{title}</Heading>
-    {intro && <div className="pd-section-intro">{intro}</div>}
+  return <header className={styles.chapterHeading} data-product-heading="">
+    {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
+    <Heading as="h2" id={id} className={styles.chapterTitle} preservePunctuation={preserveTitlePunctuation}>{title}</Heading>
+    {intro && <div className={styles.intro}>{intro}</div>}
   </header>;
 }
 
-export function ProductFeatureRows({items, navigationLabel}: {
-  items: ProductIndexItem[];
-  navigationLabel?: string;
-}) {
-  const rows = (
-    <ol className="pd-feature-rows">
-      {items.map((item, index) => (
-        <li className="pd-feature-row" key={`${item.title}-${index}`}>
-          <span className="pd-feature-number" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <div className="pd-feature-copy">
-            {item.eyebrow && <p className="pd-feature-label">{item.eyebrow}</p>}
-            <Heading as="h3">
-              {item.href ? (
-                <a href={item.href}>{item.title}<span aria-hidden="true"> ↗</span></a>
-              ) : item.title}
-            </Heading>
-            {item.body && <div className="pd-feature-description">{item.body}</div>}
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
+/** Keep the full approved copy available, without displaying every paragraph at once. */
+export function ProductFeatureRows({items,navigationLabel}:{items:ProductIndexItem[];navigationLabel?:string}) {
+  const rows = <ul className={styles.detailGrid}>
+    {items.map((item,index)=><li key={`${item.title}-${index}`}>
+      {item.href ? <a className={styles.detailLink} href={item.href}>{item.title}<span aria-hidden="true">↗</span></a>
+        : <details><summary><span>{item.title}</span><span aria-hidden="true">+</span></summary>
+          <div className={styles.detailBody}>{item.eyebrow && <p>{item.eyebrow}</p>}{item.body}</div>
+        </details>}
+    </li>)}
+  </ul>;
   return navigationLabel ? <nav aria-label={navigationLabel}>{rows}</nav> : rows;
 }
 
-export default function ProductFeatureSection({id,className="",eyebrow,title,intro,items,image,media,mediaLeft=false,children,navigationLabel,preserveTitlePunctuation}:ProductFeatureProps) {
-  return <section className={`pd-floor pd-unified-section pd-feature-section ${className}`} id={id} aria-labelledby={id ? `${id}-title`:undefined} tabIndex={id ? -1:undefined}>
-    <div className="pd-shell">
-      <ProductFeatureHeading id={id ? `${id}-title`:undefined} eyebrow={eyebrow} title={title} intro={intro} preserveTitlePunctuation={preserveTitlePunctuation}/>
-      <div className={`pd-unified-layout${mediaLeft ? " is-media-left":""}`}>
-        <div className="pd-unified-copy"><ProductFeatureRows items={items} navigationLabel={navigationLabel}/>{children}</div>
-        {media ? <div className="pd-unified-visual">{media}</div> : image && <div className="pd-unified-visual">
-          <ProductSceneFigure image={image} caption={eyebrow || title}/>
-        </div>}
-      </div>
-    </div>
+export default function ProductFeatureSection({id,eyebrow,title,intro,items,image,media,children,navigationLabel,preserveTitlePunctuation}:ProductFeatureProps) {
+  return <section className={styles.chapter} id={id} aria-labelledby={id ? `${id}-title`:undefined} tabIndex={id ? -1:undefined} data-product-chapter="">
+    <ProductFeatureHeading id={id ? `${id}-title`:undefined} eyebrow={eyebrow} title={title} intro={intro} preserveTitlePunctuation={preserveTitlePunctuation}/>
+    {(media || image) && <div className={styles.chapterMedia} data-product-visual="">
+      {media ?? <ProductSceneFigure image={image} caption={eyebrow || title}/>}
+    </div>}
+    {children && <div className={styles.sectionOptions}>{children}</div>}
+    <ProductFeatureRows items={items} navigationLabel={navigationLabel}/>
   </section>;
 }

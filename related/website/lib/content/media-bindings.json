@@ -255,10 +255,10 @@
     },
     "uses": [
       {
-        "kind": "Image",
+        "kind": "object",
         "property": "src",
-        "source": "{selected.image}",
-        "alt": "{t(\"finishes.alt\", { name: selected.name, productName })}"
+        "source": "selected.image",
+        "alt": "t(\"finishes.alt\", {name:selected.name,productName})"
       },
       {
         "kind": "Image",
