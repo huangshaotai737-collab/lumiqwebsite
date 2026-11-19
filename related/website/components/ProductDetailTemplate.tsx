@@ -97,7 +97,7 @@ export default function ProductDetailTemplate({
 
   return <ProductPageFrame slug={slug} accent={accent}>
     <ProductHero name={productName} title={title} image={heroImage} backLabel={backLabel}
-      preservePunctuation={preserveTitlePunctuation} options={heroOptions} sideActions={slug === "ola"}
+      preservePunctuation={preserveTitlePunctuation} options={heroOptions}
       highlights={features.items.map(item=>item.title)}
       actions={<>{price}<Link href="/prelaunch" className="pd-primary-action">{ctaLabel}</Link></>}/>
     <ProductFeatureSection id="product-explore" {...story} intro={story.body}/>

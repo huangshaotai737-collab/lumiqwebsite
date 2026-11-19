@@ -59,7 +59,7 @@ export default function NestProductPage() {
 
   return (
     <ProductPageFrame slug="nest" accent="#596f60">
-      <ProductHero name={productName} title={t("hero.title")} image={heroImage} backLabel={t("allProducts")}
+      <ProductHero name={productName} title={t("hero.title")} image={heroImage} backLabel={`← ${t("allProducts")}`}
         highlights={featureSections.map(feature=>t(`${feature.key}.label`))}
         actions={<Link href="/prelaunch" className="pd-primary-action">{t("waitlist")}</Link>}/>
       <div id="product-explore"/>

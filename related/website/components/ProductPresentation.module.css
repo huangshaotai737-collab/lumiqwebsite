@@ -124,5 +124,7 @@
 
 @media(min-width:1200px) and (min-aspect-ratio:6/5) {
   /* Retain the original grid space so only the controls move, not the product. */
-  .heroSideActions .actions { transform:translate(calc(50% + min(clamp(210px,25svh,330px),calc(50vw - 380px))),calc(-100% - 40px)); }
+  .hero { --hero-action-offset:min(clamp(210px,25svh,330px),calc(50vw - 380px)); }
+  .hero .actions { max-width:calc(50vw - var(--hero-action-offset) - 32px); transform:translate(calc(50% + var(--hero-action-offset)),calc(-100% - 40px)); }
+  .root:global(.pd-tablet) .actions { transform:translateX(calc(50% + var(--hero-action-offset))); }
 }
