@@ -64,8 +64,12 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       const index = Math.round(gallery.scrollLeft / (next.offsetLeft - first.offsetLeft));
       setScene(Math.max(0,Math.min(gallery.children.length - 1,index)));
     };
-    const galleryResize = new ResizeObserver(updateScene);
-    galleryResize.observe(gallery);
+    const layoutResize = new ResizeObserver(() => {
+      updateScene();
+      ScrollTrigger.refresh();
+    });
+    layoutResize.observe(gallery);
+    layoutResize.observe(host);
     gallery.addEventListener("scroll",updateScene,{passive:true});
     const media = gsap.matchMedia();
     media.add("(min-width:901px) and (prefers-reduced-motion:no-preference)", () => {
@@ -95,7 +99,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     return () => {
       observer.disconnect();
       chatObserver.disconnect();
-      galleryResize.disconnect();
+      layoutResize.disconnect();
       gallery.removeEventListener("scroll",updateScene);
       media.revert();
       window.removeEventListener("scroll",updateProgress);
