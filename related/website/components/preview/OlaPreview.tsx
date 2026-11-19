@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState, type CSSProperties, type MouseEvent} from "react";
 import Image from "next/image";
-import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, Check, MessageCircle, Plus} from "lucide-react";
+import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, Check, MessageCircle} from "lucide-react";
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import styles from "./OlaPreview.module.css";
@@ -75,9 +75,24 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     media.add("(min-width:901px) and (prefers-reduced-motion:no-preference)", () => {
       const context = gsap.context(() => {
         gsap.to("[data-hero-portrait]",{y:32,scale:1.035,ease:"none",scrollTrigger:{trigger:"#overview",start:"top top",end:"bottom top",scrub:.7}});
-        const closeup = gsap.timeline({scrollTrigger:{trigger:"#design",start:"top top",end:"bottom bottom",scrub:.9}});
-        closeup.fromTo("[data-macro-image]",{scale:1,xPercent:0,yPercent:0},{scale:2.05,xPercent:-4,yPercent:18,transformOrigin:"50% 28%",duration:1,ease:"none"},0);
-        closeup.to("[data-hotspot]",{autoAlpha:0,duration:.2,ease:"none"},0);
+        const stage = host.querySelector<HTMLElement>("#design > div")!;
+        const visual = host.querySelector<HTMLElement>("[data-macro-viewport]")!;
+        const product = host.querySelector<HTMLElement>("[data-macro-image]")!;
+        const closeup = gsap.timeline({scrollTrigger:{trigger:"#design",start:"top top",end:"bottom bottom",scrub:.9,invalidateOnRefresh:true}});
+        closeup.fromTo(product,{scale:1,x:0,y:0,xPercent:0,yPercent:0},{
+          scale:() => {
+            const padding = getComputedStyle(stage);
+            const available = stage.clientHeight - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom);
+            return Math.max(1,Math.min(1.65,available*.96/product.offsetHeight));
+          },
+          x:() => {
+            const scene = stage.getBoundingClientRect();
+            const frame = visual.getBoundingClientRect();
+            return scene.left + scene.width/2 - frame.left - frame.width/2;
+          },
+          transformOrigin:"50% 50%",duration:1,ease:"none",
+        },0);
+        closeup.fromTo("[data-design-copy]",{autoAlpha:1},{autoAlpha:0,duration:.55,ease:"none"},.1);
         gsap.fromTo("[data-pair-ola]",{x:20},{x:-34,ease:"none",scrollTrigger:{trigger:"#olago",start:"top 85%",end:"bottom 25%",scrub:.7}});
         gsap.fromTo("[data-pair-go]",{x:-30,rotation:-9},{x:32,rotation:0,ease:"none",scrollTrigger:{trigger:"#olago",start:"top 85%",end:"bottom 25%",scrub:.7}});
       },host);
@@ -85,7 +100,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     });
     media.add("(max-width:900px) and (prefers-reduced-motion:no-preference)", () => {
       const context = gsap.context(() => {
-        gsap.fromTo("[data-macro-image]",{scale:1,yPercent:0},{scale:1.3,yPercent:6,transformOrigin:"50% 28%",ease:"none",scrollTrigger:{trigger:"[data-macro-viewport]",start:"top 75%",end:"bottom 25%",scrub:.7}});
+        gsap.fromTo("[data-macro-image]",{scale:.88,yPercent:0},{scale:1,transformOrigin:"50% 50%",ease:"none",scrollTrigger:{trigger:"[data-macro-viewport]",start:"top 75%",end:"bottom 25%",scrub:.7}});
       },host);
       return ()=>context.revert();
     });
@@ -129,20 +144,19 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
 
     <section id="design" className={styles.designChapter} aria-labelledby="design-title">
       <div className={styles.design}>
-        <div className={styles.designCopy} data-reveal=""><p className={styles.eyebrow}>01 / 看見細節</p><h2 id="design-title">每一處，<br/>都有細節。</h2><p className={styles.body}>從頂部到側邊，<br/>細看機身的輪廓與透明視窗。</p>
-          <div className={styles.detailList}>{details.map((item,index)=><button key={item.label} aria-pressed={detail===index} onClick={()=>{setDetail(index);setDetailOpen(true);}}><span>0{index+1}</span>{item.label}<ArrowUpRight size={15}/></button>)}</div>
+        <div className={styles.designCopy} data-design-copy="">
+          <div data-reveal=""><p className={styles.eyebrow}>01 / 看見細節</p><h2 id="design-title">每一處，<br/>都有細節。</h2><p className={styles.body}>從頂部到側邊，<br/>細看機身的輪廓與透明視窗。</p>
+            <div className={styles.detailList}>{details.map((item,index)=><button key={item.label} aria-pressed={detail===index} aria-expanded={detailOpen&&detail===index} aria-controls="detail-note" onClick={()=>{setDetailOpen(detail!==index||!detailOpen);setDetail(index);}}><span>0{index+1}</span>{item.label}<ArrowUpRight size={15}/></button>)}</div>
+          </div>
         </div>
         <div className={styles.macroVisual}>
           <div className={styles.macroViewport} data-macro-viewport="">
             <div className={styles.macroProduct} data-macro-image="">
               <Image src={assets.olaAngle} width={584} height={969} alt="從斜上方看 LumiqOla 的頂部、透明視窗與側邊細節" sizes="(max-width:600px) 95vw, 900px"/>
-              <button className={styles.hotspot} data-hotspot="" aria-label={detailOpen?"收起產品細節":"展開產品細節"} aria-expanded={detailOpen} aria-controls="detail-note" onClick={()=>setDetailOpen(!detailOpen)}><Plus size={22} style={{transform:detailOpen?"rotate(45deg)":"none"}}/></button>
             </div>
           </div>
-          <span className={styles.angleCaption}>俯角視圖 <span>01 — LumiqOla</span></span>
         </div>
-        <div id="detail-note" className={styles.detailNote} data-open={detailOpen} aria-live="polite"><span>{details[detail].label}</span><h3>{details[detail].title}</h3><p>{details[detail].body}</p></div>
-        <span className={styles.designSignature} aria-hidden="true">LumiqOla / A closer look</span>
+        <div className={styles.designNotes} data-design-copy=""><div id="detail-note" className={styles.detailNote} data-open={detailOpen} aria-live="polite"><span>{details[detail].label}</span><h3>{details[detail].title}</h3><p>{details[detail].body}</p></div></div>
       </div>
     </section>
 
