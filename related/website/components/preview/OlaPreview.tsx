@@ -118,8 +118,8 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     <section id="design" className={styles.designChapter} aria-labelledby="design-title">
       <OlaDesignImages slides={[
         {image:assets.detailProjection,label:"角色投影",title:"角色，就在眼前。",body:"透過透明玻璃罩，看清角色的表情與動作。",alt:"香檳金金屬框與透明玻璃罩內的金髮角色近景"},
-        {image:assets.detailVoice,label:"語音互動",title:"開口，就能聊。",body:"和眼前的角色，聊聊今天發生的事。",alt:"LumiqOla 頂部攝像頭、金屬邊框與玻璃細節近景"},
-        {image:assets.detailCharacter,label:"自訂角色",title:"選一位喜歡的夥伴。",body:"選擇喜歡的角色，讓每天的陪伴更熟悉。",alt:"LumiqOla 金髮角色的獨立全身圖片"},
+        {image:assets.detailVoice,label:"語音互動",title:"開口，就能聊。",body:"和眼前的角色，聊聊今天發生的事。",alt:"正面平視 LumiqOla 攝像頭、金屬邊框與鏡片細節的近景"},
+        {image:assets.detailCharacter,label:"自訂角色",title:"選一位喜歡的夥伴。",body:"選擇喜歡的角色，讓每天的陪伴更熟悉。",alt:"LumiqOla 金髮角色的獨立全身圖片",transparent:true},
       ]}/>
     </section>
 

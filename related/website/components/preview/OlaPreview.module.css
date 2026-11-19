@@ -40,6 +40,7 @@
 .designMovie { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; }
 .designVisual { grid-area:1/1; width:min(100%,560px); min-width:0; justify-self:center; }
 .detailImages { position:relative; aspect-ratio:3/4; overflow:hidden; border-radius:20px; background:#faf9fd; border:1px solid rgb(23 36 56 / 7%); }
+.detailImages[data-transparent=true] { background:transparent; border-color:transparent; }
 .detailImage { position:absolute; inset:0; opacity:0; pointer-events:none; }
 .detailImage[data-active=true] { opacity:1; z-index:2; }
 .detailImages[data-animate=true] .detailImage { transition:opacity 220ms var(--ease-out); }
