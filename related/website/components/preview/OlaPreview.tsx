@@ -24,11 +24,12 @@ const details = [
 export default function OlaPreview({assets, locale, price}: {assets:Assets;locale:string;price:number}) {
   const root = useRef<HTMLElement>(null);
   const rail = useRef<HTMLDivElement>(null);
+  const chat = useRef<HTMLDivElement>(null);
   const [detail,setDetail] = useState(0);
   const [detailOpen,setDetailOpen] = useState(false);
   const [conversation,setConversation] = useState(0);
   const [scene,setScene] = useState(0);
-  const [chatMotion,setChatMotion] = useState(false);
+  const [chatMotion,setChatMotion] = useState(true);
   const current = conversations[conversation];
   const waitlist = `/${locale}/prelaunch`;
   const scenes = [
@@ -48,6 +49,13 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       });
     },{threshold:.12});
     host.querySelectorAll("[data-reveal]").forEach(el=>observer.observe(el));
+    const chatObserver = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        chat.current!.dataset.ready = "";
+        chatObserver.disconnect();
+      }
+    },{threshold:.65});
+    chatObserver.observe(chat.current!);
     host.dataset.motion = "";
     const gallery = rail.current!;
     const updateScene = () => {
@@ -63,9 +71,17 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     media.add("(min-width:901px) and (prefers-reduced-motion:no-preference)", () => {
       const context = gsap.context(() => {
         gsap.to("[data-hero-portrait]",{y:32,scale:1.035,ease:"none",scrollTrigger:{trigger:"#overview",start:"top top",end:"bottom top",scrub:.7}});
-        gsap.fromTo("[data-macro-image]",{y:24,scale:1.02},{y:-24,scale:1,ease:"none",scrollTrigger:{trigger:"#design",start:"top bottom",end:"bottom top",scrub:.7}});
+        const closeup = gsap.timeline({scrollTrigger:{trigger:"#design",start:"top top",end:"bottom bottom",scrub:.9}});
+        closeup.fromTo("[data-macro-image]",{scale:1,xPercent:0,yPercent:0},{scale:2.05,xPercent:-4,yPercent:18,transformOrigin:"50% 28%",duration:1,ease:"none"},0);
+        closeup.to("[data-hotspot]",{autoAlpha:0,duration:.2,ease:"none"},0);
         gsap.fromTo("[data-pair-ola]",{x:20},{x:-34,ease:"none",scrollTrigger:{trigger:"#olago",start:"top 85%",end:"bottom 25%",scrub:.7}});
         gsap.fromTo("[data-pair-go]",{x:-30,rotation:-9},{x:32,rotation:0,ease:"none",scrollTrigger:{trigger:"#olago",start:"top 85%",end:"bottom 25%",scrub:.7}});
+      },host);
+      return ()=>context.revert();
+    });
+    media.add("(max-width:900px) and (prefers-reduced-motion:no-preference)", () => {
+      const context = gsap.context(() => {
+        gsap.fromTo("[data-macro-image]",{scale:1,yPercent:0},{scale:1.3,yPercent:6,transformOrigin:"50% 28%",ease:"none",scrollTrigger:{trigger:"[data-macro-viewport]",start:"top 75%",end:"bottom 25%",scrub:.7}});
       },host);
       return ()=>context.revert();
     });
@@ -78,6 +94,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     updateProgress();
     return () => {
       observer.disconnect();
+      chatObserver.disconnect();
       galleryResize.disconnect();
       gallery.removeEventListener("scroll",updateScene);
       media.revert();
@@ -106,19 +123,23 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       <a href="#design" className={styles.scrollCue} aria-label="探索產品細節"><ArrowDown size={17}/></a>
     </section>
 
-    <section id="design" className={styles.design} aria-labelledby="design-title">
-      <div className={styles.designCopy} data-reveal=""><p className={styles.eyebrow}>01 / 看見細節</p><h2 id="design-title">每一處，<br/>都有細節。</h2><p className={styles.body}>從頂部到側邊，<br/>細看機身的輪廓與透明視窗。</p>
-        <div className={styles.detailList}>{details.map((item,index)=><button key={item.label} aria-pressed={detail===index} onClick={()=>{setDetail(index);setDetailOpen(true);}}><span>0{index+1}</span>{item.label}<ArrowUpRight size={15}/></button>)}</div>
-      </div>
-      <div className={styles.macroVisual}>
-        <div className={styles.macroProduct} data-macro-image="">
-          <Image src={assets.olaAngle} width={548} height={979} alt="從斜上方看 LumiqOla 的頂部、透明視窗與側邊細節" sizes="(max-width:600px) 80vw, 520px"/>
-          <button className={styles.hotspot} aria-label={detailOpen?"收起產品細節":"展開產品細節"} aria-expanded={detailOpen} aria-controls="detail-note" onClick={()=>setDetailOpen(!detailOpen)}><Plus size={22} style={{transform:detailOpen?"rotate(45deg)":"none"}}/></button>
+    <section id="design" className={styles.designChapter} aria-labelledby="design-title">
+      <div className={styles.design}>
+        <div className={styles.designCopy} data-reveal=""><p className={styles.eyebrow}>01 / 看見細節</p><h2 id="design-title">每一處，<br/>都有細節。</h2><p className={styles.body}>從頂部到側邊，<br/>細看機身的輪廓與透明視窗。</p>
+          <div className={styles.detailList}>{details.map((item,index)=><button key={item.label} aria-pressed={detail===index} onClick={()=>{setDetail(index);setDetailOpen(true);}}><span>0{index+1}</span>{item.label}<ArrowUpRight size={15}/></button>)}</div>
         </div>
-        <span className={styles.angleCaption}>俯角視圖 <span>01 — LumiqOla</span></span>
+        <div className={styles.macroVisual}>
+          <div className={styles.macroViewport} data-macro-viewport="">
+            <div className={styles.macroProduct} data-macro-image="">
+              <Image src={assets.olaAngle} width={584} height={969} alt="從斜上方看 LumiqOla 的頂部、透明視窗與側邊細節" sizes="(max-width:600px) 95vw, 900px"/>
+              <button className={styles.hotspot} data-hotspot="" aria-label={detailOpen?"收起產品細節":"展開產品細節"} aria-expanded={detailOpen} aria-controls="detail-note" onClick={()=>setDetailOpen(!detailOpen)}><Plus size={22} style={{transform:detailOpen?"rotate(45deg)":"none"}}/></button>
+            </div>
+          </div>
+          <span className={styles.angleCaption}>俯角視圖 <span>01 — LumiqOla</span></span>
+        </div>
+        <div id="detail-note" className={styles.detailNote} data-open={detailOpen} aria-live="polite"><span>{details[detail].label}</span><h3>{details[detail].title}</h3><p>{details[detail].body}</p></div>
+        <span className={styles.designSignature} aria-hidden="true">LumiqOla / A closer look</span>
       </div>
-      <div id="detail-note" className={styles.detailNote} data-open={detailOpen} aria-live="polite"><span>{details[detail].label}</span><h3>{details[detail].title}</h3><p>{details[detail].body}</p></div>
-      <span className={styles.designSignature} aria-hidden="true">LumiqOla / A closer look</span>
     </section>
 
     <section id="conversation" className={styles.conversation} aria-labelledby="conversation-title">
@@ -127,7 +148,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
         <figure className={styles.conversationPhoto}><Image src={assets.living} width={1448} height={1086} alt="成人在溫暖的客廳裡，和桌邊的 LumiqOla 聊天" sizes="(max-width:900px) 90vw, 960px"/><figcaption>客廳的一角，留給一段輕鬆的對話。</figcaption></figure>
         <div className={styles.conversationConsole} data-reveal="">
           <div className={styles.consoleHeading}><AudioLines size={17}/><span>LumiqOla</span><span>日常對話</span></div>
-          <div className={styles.chat} aria-live="polite" data-animate={chatMotion} key={conversation}><div className={styles.question}><MessageCircle size={16}/>{current.question}</div><div className={styles.answer}>{current.answer}</div></div>
+          <div ref={chat} className={styles.chat} aria-live="polite" data-chat="" data-animate={chatMotion}><div key={`${conversation}-question`} className={styles.question}><MessageCircle size={16}/>{current.question}</div><div key={`${conversation}-answer`} className={styles.answer}>{current.answer}</div></div>
           <div className={styles.voiceRow}><span className={styles.wave} aria-hidden="true">{[8,13,21,31,17,37,28,44,23,35,17,28,39,19,29,43,25,17,31,12,23,15,9].map((height,index)=><i key={index} style={{height}}/>)}</span><button onClick={event=>{setChatMotion(event.detail>0);setConversation((conversation+1)%conversations.length);}}>換個話題<ArrowRight size={15}/></button></div>
           <p className={styles.chatNote}>{current.note}</p>
         </div>
