@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect, useRef, type CSSProperties, type ReactNode} from "react";
+import {useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode} from "react";
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import Heading from "@/components/Heading";
@@ -46,9 +46,59 @@ export function ProductPageFrame({slug, accent, children}: {slug:string; accent:
 export function ProductHero({name, title, image, backLabel, actions, options, highlights=[], preservePunctuation}: {
   name:string; title:string; image:ProductVisual; backLabel:string; actions:ReactNode; options?:ReactNode; highlights?:string[]; preservePunctuation?:boolean;
 }) {
+  const stage = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const host = stage.current!;
+    const figure = host.querySelector<HTMLElement>("[data-hero-product]")!;
+    const img = figure.querySelector("img");
+    if (!img) return;
+    const slot = host.querySelector<HTMLElement>("[data-hero-actions-slot]")!;
+    const controls = slot.firstElementChild as HTMLElement;
+    const desktop = window.matchMedia("(min-width:1200px) and (min-aspect-ratio:6/5)");
+    let bounds: {right:number;bottom:number} | undefined;
+    let slotHeight = 0;
+    const position = () => {
+      if (!desktop.matches) { delete host.dataset.sideReady; slotHeight = 0; return; }
+      if (!bounds) return;
+      if (!slotHeight) slotHeight = slot.getBoundingClientRect().height;
+      host.style.setProperty("--hero-action-slot-height", `${slotHeight}px`);
+      const scale = Math.min(figure.offsetWidth / img.naturalWidth, figure.offsetHeight / img.naturalHeight);
+      const width = img.naturalWidth * scale, height = img.naturalHeight * scale;
+      const right = figure.offsetLeft + (figure.offsetWidth - width) / 2 + bounds.right * width;
+      const bottom = figure.offsetTop + (figure.offsetHeight - height) / 2 + bounds.bottom * height;
+      const left = Math.min(right + 80, host.clientWidth - 178);
+      host.style.setProperty("--hero-action-left", `${left}px`);
+      host.style.setProperty("--hero-action-width", `${host.clientWidth - left - 32}px`);
+      host.dataset.sideReady = "";
+      // Ola's existing 40px container inset, adjusted for its transparent image margin.
+      const referenceHeight = figure.offsetHeight - (79.2 - slotHeight);
+      const bottomInset = 40 - referenceHeight * (104 / 2411);
+      host.style.setProperty("--hero-action-top", `${bottom - bottomInset - controls.getBoundingClientRect().height}px`);
+    };
+    const readImageBounds = () => {
+      if (!img.naturalWidth) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+      const context = canvas.getContext("2d")!;
+      context.drawImage(img, 0, 0);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let right = 0, bottom = 0;
+      for (let y = 0; y < canvas.height; y++) for (let x = 0; x < canvas.width; x++) {
+        if (pixels[(y * canvas.width + x) * 4 + 3] > 128) { right = Math.max(right, x + 1); bottom = Math.max(bottom, y + 1); }
+      }
+      bounds = {right:right / canvas.width, bottom:bottom / canvas.height};
+      position();
+    };
+    const observer = new ResizeObserver(position);
+    observer.observe(host); observer.observe(figure); observer.observe(controls);
+    img.addEventListener("load", readImageBounds);
+    desktop.addEventListener("change", position);
+    if (img.complete) readImageBounds();
+    return () => { observer.disconnect(); img.removeEventListener("load", readImageBounds); desktop.removeEventListener("change", position); };
+  }, [image.src]);
   return <section className={styles.hero} data-product-hero="" aria-labelledby="product-title">
     <Link href="/products" className={styles.back}>{backLabel}</Link>
-    <div className={styles.heroStage}>
+    <div ref={stage} className={styles.heroStage}>
       <header className={styles.heroCopy} data-hero-copy="">
         <p className={styles.productName}>{name}</p>
         <Heading as="h1" id="product-title" className={styles.heroTitle} preservePunctuation={preservePunctuation}><span className={styles.srOnly}>{name} — </span>{title}</Heading>
@@ -58,7 +108,7 @@ export function ProductHero({name, title, image, backLabel, actions, options, hi
       </figure>
       <div className={styles.heroBottom}>
         {options}
-        <div className={styles.actions}>{actions}</div>
+        <div className={styles.actionSlot} data-hero-actions-slot=""><div className={styles.actions}>{actions}</div></div>
         {!!highlights.length && <ul className={styles.highlights} data-hero-highlights="">{highlights.slice(0,3).map((item,index)=><li key={`${item}-${index}`}>{item}</li>)}</ul>}
         <a className={styles.scrollCue} href="#product-explore" aria-label={highlights[0] || title}><span aria-hidden="true">↓</span></a>
       </div>

@@ -123,8 +123,6 @@
 }
 
 @media(min-width:1200px) and (min-aspect-ratio:6/5) {
-  /* Retain the original grid space so only the controls move, not the product. */
-  .hero { --hero-action-offset:min(clamp(210px,25svh,330px),calc(50vw - 380px)); }
-  .hero .actions { max-width:calc(50vw - var(--hero-action-offset) - 32px); transform:translate(calc(50% + var(--hero-action-offset)),calc(-100% - 40px)); }
-  .root:global(.pd-tablet) .actions { transform:translateX(calc(50% + var(--hero-action-offset))); }
+  .heroStage[data-side-ready] .actionSlot { height:var(--hero-action-slot-height); }
+  .heroStage[data-side-ready] .actions { position:absolute; left:var(--hero-action-left); top:var(--hero-action-top); width:max-content; max-width:var(--hero-action-width); min-height:79.2px; justify-content:flex-start; align-content:center; }
 }
