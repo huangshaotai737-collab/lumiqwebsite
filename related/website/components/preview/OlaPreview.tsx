@@ -9,7 +9,7 @@ import styles from "./OlaPreview.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Assets = Record<"logo"|"logoWhite"|"ola"|"go"|"background"|"family"|"conversation"|"reminder",string>;
+type Assets = Record<"logoWhite"|"ola"|"olaAngle"|"living"|"go"|"background"|"family"|"conversation"|"reminder",string>;
 const conversations = [
   {question:"今天過得怎麼樣？",answer:"想聊聊剛才發生的事。",note:"聊聊今天，也聊聊心裡的小事。"},
   {question:"今天有什麼期待的事？",answer:"下午想去公園走一走。",note:"一個話題，就能打開日常的對話。"},
@@ -63,7 +63,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     media.add("(min-width:901px) and (prefers-reduced-motion:no-preference)", () => {
       const context = gsap.context(() => {
         gsap.to("[data-hero-portrait]",{y:32,scale:1.035,ease:"none",scrollTrigger:{trigger:"#overview",start:"top top",end:"bottom top",scrub:.7}});
-        gsap.fromTo("[data-macro-image]",{y:35,scale:1.06},{y:-35,scale:1,ease:"none",scrollTrigger:{trigger:"#design",start:"top bottom",end:"bottom top",scrub:.7}});
+        gsap.fromTo("[data-macro-image]",{y:24,scale:1.02},{y:-24,scale:1,ease:"none",scrollTrigger:{trigger:"#design",start:"top bottom",end:"bottom top",scrub:.7}});
         gsap.fromTo("[data-pair-ola]",{x:20},{x:-34,ease:"none",scrollTrigger:{trigger:"#olago",start:"top 85%",end:"bottom 25%",scrub:.7}});
         gsap.fromTo("[data-pair-go]",{x:-30,rotation:-9},{x:32,rotation:0,ease:"none",scrollTrigger:{trigger:"#olago",start:"top 85%",end:"bottom 25%",scrub:.7}});
       },host);
@@ -93,12 +93,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
   }
 
   return <main ref={root} className={styles.page} lang="zh-Hant" style={{"--pearl-image":`url("${assets.background}")`} as CSSProperties}>
-    <header className={styles.nav}>
-      <a href={`/${locale}`} aria-label="LUMIQ 首頁" className={styles.logo}><Image src={assets.logo} width={128} height={42} alt="LUMIQ Studio" priority/></a>
-      <nav aria-label="產品導覽"><a href="#design">細節</a><a href="#everyday">日常</a><a href="#olago">LumiqOlaGo</a></nav>
-      <a href="#reserve" className={styles.navCta}>加入候補名單 <ArrowUpRight size={13}/></a>
-      <div className={styles.progress} aria-hidden="true"><span data-reading-progress=""/></div>
-    </header>
+    <div className={styles.progress} aria-hidden="true"><span data-reading-progress=""/></div>
 
     <section id="overview" className={styles.hero} aria-labelledby="ola-title">
       <a className={styles.back} href={`/${locale}/products`}><ArrowLeft size={14}/>所有產品</a>
@@ -112,22 +107,31 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     </section>
 
     <section id="design" className={styles.design} aria-labelledby="design-title">
-      <div className={styles.designCopy} data-reveal=""><p className={styles.eyebrow}>01 / 看見細節</p><h2 id="design-title">每一處，<br/>都有細節。</h2><p className={styles.body}>光線掠過機身，角色透過視窗出現。<br/>熟悉的陪伴，有了看得見的樣子。</p>
+      <div className={styles.designCopy} data-reveal=""><p className={styles.eyebrow}>01 / 看見細節</p><h2 id="design-title">每一處，<br/>都有細節。</h2><p className={styles.body}>從頂部到側邊，<br/>細看機身的輪廓與透明視窗。</p>
         <div className={styles.detailList}>{details.map((item,index)=><button key={item.label} aria-pressed={detail===index} onClick={()=>{setDetail(index);setDetailOpen(true);}}><span>0{index+1}</span>{item.label}<ArrowUpRight size={15}/></button>)}</div>
       </div>
-      <div className={styles.macroVisual} aria-hidden="true"><Image data-macro-image="" src={assets.ola} width={1800} height={2411} alt="" sizes="(max-width:700px) 120vw, 1100px"/></div>
-      <button className={styles.hotspot} aria-label={detailOpen?"收起產品細節":"展開產品細節"} aria-expanded={detailOpen} aria-controls="detail-note" onClick={()=>setDetailOpen(!detailOpen)}><Plus size={22} style={{transform:detailOpen?"rotate(45deg)":"none"}}/></button>
+      <div className={styles.macroVisual}>
+        <div className={styles.macroProduct} data-macro-image="">
+          <Image src={assets.olaAngle} width={548} height={979} alt="從斜上方看 LumiqOla 的頂部、透明視窗與側邊細節" sizes="(max-width:600px) 80vw, 520px"/>
+          <button className={styles.hotspot} aria-label={detailOpen?"收起產品細節":"展開產品細節"} aria-expanded={detailOpen} aria-controls="detail-note" onClick={()=>setDetailOpen(!detailOpen)}><Plus size={22} style={{transform:detailOpen?"rotate(45deg)":"none"}}/></button>
+        </div>
+        <span className={styles.angleCaption}>俯角視圖 <span>01 — LumiqOla</span></span>
+      </div>
       <div id="detail-note" className={styles.detailNote} data-open={detailOpen} aria-live="polite"><span>{details[detail].label}</span><h3>{details[detail].title}</h3><p>{details[detail].body}</p></div>
       <span className={styles.designSignature} aria-hidden="true">LumiqOla / A closer look</span>
     </section>
 
     <section id="conversation" className={styles.conversation} aria-labelledby="conversation-title">
-      <div className={styles.conversationCopy} data-reveal=""><p className={styles.eyebrow}>02 / 對話，從這裡開始</p><h2 id="conversation-title">和熟悉的角色，<br/>聊聊今天。</h2><p className={styles.body}>說說今天發生的事，<br/>也說說那些一閃而過的念頭。</p>
-        <div className={styles.chat} aria-live="polite" data-animate={chatMotion} key={conversation}><div className={styles.question}><MessageCircle size={16}/>{current.question}</div><div className={styles.answer}>{current.answer}</div></div>
-        <div className={styles.voiceRow}><span className={styles.voiceIcon}><AudioLines size={21}/></span><span className={styles.wave} aria-hidden="true">{[8,13,21,31,17,37,28,44,23,35,17,28,39,19,29,43,25,17,31,12,23,15,9].map((height,index)=><i key={index} style={{height}}/>)}</span><button onClick={event=>{setChatMotion(event.detail>0);setConversation((conversation+1)%conversations.length);}}>換個話題<ArrowRight size={15}/></button></div>
-        <p className={styles.chatNote}>{current.note}</p>
+      <div className={styles.conversationHeading} data-reveal=""><p className={styles.eyebrow}>02 / 對話，從這裡開始</p><h2 id="conversation-title">和熟悉的角色，<br className={styles.mobileBreak}/>聊聊今天。</h2><p className={styles.body}>說說今天發生的事，也說說那些一閃而過的念頭。</p></div>
+      <div className={styles.conversationStage}>
+        <figure className={styles.conversationPhoto}><Image src={assets.living} width={1448} height={1086} alt="成人在溫暖的客廳裡，和桌邊的 LumiqOla 聊天" sizes="(max-width:900px) 90vw, 960px"/><figcaption>客廳的一角，留給一段輕鬆的對話。</figcaption></figure>
+        <div className={styles.conversationConsole} data-reveal="">
+          <div className={styles.consoleHeading}><AudioLines size={17}/><span>LumiqOla</span><span>日常對話</span></div>
+          <div className={styles.chat} aria-live="polite" data-animate={chatMotion} key={conversation}><div className={styles.question}><MessageCircle size={16}/>{current.question}</div><div className={styles.answer}>{current.answer}</div></div>
+          <div className={styles.voiceRow}><span className={styles.wave} aria-hidden="true">{[8,13,21,31,17,37,28,44,23,35,17,28,39,19,29,43,25,17,31,12,23,15,9].map((height,index)=><i key={index} style={{height}}/>)}</span><button onClick={event=>{setChatMotion(event.detail>0);setConversation((conversation+1)%conversations.length);}}>換個話題<ArrowRight size={15}/></button></div>
+          <p className={styles.chatNote}>{current.note}</p>
+        </div>
       </div>
-      <div className={styles.avatarWindow}><span className={styles.windowLabel}>A familiar face. A new conversation.</span><Image src={assets.ola} width={1800} height={2411} alt="透明視窗中的熟悉角色" sizes="(max-width:900px) 110vw, 850px"/><span className={styles.windowCorner} aria-hidden="true"/></div>
     </section>
 
     <section id="everyday" className={styles.everyday} aria-labelledby="everyday-title">

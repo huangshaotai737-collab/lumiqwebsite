@@ -1,5 +1,11 @@
 import type {Metadata} from "next";
 import {readContentAdapter} from "@/lib/content/server-adapter";
+import {NextIntlClientProvider} from "next-intl";
+import SiteContentProvider from "@/components/content/SiteContentProvider";
+import CartProvider from "@/components/cart/CartProvider";
+import SiteHeader from "@/components/SiteHeader";
+import LocaleDocument from "@/components/LocaleDocument";
+import {withBrandContent} from "@/lib/generated/platform/brand-content";
 import OlaPreview from "@/components/preview/OlaPreview";
 
 export const metadata: Metadata = {
@@ -9,17 +15,27 @@ export const metadata: Metadata = {
 
 export default async function OlaPreviewPage() {
   const cms = await readContentAdapter();
+  const snapshot = withBrandContent(cms.snapshot);
   const product = cms.snapshot.products.ola;
-  return <OlaPreview locale={cms.locale}
-    price={product.price.kind === "usd" ? product.price.amount : 899}
-    assets={{
-      logo:cms.url("/assets/brand/lumiq-logo-transparent-dark.png"),
-      logoWhite:cms.url("/assets/brand/lumiq-logo-white-transparent-v2.png"),
-      ola:cms.url("/assets/web/ola-hero-front.webp"),
-      go:cms.url("/assets/products/lumiq-ola-go.png"),
-      background:cms.url("/assets/subpage-backgrounds-20260915/products.webp"),
-      family:cms.url("/assets/ola-scenes-20261103/adult-senior-companion.webp"),
-      conversation:cms.url("/assets/western-scenes-20260908/ola-family-kitchen-v2.webp"),
-      reminder:cms.url("/assets/western-scenes-20260908/ola-senior-reminder-v2.webp"),
-    }}/>
+  return <NextIntlClientProvider locale={cms.locale} messages={snapshot.messages[cms.locale]} timeZone="Asia/Taipei">
+    <SiteContentProvider snapshot={snapshot} preview={cms.preview}>
+      <CartProvider>
+        <LocaleDocument locale={cms.locale}/>
+        <div className={`lumiq-root locale-${cms.locale}`} style={{...cms.css(),minHeight:0,overflow:"visible",zIndex:1000}}><SiteHeader/></div>
+        <OlaPreview locale={cms.locale}
+          price={product.price.kind === "usd" ? product.price.amount : 899}
+          assets={{
+            logoWhite:cms.url("/assets/brand/lumiq-logo-white-transparent-v2.png"),
+            ola:cms.url("/assets/web/ola-hero-front.webp"),
+            olaAngle:cms.url("/assets/ola-detail/original-20260915/ola-high-angle-crop.png"),
+            living:cms.url("/assets/western-scenes-20260908/ola-bedtime-story-v2.webp"),
+            go:cms.url("/assets/products/lumiq-ola-go.png"),
+            background:cms.url("/assets/subpage-backgrounds-20260915/products.webp"),
+            family:cms.url("/assets/ola-scenes-20261103/adult-senior-companion.webp"),
+            conversation:cms.url("/assets/western-scenes-20260908/ola-family-kitchen-v2.webp"),
+            reminder:cms.url("/assets/western-scenes-20260908/ola-senior-reminder-v2.webp"),
+          }}/>
+      </CartProvider>
+    </SiteContentProvider>
+  </NextIntlClientProvider>;
 }
