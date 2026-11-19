@@ -319,7 +319,7 @@ export default function ProductsShowcase() {
           {features.map(({ Icon, title, sub }) => (
             <div key={title} className="prod-feat">
               <span className="prod-feat-ico">
-                <Icon size={20} strokeWidth={1.6} />
+                <Icon size={18} strokeWidth={1.6} />
               </span>
               <span>
                 <strong>{title}</strong>
@@ -542,10 +542,10 @@ export default function ProductsShowcase() {
 
         .prod-page > .prod-feats { position: relative; isolation: isolate; padding: clamp(1.5rem, 2.8vw, 2.5rem) 0; background: transparent !important; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
         .prod-page > .prod-feats::before, .prod-page > .prod-feats::after { display: none; }
-        .prod-feats-grid { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; width: calc(100vw - 5rem); max-width: none !important; margin-left: calc((100vw - 100%) / -2 + 2.5rem); gap: clamp(1rem, 2.1vw, 2.5rem); }
-        .prod-feat { display: flex; flex: 1 1 12rem; align-items: center; gap: .9rem; min-width: 0; max-width: none; padding: .85rem 1.15rem .85rem .85rem; border: 1px solid rgba(255,255,255,.78); border-radius: 999px; background: linear-gradient(135deg, rgba(255,255,255,.32), rgba(232,240,255,.13)); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.22), 0 14px 30px rgba(43,54,86,.11); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+        .prod-page .prod-feats-grid { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 1200px; margin-inline: auto; gap: clamp(1rem, 2.1vw, 2.5rem); }
+        .prod-feat { display: flex; flex: 1 1 12rem; align-items: center; gap: .75rem; min-width: 0; max-width: none; padding: .65rem .95rem .65rem .75rem; border: 1px solid rgba(255,255,255,.78); border-radius: 999px; background: linear-gradient(135deg, rgba(255,255,255,.32), rgba(232,240,255,.13)); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.22), 0 14px 30px rgba(43,54,86,.11); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
         .prod-feat:hover { transform: translateY(-2px); background: linear-gradient(135deg, rgba(255,255,255,.47), rgba(226,237,255,.21)); box-shadow: inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(255,255,255,.3), 0 18px 34px rgba(43,54,86,.15); }
-        .prod-feat-ico { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.82); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); background: linear-gradient(135deg, rgba(255,255,255,.5), rgba(218,230,255,.18)); box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 5px 12px rgba(43,54,86,.08); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); flex-shrink: 0; transition: background .25s ease, transform .25s ease; }
+        .prod-feat-ico { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.82); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); background: linear-gradient(135deg, rgba(255,255,255,.5), rgba(218,230,255,.18)); box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 5px 12px rgba(43,54,86,.08); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); flex-shrink: 0; transition: background .25s ease, transform .25s ease; }
         .prod-feat:hover .prod-feat-ico { background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(213,226,255,.3)); color: var(--ink); transform: scale(1.05); }
         .prod-feat strong { display: block; font-size: .875rem; line-height: 1.2; color: var(--ink); }
         .prod-feat small { display: block; font-size: .75rem; line-height: 1.25; color: var(--ink-3); margin-top: .18rem; }
@@ -624,7 +624,7 @@ export default function ProductsShowcase() {
 
         @media (max-width: 960px) {
           .prod-page > .prod-hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 3.5rem; padding-bottom: 3.5rem; }
-          .prod-feats-grid { display: flex; justify-content: center; gap: .65rem; }
+          .prod-page .prod-feats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
           .prod-feat { flex-basis: 14rem; max-width: none; border: 1px solid rgba(255,255,255,.58); }
           .prod-page > .prod-lineup { padding-top: 4rem; padding-bottom: 3.5rem; }
           .prod-tabs { display: flex; overflow-x: auto; gap: .6rem; margin: 1.5rem 0; padding: 5px 4px 12px; scrollbar-width: thin; }

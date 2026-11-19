@@ -31,7 +31,6 @@
 
   .lumiq-root .prod-page .prod-feats-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
-    width: calc(100% - 40px); margin-inline: auto; padding-inline: 0;
   }
   .lumiq-root .prod-page .prod-feat { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; min-height: 156px; border-radius: 20px; box-shadow: 0 8px 20px #2b36560b; }
   .lumiq-root .prod-page .prod-feat > span:last-child { min-width: 0; max-width: 100%; }
