@@ -76,7 +76,6 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       const context = gsap.context(() => {
         gsap.to("[data-hero-portrait]",{y:32,scale:1.035,ease:"none",scrollTrigger:{trigger:"#overview",start:"top top",end:"bottom top",scrub:.7}});
         const stage = host.querySelector<HTMLElement>("#design > div")!;
-        const visual = host.querySelector<HTMLElement>("[data-macro-viewport]")!;
         const product = host.querySelector<HTMLElement>("[data-macro-image]")!;
         const closeup = gsap.timeline({scrollTrigger:{trigger:"#design",start:"top top",end:"bottom bottom",scrub:.9,invalidateOnRefresh:true}});
         closeup.fromTo(product,{scale:1,x:0,y:0,xPercent:0,yPercent:0},{
@@ -84,11 +83,6 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
             const padding = getComputedStyle(stage);
             const available = stage.clientHeight - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom);
             return Math.max(1,Math.min(1.65,available*.96/product.offsetHeight));
-          },
-          x:() => {
-            const scene = stage.getBoundingClientRect();
-            const frame = visual.getBoundingClientRect();
-            return scene.left + scene.width/2 - frame.left - frame.width/2;
           },
           transformOrigin:"50% 50%",duration:1,ease:"none",
         },0);
