@@ -39,12 +39,11 @@
 .design { position:relative; min-height:100svh; padding:96px max(48px,calc((100% - 1440px)/2)) 64px; display:grid; grid-template-columns:1.3fr 1fr; gap:72px; align-items:center; background:var(--pearl-image) center bottom/cover no-repeat; color:var(--ink); }
 .designMovie { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; }
 .designVisual { grid-area:1/1; width:min(100%,672px); min-width:0; justify-self:center; }
-.detailImages { position:relative; aspect-ratio:3/4; }
+.detailImages { position:relative; aspect-ratio:3/4; overflow:hidden; border-radius:20px; border:1px solid var(--line); background:#faf9fd; }
+.detailImages[data-transparent=true] { background:transparent; }
 .detailImage { position:absolute; inset:0; opacity:0; pointer-events:none; }
 .detailImage[data-active=true] { opacity:1; z-index:2; }
-.detailImages[data-animate=true] .detailImage { transition:opacity 220ms var(--ease-out); }
 .detailImage > img { object-fit:contain; }
-.detailImage > img[data-frameless=true] { mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent); mask-composite:intersect; }
 .detailImageCaption { display:flex; align-items:center; justify-content:space-between; margin-top:16px!important; color:var(--muted); font-size:11px; }
 .detailImageCaption > span { letter-spacing:.08em; }
 .detailVoice { position:absolute; top:5%; left:7%; right:7%; padding:20px; border:1px solid rgb(255 255 255 / 85%); border-radius:20px; background:rgb(255 255 255 / 88%); backdrop-filter:blur(16px); box-shadow:0 10px 36px rgb(23 36 56 / 7%); font-size:13px; }
@@ -56,6 +55,27 @@
 .detailVoiceAnswer { margin:10px 0 0 auto!important; background:#f6f3ef; border-bottom-right-radius:4px; }
 .detailVoiceWave { display:flex; align-items:center; justify-content:center; gap:3px; height:28px; margin-top:14px; }
 .detailVoiceWave i { width:2px; border-radius:2px; background:#a89bbd; }
+@media(prefers-reduced-motion:no-preference) {
+  .detailImage { transform:translateY(1.5%) scale(.985); }
+  .detailImage[data-active=true] { transform:none; }
+  .detailImages[data-animate=true] .detailImage { transition:opacity 240ms var(--ease-out),transform 280ms var(--ease-out); }
+  .detailImage[data-active=true] > img { transform-origin:50% 42%; animation:detailProductDrift 10s var(--ease-in-out) infinite alternate paused; }
+  .detailImage[data-active=true][data-character=true] > img { animation-name:detailCharacterFloat; animation-duration:4s; }
+  .detailImages[data-in-view=true][data-animate=true] .detailImage[data-active=true] > img { animation-play-state:running; }
+  .detailVoice { opacity:0; transform:translateY(8px) scale(.98); }
+  .detailVoiceQuestion,.detailVoiceAnswer,.detailVoiceWave { opacity:0; transform:translateY(6px); }
+  .detailImage[data-active=true] .detailVoice,.detailImage[data-active=true] :is(.detailVoiceQuestion,.detailVoiceAnswer,.detailVoiceWave) { opacity:1; transform:none; }
+  .detailImages[data-animate=true] .detailVoice { transition:opacity 200ms var(--ease-out),transform 250ms var(--ease-out); }
+  .detailImages[data-animate=true] :is(.detailVoiceQuestion,.detailVoiceAnswer,.detailVoiceWave) { transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out); }
+  .detailImages[data-animate=true] .detailImage[data-active=true] .detailVoiceQuestion { transition-delay:60ms; }
+  .detailImages[data-animate=true] .detailImage[data-active=true] .detailVoiceAnswer { transition-delay:120ms; }
+  .detailImages[data-animate=true] .detailImage[data-active=true] .detailVoiceWave { transition-delay:180ms; }
+  .detailImage[data-active=true] .detailVoiceWave i { animation:detailWave 900ms var(--ease-in-out) infinite alternate paused; }
+  .detailImages[data-in-view=true][data-animate=true] .detailImage[data-active=true] .detailVoiceWave i { animation-play-state:running; }
+}
+@keyframes detailProductDrift { from { transform:scale(1); } to { transform:scale(1.025); } }
+@keyframes detailCharacterFloat { from { transform:translateY(0); } to { transform:translateY(-.7%); } }
+@keyframes detailWave { from { transform:scaleY(.4); } to { transform:scaleY(1); } }
 .designCopy { position:relative; grid-area:1/2; z-index:3; }
 .designCopy h2 { margin-bottom:32px; }
 .designCopy .body { color:var(--muted); }

@@ -1,6 +1,6 @@
 "use client";
 
-import {useState, type KeyboardEvent} from "react";
+import {useEffect, useRef, useState, type KeyboardEvent} from "react";
 import Image from "next/image";
 import {ArrowUpRight, AudioLines, MessageCircle} from "lucide-react";
 import styles from "./OlaPreview.module.css";
@@ -9,7 +9,15 @@ type DetailSlide = {image:string; label:string; title:string; body:string; alt:s
 
 export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   const [selected,setSelected] = useState(0);
-  const [animate,setAnimate] = useState(false);
+  const [animate,setAnimate] = useState(true);
+  const [inView,setInView] = useState(false);
+  const images = useRef<HTMLDivElement>(null);
+
+  useEffect(()=>{
+    const observer = new IntersectionObserver(([entry])=>setInView(entry.isIntersecting),{threshold:.25});
+    observer.observe(images.current!);
+    return ()=>observer.disconnect();
+  },[]);
 
   function moveTab(event:KeyboardEvent<HTMLButtonElement>,index:number) {
     let next = index;
@@ -26,14 +34,14 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
 
   return <div className={styles.design}>
     <div className={styles.designVisual}>
-      <div className={styles.detailImages} data-animate={animate} data-transparent={slides[selected].transparent}>
-        {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="tabpanel" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index}>
-          <Image src={slide.image} alt={slide.alt} fill unoptimized={slide.transparent} data-frameless={!slide.transparent} sizes="(max-width:600px) calc(100vw - 40px), (max-width:900px) 504px, 672px"/>
+      <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>
+        {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="tabpanel" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-character={slide.transparent}>
+          <Image src={slide.image} alt={slide.alt} fill unoptimized={slide.transparent} sizes="(max-width:600px) calc(100vw - 40px), (max-width:900px) 504px, 672px"/>
           {index===1&&<div className={styles.detailVoice}>
             <div className={styles.detailVoiceHeading}><AudioLines size={15}/><span>聊聊今天</span><span className={styles.detailVoiceDot} aria-hidden="true"/></div>
             <p className={styles.detailVoiceQuestion}><MessageCircle size={14}/>今天有什麼開心的事？</p>
             <p className={styles.detailVoiceAnswer}>想和你分享一個新發現。</p>
-            <span className={styles.detailVoiceWave} aria-hidden="true">{[5,11,17,9,23,15,28,18,11,22,15,8,17,11,5].map((height,i)=><i key={i} style={{height}}/>)}</span>
+            <span className={styles.detailVoiceWave} aria-hidden="true">{[5,11,17,9,23,15,28,18,11,22,15,8,17,11,5].map((height,i)=><i key={i} style={{height,animationDelay:`-${i*80}ms`}}/>)}</span>
           </div>}
         </div>)}
       </div>
