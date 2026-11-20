@@ -105,7 +105,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     <section id="overview" className={styles.hero} aria-labelledby="ola-title">
       <a className={styles.back} href={`/${locale}/products`}><ArrowLeft size={14}/>所有產品</a>
       <div className={styles.heroStage}>
-        <figure className={styles.heroPortrait} data-hero-portrait=""><Image src={assets.olaHero} width={1728} height={2304} alt="LumiqOla 香檳金主機與虛擬角色" priority sizes="(max-width:600px) 144vw, (max-width:1100px) 65vw, 749px"/></figure>
+        <figure className={styles.heroPortrait} data-hero-portrait=""><Image src={assets.olaHero} width={1728} height={2304} alt="LumiqOla 香檳金主機與虛擬角色" priority sizes="(max-width:600px) 90vw, (max-width:900px) 48vw, 44vw"/></figure>
         <div className={styles.heroInfo}>
           <div className={styles.heroHeading}><p className={styles.productName}>LumiqOla</p><h1 id="ola-title">把陪伴，<br/>放進日常。</h1></div>
           <p className={styles.heroAside}><span>全息陪伴裝置</span>為成人與長輩的日常而設計。</p>
@@ -117,9 +117,9 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
 
     <section id="design" className={styles.designChapter} aria-labelledby="design-title">
       <OlaDesignImages slides={[
-        {image:assets.detailProjection,label:"角色投影",title:"角色，就在眼前。",body:"透過透明玻璃罩，看清角色的表情與動作。",alt:"香檳金金屬框與透明玻璃罩內的金髮角色近景"},
-        {image:assets.detailVoice,label:"語音互動",title:"開口，就能聊。",body:"和眼前的角色，聊聊今天發生的事。",alt:"正面平視 LumiqOla 攝像頭、金屬邊框與鏡片細節的近景"},
-        {image:assets.detailCharacter,label:"自訂角色",title:"選一位喜歡的夥伴。",body:"選擇喜歡的角色，讓每天的陪伴更熟悉。",alt:"LumiqOla 金髮角色的獨立全身圖片",transparent:true},
+        {image:assets.detailProjection,label:"角色投影",title:"看清角色的表情與動作。",body:"角色顯示在透明玻璃罩內，搭配香檳金金屬邊框。",alt:"LumiqOla 香檳金金屬機身、透明玻璃罩與金髮角色",transparent:true},
+        {image:assets.detailVoice,label:"語音互動",title:"想聊什麼，直接說。",body:"用語音和角色對話，分享今天的事，也可以隨口問個問題。",alt:"LumiqOla 正面機身、攝像頭與玻璃罩內的金髮角色",transparent:true},
+        {image:assets.detailCharacter,label:"自訂角色",title:"換上你喜歡的角色。",body:"你可以選擇喜歡的角色外觀，為裝置換上不同人物。",alt:"LumiqOla 金髮角色的獨立全身圖片",transparent:true},
       ]}/>
     </section>
 

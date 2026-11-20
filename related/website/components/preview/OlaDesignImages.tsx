@@ -35,8 +35,8 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   return <div className={styles.design}>
     <div className={styles.designVisual}>
       <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>
-        {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="tabpanel" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-character={slide.transparent}>
-          <Image src={slide.image} alt={slide.alt} fill unoptimized={slide.transparent} sizes="(max-width:600px) calc(100vw - 40px), (max-width:900px) 504px, 672px"/>
+        {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="tabpanel" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-character={index===2} data-voice={index===1}>
+          <Image src={slide.image} alt={slide.alt} fill unoptimized={slide.transparent} sizes="(max-width:900px) 90vw, 56vw"/>
           {index===1&&<div className={styles.detailVoice}>
             <div className={styles.detailVoiceHeading}><AudioLines size={15}/><span>聊聊今天</span><span className={styles.detailVoiceDot} aria-hidden="true"/></div>
             <p className={styles.detailVoiceQuestion}><MessageCircle size={14}/>今天有什麼開心的事？</p>
@@ -49,9 +49,9 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
     </div>
     <div className={styles.designCopy}>
       <div className={styles.detailHeading}>
-      <p className={styles.eyebrow}>01 / 看見細節</p>
-      <h2 id="design-title">每一處，<br/>都有細節。</h2>
-      <p className={styles.body}>看見角色的表情，<br/>也看見金屬與玻璃的細膩做工。</p>
+      <p className={styles.eyebrow}>01 / 外觀與功能</p>
+      <h2 id="design-title">喜歡的角色，<br/>陪你聊聊天。</h2>
+      <p className={styles.body}>金屬機身搭配透明玻璃罩。<br/>看得見角色，也能和角色說話。</p>
       </div>
       <div className={styles.detailList} role="tablist" aria-label="產品細節圖片" aria-orientation="vertical">
         {slides.map((slide,index)=><button key={slide.label} id={`detail-tab-${index}`} role="tab" aria-selected={selected===index} aria-controls={`detail-panel-${index}`} tabIndex={selected===index?0:-1} onClick={event=>{setAnimate(event.detail>0);setSelected(index);}} onKeyDown={event=>moveTab(event,index)}><span>0{index+1}</span>{slide.label}<ArrowUpRight size={15}/></button>)}
