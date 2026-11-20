@@ -9,7 +9,7 @@ import {withBrandContent} from "@/lib/generated/platform/brand-content";
 import OlaPreview from "@/components/preview/OlaPreview";
 
 export const metadata: Metadata = {
-  title: "LumiqOla — 把陪伴，放進日常。",
+  title: "LumiqOla — 全息 AI 陪伴裝置",
   robots: {index:false, follow:false},
 };
 

@@ -27,10 +27,10 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
   const current = conversations[conversation];
   const waitlist = `/${locale}/prelaunch`;
   const scenes = [
-    {image:assets.family,title:"讓相聚，多一點話題。",label:"一起聊聊"},
-    {image:assets.conversation,title:"日常的小事，都值得聊。",label:"日常對話"},
-    {image:assets.work,title:"專注時，也有陪伴。",label:"工作日常"},
-    {image:assets.reading,title:"留一點時間，慢慢讀。",label:"片刻放鬆"},
+    {image:assets.family,title:"家庭交流",alt:"成人與長輩在客廳使用 LumiqOla"},
+    {image:assets.conversation,title:"餐桌使用",alt:"在餐桌旁使用 LumiqOla"},
+    {image:assets.work,title:"居家辦公",alt:"LumiqOla 擺放在工作桌上"},
+    {image:assets.reading,title:"閱讀陪伴",alt:"LumiqOla 擺放在閱讀空間"},
   ];
 
   useEffect(() => {
@@ -105,16 +105,16 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     <section id="overview" className={styles.hero} aria-labelledby="ola-title">
       <a className={styles.back} href={`/${locale}/products`}><ArrowLeft size={14}/>所有產品</a>
       <div className={styles.heroStage}>
-        <figure className={styles.heroPortrait} data-hero-portrait=""><Image src={assets.olaHero} width={1728} height={2304} alt="LumiqOla 香檳金主機與虛擬角色" priority sizes="(max-width:600px) 90vw, (max-width:900px) 48vw, 44vw"/></figure>
+        <figure className={styles.heroPortrait} data-hero-portrait=""><Image src={assets.olaHero} width={1728} height={2304} alt="LumiqOla 香檳金主機與虛擬角色" priority sizes="(max-width:900px) 60vw, 32vw"/></figure>
         <div className={styles.heroInfo}>
-          <div className={styles.heroHeading}><p className={styles.productName}>LumiqOla</p><h1 id="ola-title">把陪伴，<br/>放進日常。</h1></div>
+          <div className={styles.heroHeading}><p className={styles.productName}>LumiqOla</p><h1 id="ola-title">全息 AI<br/>陪伴裝置。</h1></div>
           <div className={styles.heroPurchase}><div className={styles.price}><span>建議售價</span><strong>USD {price}</strong><small><span>VIP 起價</span>USD 539</small></div><a href={waitlist} className={styles.primary}>加入候補名單<ArrowUpRight size={15}/></a></div>
         </div>
       </div>
       <a href="#design" className={styles.scrollCue} aria-label="探索產品細節"><ArrowDown size={17}/></a>
     </section>
 
-    <section id="design" className={styles.designChapter} aria-label="產品細節">
+    <section id="design" className={styles.designChapter} aria-labelledby="design-title">
       <OlaDesignImages slides={[
         {image:assets.detailProjection,label:"角色投影",alt:"LumiqOla 香檳金金屬機身、透明玻璃罩與金髮角色",transparent:true},
         {image:assets.detailVoice,label:"語音互動",alt:"LumiqOla 正面機身、攝像頭與玻璃罩內的金髮角色",transparent:true},
@@ -123,9 +123,9 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     </section>
 
     <section id="conversation" className={styles.conversation} aria-labelledby="conversation-title">
-      <div className={styles.conversationHeading} data-reveal=""><p className={styles.eyebrow}>02 / 對話，從這裡開始</p><h2 id="conversation-title">和熟悉的角色，<br className={styles.mobileBreak}/>聊聊今天。</h2></div>
+      <div className={styles.conversationHeading} data-reveal=""><p className={styles.eyebrow}>02 / 互動方式</p><h2 id="conversation-title">用語音，<br className={styles.mobileBreak}/>與角色對話。</h2></div>
       <div className={styles.conversationStage}>
-        <figure className={styles.conversationPhoto}><Image src={assets.living} width={1448} height={1086} alt="成人在溫暖的客廳裡，和桌邊的 LumiqOla 聊天" sizes="(max-width:900px) 90vw, 960px"/></figure>
+        <figure className={styles.conversationPhoto}><Image src={assets.living} width={1448} height={1086} alt="成人在溫暖的客廳裡，和桌邊的 LumiqOla 聊天" sizes="(max-width:900px) 60vw, 40vw"/></figure>
         <div className={styles.conversationConsole} data-reveal="">
           <div className={styles.consoleHeading}><AudioLines size={17}/><span>LumiqOla</span><span>日常對話</span></div>
           <div ref={chat} className={styles.chat} aria-live="polite" data-chat="" data-animate={chatMotion}><div key={`${conversation}-question`} className={styles.question}><MessageCircle size={16}/>{current.question}</div><div key={`${conversation}-answer`} className={styles.answer}>{current.answer}</div></div>
@@ -135,22 +135,22 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     </section>
 
     <section id="everyday" className={styles.everyday} aria-labelledby="everyday-title">
-      <div className={styles.galleryHeading} data-reveal=""><div><p className={styles.eyebrow}>03 / 你的生活節奏</p><h2 id="everyday-title">陪你，<br className={styles.mobileBreak}/>過好每個日常。</h2></div></div>
+      <div className={styles.galleryHeading} data-reveal=""><div><p className={styles.eyebrow}>03 / 使用場景</p><h2 id="everyday-title">適用多種<br className={styles.mobileBreak}/>居家場景。</h2></div></div>
       <div className={styles.rail} ref={rail} tabIndex={0} role="region" aria-label="日常陪伴場景，橫向滑動查看更多">
-        {scenes.map((item,index)=><article key={item.label} className={styles.scene}><figure><Image src={item.image} alt={item.title} width={1448} height={1086} sizes="(max-width:700px) 84vw, 760px"/><span className={styles.sceneLabel}>{item.label}</span></figure><div className={styles.sceneCaption}><span>0{index+1}</span><h3>{item.title}</h3></div></article>)}
+        {scenes.map((item,index)=><article key={item.title} className={styles.scene}><figure><Image src={item.image} alt={item.alt} width={1448} height={1086} sizes="(max-width:900px) 60vw, 44vw"/></figure><div className={styles.sceneCaption}><span>0{index+1}</span><h3>{item.title}</h3></div></article>)}
       </div>
       <div className={styles.galleryControls}><div className={styles.galleryProgress} aria-hidden="true"><span style={{width:`${100/scenes.length}%`,transform:`translateX(${scene*100}%)`}}/></div><span className={styles.counter} aria-live="polite">0{scene+1}<span>/ {String(scenes.length).padStart(2,"0")}</span></span><button disabled={scene===0} aria-label="上一個生活場景" onClick={event=>moveScene(scene-1,event)}><ArrowLeft size={20}/></button><button disabled={scene===scenes.length-1} aria-label="下一個生活場景" onClick={event=>moveScene(scene+1,event)}><ArrowRight size={20}/></button></div>
     </section>
 
     <section id="olago" className={styles.pairing} aria-labelledby="pairing-title">
-      <div className={styles.pairHeading} data-reveal=""><p className={styles.eyebrow}>04 / 隨行的陪伴</p><h2 id="pairing-title">在家聊。<br/>出門，也帶著。</h2><a className={styles.textLink} href={`/${locale}/products/ola-go`}>認識 LumiqOlaGo<ArrowUpRight size={17}/></a></div>
+      <div className={styles.pairHeading} data-reveal=""><p className={styles.eyebrow}>04 / LumiqOlaGo</p><h2 id="pairing-title">隨身攜帶，<br/>方便出門。</h2><a className={styles.textLink} href={`/${locale}/products/ola-go`}>了解 LumiqOlaGo<ArrowUpRight size={17}/></a></div>
       <div className={styles.pairVisual}><div className={styles.pairOrbit} aria-hidden="true"/><figure className={styles.pairOla} data-pair-ola=""><Image src={assets.ola} width={1800} height={2411} alt="在家的 LumiqOla" sizes="(max-width:700px) 40vw, 340px"/></figure><figure className={styles.pairGo} data-pair-go=""><Image src={assets.go} width={1254} height={1254} alt="可隨身攜帶的 LumiqOlaGo 圓盤" sizes="(max-width:700px) 60vw, 480px"/></figure><span className={styles.pairLabel}>LumiqOla<span>+</span>LumiqOlaGo</span></div>
       <div className={styles.pairFoot}><span><Check size={15}/>隨 LumiqOla 提供</span></div>
     </section>
 
     <section id="reserve" className={styles.reserve} aria-labelledby="reserve-title">
-      <div className={styles.reserveTop} data-reveal=""><div><p className={styles.eyebrow}>LumiqOla</p><h2 id="reserve-title">讓每一天，<br/>多一點陪伴。</h2><p className={styles.body}>加入候補名單，<br/>接收開放訂購與產品的最新消息。</p></div><div className={styles.reserveAction}><p className={styles.reservePrice}><span>建議售價</span><strong>USD {price}</strong><small>VIP 起價 USD 539</small></p><a href={waitlist} className={styles.primary}>加入候補名單<ArrowUpRight size={17}/></a><p className={styles.reserveNote}>上市前預覽 · 供貨與配送資訊將於開放訂購時公布。</p></div></div>
-      <footer className={styles.footer}><a href={`/${locale}`} aria-label="LUMIQ 首頁"><Image src={assets.logoWhite} width={120} height={40} alt="LUMIQ Studio"/></a><p>讓貼心創新，走進生活。</p><a href={`/${locale}/products`}>探索所有產品<ArrowUpRight size={14}/></a><a href={`/${locale}/faq`}>常見問題</a></footer>
+      <div className={styles.reserveTop} data-reveal=""><div><p className={styles.eyebrow}>LumiqOla</p><h2 id="reserve-title">加入產品<br/>候補名單。</h2><p className={styles.body}>接收開放訂購通知與產品消息。</p></div><div className={styles.reserveAction}><p className={styles.reservePrice}><span>建議售價</span><strong>USD {price}</strong><small>VIP 起價 USD 539</small></p><a href={waitlist} className={styles.primary}>加入候補名單<ArrowUpRight size={17}/></a><p className={styles.reserveNote}>上市前預覽 · 供貨與配送資訊將於開放訂購時公布。</p></div></div>
+      <footer className={styles.footer}><a href={`/${locale}`} aria-label="LUMIQ 首頁"><Image src={assets.logoWhite} width={120} height={40} alt="LUMIQ Studio"/></a><a href={`/${locale}/products`}>所有產品<ArrowUpRight size={14}/></a><a href={`/${locale}/faq`}>常見問題</a></footer>
     </section>
   </main>;
 }
