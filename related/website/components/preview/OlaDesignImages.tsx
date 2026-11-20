@@ -32,7 +32,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
     document.getElementById(`detail-tab-${next}`)!.focus();
   }
 
-  return <div className={styles.design}>
+  return <div className={styles.design} data-view={selected}>
     <div className={styles.designVisual}>
       <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>
         {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="tabpanel" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-character={index===2} data-voice={index===1}>
