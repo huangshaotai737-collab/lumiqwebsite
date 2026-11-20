@@ -31,7 +31,7 @@ export default async function OlaPreviewPage() {
             olaAngle:cms.url("/assets/ola-detail/original-20260915/ola-high-angle-crop.png"),
             detailProjection:cms.url("/assets/ola-detail/features-window-20261120/projection-right-v2.png"),
             detailVoice:cms.url("/assets/ola-detail/features-window-20261120/conversation-front.png"),
-            detailCharacter:cms.url("/assets/ola-detail/features-window-20261120/character-glass-v2.png"),
+            detailCharacter:cms.url("/assets/ola-detail/features-window-20261120/character-glass-front-v4.png"),
             living:cms.url("/assets/western-scenes-20260908/ola-bedtime-story-v2.webp"),
             go:cms.url("/assets/products/lumiq-ola-go.png"),
             background:cms.url("/assets/subpage-backgrounds-20260915/products.webp"),
