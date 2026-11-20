@@ -5,7 +5,7 @@ import Image from "next/image";
 import {ArrowUpRight, AudioLines, MessageCircle} from "lucide-react";
 import styles from "./OlaPreview.module.css";
 
-type DetailSlide = {image:string; label:string; title:string; body:string; alt:string; transparent?:boolean};
+type DetailSlide = {image:string; label:string; alt:string; transparent?:boolean};
 
 export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   const [selected,setSelected] = useState(0);
@@ -48,15 +48,9 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
       <p className={styles.detailImageCaption} aria-live="polite"><span>0{selected+1} / 03</span>{slides[selected].label}</p>
     </div>
     <div className={styles.designCopy}>
-      <div className={styles.detailHeading}>
-      <p className={styles.eyebrow}>01 / 外觀與功能</p>
-      <h2 id="design-title">喜歡的角色，<br/>陪你聊聊天。</h2>
-      <p className={styles.body}>金屬機身搭配透明玻璃罩。<br/>看得見角色，也能和角色說話。</p>
-      </div>
       <div className={styles.detailList} role="tablist" aria-label="產品細節圖片" aria-orientation="vertical">
         {slides.map((slide,index)=><button key={slide.label} id={`detail-tab-${index}`} role="tab" aria-selected={selected===index} aria-controls={`detail-panel-${index}`} tabIndex={selected===index?0:-1} onClick={event=>{setAnimate(event.detail>0);setSelected(index);}} onKeyDown={event=>moveTab(event,index)}><span>0{index+1}</span>{slide.label}<ArrowUpRight size={15}/></button>)}
       </div>
-      <div className={styles.detailDescription} aria-live="polite"><h3>{slides[selected].title}</h3><p>{slides[selected].body}</p></div>
     </div>
   </div>;
 }
