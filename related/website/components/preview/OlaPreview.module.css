@@ -106,11 +106,8 @@
 .galleryHeading { width:var(--content-width); margin:0 auto 55px; display:flex; justify-content:space-between; align-items:flex-end; gap:50px; }
 .galleryHeading h2 { font-size:clamp(38px,4.1vw,64px); }
 .mobileBreak { display:none; }
-.rail { --rail-card-width:min(44vw,800px); width:var(--content-width); margin-inline:auto; display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; position:relative; overscroll-behavior-x:contain; }
+.rail { --rail-card-width:min(44vw,800px); width:100%; display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; position:relative; overscroll-behavior-x:contain; }
 .rail::-webkit-scrollbar { display:none; }
-@media(min-width:901px) {
-  .rail:after { content:""; flex:0 0 max(0px,calc(100% - var(--rail-card-width) - 24px)); }
-}
 .scene { width:var(--rail-card-width); flex-shrink:0; scroll-snap-align:start; }
 .scene figure { position:relative; overflow:hidden; border-radius:22px; background:#ede7df; }
 .scene figure img { width:100%; height:auto; display:block; aspect-ratio:4/3; object-fit:contain; }
@@ -212,7 +209,7 @@
   .conversationConsole { width:min(100%,380px); justify-self:center; }
   .everyday { padding:85px 0 65px; }
   .galleryHeading { margin:0 auto 35px; display:block; }
-  .rail { --rail-card-width:100%; gap:18px; }
+  .rail { --rail-card-width:60vw; gap:18px; }
   .galleryControls { margin:15px auto 0; }
   .pairing { min-height:0; padding:80px var(--content-gutter) 110px; grid-template-columns:minmax(0,1fr); }
   .pairHeading h2 { font-size:clamp(24px,4.8vw,42px); }

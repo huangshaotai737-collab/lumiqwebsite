@@ -23,6 +23,8 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
   const chat = useRef<HTMLDivElement>(null);
   const [conversation,setConversation] = useState(0);
   const [scene,setScene] = useState(0);
+  const [canPreviousScene,setCanPreviousScene] = useState(false);
+  const [canNextScene,setCanNextScene] = useState(true);
   const [chatMotion,setChatMotion] = useState(true);
   const current = conversations[conversation];
   const waitlist = `/${locale}/prelaunch`;
@@ -56,8 +58,12 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     const updateScene = () => {
       const first = gallery.children[0] as HTMLElement;
       const next = gallery.children[1] as HTMLElement;
-      const index = Math.round(gallery.scrollLeft / (next.offsetLeft - first.offsetLeft));
+      const max = gallery.scrollWidth - gallery.clientWidth;
+      const atEnd = gallery.scrollLeft >= max - 1;
+      const index = max > 1 && atEnd ? gallery.children.length - 1 : Math.round(gallery.scrollLeft / (next.offsetLeft - first.offsetLeft));
       setScene(Math.max(0,Math.min(gallery.children.length - 1,index)));
+      setCanPreviousScene(gallery.scrollLeft > 1);
+      setCanNextScene(!atEnd);
     };
     const layoutResize = new ResizeObserver(() => {
       updateScene();
@@ -92,10 +98,11 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     };
   },[]);
 
-  function moveScene(index:number,event:MouseEvent<HTMLButtonElement>) {
-    const target = rail.current!.children[index] as HTMLElement;
-    const first = rail.current!.children[0] as HTMLElement;
-    rail.current!.scrollTo({left:target.offsetLeft-first.offsetLeft,
+  function moveScene(direction:number,event:MouseEvent<HTMLButtonElement>) {
+    const gallery = rail.current!;
+    const first = gallery.children[0] as HTMLElement;
+    const next = gallery.children[1] as HTMLElement;
+    gallery.scrollBy({left:direction*(next.offsetLeft-first.offsetLeft),
       behavior:event.detail && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth":"instant"});
   }
 
@@ -139,7 +146,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       <div className={styles.rail} ref={rail} tabIndex={0} role="region" aria-label="日常陪伴場景，橫向滑動查看更多">
         {scenes.map((item,index)=><article key={item.title} className={styles.scene}><figure><Image src={item.image} alt={item.alt} width={1448} height={1086} sizes="(max-width:900px) 60vw, 44vw"/></figure><div className={styles.sceneCaption}><span>0{index+1}</span><h3>{item.title}</h3></div></article>)}
       </div>
-      <div className={styles.galleryControls}><div className={styles.galleryProgress} aria-hidden="true"><span style={{width:`${100/scenes.length}%`,transform:`translateX(${scene*100}%)`}}/></div><span className={styles.counter} aria-live="polite">0{scene+1}<span>/ {String(scenes.length).padStart(2,"0")}</span></span><button disabled={scene===0} aria-label="上一個生活場景" onClick={event=>moveScene(scene-1,event)}><ArrowLeft size={20}/></button><button disabled={scene===scenes.length-1} aria-label="下一個生活場景" onClick={event=>moveScene(scene+1,event)}><ArrowRight size={20}/></button></div>
+      <div className={styles.galleryControls}><div className={styles.galleryProgress} aria-hidden="true"><span style={{width:`${100/scenes.length}%`,transform:`translateX(${scene*100}%)`}}/></div><span className={styles.counter} aria-live="polite">0{scene+1}<span>/ {String(scenes.length).padStart(2,"0")}</span></span><button disabled={!canPreviousScene} aria-label="上一個生活場景" onClick={event=>moveScene(-1,event)}><ArrowLeft size={20}/></button><button disabled={!canNextScene} aria-label="下一個生活場景" onClick={event=>moveScene(1,event)}><ArrowRight size={20}/></button></div>
     </section>
 
     <section id="olago" className={styles.pairing} aria-labelledby="pairing-title">
