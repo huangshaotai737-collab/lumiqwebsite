@@ -73,14 +73,30 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     layoutResize.observe(host);
     gallery.addEventListener("scroll",updateScene,{passive:true});
     const media = gsap.matchMedia();
-    media.add("(min-width:901px) and (prefers-reduced-motion:no-preference)", () => {
+    media.add({
+      desktop:"(min-width:901px)",
+      mobile:"(max-width:1180px) and (orientation:portrait) and (pointer:coarse), (max-width:960px) and (max-height:500px) and (pointer:coarse)",
+      motion:"(prefers-reduced-motion:no-preference)",
+    }, ({conditions}) => {
+      if (!conditions!.desktop || conditions!.mobile || !conditions!.motion) return;
       const context = gsap.context(() => {
         gsap.to("[data-hero-portrait]",{y:32,scale:1.035,ease:"none",scrollTrigger:{trigger:"#overview",start:"top top",end:"bottom top",scrub:.7}});
-        gsap.fromTo("[data-pair-ola]",{x:20},{x:-34,ease:"none",scrollTrigger:{trigger:"#olago",start:"top 85%",end:"bottom 25%",scrub:.7}});
-        gsap.fromTo("[data-pair-go]",{x:-30,rotation:-9},{x:32,rotation:0,ease:"none",scrollTrigger:{trigger:"#olago",start:"top 85%",end:"bottom 25%",scrub:.7}});
       },host);
       return ()=>context.revert();
     });
+    const pairMotion = gsap.context(() => {
+      const timeline = gsap.timeline({scrollTrigger:{
+        trigger:"#olago",
+        start:()=>`top top+=${parseFloat(getComputedStyle(host).getPropertyValue("--nav-height"))+14}`,
+        end:"bottom bottom",
+        scrub:true,
+        invalidateOnRefresh:true,
+      }});
+      timeline.to("[data-pair-ola]",{opacity:1,duration:.2,ease:"none"})
+        .fromTo("[data-pair-ola]",{opacity:1},{opacity:0,duration:.35,ease:"none"},.2)
+        .fromTo("[data-pair-go]",{opacity:0},{opacity:1,duration:.35,ease:"none"},.5)
+        .to("[data-pair-go]",{opacity:1,duration:.15,ease:"none"},.85);
+    },host);
     const progress = host.querySelector<HTMLElement>("[data-reading-progress]")!;
     const updateProgress = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -94,6 +110,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       layoutResize.disconnect();
       gallery.removeEventListener("scroll",updateScene);
       media.revert();
+      pairMotion.revert();
       window.removeEventListener("scroll",updateProgress);
     };
   },[]);
@@ -150,9 +167,14 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     </section>
 
     <section id="olago" className={styles.pairing} aria-labelledby="pairing-title">
-      <div className={styles.pairHeading} data-reveal=""><p className={styles.eyebrow}>04 / LumiqOlaGo</p><h2 id="pairing-title">隨身攜帶，<br/>方便出門。</h2><a className={styles.textLink} href={`/${locale}/products/ola-go`}>了解 LumiqOlaGo<ArrowUpRight size={17}/></a></div>
-      <div className={styles.pairVisual}><div className={styles.pairOrbit} aria-hidden="true"/><figure className={styles.pairOla} data-pair-ola=""><Image src={assets.ola} width={1800} height={2411} alt="在家的 LumiqOla" sizes="(max-width:700px) 40vw, 340px"/></figure><figure className={styles.pairGo} data-pair-go=""><Image src={assets.go} width={1254} height={1254} alt="可隨身攜帶的 LumiqOlaGo 圓盤" sizes="(max-width:700px) 60vw, 480px"/></figure><span className={styles.pairLabel}>LumiqOla<span>+</span>LumiqOlaGo</span></div>
-      <div className={styles.pairFoot}><span><Check size={15}/>隨 LumiqOla 提供</span></div>
+      <div className={`${styles.design} ${styles.pairStage}`}>
+        <div className={styles.pairHeading}><p className={styles.eyebrow}>04 / LumiqOlaGo</p><h2 id="pairing-title">隨身攜帶，<br/>方便出門。</h2><a className={styles.textLink} href={`/${locale}/products/ola-go`}>了解 LumiqOlaGo<ArrowUpRight size={17}/></a></div>
+        <div className={styles.pairVisual} role="img" aria-label="LumiqOla 主機底座與可獨立攜帶的 OlaGo 圓盤">
+          <figure className={styles.pairOla} data-pair-ola="" aria-hidden="true"><Image src={assets.ola} width={1800} height={2411} alt="" sizes="(max-width:900px) 210vw, (max-width:1180px) and (orientation:portrait) 210vw, 76vw"/></figure>
+          <figure className={styles.pairGo} data-pair-go="" aria-hidden="true"><Image src={assets.go} width={1254} height={1254} alt="" sizes="(max-width:900px) 76vw, (max-width:1180px) and (orientation:portrait) 76vw, 40vw"/></figure>
+        </div>
+        <div className={styles.pairFoot}><span><Check size={15}/>隨 LumiqOla 提供</span></div>
+      </div>
     </section>
 
     <section id="reserve" className={styles.reserve} aria-labelledby="reserve-title">
