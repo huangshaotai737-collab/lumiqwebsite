@@ -97,9 +97,9 @@
 .galleryHeading { width:var(--content-width); margin:0 auto 55px; display:flex; justify-content:space-between; align-items:flex-end; gap:50px; }
 .galleryHeading h2 { font-size:clamp(38px,4.1vw,64px); }
 .mobileBreak { display:none; }
-.rail { --rail-card-width:min(44vw,800px); width:100%; display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; position:relative; overscroll-behavior-x:contain; }
+.rail { --rail-card-width:min(44vw,800px); width:100%; display:flex; gap:24px; padding-inline:calc((100% - var(--rail-card-width))/2); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; position:relative; overscroll-behavior-x:contain; }
 .rail::-webkit-scrollbar { display:none; }
-.scene { width:var(--rail-card-width); flex-shrink:0; scroll-snap-align:start; }
+.scene { width:var(--rail-card-width); flex-shrink:0; scroll-snap-align:center; }
 .scene figure { position:relative; overflow:hidden; border-radius:22px; background:#ede7df; }
 .scene figure img { width:100%; height:auto; display:block; aspect-ratio:4/3; object-fit:contain; }
 .sceneCaption { display:flex; align-items:flex-start; gap:24px; padding:25px 5px; }
