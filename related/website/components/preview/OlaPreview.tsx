@@ -123,9 +123,9 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
 
     <section id="design" className={styles.designChapter} aria-labelledby="design-title">
       <OlaDesignImages slides={[
-        {image:assets.detailProjection,label:"角色投影",alt:"LumiqOla 香檳金金屬機身、透明玻璃罩與金髮角色",transparent:true},
-        {image:assets.detailVoice,label:"語音互動",alt:"LumiqOla 正面機身、攝像頭與玻璃罩內的金髮角色",transparent:true},
-        {image:assets.detailCharacter,label:"自訂角色",alt:"LumiqOla 金髮角色的獨立全身圖片",transparent:true},
+        {image:assets.detailProjection,label:"全息投影",alt:"從右前方近看 LumiqOla 金屬機身、攝像頭與玻璃罩內的角色",transparent:true},
+        {image:assets.detailVoice,label:"對話",alt:"完全正視角的 LumiqOla，完整展示機身與玻璃罩",transparent:true},
+        {image:assets.detailCharacter,label:"個人訂製形象",alt:"玻璃罩內金髮二次元角色的近景，保留黃背心、粉紅領結與藍紫裙裝",transparent:true},
       ]}/>
     </section>
 

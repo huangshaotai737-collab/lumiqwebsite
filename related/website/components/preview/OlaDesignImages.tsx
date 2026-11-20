@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState, type KeyboardEvent} from "react";
 import Image from "next/image";
-import {ArrowUpRight, AudioLines, MessageCircle} from "lucide-react";
+import {Check, Plus, AudioLines, MessageCircle} from "lucide-react";
 import styles from "./OlaPreview.module.css";
 
 type DetailSlide = {image:string; label:string; alt:string; transparent?:boolean};
@@ -36,7 +36,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
     <div className={styles.designVisual}>
       <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>
         {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="tabpanel" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-character={index===2} data-voice={index===1}>
-          <Image src={slide.image} alt={slide.alt} fill unoptimized={slide.transparent} sizes="(max-width:900px) 60vw, 40vw"/>
+          <div className={styles.detailProduct}><Image src={slide.image} alt={slide.alt} fill unoptimized={slide.transparent} sizes="(max-width:600px) 85vw, 70vw"/></div>
           {index===1&&<div className={styles.detailVoice}>
             <div className={styles.detailVoiceHeading}><AudioLines size={15}/><span>語音對話</span><span className={styles.detailVoiceDot} aria-hidden="true"/></div>
             <p className={styles.detailVoiceQuestion}><MessageCircle size={14}/>今天有什麼開心的事？</p>
@@ -45,12 +45,11 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
           </div>}
         </div>)}
       </div>
-      <p className={styles.detailImageCaption} aria-live="polite"><span>0{selected+1} / 03</span>{slides[selected].label}</p>
     </div>
     <div className={styles.designCopy}>
-      <h2 id="design-title" className={styles.detailHeading}>角色投影，<br/>語音互動。</h2>
+      <h2 id="design-title" className={styles.detailHeading}>全息投影，<br/>語音對話。</h2>
       <div className={styles.detailList} role="tablist" aria-label="產品細節圖片" aria-orientation="vertical">
-        {slides.map((slide,index)=><button key={slide.label} id={`detail-tab-${index}`} role="tab" aria-selected={selected===index} aria-controls={`detail-panel-${index}`} tabIndex={selected===index?0:-1} onClick={event=>{setAnimate(event.detail>0);setSelected(index);}} onKeyDown={event=>moveTab(event,index)}><span>0{index+1}</span>{slide.label}<ArrowUpRight size={15}/></button>)}
+        {slides.map((slide,index)=><button key={slide.label} id={`detail-tab-${index}`} role="tab" aria-selected={selected===index} aria-controls={`detail-panel-${index}`} tabIndex={selected===index?0:-1} onClick={event=>{setAnimate(event.detail>0);setSelected(index);}} onKeyDown={event=>moveTab(event,index)}><span className={styles.detailTabIcon} aria-hidden="true">{selected===index?<Check size={16}/>:<Plus size={16}/>}</span>{slide.label}</button>)}
       </div>
     </div>
   </div>;
