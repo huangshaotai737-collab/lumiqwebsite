@@ -53,12 +53,13 @@
 .detailCharacter { position:absolute; left:18.9%; top:14.6%; width:67.6%; height:67.6%; }
 .detailCharacter img { object-fit:contain; }
 .detailImage[data-voice=true] { --voice-shift:3vw; }
-.detailImage[data-voice=true][data-revealed=true] .detailProduct { transform:translateX(calc(-50% + var(--voice-shift))); }
+.detailImage[data-voice=true] .detailProduct { transform:translateX(calc(-50% - var(--voice-shift))); }
+.detailImage[data-voice=true][data-revealed=true] .detailProduct { transform:translateX(-50%); }
 .detailImages[data-animate=true] .detailImage[data-voice=true][data-revealed=true] .detailProduct { transition:transform 800ms var(--ease-out); }
 .detailImage[data-voice=true] .detailProduct { top:7%; left:50%; width:min(48vw,67svh); height:87%; }
 .detailImage[data-character=true] .detailProduct { top:-8%; left:43%; width:auto; height:120%; aspect-ratio:3/4; }
 /* The front PNG has a 133px transparent left inset within its 1086px width. */
-.detailVoice { --voice-card-width:min(21vw,280px); --voice-product-half-width:calc(min(24vw,33.5svh,calc(var(--detail-stage-height)*.87*.75/2))*(1 - 2*133/1086)); position:absolute; top:34%; left:max(16px,calc(50% + var(--voice-shift) - var(--voice-product-half-width) - var(--voice-card-width)*1.5)); width:var(--voice-card-width); padding:20px; border:1px solid rgb(255 255 255 / 85%); border-radius:22px; background:rgb(255 255 255 / 90%); backdrop-filter:blur(16px); box-shadow:0 10px 36px rgb(23 36 56 / 7%); font-size:12px; }
+.detailVoice { --voice-card-width:min(21vw,280px); --voice-product-half-width:calc(min(24vw,33.5svh,calc(var(--detail-stage-height)*.87*.75/2))*(1 - 2*133/1086)); position:absolute; top:34%; left:max(16px,calc(50% - var(--voice-product-half-width) - var(--voice-card-width)*1.5)); width:var(--voice-card-width); padding:20px; border:1px solid rgb(255 255 255 / 85%); border-radius:22px; background:rgb(255 255 255 / 90%); backdrop-filter:blur(16px); box-shadow:0 10px 36px rgb(23 36 56 / 7%); font-size:12px; }
 .detailVoiceHeading { display:flex; align-items:center; gap:8px; padding-bottom:14px; margin-bottom:14px; border-bottom:1px solid var(--line); font-size:11px; color:var(--muted); }
 .detailVoiceDot { width:5px; height:5px; margin-left:auto; border-radius:50%; background:#b8a2d0; }
 .detailVoiceQuestion,.detailVoiceAnswer { width:fit-content; max-width:100%; padding:10px 13px; line-height:20px; border-radius:15px; }
