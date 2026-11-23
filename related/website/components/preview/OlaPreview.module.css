@@ -82,10 +82,10 @@
 .detailList { display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
 .detailList button { min-height:64px; max-width:100%; padding:16px 24px 16px 18px; display:flex; align-items:center; gap:14px; border:1px solid #ffffffb3; border-radius:999px; background:linear-gradient(135deg,#ffffff4d,#f0eafa14 48%,#fff5fc40); box-shadow:inset 1px 1px 1px #fffffff2,inset -1px -1px 1px #9aacc340,inset 0 0 0 2px #ffffff20,0 5px 16px #5544650d; -webkit-backdrop-filter:blur(12px) saturate(115%); backdrop-filter:blur(12px) saturate(115%); color:#525d6e; font-size:14px; font-weight:550; text-align:left; white-space:nowrap; transition:transform 140ms var(--ease-out),background-color 180ms ease,color 180ms ease; }
 .detailTabIcon { width:27px; height:27px; flex:0 0 auto; display:grid; place-items:center; border:1.5px solid currentColor; border-radius:50%; }
-.detailList button[aria-selected=true] { background-color:#ffffff66; color:var(--ink); border-color:#fff; box-shadow:inset 0 0 3px 1px #ffffffcc,inset 0 0 16px #ffffff40,0 0 0 1px #c9c0df66,0 8px 24px #75678d1a; }
-.detailList button[aria-selected=true] .detailTabIcon { color:#fff; background:var(--ink); border-color:var(--ink); }
+.detailList button[aria-expanded=true] { background-color:#ffffff66; color:var(--ink); border-color:#fff; box-shadow:inset 0 0 3px 1px #ffffffcc,inset 0 0 16px #ffffff40,0 0 0 1px #c9c0df66,0 8px 24px #75678d1a; }
+.detailList button[aria-expanded=true] .detailTabIcon { color:#fff; background:var(--ink); border-color:var(--ink); }
 @media(hover:hover) and (pointer:fine) {
-  .detailList button[aria-selected=false]:hover { background-color:#ffffff66; }
+  .detailList button[aria-expanded=false]:hover { background-color:#ffffff66; }
 }
 .conversation { padding:110px var(--content-gutter) 95px; background:#faf9fc url("/assets/ola-detail/backgrounds-builtin-20261120/background-07.webp") center bottom/cover no-repeat; overflow:hidden; }
 .conversationHeading { text-align:center; margin-bottom:60px; }
@@ -255,7 +255,7 @@
   .detailImage[data-character=true] .detailProduct { top:-5%; left:38%; height:110%; }
   .design[data-view="2"] .designCopy h2 { top:auto; bottom:5%; padding:11px 13px; border:1px solid #ffffffb3; border-radius:18px; background:#ffffffd9; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:inset 1px 1px 1px #fffffff2; font-size:26px; }
   .design[data-view="2"] .detailList button { background-color:#ffffffb3; }
-  .design[data-view="2"] .detailList button[aria-selected=true] { background-color:#ffffffe6; }
+  .design[data-view="2"] .detailList button[aria-expanded=true] { background-color:#ffffffe6; }
   .detailVoice { top:28%; left:2%; width:22vw; padding:7px; border-radius:12px; font-size:9px; }
   .detailVoiceHeading { gap:4px; padding-bottom:6px; margin-bottom:8px; font-size:9px; }
   .detailVoiceHeading svg { width:11px; }
@@ -315,3 +315,41 @@
 /* Fit the projection close-up and its light cone within the visible stage. */
 .detailImage[data-projection=true] .detailAlternative { height:60%!important; }
 @media(max-width:900px) { .detailImage[data-projection=true] .detailAlternative { height:72%!important; } }
+
+/* In-image glass controls and a centered, inset product stage. */
+.designChapter { padding:64px 0; }
+.page .designHeading { width:min(1440px,88%); margin:0 auto 32px; font-size:clamp(32px,3.2vw,52px); letter-spacing:-.035em; }
+.design { --detail-stage-height:clamp(620px,78svh,820px); width:min(1440px,88%); margin-inline:auto; border-radius:32px; }
+.designCopy { left:auto; right:5%; width:27%; top:50%; transform:translateY(-50%); }
+.detailList { position:static; gap:12px; align-items:flex-start; }
+.detailItem { width:100%; }
+.detailList button { min-height:54px; padding:13px 21px 13px 15px; gap:12px; color:var(--ink); background:rgb(236 234 239 / 70%); border:1px solid #ffffff75; box-shadow:inset 0 1px 0 #ffffffa6,0 4px 20px #17243808; backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); }
+.detailList button[aria-expanded=true] { background:rgb(226 224 231 / 82%); box-shadow:inset 0 1px 0 #ffffffa6; border-color:#ffffff75; }
+.detailList button:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
+.detailTabIcon { width:24px; height:24px; border-width:1px; }
+.detailList button[aria-expanded=true] .detailTabIcon { background:transparent; color:var(--ink); border-color:currentColor; }
+.detailDescription { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden; transform:translateY(-5px); }
+.detailDescription>div { overflow:hidden; min-height:0; }
+.detailDescription p { margin:10px 0 0; padding:22px; border:1px solid #ffffff80; border-radius:24px; background:rgb(236 234 239 / 78%); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); font-size:14px; line-height:1.75; color:var(--ink); }
+.detailItem[data-open=true] .detailDescription { grid-template-rows:1fr; opacity:1; visibility:visible; transform:none; }
+@media(prefers-reduced-motion:no-preference) {
+  .detailItem[data-motion=true] .detailDescription { transition:grid-template-rows 220ms var(--ease-out),opacity 180ms var(--ease-out),transform 220ms var(--ease-out),visibility 220ms; }
+}
+@media(max-width:900px) {
+  .design,.page .designHeading { width:92%; }
+  .designCopy { right:4%; width:29%; }
+  .detailDescription p { padding:16px; font-size:13px; }
+}
+@media(max-width:600px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
+  .designChapter { padding:36px 0; }
+  .page .designHeading { font-size:30px; margin-bottom:24px; }
+  .design { height:780px; border-radius:24px; }
+  .designCopy { inset:auto 6% 5%; width:auto; transform:none; pointer-events:auto; }
+  .detailList { align-items:flex-start; gap:8px; }
+  .detailList button { min-height:44px; font-size:12px; padding:10px 16px; }
+  .detailDescription p { padding:14px 16px; margin-top:8px; font-size:13px; }
+  .detailProduct { top:2%; height:84%; }
+  .detailImage[data-voice=true] .detailProduct { top:3%; height:58%; }
+  .detailImage[data-character=true] .detailProduct { top:-12%; height:85%; }
+  .detailVoice { top:12%; }
+}

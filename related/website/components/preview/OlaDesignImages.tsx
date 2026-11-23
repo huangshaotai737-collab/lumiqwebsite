@@ -2,13 +2,19 @@
 
 import {useEffect, useRef, useState, type KeyboardEvent} from "react";
 import Image from "next/image";
-import {Check, Plus, AudioLines, MessageCircle} from "lucide-react";
+import {Minus, Plus, AudioLines, MessageCircle} from "lucide-react";
 import styles from "./OlaPreview.module.css";
 
 type DetailSlide = {image:string; alternative?:string; projection?:boolean; character?:string; label:string; alt:string; transparent?:boolean};
 
 export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   const [selected,setSelected] = useState(0);
+  const [expanded,setExpanded] = useState<number|null>(null);
+  const details = [
+    "透過透明視窗，看見角色的立體身影。熟悉的陪伴，就在眼前。",
+    "說說今天發生的事，也聊聊日常的小發現。用聲音，和熟悉的角色互動。",
+    "選擇喜歡的角色形象，讓每天的對話，多一點自己的風格。",
+  ];
   const [animate,setAnimate] = useState(true);
   const [inView,setInView] = useState(false);
   const [revealed,setRevealed] = useState(false);
@@ -32,6 +38,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
 
   function selectTab(index:number,withMotion:boolean) {
     setSelected(index);
+    setExpanded(index);
     setAnimate(withMotion);
     setRevealed(!withMotion);
     setSequence(value=>value+1);
@@ -53,10 +60,12 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
     document.getElementById(`detail-tab-${next}`)!.focus();
   }
 
-  return <div className={styles.design} data-view={selected}>
+  return <>
+    <h2 id="design-title" className={styles.designHeading}>全息投影，語音對話。</h2>
+    <div className={styles.design} data-view={selected}>
     <div className={styles.designVisual}>
       <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>
-        {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="tabpanel" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-revealed={selected===index&&revealed} data-projection={slide.projection} data-character={index===2} data-voice={index===1}>
+        {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="region" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-revealed={selected===index&&revealed} data-projection={slide.projection} data-character={index===2} data-voice={index===1}>
           <div className={styles.detailProduct}>
             <Image className={styles.detailOriginal} src={slide.image} alt={slide.character?"":slide.alt} fill loading="eager" unoptimized={slide.transparent} sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.image)}/>
             {slide.alternative&&<Image className={styles.detailAlternative} src={slide.alternative} alt="" aria-hidden="true" fill loading="eager" unoptimized sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.alternative!)}/>}
@@ -72,10 +81,19 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
       </div>
     </div>
     <div className={styles.designCopy}>
-      <h2 id="design-title" className={styles.detailHeading}>全息投影，<br/>語音對話。</h2>
-      <div className={styles.detailList} role="tablist" aria-label="產品細節圖片" aria-orientation="vertical">
-        {slides.map((slide,index)=><button key={slide.label} id={`detail-tab-${index}`} role="tab" aria-selected={selected===index} aria-controls={`detail-panel-${index}`} tabIndex={selected===index?0:-1} onClick={event=>selectTab(index,event.detail>0)} onKeyDown={event=>moveTab(event,index)}><span className={styles.detailTabIcon} aria-hidden="true">{selected===index?<Check size={16}/>:<Plus size={16}/>}</span>{slide.label}</button>)}
+      <div className={styles.detailList} aria-label="產品細節">
+        {slides.map((slide,index)=><div key={slide.label} className={styles.detailItem} data-open={expanded===index} data-motion={animate}>
+          <button id={`detail-tab-${index}`} aria-expanded={expanded===index} aria-controls={`detail-description-${index}`} onClick={event=>{
+            if (expanded===index) setExpanded(null);
+            else selectTab(index,event.detail>0);
+          }} onKeyDown={event=>moveTab(event,index)}>
+            <span className={styles.detailTabIcon} aria-hidden="true">{expanded===index?<Minus size={16}/>:<Plus size={16}/>}</span>{slide.label}
+          </button>
+          <div id={`detail-description-${index}`} className={styles.detailDescription} role="region" aria-labelledby={`detail-tab-${index}`} aria-hidden={expanded!==index}>
+            <div><p>{details[index]}</p></div>
+          </div>
+        </div>)}
       </div>
     </div>
-  </div>;
+  </div></>;
 }
