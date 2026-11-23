@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect, useRef, useState, type KeyboardEvent} from "react";
+import {useEffect, useRef, useState, type CSSProperties, type KeyboardEvent} from "react";
 import Image from "next/image";
 import {Minus, Plus, AudioLines, MessageCircle} from "lucide-react";
 import styles from "./OlaPreview.module.css";
@@ -82,9 +82,9 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
     </div>
     <div className={styles.designCopy}>
       <div className={styles.detailList} aria-label="產品細節">
-        {slides.map((slide,index)=><div key={slide.label} className={styles.detailItem} data-open={expanded===index} data-motion={animate}>
+        {slides.map((slide,index)=><div key={slide.label} className={styles.detailItem} style={{"--pill-letters":slide.label.length} as CSSProperties} data-open={expanded===index} data-motion={animate}>
           <button id={`detail-tab-${index}`} aria-expanded={expanded===index} aria-controls={`detail-description-${index}`} onClick={event=>{
-            if (expanded===index) setExpanded(null);
+            if (expanded===index) { setAnimate(event.detail>0); setExpanded(null); }
             else selectTab(index,event.detail>0);
           }} onKeyDown={event=>moveTab(event,index)}>
             <span className={styles.detailTabIcon} aria-hidden="true">{expanded===index?<Minus size={16}/>:<Plus size={16}/>}</span>{slide.label}
