@@ -44,7 +44,7 @@
 .detailProduct { position:absolute; top:4%; left:43%; width:min(84vw,122svh); height:160%; transform:translateX(-50%); }
 .detailProduct > img { object-fit:contain; object-position:center top; }
 .detailAlternative { opacity:0; }
-.detailImage[data-revealed=true]:not([data-projection=true]) .detailOriginal { opacity:0; }
+.detailImage[data-revealed=true] .detailOriginal { opacity:0; }
 .detailImage[data-revealed=true] .detailAlternative { opacity:1; }
 .detailImages[data-animate=true] .detailImage[data-revealed=true] :is(.detailOriginal,.detailAlternative) { transition:opacity 500ms var(--ease-in-out); }
 /* The same avatar layer stays mounted while only the shell fades. */
@@ -303,3 +303,7 @@
 @media(prefers-reduced-motion:reduce) {
   .page *, .page *:before,.page *:after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
 }
+
+/* Fit the projection close-up and its light cone within the visible stage. */
+.detailImage[data-projection=true] .detailAlternative { height:60%!important; }
+@media(max-width:900px) { .detailImage[data-projection=true] .detailAlternative { height:72%!important; } }
