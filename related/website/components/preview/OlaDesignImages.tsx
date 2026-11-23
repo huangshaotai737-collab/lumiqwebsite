@@ -72,7 +72,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
             {slide.character&&<div className={styles.detailCharacter}><Image src={slide.character} alt={slide.alt} fill loading="eager" unoptimized sizes="(max-width:600px) 60vw, 40vw" onLoad={()=>markLoaded(slide.character!)}/></div>}
           </div>
           {index===1&&<div className={styles.detailVoice} aria-label="LumiqOla 說" aria-hidden={selected!==1 || !revealed}>
-            <p>今天有什麼開心的事？</p>
+            {["今天有什麼開心的事？", "明天有什麼安排？一起理一理吧。", "最近有沒有喜歡的電影？聊聊吧。"].map((message,i)=><p key={message} className={styles.voiceBubble} style={{"--bubble-order":i} as CSSProperties}>{message}</p>)}
           </div>}
         </div>)}
       </div>
