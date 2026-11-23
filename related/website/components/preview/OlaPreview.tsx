@@ -10,7 +10,7 @@ import OlaDesignImages from "./OlaDesignImages";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Assets = Record<"logoWhite"|"ola"|"olaHero"|"olaAngle"|"detailProjection"|"detailProjectionAlt"|"detailVoice"|"detailVoiceAlt"|"detailCharacter"|"detailCharacterAvatar"|"living"|"go"|"background"|"family"|"conversation"|"work"|"reading",string>;
+type Assets = Record<"logoWhite"|"ola"|"olaHero"|"olaAngle"|"detailProjection"|"detailProjectionAlt"|"detailVoice"|"detailCharacter"|"detailCharacterAvatar"|"living"|"go"|"background"|"family"|"conversation"|"work"|"reading",string>;
 const conversations = [
   {question:"今天過得怎麼樣？",answer:"想聊聊剛才發生的事。"},
   {question:"今天有什麼期待的事？",answer:"下午想去公園走一走。"},
@@ -141,7 +141,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     <section id="design" className={styles.designChapter} aria-labelledby="design-title">
       <OlaDesignImages slides={[
         {image:assets.detailProjection,alternative:assets.detailProjectionAlt,projection:true,label:"全息投影",alt:"從右前方近看 LumiqOla 金屬機身、攝像頭與玻璃罩內的角色",transparent:true},
-        {image:assets.detailVoice,alternative:assets.detailVoiceAlt,label:"對話",alt:"LumiqOla 機身、側邊控制與玻璃罩內的角色",transparent:true},
+        {image:assets.detailVoice,label:"對話",alt:"LumiqOla 機身、側邊控制與玻璃罩內的角色",transparent:true},
         {image:assets.detailCharacter,character:assets.detailCharacterAvatar,label:"個人訂製形象",alt:"金髮二次元角色，黃背心、粉紅領結與藍紫裙裝",transparent:true},
       ]}/>
     </section>

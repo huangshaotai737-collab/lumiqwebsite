@@ -62,7 +62,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
             {slide.alternative&&<Image className={styles.detailAlternative} src={slide.alternative} alt="" aria-hidden="true" fill loading="eager" unoptimized sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.alternative!)}/>}
             {slide.character&&<div className={styles.detailCharacter}><Image src={slide.character} alt={slide.alt} fill loading="eager" unoptimized sizes="(max-width:600px) 60vw, 40vw" onLoad={()=>markLoaded(slide.character!)}/></div>}
           </div>
-          {index===1&&<div className={styles.detailVoice}>
+          {index===1&&<div className={styles.detailVoice} aria-hidden={selected!==1 || !revealed}>
             <div className={styles.detailVoiceHeading}><AudioLines size={15}/><span>語音對話</span><span className={styles.detailVoiceDot} aria-hidden="true"/></div>
             <p className={styles.detailVoiceQuestion}><MessageCircle size={14}/>今天有什麼開心的事？</p>
             <p className={styles.detailVoiceAnswer}>想和你分享一個新發現。</p>

@@ -32,7 +32,6 @@ export default async function OlaPreviewPage() {
             detailProjection:cms.url("/assets/ola-detail/features-window-20261120/projection-right-v2.png"),
             detailProjectionAlt:cms.url("/assets/ola-detail/crossfade-20261123/projection-center-upward.png"),
             detailVoice:cms.url("/assets/ola-detail/features-window-20261120/conversation-front.png"),
-            detailVoiceAlt:cms.url("/assets/ola-detail/crossfade-20261123/voice-alternative.png"),
             detailCharacter:cms.url("/assets/ola-detail/crossfade-20261123/character-empty-shell.png"),
             detailCharacterAvatar:cms.url("/assets/ola-detail/crossfade-20261123/character-avatar.png"),
             living:cms.url("/assets/western-scenes-20260908/ola-bedtime-story-v2.webp"),
