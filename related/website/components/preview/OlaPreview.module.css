@@ -236,7 +236,7 @@
   .detailList { position:absolute; right:5%; bottom:5%; gap:10px; align-items:flex-end; pointer-events:auto; }
   .detailList button { min-height:44px; padding:10px 14px 10px 11px; font-size:11px; gap:8px; }
   .detailTabIcon { width:21px; height:21px; }
-  .detailTabIcon svg { width:13px; height:13px; }
+  .detailTabIcon svg { width:11.7px; height:11.7px; }
   .detailProduct { left:62%; top:23%; width:105vw; height:125%; }
   .detailImage[data-voice=true] { --voice-shift:10vw; }
   .detailImage[data-voice=true] .detailProduct { top:24%; left:50%; width:68vw; height:60%; }
@@ -306,7 +306,7 @@
 .detailItem[data-open=true] { width:100%; border-radius:24px; }
 .detailList .detailItem button { position:absolute; inset:0; z-index:1; width:100%; height:100%; min-height:54px; padding:13px 21px 13px 15px; gap:12px; color:var(--ink); background:transparent; border:0; border-radius:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
 .detailList button:focus-visible { outline:2px solid var(--ink); outline-offset:-4px; }
-.detailTabIcon { width:24px; height:24px; border-width:1px; }
+.detailTabIcon { width:21.6px; height:21.6px; border-width:1px; }
 .detailList button[aria-expanded=true] .detailTabIcon { background:transparent; color:var(--ink); border-color:currentColor; }
 .detailDescription { display:grid; grid-template-rows:0fr; visibility:hidden; }
 .detailDescription>div { overflow:hidden; min-height:0; }

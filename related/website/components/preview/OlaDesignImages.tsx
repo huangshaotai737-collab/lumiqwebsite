@@ -84,7 +84,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
             if (expanded===index) { setAnimate(event.detail>0); setExpanded(null); }
             else selectTab(index,event.detail>0);
           }} onKeyDown={event=>moveTab(event,index)}>
-            <span className={styles.detailPillLabel}><span className={styles.detailTabIcon} aria-hidden="true"><Plus size={16}/></span>{slide.label}</span>
+            <span className={styles.detailPillLabel}><span className={styles.detailTabIcon} aria-hidden="true"><Plus size={14.4} strokeWidth={3} absoluteStrokeWidth/></span>{slide.label}</span>
           </button>
           <div id={`detail-description-${index}`} className={styles.detailDescription} role="region" aria-labelledby={`detail-tab-${index}`} aria-hidden={expanded!==index}>
             <div><p>{details[index]}</p></div>
