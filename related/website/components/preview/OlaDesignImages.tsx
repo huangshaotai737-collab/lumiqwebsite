@@ -5,7 +5,7 @@ import Image from "next/image";
 import {Check, Plus, AudioLines, MessageCircle} from "lucide-react";
 import styles from "./OlaPreview.module.css";
 
-type DetailSlide = {image:string; alternative?:string; character?:string; label:string; alt:string; transparent?:boolean};
+type DetailSlide = {image:string; alternative?:string; projection?:boolean; character?:string; label:string; alt:string; transparent?:boolean};
 
 export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   const [selected,setSelected] = useState(0);
@@ -56,7 +56,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   return <div className={styles.design} data-view={selected}>
     <div className={styles.designVisual}>
       <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>
-        {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="tabpanel" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-revealed={selected===index&&revealed} data-character={index===2} data-voice={index===1}>
+        {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="tabpanel" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-revealed={selected===index&&revealed} data-projection={slide.projection} data-character={index===2} data-voice={index===1}>
           <div className={styles.detailProduct}>
             <Image className={styles.detailOriginal} src={slide.image} alt={slide.character?"":slide.alt} fill loading="eager" unoptimized={slide.transparent} sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.image)}/>
             {slide.alternative&&<Image className={styles.detailAlternative} src={slide.alternative} alt="" aria-hidden="true" fill loading="eager" unoptimized sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.alternative!)}/>}
