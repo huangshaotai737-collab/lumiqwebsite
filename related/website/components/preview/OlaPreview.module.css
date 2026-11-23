@@ -43,6 +43,13 @@
 .detailImage[data-active=true] { opacity:1; z-index:2; }
 .detailProduct { position:absolute; top:4%; left:43%; width:min(84vw,122svh); height:160%; transform:translateX(-50%); }
 .detailProduct > img { object-fit:contain; object-position:center top; }
+.detailAlternative { opacity:0; }
+.detailImage[data-revealed=true] .detailOriginal { opacity:0; }
+.detailImage[data-revealed=true] .detailAlternative { opacity:1; }
+.detailImages[data-animate=true] .detailImage[data-revealed=true] :is(.detailOriginal,.detailAlternative) { transition:opacity 500ms var(--ease-in-out); }
+/* The same avatar layer stays mounted while only the shell fades. */
+.detailCharacter { position:absolute; left:18.9%; top:14.6%; width:67.6%; height:67.6%; }
+.detailCharacter img { object-fit:contain; }
 .detailImage[data-voice=true] .detailProduct { top:7%; left:50%; width:min(48vw,67svh); height:87%; }
 .detailImage[data-character=true] .detailProduct { top:-8%; left:43%; width:auto; height:120%; aspect-ratio:3/4; }
 /* The front PNG has a 133px transparent left inset within its 1086px width. */
@@ -56,9 +63,6 @@
 .detailVoiceWave { display:flex; align-items:center; justify-content:center; gap:3px; height:28px; margin-top:14px; }
 .detailVoiceWave i { width:2px; border-radius:2px; background:#a89bbd; }
 @media(prefers-reduced-motion:no-preference) {
-  .detailImage { transform:translateY(1%) scale(.99); }
-  .detailImage[data-active=true] { transform:none; }
-  .detailImages[data-animate=true] .detailImage { transition:opacity 200ms var(--ease-out),transform 250ms var(--ease-out); }
   .detailVoice { opacity:0; transform:translateY(6px); }
   .detailImage[data-active=true] .detailVoice { opacity:1; transform:none; }
   .detailImages[data-animate=true] .detailVoice { transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out); }
@@ -67,7 +71,7 @@
 }
 @keyframes detailWave { from { transform:scaleY(.4); } to { transform:scaleY(1); } }
 .designCopy { position:absolute; top:50%; left:70%; right:7%; z-index:3; transform:translateY(-50%); }
-.designCopy h2 { font-size:clamp(36px,min(3.5vw,5.6svh),64px); margin-bottom:34px; }
+.designCopy h2 { font-size:clamp(46.8px,min(4.55vw,7.28svh),83.2px); margin-bottom:34px; }
 .detailList { display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
 .detailList button { min-height:64px; max-width:100%; padding:16px 24px 16px 18px; display:flex; align-items:center; gap:14px; border:1px solid #ffffffb3; border-radius:999px; background:linear-gradient(135deg,#ffffff4d,#f0eafa14 48%,#fff5fc40); box-shadow:inset 1px 1px 1px #fffffff2,inset -1px -1px 1px #9aacc340,inset 0 0 0 2px #ffffff20,0 5px 16px #5544650d; -webkit-backdrop-filter:blur(12px) saturate(115%); backdrop-filter:blur(12px) saturate(115%); color:#525d6e; font-size:14px; font-weight:550; text-align:left; white-space:nowrap; transition:transform 140ms var(--ease-out),background-color 180ms ease,color 180ms ease; }
 .detailTabIcon { width:27px; height:27px; flex:0 0 auto; display:grid; place-items:center; border:1.5px solid currentColor; border-radius:50%; }
@@ -185,7 +189,7 @@
   .heroPurchase { margin:28px 0 0; gap:20px; }
   .scrollCue { margin-top:18px; }
   .designCopy { left:72%; right:4%; }
-  .designCopy h2 { font-size:clamp(23px,3.2vw,30px); margin-bottom:28px; }
+  .designCopy h2 { font-size:clamp(29.9px,4.16vw,39px); margin-bottom:28px; }
   .detailList button { min-height:54px; padding:12px 16px 12px 12px; gap:10px; font-size:12px; }
   .detailTabIcon { width:23px; height:23px; }
   .detailProduct { left:39%; width:85vw; height:130%; top:8%; }
@@ -233,7 +237,7 @@
   .designChapter { padding:10px 0; }
   .design { height:max(650px,calc(100svh - 112px)); border-radius:28px; }
   .designCopy { inset:0; transform:none; pointer-events:none; }
-  .designCopy h2 { position:absolute; top:7%; left:8%; font-size:26px; margin:0; }
+  .designCopy h2 { position:absolute; top:7%; left:8%; font-size:33.8px; margin:0; }
   .detailList { position:absolute; right:5%; bottom:5%; gap:10px; align-items:flex-end; pointer-events:auto; }
   .detailList button { min-height:44px; padding:10px 14px 10px 11px; font-size:11px; gap:8px; }
   .detailTabIcon { width:21px; height:21px; }
@@ -241,7 +245,7 @@
   .detailProduct { left:38%; top:23%; width:105vw; height:125%; }
   .detailImage[data-voice=true] .detailProduct { top:24%; left:50%; width:68vw; height:60%; }
   .detailImage[data-character=true] .detailProduct { top:-5%; left:38%; height:110%; }
-  .design[data-view="2"] .designCopy h2 { top:auto; bottom:5%; padding:11px 13px; border:1px solid #ffffffb3; border-radius:18px; background:#ffffffd9; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:inset 1px 1px 1px #fffffff2; font-size:20px; }
+  .design[data-view="2"] .designCopy h2 { top:auto; bottom:5%; padding:11px 13px; border:1px solid #ffffffb3; border-radius:18px; background:#ffffffd9; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:inset 1px 1px 1px #fffffff2; font-size:26px; }
   .design[data-view="2"] .detailList button { background-color:#ffffffb3; }
   .design[data-view="2"] .detailList button[aria-selected=true] { background-color:#ffffffe6; }
   .detailVoice { top:28%; left:2%; width:22vw; padding:7px; border-radius:12px; font-size:9px; }
