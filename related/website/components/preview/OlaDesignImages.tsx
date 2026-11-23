@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState, type CSSProperties, type KeyboardEvent} from "react";
 import Image from "next/image";
-import {Plus, AudioLines, MessageCircle} from "lucide-react";
+import {Plus} from "lucide-react";
 import styles from "./OlaPreview.module.css";
 
 type DetailSlide = {image:string; alternative?:string; projection?:boolean; character?:string; label:string; alt:string; transparent?:boolean};
@@ -71,11 +71,8 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
             {slide.alternative&&<Image className={styles.detailAlternative} src={slide.alternative} alt="" aria-hidden="true" fill loading="eager" unoptimized sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.alternative!)}/>}
             {slide.character&&<div className={styles.detailCharacter}><Image src={slide.character} alt={slide.alt} fill loading="eager" unoptimized sizes="(max-width:600px) 60vw, 40vw" onLoad={()=>markLoaded(slide.character!)}/></div>}
           </div>
-          {index===1&&<div className={styles.detailVoice} aria-hidden={selected!==1 || !revealed}>
-            <div className={styles.detailVoiceHeading}><AudioLines size={15}/><span>語音對話</span><span className={styles.detailVoiceDot} aria-hidden="true"/></div>
-            <p className={styles.detailVoiceQuestion}><MessageCircle size={14}/>今天有什麼開心的事？</p>
-            <p className={styles.detailVoiceAnswer}>想和你分享一個新發現。</p>
-            <span className={styles.detailVoiceWave} aria-hidden="true">{[5,11,17,9,23,15,28,18,11,22,15,8,17,11,5].map((height,i)=><i key={i} style={{height,animationDelay:`-${i*80}ms`}}/>)}</span>
+          {index===1&&<div className={styles.detailVoice} aria-label="LumiqOla 說" aria-hidden={selected!==1 || !revealed}>
+            <p>今天有什麼開心的事？</p>
           </div>}
         </div>)}
       </div>
