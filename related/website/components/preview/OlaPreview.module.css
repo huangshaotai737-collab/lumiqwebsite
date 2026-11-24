@@ -357,3 +357,6 @@
   .heroPurchase .primary { padding-inline:12px; font-size:12px; gap:7px; }
   .heroPurchase .price strong { font-size:20px; }
 }
+
+/* Projection close-up meets the top edge of the showcase. */
+.detailImage[data-projection=true] .detailProduct { top:0; }
