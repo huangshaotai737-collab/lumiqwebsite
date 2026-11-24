@@ -30,7 +30,7 @@ export default async function OlaPreviewPage() {
             olaHero:cms.url("/assets/ola-detail/generated/ola-hero-b-original-cutout-20261119.png"),
             olaAngle:cms.url("/assets/ola-detail/original-20260915/ola-high-angle-crop.png"),
             detailProjection:cms.url("/assets/ola-detail/features-window-20261120/projection-right-v2.png"),
-            detailProjectionAlt:cms.url("/assets/ola-detail/crossfade-20261123/projection-center-upward.png"),
+            detailProjectionAlt:cms.url("/assets/ola-detail/crossfade-20261124/ola-top-close-transparent.png"),
             detailVoice:cms.url("/assets/ola-detail/features-window-20261120/conversation-front.png"),
             detailCharacter:cms.url("/assets/ola-detail/crossfade-20261123/character-empty-shell.png"),
             detailCharacterAvatar:cms.url("/assets/ola-detail/crossfade-20261123/character-avatar.png"),
