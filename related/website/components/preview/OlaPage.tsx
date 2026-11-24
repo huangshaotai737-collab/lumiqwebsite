@@ -31,10 +31,10 @@ export default async function OlaPage() {
             living:cms.url("/assets/western-scenes-20260908/ola-bedtime-story-v2.webp"),
             go:cms.url("/assets/products/lumiq-ola-go.png"),
             background:cms.url("/assets/subpage-backgrounds-20260915/products.webp"),
-            family:cms.url("/assets/ola-scenes-20261103/adult-senior-companion.webp"),
-            conversation:cms.url("/assets/western-scenes-20260908/ola-family-kitchen-v2.webp"),
-            work:cms.url("/assets/ola-scenes-20261119/ola-work-companion.png"),
-            reading:cms.url("/assets/ola-scenes-20261119/ola-reading-companion.png"),
+            family:cms.url("/assets/ola-scenes-20261124/family.webp"),
+            conversation:cms.url("/assets/ola-scenes-20261124/conversation.webp"),
+            work:cms.url("/assets/ola-scenes-20261124/work.webp"),
+            reading:cms.url("/assets/ola-scenes-20261124/reading.webp"),
           }}/>
       </CartProvider>
     </SiteContentProvider>

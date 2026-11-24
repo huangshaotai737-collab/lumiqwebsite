@@ -159,7 +159,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     <section id="everyday" className={styles.everyday} aria-labelledby="everyday-title">
       <div className={styles.galleryHeading} data-reveal=""><div><p className={styles.eyebrow}>03 / 使用場景</p><h2 id="everyday-title">適用多種<br className={styles.mobileBreak}/>居家場景。</h2></div></div>
       <div className={styles.rail} ref={rail} tabIndex={0} role="region" aria-label="日常陪伴場景，橫向滑動查看更多">
-        {scenes.map(item=><article key={item.title} className={styles.scene}><figure><Image src={item.image} alt={item.alt} width={1448} height={1086} sizes="(max-width:900px) 82vw, (max-width:1739px) 46vw, 800px"/></figure></article>)}
+        {scenes.map(item=><article key={item.title} className={styles.scene}><figure><Image src={item.image} alt={item.alt} width={1664} height={936} sizes="(max-width:900px) 76vw, (max-width:1739px) 46vw, 800px"/></figure></article>)}
       </div>
       <div className={styles.galleryControls}><div className={styles.galleryProgress} aria-hidden="true"><span style={{width:`${100/scenes.length}%`,transform:`translateX(${scene*100}%)`}}/></div><span className={styles.counter} aria-live="polite">0{scene+1}<span>/ {String(scenes.length).padStart(2,"0")}</span></span><button disabled={!canPreviousScene} aria-label="上一個生活場景" onClick={event=>moveScene(-1,event)}><ArrowLeft size={20}/></button><button disabled={!canNextScene} aria-label="下一個生活場景" onClick={event=>moveScene(1,event)}><ArrowRight size={20}/></button></div>
     </section>
