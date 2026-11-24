@@ -33,8 +33,8 @@ export default async function OlaPage() {
             background:cms.url("/assets/subpage-backgrounds-20260915/products.webp"),
             family:cms.url("/assets/ola-scenes-20261124/family.webp"),
             conversation:cms.url("/assets/ola-scenes-20261124/conversation.webp"),
-            work:cms.url("/assets/ola-scenes-20261124/work.webp"),
-            reading:cms.url("/assets/ola-scenes-20261124/reading.webp"),
+            work:cms.url("/assets/ola-scenes-20261124/work-v2.webp"),
+            reading:cms.url("/assets/ola-scenes-20261124/reading-v2.webp"),
           }}/>
       </CartProvider>
     </SiteContentProvider>
