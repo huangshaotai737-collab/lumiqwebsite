@@ -167,7 +167,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     </section>
 
     <section id="olago" className={styles.pairing} aria-labelledby="pairing-title">
-      <div className={`${styles.design} ${styles.pairStage}`}>
+      <div className={styles.pairStage}>
         <div className={styles.pairHeading}><p className={styles.eyebrow}>04 / LumiqOlaGo</p><h2 id="pairing-title">隨身攜帶，<br/>方便出門。</h2><a className={styles.textLink} href={`/${locale}/products/ola-go`}>了解 LumiqOlaGo<ArrowUpRight size={17}/></a></div>
         <div className={styles.pairVisual} role="img" aria-label="LumiqOla 主機底座與可獨立攜帶的 OlaGo 圓盤">
           <figure className={styles.pairOla} data-pair-ola="" aria-hidden="true"><Image src={assets.ola} width={1800} height={2411} alt="" sizes="(max-width:900px) 210vw, (max-width:1180px) and (orientation:portrait) 210vw, 76vw"/></figure>
