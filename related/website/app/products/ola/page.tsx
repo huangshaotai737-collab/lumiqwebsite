@@ -1,1 +1,1 @@
-export { default } from "@/components/OlaProductPage";
+export { default } from "@/components/preview/OlaPage";
