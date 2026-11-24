@@ -127,7 +127,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     <div className={styles.progress} aria-hidden="true"><span data-reading-progress=""/></div>
 
     <section id="overview" className={styles.hero} aria-labelledby="ola-title">
-      <a className={styles.back} href={`/${locale}/products`}><ArrowLeft size={14}/>所有產品</a>
+      <a className={styles.back} href={`/${locale}/products`}><ArrowLeft size={20}/>所有產品</a>
       <div className={styles.heroStage}>
         <div className={styles.heroHeading}><p className={styles.productName}>LumiqOla</p><h1 id="ola-title">全息 AI 陪伴裝置。</h1></div>
         <figure className={styles.heroPortrait} data-hero-portrait=""><Image src={assets.olaHero} width={1728} height={2304} alt="LumiqOla 香檳金主機與虛擬角色" priority sizes="(max-width:900px) 80vw, 42vw"/></figure>
@@ -159,7 +159,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     <section id="everyday" className={styles.everyday} aria-labelledby="everyday-title">
       <div className={styles.galleryHeading} data-reveal=""><div><p className={styles.eyebrow}>03 / 使用場景</p><h2 id="everyday-title">適用多種<br className={styles.mobileBreak}/>居家場景。</h2></div></div>
       <div className={styles.rail} ref={rail} tabIndex={0} role="region" aria-label="日常陪伴場景，橫向滑動查看更多">
-        {scenes.map(item=><article key={item.title} className={styles.scene}><figure><Image src={item.image} alt={item.alt} width={1448} height={1086} sizes="(max-width:900px) 77.4vw, (max-width:1882px) 61.2vw, 1152px"/></figure></article>)}
+        {scenes.map(item=><article key={item.title} className={styles.scene}><figure><Image src={item.image} alt={item.alt} width={1448} height={1086} sizes="(max-width:900px) 82vw, (max-width:1739px) 46vw, 800px"/></figure></article>)}
       </div>
       <div className={styles.galleryControls}><div className={styles.galleryProgress} aria-hidden="true"><span style={{width:`${100/scenes.length}%`,transform:`translateX(${scene*100}%)`}}/></div><span className={styles.counter} aria-live="polite">0{scene+1}<span>/ {String(scenes.length).padStart(2,"0")}</span></span><button disabled={!canPreviousScene} aria-label="上一個生活場景" onClick={event=>moveScene(-1,event)}><ArrowLeft size={20}/></button><button disabled={!canNextScene} aria-label="下一個生活場景" onClick={event=>moveScene(1,event)}><ArrowRight size={20}/></button></div>
     </section>
