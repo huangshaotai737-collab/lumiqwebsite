@@ -343,3 +343,10 @@
   .detailVoice { top:18%; left:auto; right:1%; width:26%; padding:0; gap:10px; font-size:11px; line-height:1.6; }
   .voiceBubble { padding:10px 8px; border-radius:12px; }
 }
+
+@media(min-width:901px) and (orientation:landscape), (min-width:1181px) {
+  .hero { padding-inline:6vw; }
+  .heroStage { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr); gap:2vw; }
+  .heroPortrait { grid-column:2; grid-row:1; }
+  .heroInfo { grid-column:3; grid-row:1; }
+}
