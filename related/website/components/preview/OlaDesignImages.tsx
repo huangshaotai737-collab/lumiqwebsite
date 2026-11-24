@@ -61,7 +61,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   }
 
   return <>
-    <h2 id="design-title" className={styles.designHeading}>全息投影，語音對話。</h2>
+    <h2 id="design-title" className={styles.designHeading}>全息投影，一體成型。</h2>
     <div className={styles.design} data-view={selected}>
     <div className={styles.designVisual}>
       <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>
