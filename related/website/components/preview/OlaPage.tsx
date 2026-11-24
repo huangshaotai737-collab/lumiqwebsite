@@ -31,8 +31,8 @@ export default async function OlaPage() {
             living:cms.url("/assets/western-scenes-20260908/ola-bedtime-story-v2.webp"),
             go:cms.url("/assets/products/lumiq-ola-go.png"),
             background:cms.url("/assets/subpage-backgrounds-20260915/products.webp"),
-            family:cms.url("/assets/ola-scenes-20261124/family.webp"),
-            conversation:cms.url("/assets/ola-scenes-20261124/conversation.webp"),
+            family:cms.url("/assets/ola-scenes-20261124/family-v2.webp"),
+            conversation:cms.url("/assets/ola-scenes-20261124/conversation-v2.webp"),
             work:cms.url("/assets/ola-scenes-20261124/work-v2.webp"),
             reading:cms.url("/assets/ola-scenes-20261124/reading-v2.webp"),
           }}/>
