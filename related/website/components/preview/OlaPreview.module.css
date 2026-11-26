@@ -94,13 +94,13 @@
 .wave { display:flex; align-items:center; gap:3px; height:44px; flex:1; overflow:hidden; opacity:.7; }
 .wave i { width:2px; flex-shrink:0; border-radius:4px; background:#a69aba; }
 .voiceRow button { display:flex; gap:8px; align-items:center; padding:7px 0; background:none; border:0; white-space:nowrap; color:var(--ink); font-size:12px; }
-.everyday { min-height:calc(100svh - 80px); --rail-gutter:var(--content-gutter); --rail-card-width:min(46vw,800px,calc((100svh - 380px)*16/9)); padding:100px 0 200px; background:#faf9fc url("/assets/ola-detail/backgrounds-builtin-20261120/background-10.webp") center bottom/cover no-repeat; }
+.everyday { min-height:calc(100svh - 80px); --rail-card-width:calc(min(46vw,800px,calc((100svh - 380px)*16/9))*1.3); --rail-gutter:calc((100% - var(--rail-card-width))/2); padding:100px 0 200px; background:#faf9fc url("/assets/ola-detail/backgrounds-builtin-20261120/background-10.webp") center bottom/cover no-repeat; }
 .galleryHeading { width:var(--rail-card-width); margin:0 0 28px var(--rail-gutter); display:flex; justify-content:space-between; align-items:flex-end; gap:50px; }
 .galleryHeading h2 { font-size:clamp(38px,4.1vw,64px); }
 .mobileBreak { display:none; }
-.rail { width:100%; display:flex; gap:24px; padding-inline:var(--rail-gutter) calc(100% - var(--rail-gutter) - var(--rail-card-width)); overflow-x:auto; scroll-padding-left:var(--rail-gutter); scroll-snap-type:x mandatory; scrollbar-width:none; position:relative; overscroll-behavior-x:contain; }
+.rail { width:100%; display:flex; gap:24px; padding:0; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; position:relative; overscroll-behavior-x:contain; }
 .rail::-webkit-scrollbar { display:none; }
-.scene { width:var(--rail-card-width); flex-shrink:0; scroll-snap-align:start; }
+.scene { width:var(--rail-card-width); flex-shrink:0; scroll-snap-align:center; }
 .scene figure { position:relative; overflow:hidden; border-radius:var(--card-radius); background:#ede7df; }
 .scene figure img { width:100%; height:auto; display:block; aspect-ratio:16/9; object-fit:contain; }
 .galleryControls { display:flex; justify-content:center; gap:12px; align-items:center; width:var(--rail-card-width); margin:24px 0 0 var(--rail-gutter); }
@@ -194,7 +194,7 @@
   .conversation h2 { font-size:clamp(24px,4.8vw,42px); }
   .conversationStage { grid-template-columns:1fr; gap:52px; padding-bottom:0; }
   .conversationConsole { width:min(100%,380px); justify-self:center; }
-  .everyday { --rail-card-width:76vw; padding:85px 0 180px; }
+  .everyday { --rail-card-width:94vw; padding:85px 0 180px; }
   .galleryHeading { margin:0 0 35px var(--rail-gutter); display:block; }
   .rail { gap:18px; }
   .galleryControls { margin:15px 0 0 var(--rail-gutter); }

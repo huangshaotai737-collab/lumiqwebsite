@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect, useRef, useState, type CSSProperties, type MouseEvent} from "react";
+import {useEffect, useRef, useState, type CSSProperties} from "react";
 import Image from "next/image";
 import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, Check, MessageCircle} from "lucide-react";
 import {gsap} from "gsap";
@@ -22,9 +22,8 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
   const rail = useRef<HTMLDivElement>(null);
   const chat = useRef<HTMLDivElement>(null);
   const [conversation,setConversation] = useState(0);
-  const [scene,setScene] = useState(0);
-  const [canPreviousScene,setCanPreviousScene] = useState(false);
-  const [canNextScene,setCanNextScene] = useState(true);
+  const [scene,setScene] = useState(1);
+  const sceneIndex = useRef(1);
   const [chatMotion,setChatMotion] = useState(true);
   const current = conversations[conversation];
   const waitlist = `/${locale}/prelaunch`;
@@ -34,6 +33,8 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     {image:assets.work,title:"居家辦公",alt:"LumiqOla 擺放在工作桌上"},
     {image:assets.reading,title:"閱讀陪伴",alt:"LumiqOla 擺放在閱讀空間"},
   ];
+
+  const loopingScenes = [scenes,scenes,scenes].flat();
 
   useEffect(() => {
     const host = root.current!;
@@ -55,23 +56,29 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     chatObserver.observe(chat.current!);
     host.dataset.motion = "";
     const gallery = rail.current!;
+    const count = 4;
+    const cardStep = () => (gallery.children[1] as HTMLElement).offsetLeft - (gallery.children[0] as HTMLElement).offsetLeft;
+    const centerOffset = () => (gallery.clientWidth - (gallery.children[0] as HTMLElement).offsetWidth) / 2;
     const updateScene = () => {
-      const first = gallery.children[0] as HTMLElement;
-      const next = gallery.children[1] as HTMLElement;
-      const max = gallery.scrollWidth - gallery.clientWidth;
-      const atEnd = gallery.scrollLeft >= max - 1;
-      const index = max > 1 && atEnd ? gallery.children.length - 1 : Math.round(gallery.scrollLeft / (next.offsetLeft - first.offsetLeft));
-      setScene(Math.max(0,Math.min(gallery.children.length - 1,index)));
-      setCanPreviousScene(gallery.scrollLeft > 1);
-      setCanNextScene(!atEnd);
+      const index = Math.round((gallery.scrollLeft + centerOffset()) / cardStep());
+      sceneIndex.current = ((index % count) + count) % count;
+      setScene(sceneIndex.current);
+    };
+    const settleScene = () => {
+      const step = cardStep();
+      const index = Math.round((gallery.scrollLeft + centerOffset()) / step);
+      if (index < count || index >= count * 2) {
+        gallery.scrollTo({left:(count + sceneIndex.current) * step - centerOffset(),behavior:"instant"});
+      }
     };
     const layoutResize = new ResizeObserver(() => {
-      updateScene();
+      gallery.scrollTo({left:(count + sceneIndex.current) * cardStep() - centerOffset(),behavior:"instant"});
       ScrollTrigger.refresh();
     });
     layoutResize.observe(gallery);
     layoutResize.observe(host);
     gallery.addEventListener("scroll",updateScene,{passive:true});
+    gallery.addEventListener("scrollend",settleScene);
     const media = gsap.matchMedia();
     media.add({
       desktop:"(min-width:901px)",
@@ -109,18 +116,21 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       chatObserver.disconnect();
       layoutResize.disconnect();
       gallery.removeEventListener("scroll",updateScene);
+      gallery.removeEventListener("scrollend",settleScene);
       media.revert();
       pairMotion.revert();
       window.removeEventListener("scroll",updateProgress);
     };
   },[]);
 
-  function moveScene(direction:number,event:MouseEvent<HTMLButtonElement>) {
+  function moveScene(direction:number,animate:boolean) {
     const gallery = rail.current!;
     const first = gallery.children[0] as HTMLElement;
-    const next = gallery.children[1] as HTMLElement;
-    gallery.scrollBy({left:direction*(next.offsetLeft-first.offsetLeft),
-      behavior:event.detail && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth":"instant"});
+    const step = (gallery.children[1] as HTMLElement).offsetLeft - first.offsetLeft;
+    const offset = (gallery.clientWidth - first.offsetWidth) / 2;
+    const index = Math.round((gallery.scrollLeft + offset) / step);
+    gallery.scrollTo({left:(index + direction) * step - offset,
+      behavior:animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth":"instant"});
   }
 
   return <main ref={root} className={styles.page} lang="zh-Hant" style={{"--pearl-image":`url("${assets.background}")`} as CSSProperties}>
@@ -158,10 +168,10 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
 
     <section id="everyday" className={styles.everyday} aria-labelledby="everyday-title">
       <div className={styles.galleryHeading} data-reveal=""><div><p className={styles.eyebrow}>03 / 使用場景</p><h2 id="everyday-title">適用多種<br className={styles.mobileBreak}/>居家場景。</h2></div></div>
-      <div className={styles.rail} ref={rail} tabIndex={0} role="region" aria-label="日常陪伴場景，橫向滑動查看更多">
-        {scenes.map(item=><article key={item.title} className={styles.scene}><figure><Image src={item.image} alt={item.alt} width={1664} height={936} sizes="(max-width:900px) 76vw, (max-width:1739px) 46vw, 800px"/></figure></article>)}
+      <div className={styles.rail} ref={rail} tabIndex={0} role="region" aria-label="日常陪伴場景，橫向滑動查看更多" onKeyDown={event=>{if(event.key === "ArrowLeft" || event.key === "ArrowRight") {event.preventDefault();moveScene(event.key === "ArrowLeft" ? -1 : 1,false);}}}>
+        {loopingScenes.map((item,index)=><article key={`${index}-${item.title}`} className={styles.scene} aria-hidden={index < scenes.length || index >= scenes.length * 2}><figure><Image src={item.image} alt={item.alt} width={1664} height={936} sizes="(max-width:900px) 94vw, (max-width:1739px) 60vw, 1040px"/></figure></article>)}
       </div>
-      <div className={styles.galleryControls}><div className={styles.galleryProgress} aria-hidden="true"><span style={{width:`${100/scenes.length}%`,transform:`translateX(${scene*100}%)`}}/></div><span className={styles.counter} aria-live="polite">0{scene+1}<span>/ {String(scenes.length).padStart(2,"0")}</span></span><button disabled={!canPreviousScene} aria-label="上一個生活場景" onClick={event=>moveScene(-1,event)}><ArrowLeft size={20}/></button><button disabled={!canNextScene} aria-label="下一個生活場景" onClick={event=>moveScene(1,event)}><ArrowRight size={20}/></button></div>
+      <div className={styles.galleryControls}><div className={styles.galleryProgress} aria-hidden="true"><span style={{width:`${100/scenes.length}%`,transform:`translateX(${scene*100}%)`}}/></div><span className={styles.counter} aria-live="polite">0{scene+1}<span>/ {String(scenes.length).padStart(2,"0")}</span></span><button aria-label="上一個生活場景" onClick={event=>moveScene(-1,event.detail>0)}><ArrowLeft size={20}/></button><button aria-label="下一個生活場景" onClick={event=>moveScene(1,event.detail>0)}><ArrowRight size={20}/></button></div>
     </section>
 
     <section id="olago" className={styles.pairing} aria-labelledby="pairing-title">
