@@ -36,7 +36,7 @@ export function ProductFeatureHeading({id,eyebrow,title,intro,preserveTitlePunct
   return <header className={styles.chapterHeading} data-product-heading="">
     {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
     <Heading as="h2" id={id} className={styles.chapterTitle} preservePunctuation={preserveTitlePunctuation}>{title}</Heading>
-    {intro && <div className={styles.intro}>{intro}</div>}
+    {intro && <div className={styles.intro} data-scroll-copy="">{intro}</div>}
   </header>;
 }
 

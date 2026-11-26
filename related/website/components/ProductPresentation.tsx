@@ -8,21 +8,19 @@ import Image from "@/components/content/ContentImage";
 import {Link} from "@/i18n/navigation";
 import type {ProductVisual} from "@/components/ProductFeatureSection";
 import styles from "./ProductPresentation.module.css";
+import {useProductTextReveal} from "@/components/useProductTextReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
 /** Native scrolling controls the product stage; no wheel listeners or scroll locks. */
 export function ProductPageFrame({slug, accent, children}: {slug:string; accent:string; children:ReactNode}) {
   const root = useRef<HTMLElement>(null);
+  useProductTextReveal(root, "[data-product-heading] h2, [data-product-heading] > p, [data-scroll-copy]");
   useEffect(() => {
     const media = gsap.matchMedia();
     const context = gsap.context(() => {
       media.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.utils.toArray<HTMLElement>("[data-product-chapter]", root.current).forEach(chapter => {
-          gsap.from(chapter.querySelector("[data-product-heading]"), {
-            y:28, opacity:.3, duration:.8, ease:"power3.out",
-            scrollTrigger:{trigger:chapter, start:"top 88%", once:true},
-          });
           const visual = chapter.querySelector("[data-product-visual]");
           if (visual) gsap.fromTo(visual, {y:24}, {y:-24, ease:"none", scrollTrigger:{trigger:chapter, start:"top bottom", end:"bottom top", scrub:.6}});
         });
@@ -121,6 +119,6 @@ export function ProductClosing({name, title, body, image, children}: {name:strin
     <div data-product-heading=""><p className={styles.productName}>{name}</p><Heading as="h2" className={styles.closingTitle}>{title}</Heading></div>
     <Image src={image.src} alt={image.alt} width={1000} height={750} sizes="(max-width:700px) 80vw, 480px" className={styles.closingProduct} unoptimized={image.unoptimized}/>
     <div className={styles.closingActions}>{children}</div>
-    {body && <div className={styles.footnote}>{body}</div>}
+    {body && <div className={styles.footnote} data-scroll-copy="">{body}</div>}
   </section>;
 }

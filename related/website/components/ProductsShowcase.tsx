@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { CarouselInput } from "@/lib/carousel-input";
 import {usePhoneLayout} from "@/components/home/usePhoneLayout";
+import {useProductTextReveal} from "@/components/useProductTextReveal";
 
 export default function ProductsShowcase() {
   const cms = useContentAdapter();
@@ -28,6 +29,7 @@ export default function ProductsShowcase() {
   const brand = useTranslations("BrandProducts");
   const isPhone = usePhoneLayout();
   const rootRef = useRef<HTMLElement>(null);
+  useProductTextReveal(rootRef, ".prod-hero-text h1, .prod-lead, .prod-feat strong, .prod-feat small, .prod-lineup-head h2, .prod-comparison-heading h2, .prod-comparison-row h3, .prod-comparison-row p, .prod-story-invite h2, .prod-story-invite-copy > p, .prod-promise strong, .prod-promise small");
   const heroMediaRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [carouselInput] = useState(() => new CarouselInput());

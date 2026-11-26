@@ -256,20 +256,6 @@ export default function SiteHeader() {
               </ul>
             )}
           </div>
-          <Link
-            prefetch={false}
-            href="/prelaunch"
-            onClick={closeMenu}
-            onMouseEnter={() => warmDestination("/prelaunch")}
-            onFocus={() => warmDestination("/prelaunch")}
-            onTouchStart={() => warmDestination("/prelaunch")}
-            className="btn btn-ghost-navy login-btn site-login-btn"
-            aria-label={t("login")}
-          >
-            <span className="site-login-full">{t("login")}</span>
-            <span className="site-login-short" aria-hidden="true">{t("loginShort")}</span>
-          </Link>
-
           <button
             type="button"
             ref={triggerRef}

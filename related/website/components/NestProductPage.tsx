@@ -10,6 +10,7 @@ import ProductFeatureSection from "@/components/ProductFeatureSection";
 import Image from "@/components/content/ContentImage";
 import { useContentAdapter } from "@/components/content/useContentAdapter";
 import { Link } from "@/i18n/navigation";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 
 const featureSections = [
   { key: "recipes", id: "orb-recipes", details: [1, 2, 3, 4] },
@@ -61,7 +62,7 @@ export default function NestProductPage() {
     <ProductPageFrame slug="nest" accent="#596f60">
       <ProductHero name={productName} title={t("hero.title")} image={heroImage} backLabel={`← ${t("allProducts")}`}
         highlights={featureSections.map(feature=>t(`${feature.key}.label`))}
-        actions={<Link href="/prelaunch" className="pd-primary-action">{t("waitlist")}</Link>}/>
+        actions={<AddToCartButton productId="nest" variant="buy-now" className="pd-primary-action"/>}/>
       <div id="product-explore"/>
 
       <ProductFeatureSection id="orb-overview" className="orb-overview" eyebrow={t("overview.eyebrow")} title={t("overview.title")} intro={t("overview.body")}

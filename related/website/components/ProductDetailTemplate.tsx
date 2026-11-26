@@ -99,7 +99,7 @@ export default function ProductDetailTemplate({
     <ProductHero name={productName} title={title} image={heroImage} backLabel={backLabel}
       preservePunctuation={preserveTitlePunctuation} options={heroOptions}
       highlights={features.items.map(item=>item.title)}
-      actions={<>{price}<Link href="/prelaunch" className="pd-primary-action">{ctaLabel}</Link></>}/>
+      actions={<>{price}<AddToCartButton productId={slug} variant="buy-now" className="pd-primary-action"/></>}/>
     <ProductFeatureSection id="product-explore" {...story} intro={story.body}/>
     {scenes.map(scene=><ProductFeatureSection key={scene.title} {...scene} intro={scene.body}/>)}
     <ProductFeatureSection {...features}/>
