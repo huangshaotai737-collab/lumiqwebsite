@@ -25,7 +25,7 @@ export default async function OlaPage() {
             olaAngle:cms.url("/assets/ola-detail/original-20260915/ola-high-angle-crop.png"),
             detailProjection:cms.url("/assets/ola-detail/lighting-20261124/projection-right.png"),
             detailProjectionAlt:cms.url("/assets/ola-detail/lighting-20261124/projection-close.png"),
-            detailVoice:cms.url("/assets/ola-detail/lighting-20261124/conversation-front.png"),
+            detailVoice:cms.url("/assets/ola-detail/lighting-20261126/conversation-front-bright.png"),
             detailCharacter:cms.url("/assets/ola-detail/crossfade-20261123/character-empty-shell.png"),
             detailCharacterAvatar:cms.url("/assets/ola-detail/crossfade-20261123/character-avatar.png"),
             living:cms.url("/assets/western-scenes-20260908/ola-bedtime-story-v2.webp"),
