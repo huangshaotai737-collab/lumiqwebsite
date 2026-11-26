@@ -12,6 +12,7 @@ import { Globe2, Menu, X } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import Image from "@/components/content/ContentImage";
 import CartTrigger from "@/components/cart/CartTrigger";
+import ProductNavigation from "@/components/ProductNavigation";
 
 function NavigationPending() {
   const {pending} = useLinkStatus();
@@ -203,7 +204,9 @@ export default function SiteHeader() {
           className="site-desktop-nav hidden md:flex"
           aria-label={t("primaryNavigation")}
         >
-          {nav.map((l) => (
+          {nav.map((l) => l.href === "/products" ? (
+            <ProductNavigation key={l.href} label={l.label} active={isActive(l.href)} onNavigate={closeMenu} onIntent={warmDestination} />
+          ) : (
             <Link
               prefetch={false}
               key={l.href}
@@ -302,7 +305,9 @@ export default function SiteHeader() {
             <X size={20} />
           </button>
         </div>
-        {nav.map((l) => (
+        {nav.map((l) => l.href === "/products" ? (
+          <ProductNavigation key={l.href} label={l.label} active={isActive(l.href)} mobile onNavigate={closeMenu} onIntent={warmDestination} />
+        ) : (
           <Link
             prefetch={false}
             key={l.href}

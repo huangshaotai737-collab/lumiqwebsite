@@ -44,18 +44,18 @@
   align-items: center;
   gap: 2rem;
 }
-.site-desktop-nav a {
+.site-desktop-nav :is(a, .product-navigation-trigger) {
   color: var(--ink-3);
   font-weight: 500;
   font-size: 0.95rem;
   transition: color 0.2s;
   position: relative;
 }
-.site-desktop-nav a:hover,
-.site-desktop-nav a.active {
+.site-desktop-nav :is(a, .product-navigation-trigger):hover,
+.site-desktop-nav :is(a, .product-navigation-trigger).active {
   color: var(--ink);
 }
-.site-desktop-nav a.active::after {
+.site-desktop-nav :is(a, .product-navigation-trigger).active::after {
   content: "";
   position: absolute;
   left: 0;
@@ -206,7 +206,7 @@
   font-size: 0.8125rem;
 }
 .nav-logo:focus-visible,
-.site-desktop-nav a:focus-visible,
+.site-desktop-nav :is(a, .product-navigation-trigger):focus-visible,
 .lang-btn:focus-visible,
 .site-mobile-trigger:focus-visible,
 .site-mobile-close:focus-visible {
@@ -324,14 +324,14 @@
 .lumiq-root .site-nav .site-desktop-nav {
   gap: clamp(20px, 2.5vw, 42px);
 }
-.lumiq-root .site-nav .site-desktop-nav a {
+.lumiq-root .site-nav .site-desktop-nav :is(a, .product-navigation-trigger) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-size: 17px;
   color: #44515e;
 }
-.lumiq-root .site-nav .site-desktop-nav a.active::after {
+.lumiq-root .site-nav .site-desktop-nav :is(a, .product-navigation-trigger).active::after {
   display: none;
 }
 .lumiq-root .site-nav .login-btn {
@@ -382,10 +382,10 @@
 .lumiq-root .site-nav .site-desktop-nav {
   gap: clamp(16px, 2vw, 32px);
 }
-.lumiq-root .site-nav .site-desktop-nav a {
+.lumiq-root .site-nav .site-desktop-nav :is(a, .product-navigation-trigger) {
   white-space: nowrap;
 }
-.lumiq-root .site-nav .site-desktop-nav a.active {
+.lumiq-root .site-nav .site-desktop-nav :is(a, .product-navigation-trigger).active {
   color: #182331;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -476,14 +476,14 @@
 }
 .lumiq-root .navbar.site-nav .nav-logo { width: 148px; height: 44px; }
 .lumiq-root .navbar.site-nav .site-desktop-nav { gap: clamp(12px, 1.6vw, 24px); }
-.lumiq-root .navbar.site-nav .site-desktop-nav a { font-size: 15px; }
+.lumiq-root .navbar.site-nav .site-desktop-nav :is(a, .product-navigation-trigger) { font-size: 15px; }
 .lumiq-root .navbar.site-nav .nav-actions { gap: 8px; }
 .lumiq-root .navbar.site-nav .lang-btn { min-height: 42px; font-size: 14px; }
 .lumiq-root .navbar.site-nav .login-btn { min-height: 42px; padding: 8px 16px; font-size: 14px; }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
   .lumiq-root .navbar.site-nav .site-desktop-nav { gap: clamp(8px, 1.1vw, 14px); }
-  .lumiq-root .navbar.site-nav .site-desktop-nav a { font-size: 13px; }
+  .lumiq-root .navbar.site-nav .site-desktop-nav :is(a, .product-navigation-trigger) { font-size: 13px; }
   .lumiq-root .navbar.site-nav .nav-inner { gap: 10px; }
   .lumiq-root .navbar.site-nav .nav-logo { width: 120px; }
   .lumiq-root .navbar.site-nav .lang-btn { font-size: 12px; padding-inline: 6px; }
@@ -543,3 +543,118 @@
 }
 @keyframes navigation-pulse { from { opacity: .3; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .site-nav:has(.site-navigation-pending)::after { animation: none; } }
+
+/* Product disclosure: keep the five destinations together under the glass nav. */
+.product-navigation-trigger {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #44515e;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.product-navigation-trigger.active {
+  color: #182331;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+  text-decoration-color: #b8c4ce;
+}
+.product-navigation-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding-top: 12px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transform-origin: top center;
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1), visibility 200ms;
+}
+.product-navigation[data-open="true"] > .product-navigation-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+.product-navigation-panel ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 34px 26px;
+  list-style: none;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 24px;
+  background: rgb(250 251 255 / 97%);
+  box-shadow: 0 18px 42px rgb(52 65 94 / 12%);
+}
+.lumiq-root .navbar.site-nav .product-navigation-panel a {
+  display: flex;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px;
+  border-radius: 12px;
+  color: #182331;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-navigation-trigger:hover { color: #182331; }
+  .lumiq-root .navbar.site-nav .product-navigation-panel a:hover { background: #e9edf3; }
+}
+.product-navigation-mobile .product-navigation-trigger {
+  width: 100%;
+  padding: .85rem .5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.product-navigation-mobile .product-navigation-panel {
+  position: static;
+  display: none;
+  padding: 0;
+  transform: none;
+}
+.product-navigation-mobile[data-open="true"] .product-navigation-panel { display: block; }
+.product-navigation-mobile .product-navigation-panel ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 6px 12px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.lumiq-root .navbar.site-nav .product-navigation-mobile .product-navigation-panel a {
+  justify-content: flex-start;
+  font-size: 17px;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .product-navigation-trigger { font-size: 13px; }
+}
+.product-navigation[data-keyboard="true"] .product-navigation-panel { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .product-navigation-panel { transform: none; transition: none; }
+}
+/* The trigger shares the original link metrics and never participates in motion. */
+.lumiq-root .navbar.site-nav .product-navigation-trigger {
+  display: inline-flex;
+  align-items: center;
+  line-height: inherit;
+  transform: none;
+  transition: color 150ms ease;
+}
+.lumiq-root .navbar.site-nav .product-navigation-mobile .product-navigation-trigger {
+  display: flex;
+}
+.site-desktop-nav > .product-navigation { justify-self: center; }
