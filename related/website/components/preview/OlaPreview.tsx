@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState, type CSSProperties} from "react";
 import Image from "next/image";
-import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, Check, MessageCircle} from "lucide-react";
+import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, MessageCircle} from "lucide-react";
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import styles from "./OlaPreview.module.css";
@@ -13,22 +13,13 @@ import AddToCartButton from "@/components/cart/AddToCartButton";
 gsap.registerPlugin(ScrollTrigger);
 
 type Assets = Record<"logoWhite"|"ola"|"olaHero"|"olaAngle"|"detailProjection"|"detailProjectionAlt"|"detailVoice"|"detailCharacter"|"detailCharacterAvatar"|"living"|"go"|"background"|"family"|"conversation"|"work"|"reading",string>;
-const conversations = [
-  {question:"今天過得怎麼樣？",answer:"想聊聊剛才發生的事。"},
-  {question:"今天有什麼期待的事？",answer:"下午想去公園走一走。"},
-  {question:"想從哪件事開始聊？",answer:"我想說說最近的一個新發現。"},
-];
-
 export default function OlaPreview({assets, locale, price}: {assets:Assets;locale:string;price:number}) {
   const root = useRef<HTMLElement>(null);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
   const rail = useRef<HTMLDivElement>(null);
   const chat = useRef<HTMLDivElement>(null);
-  const [conversation,setConversation] = useState(0);
   const [scene,setScene] = useState(1);
   const sceneIndex = useRef(1);
-  const [chatMotion,setChatMotion] = useState(true);
-  const current = conversations[conversation];
   const waitlist = `/${locale}/prelaunch`;
   const scenes = [
     {image:assets.family,title:"家庭交流",alt:"成人與長輩在客廳使用 LumiqOla"},
@@ -162,9 +153,11 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       <div className={styles.conversationStage}>
         <figure className={styles.conversationPhoto}><Image src={assets.living} width={1448} height={1086} alt="成人在溫暖的客廳裡，和桌邊的 LumiqOla 聊天" sizes="(max-width:900px) 60vw, 40vw"/></figure>
         <div className={styles.conversationConsole} data-reveal="">
-          <div className={styles.consoleHeading}><AudioLines size={17}/><span>LumiqOla</span><span>日常對話</span></div>
-          <div ref={chat} className={styles.chat} aria-live="polite" data-chat="" data-animate={chatMotion}><div key={`${conversation}-question`} className={styles.question}><MessageCircle size={16}/>{current.question}</div><div key={`${conversation}-answer`} className={styles.answer}>{current.answer}</div></div>
-          <div className={styles.voiceRow}><span className={styles.wave} aria-hidden="true">{[8,13,21,31,17,37,28,44,23,35,17,28,39,19,29,43,25,17,31,12,23,15,9].map((height,index)=><i key={index} style={{height}}/>)}</span><button onClick={event=>{setChatMotion(event.detail>0);setConversation((conversation+1)%conversations.length);}}>換個話題<ArrowRight size={15}/></button></div>
+          <div ref={chat} className={styles.chat} aria-live="polite" data-chat="" data-animate="true">
+            <div className={styles.question}><MessageCircle size={16}/>今天有什麼期待的事？想出去走走，還是待在家裡聊聊天？</div>
+            <div className={styles.answer}>下午想去公園走一走。</div>
+            <div className={styles.question}><MessageCircle size={16}/>那就慢慢走，不用趕。路上看到什麼有趣的，回來也跟我說說吧。</div>
+          </div>
         </div>
       </div>
     </section>

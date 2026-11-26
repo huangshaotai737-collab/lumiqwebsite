@@ -83,17 +83,11 @@
 .conversationPhoto { position:relative; min-width:0; }
 .conversationPhoto img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; border-radius:var(--card-radius); }
 .conversationConsole { min-width:0; padding:clamp(14px,1.5vw,30px); background:#fcfaf6; border:1px solid #fff9; border-radius:var(--card-radius); box-shadow:0 20px 60px #3b29191a; }
-.consoleHeading { display:flex; align-items:center; gap:9px; padding-bottom:22px; margin-bottom:26px; border-bottom:1px solid #17243814; font-size:13px; }
-.consoleHeading > span:last-child { margin-left:auto; color:#938679; font-size:10px; }
 .chat { display:flex; flex-direction:column; align-items:flex-start; gap:14px; width:min(100%,380px); min-height:108px; }
 .question,.answer { font-size:14px; line-height:21px; padding:12px 18px; border-radius:var(--card-radius); display:flex; gap:8px; align-items:center; }
 .question { background:#e9e4f7; border-bottom-left-radius:5px; }
 .question svg { flex-shrink:0; }
 .answer { align-self:flex-end; background:#ffffffa1; border-bottom-right-radius:5px; }
-.voiceRow { display:flex; align-items:center; gap:16px; max-width:410px; margin-top:28px; }
-.wave { display:flex; align-items:center; gap:3px; height:44px; flex:1; overflow:hidden; opacity:.7; }
-.wave i { width:2px; flex-shrink:0; border-radius:4px; background:#a69aba; }
-.voiceRow button { display:flex; gap:8px; align-items:center; padding:7px 0; background:none; border:0; white-space:nowrap; color:var(--ink); font-size:12px; }
 .everyday { min-height:calc(100svh - 80px); --rail-card-width:calc(min(46vw,800px,calc((100svh - 380px)*16/9))*1.3); --rail-gutter:calc((100% - var(--rail-card-width))/2); padding:100px 0 200px; background:#faf9fc url("/assets/ola-detail/backgrounds-builtin-20261120/background-10.webp") center bottom/cover no-repeat; }
 .galleryHeading { width:var(--rail-card-width); margin:0 0 28px var(--rail-gutter); display:flex; justify-content:space-between; align-items:flex-end; gap:50px; }
 .galleryHeading h2 { font-size:clamp(38px,4.1vw,64px); }
@@ -147,6 +141,7 @@
   .page[data-motion] .chat[data-animate=true][data-ready] > div { animation:chatEnter 240ms var(--ease-out) both; }
   .page[data-motion] .chat[data-animate=true][data-ready] .question { animation-delay:120ms; }
   .page[data-motion] .chat[data-animate=true][data-ready] .answer { animation-delay:820ms; }
+  .page[data-motion] .chat[data-animate=true][data-ready] > :nth-child(3) { animation-delay:1520ms; }
 }
 @media(hover:hover) and (pointer:fine) {
   .primary:hover { background:#33445b; }
@@ -248,9 +243,6 @@
   .conversationConsole { width:100%; padding:16px; border-radius:var(--card-radius); }
   .chat { max-width:100%; min-height:112px; }
   .question,.answer { font-size:13px; padding:12px 14px; }
-  .voiceRow { gap:12px; }
-  .wave { gap:2px; }
-  .voiceRow button { font-size:11px; }
   .everyday { padding:70px 0 160px; }
   .galleryHeading { margin-bottom:30px; }
   .mobileBreak { display:block; }
