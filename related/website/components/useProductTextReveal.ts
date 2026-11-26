@@ -37,7 +37,8 @@ export function useProductTextReveal(root:RefObject<HTMLElement | null>, selecto
         const distance = isHeading ? Math.min(12, parseFloat(getComputedStyle(element).fontSize) * .18) : 8;
         gsap.fromTo(targets, {y:distance, opacity:0}, {
           y:0, opacity:1, duration:.75,
-          stagger:isHeading ? {amount:.12} : 0, ease:"power3.out",
+          stagger:Array.isArray(targets) ? {amount:Math.min(.48, (targets.length - 1) * .04)} : 0,
+          ease:"power3.out",
           scrollTrigger:{trigger:element, start:"clamp(top 94%)", once:true},
         });
       });
