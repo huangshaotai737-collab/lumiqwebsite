@@ -544,7 +544,8 @@
 @keyframes navigation-pulse { from { opacity: .3; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .site-nav:has(.site-navigation-pending)::after { animation: none; } }
 
-/* Product disclosure: keep the five destinations together under the glass nav. */
+/* Product disclosure stays anchored to its unchanged navigation trigger. */
+.product-navigation { position: relative; }
 .product-navigation-trigger {
   min-height: 44px;
   padding: 0;
@@ -567,41 +568,43 @@
 .product-navigation-panel {
   position: absolute;
   top: 100%;
-  left: 0;
-  width: 100%;
+  left: -18px;
+  width: 196px;
   padding-top: 12px;
   visibility: hidden;
   opacity: 0;
   transform: translateY(-6px);
+  clip-path: inset(0 0 100% 0 round 16px);
   transform-origin: top center;
-  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1), visibility 200ms;
+  transition: clip-path 200ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1), visibility 200ms;
 }
 .product-navigation[data-open="true"] > .product-navigation-panel {
   visibility: visible;
   opacity: 1;
   transform: translateY(0);
+  clip-path: inset(-24px -40px -60px -40px round 16px);
 }
 .product-navigation-panel ul {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: 1fr;
+  gap: 2px;
   margin: 0;
-  padding: 34px 26px;
+  padding: 10px;
   list-style: none;
   border: 1px solid rgb(255 255 255 / 85%);
-  border-radius: 24px;
+  border-radius: 16px;
   background: rgb(250 251 255 / 97%);
   box-shadow: 0 18px 42px rgb(52 65 94 / 12%);
 }
 .lumiq-root .navbar.site-nav .product-navigation-panel a {
   display: flex;
-  justify-content: center;
-  min-height: 48px;
-  padding: 8px;
-  border-radius: 12px;
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
   color: #182331;
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500;
   letter-spacing: -.025em;
   text-decoration: none;
   transition: color 150ms ease, background-color 150ms ease;
@@ -621,6 +624,7 @@
 .product-navigation-mobile .product-navigation-panel {
   position: static;
   display: none;
+  width: 100%;
   padding: 0;
   transform: none;
 }
@@ -658,3 +662,11 @@
   display: flex;
 }
 .site-desktop-nav > .product-navigation { justify-self: center; }
+.lumiq-root .navbar.site-nav .site-desktop-nav .product-navigation-panel a {
+  width: 100%;
+  justify-self: stretch;
+  justify-content: flex-start;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+}
