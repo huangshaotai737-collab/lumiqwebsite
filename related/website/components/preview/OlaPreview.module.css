@@ -1,6 +1,6 @@
 .page {
   --ink:#172438; --muted:#657080; --line:rgb(23 36 56 / 14%); --nav-height:104px;
-  --content-gutter:20%; --content-width:60%;
+  --card-radius:24px; --content-gutter:20%; --content-width:60%;
   --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
   color:var(--ink); background:#faf9fc; font-family:"Lumiq Manrope","Lumiq Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;
   font-size:17px; line-height:1.47; overflow:clip; isolation:isolate;
@@ -35,7 +35,7 @@
 .primary { display:inline-flex; align-items:center; justify-content:center; gap:14px; border:1px solid var(--ink); padding:13px 22px; min-height:46px; font-size:14px; font-weight:500; background:var(--ink); color:white!important; border-radius:99px; white-space:nowrap; transition:transform 140ms var(--ease-out),background 180ms ease; }
 .scrollCue { display:grid; place-items:center; width:32px; height:32px; margin:12px auto 0; border:1px solid var(--line); border-radius:50%; transition:transform 180ms var(--ease-out); }
 .designChapter { padding:14px 0; background:var(--pearl-image) center bottom/cover no-repeat; }
-.design { --detail-stage-height:max(580px,calc(100svh - 132px)); position:relative; width:100%; height:var(--detail-stage-height); overflow:hidden; border:1px solid #ffffffb3; border-radius:clamp(28px,3.2vw,56px); background:linear-gradient(135deg,#ffffff38,#f0eafa0a 48%,#fff5fc30); box-shadow:inset 1px 1px 1px #fffffff2,inset -1px -1px 1px #9aacc340,inset 0 0 0 3px #ffffff20,0 8px 24px #9b8eb414; color:var(--ink); isolation:isolate; }
+.design { --detail-stage-height:max(580px,calc(100svh - 132px)); position:relative; width:100%; height:var(--detail-stage-height); overflow:hidden; border:1px solid #ffffffb3; border-radius:var(--card-radius); background:linear-gradient(135deg,#ffffff38,#f0eafa0a 48%,#fff5fc30); box-shadow:inset 1px 1px 1px #fffffff2,inset -1px -1px 1px #9aacc340,inset 0 0 0 3px #ffffff20,0 8px 24px #9b8eb414; color:var(--ink); isolation:isolate; }
 .design::after { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 3px 1px #ffffffcc,inset 3px 3px 4px #ffffff80,inset -2px -2px 4px #b9bdcc30; pointer-events:none; z-index:4; }
 .designVisual { position:absolute; inset:0; min-width:0; }
 .detailImages { position:relative; height:100%; }
@@ -60,7 +60,7 @@
 .detailImage[data-character=true] .detailProduct { top:-8%; left:57%; width:auto; height:120%; aspect-ratio:3/4; }
 /* The front PNG has a 133px transparent left inset within its 1086px width. */
 .detailVoice { --voice-card-width:min(21vw,280px); --voice-product-half-width:calc(min(24vw,33.5svh,calc(var(--detail-stage-height)*.87*.75/2))*(1 - 2*133/1086)); position:absolute; top:32%; right:max(16px,calc(50% - var(--voice-product-half-width) - var(--voice-card-width) - 24px)); width:var(--voice-card-width); display:flex; flex-direction:column; gap:14px; font-size:16px; line-height:1.6; }
-.voiceBubble { position:relative; padding:18px 22px; border-radius:18px; background:#eeebf5; box-shadow:0 8px 24px rgb(23 36 56 / 5%); }
+.voiceBubble { position:relative; padding:18px 22px; border-radius:var(--card-radius); background:#eeebf5; box-shadow:0 8px 24px rgb(23 36 56 / 5%); }
 .voiceBubble::after { content:""; position:absolute; left:-10px; top:calc(50% - 9px); border-top:9px solid transparent; border-bottom:9px solid transparent; border-right:12px solid #eeebf5; }
 .voiceBubble { opacity:0; transform:translateX(-100%) scale(.94); transform-origin:left center; }
 .detailImage[data-revealed=true] .voiceBubble { opacity:1; transform:none; }
@@ -81,12 +81,12 @@
 .conversation h2 { font-size:clamp(38px,4.1vw,64px); margin-bottom:28px; }
 .conversationStage { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,18vw); gap:2vw; align-items:center; padding-bottom:36px; }
 .conversationPhoto { position:relative; min-width:0; }
-.conversationPhoto img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; border-radius:4px; }
-.conversationConsole { min-width:0; padding:clamp(14px,1.5vw,30px); background:#fcfaf6; border:1px solid #fff9; border-radius:20px; box-shadow:0 20px 60px #3b29191a; }
+.conversationPhoto img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; border-radius:var(--card-radius); }
+.conversationConsole { min-width:0; padding:clamp(14px,1.5vw,30px); background:#fcfaf6; border:1px solid #fff9; border-radius:var(--card-radius); box-shadow:0 20px 60px #3b29191a; }
 .consoleHeading { display:flex; align-items:center; gap:9px; padding-bottom:22px; margin-bottom:26px; border-bottom:1px solid #17243814; font-size:13px; }
 .consoleHeading > span:last-child { margin-left:auto; color:#938679; font-size:10px; }
 .chat { display:flex; flex-direction:column; align-items:flex-start; gap:14px; width:min(100%,380px); min-height:108px; }
-.question,.answer { font-size:14px; line-height:21px; padding:12px 18px; border-radius:20px; display:flex; gap:8px; align-items:center; }
+.question,.answer { font-size:14px; line-height:21px; padding:12px 18px; border-radius:var(--card-radius); display:flex; gap:8px; align-items:center; }
 .question { background:#e9e4f7; border-bottom-left-radius:5px; }
 .question svg { flex-shrink:0; }
 .answer { align-self:flex-end; background:#ffffffa1; border-bottom-right-radius:5px; }
@@ -101,7 +101,7 @@
 .rail { width:100%; display:flex; gap:24px; padding-inline:var(--rail-gutter) calc(100% - var(--rail-gutter) - var(--rail-card-width)); overflow-x:auto; scroll-padding-left:var(--rail-gutter); scroll-snap-type:x mandatory; scrollbar-width:none; position:relative; overscroll-behavior-x:contain; }
 .rail::-webkit-scrollbar { display:none; }
 .scene { width:var(--rail-card-width); flex-shrink:0; scroll-snap-align:start; }
-.scene figure { position:relative; overflow:hidden; border-radius:22px; background:#ede7df; }
+.scene figure { position:relative; overflow:hidden; border-radius:var(--card-radius); background:#ede7df; }
 .scene figure img { width:100%; height:auto; display:block; aspect-ratio:16/9; object-fit:contain; }
 .galleryControls { display:flex; justify-content:center; gap:12px; align-items:center; width:var(--rail-card-width); margin:24px 0 0 var(--rail-gutter); }
 .galleryProgress { width:130px; height:2px; background:#dedce1; overflow:hidden; margin-right:12px; }
@@ -198,7 +198,7 @@
   .galleryHeading { margin:0 0 35px var(--rail-gutter); display:block; }
   .rail { gap:18px; }
   .galleryControls { margin:15px 0 0 var(--rail-gutter); }
-  .pairHeading { top:7%; left:8%; right:auto; padding:14px 16px; border:1px solid #ffffffb3; border-radius:20px; background:#ffffffd9; backdrop-filter:blur(12px); transform:none; }
+  .pairHeading { top:7%; left:8%; right:auto; padding:14px 16px; border:1px solid #ffffffb3; border-radius:var(--card-radius); background:#ffffffd9; backdrop-filter:blur(12px); transform:none; }
   .pairHeading h2 { font-size:clamp(24px,4.8vw,36px); margin-bottom:12px; }
   .pairHeading .eyebrow { margin-bottom:10px; }
   .pairOla { left:50%; width:min(210vw,124svh); }
@@ -227,7 +227,7 @@
   .primary { font-size:13px; gap:9px; padding:12px 17px; min-height:44px; }
   .scrollCue { width:28px; height:28px; }
   .designChapter { padding:10px 0; }
-  .design { height:max(650px,calc(100svh - 112px)); border-radius:28px; }
+  .design { height:max(650px,calc(100svh - 112px)); border-radius:var(--card-radius); }
   .designCopy { inset:0; transform:none; pointer-events:none; }
   .designCopy h2 { position:absolute; top:7%; left:8%; font-size:33.8px; margin:0; }
   .detailList { position:absolute; right:5%; bottom:5%; gap:10px; align-items:flex-end; pointer-events:auto; }
@@ -238,14 +238,14 @@
   .detailImage[data-voice=true] { --voice-shift:10vw; }
   .detailImage[data-voice=true] .detailProduct { top:24%; left:50%; width:68vw; height:60%; }
   .detailImage[data-character=true] .detailProduct { top:-5%; left:62%; height:110%; }
-  .design[data-view="2"] .designCopy h2 { top:auto; bottom:5%; padding:11px 13px; border:1px solid #ffffffb3; border-radius:18px; background:#ffffffd9; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:inset 1px 1px 1px #fffffff2; font-size:26px; }
+  .design[data-view="2"] .designCopy h2 { top:auto; bottom:5%; padding:11px 13px; border:1px solid #ffffffb3; border-radius:var(--card-radius); background:#ffffffd9; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:inset 1px 1px 1px #fffffff2; font-size:26px; }
   .design[data-view="2"] .detailList button { background-color:#ffffffb3; }
   .design[data-view="2"] .detailList button[aria-expanded=true] { background-color:#ffffffe6; }
   .detailVoice { top:28%; left:auto; right:2%; width:22vw; padding:7px; border-radius:12px; font-size:9px; }
   .conversation { padding:75px var(--content-gutter) 55px; }
   .conversationHeading { text-align:left; margin-bottom:32px; }
   .conversation h2 { font-size:24px; margin-bottom:24px; }
-  .conversationConsole { width:100%; padding:16px; border-radius:16px; }
+  .conversationConsole { width:100%; padding:16px; border-radius:var(--card-radius); }
   .chat { max-width:100%; min-height:112px; }
   .question,.answer { font-size:13px; padding:12px 14px; }
   .voiceRow { gap:12px; }
@@ -255,7 +255,7 @@
   .galleryHeading { margin-bottom:30px; }
   .mobileBreak { display:block; }
   .rail { gap:16px; }
-  .scene figure { border-radius:16px; }
+  .scene figure { border-radius:var(--card-radius); }
   .galleryControls { margin:10px 0 0 var(--rail-gutter); gap:8px; }
   .galleryProgress { width:48px; }
   .counter { font-size:11px; margin-right:0; }
@@ -294,11 +294,11 @@
 /* In-image glass controls and a centered, inset product stage. */
 .designChapter { padding:64px 0; }
 .page .designHeading { width:min(1440px,88%); margin:0 auto 32px; font-size:clamp(32px,3.2vw,52px); letter-spacing:-.035em; }
-.design { --detail-stage-height:clamp(620px,78svh,820px); width:min(1440px,88%); margin-inline:auto; margin-bottom:calc(var(--detail-stage-height)*.1); border-radius:32px; background:#fff; transform:scale(1.1); transform-origin:center top; }
+.design { --detail-stage-height:clamp(620px,78svh,820px); width:min(1440px,88%); margin-inline:auto; margin-bottom:calc(var(--detail-stage-height)*.1); border-radius:var(--card-radius); background:#fff; transform:scale(1.1); transform-origin:center top; }
 .designCopy { left:5%; right:auto; width:27%; top:50%; transform:translateY(-50%); }
 .detailList { position:static; gap:12px; align-items:flex-start; }
 .detailItem { position:relative; min-height:54px; width:calc(74px + var(--pill-letters)*1em); max-width:100%; font-size:14px; overflow:hidden; border-radius:28px; background:rgb(236 234 239 / 78%); border:1px solid #ffffff75; box-shadow:inset 0 1px 0 #ffffffa6,0 4px 20px #17243808; backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); }
-.detailItem[data-open=true] { width:100%; border-radius:24px; }
+.detailItem[data-open=true] { width:100%; border-radius:var(--card-radius); }
 .detailList .detailItem button { position:absolute; inset:0; z-index:1; width:100%; height:100%; min-height:54px; padding:13px 21px 13px 15px; gap:12px; color:var(--ink); background:transparent; border:0; border-radius:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
 .detailList button:focus-visible { outline:2px solid var(--ink); outline-offset:-4px; }
 .detailTabIcon { width:21.6px; height:21.6px; border-width:1px; }
@@ -326,7 +326,7 @@
 @media(max-width:600px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
   .designChapter { padding:36px 0; }
   .page .designHeading { font-size:30px; margin-bottom:24px; }
-  .design { --detail-stage-height:780px; height:var(--detail-stage-height); border-radius:24px; }
+  .design { --detail-stage-height:780px; height:var(--detail-stage-height); border-radius:var(--card-radius); }
   .designCopy { inset:auto 6% 5%; width:auto; transform:none; pointer-events:auto; }
   .detailList { align-items:flex-start; gap:8px; }
   .detailItem { min-height:44px; font-size:12px; }
@@ -336,7 +336,7 @@
   .detailImage[data-voice=true] .detailProduct { top:3%; height:58%; }
   .detailImage[data-character=true] .detailProduct { top:-12%; height:85%; }
   .detailVoice { top:18%; left:auto; right:1%; width:26%; padding:0; gap:10px; font-size:11px; line-height:1.6; }
-  .voiceBubble { padding:10px 8px; border-radius:12px; }
+  .voiceBubble { padding:10px 8px; border-radius:var(--card-radius); }
 }
 
 /* Centered overview with a floating frosted purchase capsule. */

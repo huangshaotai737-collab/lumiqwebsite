@@ -28,7 +28,7 @@ export default async function OlaPage() {
             detailVoice:cms.url("/assets/ola-detail/lighting-20261126/conversation-front-bright.png"),
             detailCharacter:cms.url("/assets/ola-detail/crossfade-20261123/character-empty-shell.png"),
             detailCharacterAvatar:cms.url("/assets/ola-detail/crossfade-20261123/character-avatar.png"),
-            living:cms.url("/assets/western-scenes-20260908/ola-bedtime-story-v2.webp"),
+            living:cms.url("/assets/ola-scenes-20261126/conversation-neutral.png"),
             go:cms.url("/assets/products/lumiq-ola-go.png"),
             background:cms.url("/assets/subpage-backgrounds-20260915/products.webp"),
             family:cms.url("/assets/ola-scenes-20261124/family-v2.webp"),
