@@ -2,6 +2,7 @@
 
 import {useEffect, useId, useRef, useState} from "react";
 import {Link} from "@/i18n/navigation";
+import {ChevronDown} from "lucide-react";
 import {PRODUCT_CATALOG} from "@/lib/products";
 
 export default function ProductNavigation({label, active, mobile = false, onNavigate, onIntent}: {
@@ -14,7 +15,7 @@ export default function ProductNavigation({label, active, mobile = false, onNavi
   const [open, setOpen] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLAnchorElement>(null);
   const id = useId();
 
   useEffect(() => {
@@ -42,11 +43,27 @@ export default function ProductNavigation({label, active, mobile = false, onNavi
           event.preventDefault(); event.stopPropagation(); setOpen(false); trigger.current?.focus();
         }
       }}>
-      <button ref={trigger} type="button" className={`product-navigation-trigger${active ? " active" : ""}`}
-        aria-expanded={open} aria-controls={id}
-        onClick={(event) => {setKeyboard(event.detail === 0); setOpen((value) => mobile || event.detail === 0 ? !value : true);}}>
+      <Link ref={trigger} href="/products" prefetch={false}
+        className={`product-navigation-trigger${active ? " active" : ""}`}
+        aria-current={active ? "page" : undefined}
+        aria-expanded={mobile ? undefined : open} aria-controls={mobile ? undefined : id}
+        onMouseEnter={() => onIntent("/products")} onFocus={() => onIntent("/products")}
+        onClick={() => {setOpen(false); onNavigate();}}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown") {
+            event.preventDefault(); setKeyboard(true); setOpen(true);
+            requestAnimationFrame(() => root.current?.querySelector<HTMLAnchorElement>(".product-navigation-panel a")?.focus());
+          }
+        }}>
         {label}
-      </button>
+      </Link>
+      {mobile && (
+        <button type="button" className="product-navigation-toggle" aria-label={label}
+          aria-expanded={open} aria-controls={id}
+          onClick={(event) => {setKeyboard(event.detail === 0); setOpen((value) => !value);}}>
+          <ChevronDown size={18} aria-hidden="true" />
+        </button>
+      )}
       <div id={id} className="product-navigation-panel" inert={!open} aria-hidden={!open}>
         <ul aria-label={label}>
           {PRODUCT_CATALOG.map((product) => (

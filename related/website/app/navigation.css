@@ -686,3 +686,20 @@
   line-height: 1.4;
   text-align: left;
 }
+
+/* Mobile keeps the destination and disclosure as separate controls. */
+.product-navigation-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.product-navigation-mobile .product-navigation-trigger { padding-right: 52px; }
