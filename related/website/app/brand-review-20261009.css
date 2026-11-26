@@ -11,19 +11,19 @@
 .lumiq-root .navbar.site-nav .login-btn { font-size: 15px; }
 @media (min-width: 1200px) {
   .lumiq-root .navbar.site-nav .site-desktop-nav {
-    display: flex !important;
-    flex: 0 1 auto;
+    display: grid !important;
+    flex: 1 1 0;
     min-width: 0;
-    justify-content: flex-start;
+    grid-template-columns: repeat(6, minmax(max-content, 1fr));
     align-items: center;
-    gap: clamp(16px, 1.7vw, 24px);
+    gap: 4px;
   }
   .lumiq-root .navbar.site-nav .site-desktop-nav :is(a, .product-navigation-trigger) {
     justify-self: center;
     line-height: 1.4;
     text-align: center;
   }
-  .lumiq-root .navbar.site-nav .nav-actions { flex: 0 0 auto; margin-left: auto; gap: 24px; }
+  .lumiq-root .navbar.site-nav .nav-actions { flex: 0 0 auto; }
 }
 @media (min-width: 1200px) and (max-width: 1279px) {
   .lumiq-root .navbar.site-nav .nav-logo { width: clamp(140px, 12vw, 154px); }
