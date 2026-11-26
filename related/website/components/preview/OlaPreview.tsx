@@ -142,7 +142,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
 
     <section id="design" className={styles.designChapter} aria-labelledby="design-title">
       <OlaDesignImages slides={[
-        {image:assets.detailProjection,alternative:assets.detailProjectionAlt,projection:true,label:"全息投影",alt:"從右前方近看 LumiqOla 金屬機身、攝像頭與玻璃罩內的角色",transparent:true},
+        {image:"/assets/ola-detail/projection-video-20261126/projection-poster.jpg",video:"/assets/ola-detail/projection-video-20261126/projection-reveal-orbit.mp4",projection:true,label:"全息投影",alt:"LumiqOla 暗艙中的角色逐漸顯現，鏡頭環繞展示玻璃艙"},
         {image:assets.detailVoice,label:"對話",alt:"LumiqOla 機身、側邊控制與玻璃罩內的角色",transparent:true},
         {image:"/assets/ola-detail/video-20261126/character-poster.jpg",video:"/assets/ola-detail/video-20261126/character-rotation.mp4",label:"個人訂製形象",alt:"金髮二次元角色，黃背心、粉紅領結與藍紫裙裝",transparent:true},
       ]}/>

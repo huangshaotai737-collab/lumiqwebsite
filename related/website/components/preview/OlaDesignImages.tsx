@@ -22,13 +22,15 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   const [loaded,setLoaded] = useState<Record<string,boolean>>({});
   const images = useRef<HTMLDivElement>(null);
   const movie = useRef<HTMLVideoElement>(null);
+  const restartOnEnter = !!slides[selected].projection;
   useEffect(()=>{
     const video = movie.current;
     if (!video) return;
     if (inView && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (restartOnEnter) video.currentTime = 0;
       void video.play().catch(()=>{ /* Native controls remain available if autoplay is blocked. */ });
     } else video.pause();
-  },[selected,inView]);
+  },[selected,inView,restartOnEnter]);
   const slide = slides[selected];
   const ready = [slide.image,slide.alternative,slide.character].every(src=>!src || loaded[src]);
 
@@ -75,7 +77,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
       <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>
         {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="region" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-revealed={selected===index&&revealed} data-projection={slide.projection} data-character={index===2} data-video={!!slide.video} data-voice={index===1}>
           <div className={styles.detailProduct}>
-            {slide.video ? (selected===index && <video ref={movie} className={styles.characterMovie} src={slide.video} poster={slide.image} autoPlay={inView} muted loop playsInline controls preload="metadata" aria-label="舱內角色旋轉切換"/>) : <><Image className={styles.detailOriginal} src={slide.image} alt={slide.character?"":slide.alt} fill loading="eager" unoptimized={slide.transparent} sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.image)}/>
+            {slide.video ? (selected===index && <video ref={movie} className={styles.characterMovie} src={slide.video} poster={slide.image} muted loop={!slide.projection} playsInline controls preload="metadata" aria-label={slide.alt}/>) : <><Image className={styles.detailOriginal} src={slide.image} alt={slide.character?"":slide.alt} fill loading="eager" unoptimized={slide.transparent} sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.image)}/>
             {slide.alternative&&<Image className={styles.detailAlternative} src={slide.alternative} alt="" aria-hidden="true" fill loading="eager" unoptimized sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.alternative!)}/>}
             {slide.character&&<div className={styles.detailCharacter}><Image src={slide.character} alt={slide.alt} fill loading="eager" unoptimized sizes="(max-width:600px) 60vw, 40vw" onLoad={()=>markLoaded(slide.character!)}/></div>}</>}
           </div>
