@@ -339,17 +339,25 @@
   .voiceBubble { padding:10px 8px; border-radius:var(--card-radius); }
 }
 
-/* Centered overview with a floating frosted purchase capsule. */
-.hero { padding:120px 6vw 24px; }
-.heroStage { display:flex; flex-direction:column; gap:18px; }
-.heroHeading { text-align:center; padding:8px 0 0; }
+/* Product and copy share a centered two-column overview. */
+.hero { padding:120px 16vw 72px; }
+.heroStage { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); grid-template-rows:1fr 1fr; column-gap:5vw; row-gap:28px; }
+.heroHeading { grid-column:2; grid-row:1; align-self:end; text-align:left; padding:0; }
 .heroHeading .productName { margin-bottom:10px!important; }
-.hero h1 { font-size:clamp(32px,4vw,64px); }
-.heroPortrait { width:min(80vw,720px); height:clamp(300px,calc(100svh - 380px),900px); }
-.heroPurchase { position:relative; z-index:2; flex-wrap:nowrap; justify-content:center; gap:24px; margin:-8px auto 0; padding:12px 14px 12px 26px; border:1px solid #ffffffc9; border-radius:999px; background:rgb(239 237 244 / 68%); backdrop-filter:blur(24px) saturate(150%); -webkit-backdrop-filter:blur(24px) saturate(150%); box-shadow:inset 0 1px 1px #fff,0 8px 30px rgb(34 36 65 / 7%); }
+.hero h1 { max-width:6.5em; font-size:clamp(32px,4vw,64px); }
+.heroPortrait { grid-column:1; grid-row:1 / 3; width:100%; height:min(68svh,calc(100svh - 240px)); }
+.heroPurchase { grid-column:2; grid-row:2; align-self:start; justify-self:start; position:relative; z-index:2; flex-wrap:wrap; justify-content:flex-start; gap:16px; margin:0; padding:12px 14px 12px 20px; border:1px solid #ffffffc9; border-radius:24px; background:rgb(239 237 244 / 68%); backdrop-filter:blur(24px) saturate(150%); -webkit-backdrop-filter:blur(24px) saturate(150%); box-shadow:inset 0 1px 1px #fff,0 8px 30px rgb(34 36 65 / 7%); }
 .heroPurchase .price { gap:1px; }
 .heroPurchase .price strong { font-size:22px; line-height:28px; }
 .heroPurchase .primary { background:rgb(255 255 255 / 65%); border-color:#ffffffd9; color:var(--ink)!important; box-shadow:inset 0 1px 1px #fff,0 2px 8px #1724380a; }
+@media(max-width:900px) {
+  .hero { padding:128px 6vw 48px; }
+  .heroStage { display:flex; flex-direction:column; gap:20px; }
+  .heroHeading { align-self:center; text-align:center; }
+  .hero h1 { max-width:none; }
+  .heroPortrait { width:min(80vw,540px); height:min(54svh,80vw); }
+  .heroPurchase { align-self:center; justify-content:center; }
+}
 @media(max-width:600px) {
   .hero { padding-top:138px; }
   .heroStage { gap:20px; }

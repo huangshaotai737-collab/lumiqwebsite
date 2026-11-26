@@ -129,7 +129,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     <section id="overview" className={styles.hero} aria-labelledby="ola-title">
       <a className={styles.back} href={`/${locale}/products`}><ArrowLeft size={20}/>所有產品</a>
       <div className={styles.heroStage}>
-        <div className={styles.heroHeading}><p className={styles.productName}>LumiqOla</p><h1 id="ola-title">全息 AI 陪伴裝置。</h1></div>
+        <div className={styles.heroHeading}><p className={styles.productName}>LumiqOla</p><h1 id="ola-title">全息 AI<br/>陪伴裝置。</h1></div>
         <figure className={styles.heroPortrait} data-hero-portrait=""><Image src={assets.olaHero} width={1728} height={2304} alt="LumiqOla 香檳金主機與虛擬角色" priority sizes="(max-width:900px) 80vw, 42vw"/></figure>
         <div className={styles.heroPurchase}><div className={styles.price}><span>建議售價</span><strong>USD {price}</strong></div><div className={styles.price}><span>VIP 起價</span><strong>USD 539</strong></div><a href={waitlist} className={styles.primary}>加入候補名單</a></div>
       </div>
