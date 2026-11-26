@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 // Keep Latin words and CJK punctuation together while allowing natural line breaks.
 const wordBoundary = /(?<=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])(?![，。！？、：；）》」』】〉〕…])|(?<![（《「『【〈〔])(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])|(?<=\s)|(?=\s)/u;
 
-/** Reveal each character upward, in reading order, as copy enters the viewport. */
+/** Keep copy grouped, with only a slight reading-order offset on large headings. */
 export function useProductTextReveal(root:RefObject<HTMLElement | null>, selector:string) {
   useLayoutEffect(() => {
     const host = root.current!;
@@ -23,16 +23,22 @@ export function useProductTextReveal(root:RefObject<HTMLElement | null>, selecto
           element.closest("button, a, summary, [aria-live], [aria-hidden='true']") ||
           element.querySelector("button, a") || element.parentElement?.closest(selector)) return;
 
-        const split = SplitText.create(element, {
-          type:"chars", tag:"span", charsClass:"product-scroll-char", smartWrap:true,
-          wordDelimiter:wordBoundary, aria:"auto",
-        });
-        splits.push(split);
-        gsap.set(split.chars, {display:"inline-block"});
-        gsap.fromTo(split.chars, {yPercent:70, opacity:0}, {
-          yPercent:0, opacity:1, duration:.65,
-          stagger:{amount:Math.min(.6, (split.chars.length - 1) * .025)}, ease:"power3.out",
-          scrollTrigger:{trigger:element, start:"clamp(top 88%)", once:true},
+        const isHeading = element.matches("h1, h2, h3");
+        let targets:Element | Element[] = element;
+        if (isHeading) {
+          const split = SplitText.create(element, {
+            type:"chars", tag:"span", charsClass:"product-scroll-char", smartWrap:true,
+            wordDelimiter:wordBoundary, aria:"auto",
+          });
+          splits.push(split);
+          targets = split.chars;
+          gsap.set(targets, {display:"inline-block"});
+        }
+        const distance = isHeading ? Math.min(12, parseFloat(getComputedStyle(element).fontSize) * .18) : 8;
+        gsap.fromTo(targets, {y:distance, opacity:0}, {
+          y:0, opacity:1, duration:.65,
+          stagger:isHeading ? {amount:.12} : 0, ease:"power3.out",
+          scrollTrigger:{trigger:element, start:"clamp(top 94%)", once:true},
         });
       });
       return () => splits.forEach(split => split.revert());
