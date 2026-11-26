@@ -5,7 +5,7 @@ import Image from "next/image";
 import {Plus} from "lucide-react";
 import styles from "./OlaPreview.module.css";
 
-type DetailSlide = {image:string; alternative?:string; projection?:boolean; character?:string; label:string; alt:string; transparent?:boolean};
+type DetailSlide = {image:string; alternative?:string; video?:string; projection?:boolean; character?:string; label:string; alt:string; transparent?:boolean};
 
 export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   const [selected,setSelected] = useState(0);
@@ -21,6 +21,14 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   const [sequence,setSequence] = useState(0);
   const [loaded,setLoaded] = useState<Record<string,boolean>>({});
   const images = useRef<HTMLDivElement>(null);
+  const movie = useRef<HTMLVideoElement>(null);
+  useEffect(()=>{
+    const video = movie.current;
+    if (!video) return;
+    if (inView && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      void video.play().catch(()=>{ /* Native controls remain available if autoplay is blocked. */ });
+    } else video.pause();
+  },[selected,inView]);
   const slide = slides[selected];
   const ready = [slide.image,slide.alternative,slide.character].every(src=>!src || loaded[src]);
 
@@ -65,11 +73,11 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
     <div className={styles.design} data-view={selected}>
     <div className={styles.designVisual}>
       <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>
-        {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="region" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-revealed={selected===index&&revealed} data-projection={slide.projection} data-character={index===2} data-voice={index===1}>
+        {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="region" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-revealed={selected===index&&revealed} data-projection={slide.projection} data-character={index===2} data-video={!!slide.video} data-voice={index===1}>
           <div className={styles.detailProduct}>
-            <Image className={styles.detailOriginal} src={slide.image} alt={slide.character?"":slide.alt} fill loading="eager" unoptimized={slide.transparent} sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.image)}/>
+            {slide.video ? (selected===index && <video ref={movie} className={styles.characterMovie} src={slide.video} poster={slide.image} autoPlay={inView} muted loop playsInline controls preload="metadata" aria-label="舱內角色旋轉切換"/>) : <><Image className={styles.detailOriginal} src={slide.image} alt={slide.character?"":slide.alt} fill loading="eager" unoptimized={slide.transparent} sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.image)}/>
             {slide.alternative&&<Image className={styles.detailAlternative} src={slide.alternative} alt="" aria-hidden="true" fill loading="eager" unoptimized sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.alternative!)}/>}
-            {slide.character&&<div className={styles.detailCharacter}><Image src={slide.character} alt={slide.alt} fill loading="eager" unoptimized sizes="(max-width:600px) 60vw, 40vw" onLoad={()=>markLoaded(slide.character!)}/></div>}
+            {slide.character&&<div className={styles.detailCharacter}><Image src={slide.character} alt={slide.alt} fill loading="eager" unoptimized sizes="(max-width:600px) 60vw, 40vw" onLoad={()=>markLoaded(slide.character!)}/></div>}</>}
           </div>
           {index===1&&<div className={styles.detailVoice} aria-label="LumiqOla 說" aria-hidden={selected!==1 || !revealed}>
             {["今天有什麼開心的事？", "明天有什麼安排？一起理一理吧。", "最近有沒有喜歡的電影？聊聊吧。"].map((message,i)=><p key={message} className={styles.voiceBubble} style={{"--bubble-order":i} as CSSProperties}>{message}</p>)}

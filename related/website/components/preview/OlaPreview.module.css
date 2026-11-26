@@ -368,3 +368,7 @@
 
 /* Projection close-up meets the top edge of the showcase. */
 .detailImage[data-projection=true] .detailProduct { top:0; }
+
+/* Full-height chamber video, clipped by the shared card boundary. */
+.detailImage[data-video=true] .detailProduct { top:0; height:100%; width:auto; aspect-ratio:3/4; }
+.characterMovie { display:block; width:100%; height:100%; object-fit:cover; }
