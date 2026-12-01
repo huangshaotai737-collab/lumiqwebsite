@@ -32,9 +32,7 @@ export function mountOpeningVideo(root: HTMLElement, source = openingVideoSource
     const chapters = [hero, companion];
     const top = (index: number) => scrollY + chapters[index].getBoundingClientRect().top;
     let tween: gsap.core.Tween | undefined;
-    let lastWheel = -Infinity;
     let wheelDirection = 0;
-    let consumed = false;
     let settled: number | null = null;
     let frame = 0;
     let videoFrame = 0;
@@ -44,7 +42,8 @@ export function mountOpeningVideo(root: HTMLElement, source = openingVideoSource
     let progress = 0;
     // The Go disc starts detaching after 3.75s of the approved 6.55s range.
     const reveal = 3.75 / 6.55;
-    const duration = 1.3 * (1 + .4 * reveal);
+    const transitionDuration = .8;
+    const duration = transitionDuration * (1 + .4 * reveal);
     const endTime = () => Number.isFinite(video.duration) ? Math.max(0, video.duration - 1 / 30) : 0;
     const desiredTime = () => Math.min(endTime(), Math.round(progress * endTime() * 24) / 24);
     const stop = () => { tween?.kill(); tween = undefined; };
@@ -71,19 +70,13 @@ export function mountOpeningVideo(root: HTMLElement, source = openingVideoSource
       const returning = event.deltaY < 0 && scrollY > second + 2 && scrollY < second + innerHeight;
       if (scrollY < first - 2 || scrollY > second + 2 && !returning) return;
       const direction = Math.sign(event.deltaY);
-      if (direction !== wheelDirection) {
-        stop();
-        consumed = false;
-      }
-      if (event.timeStamp - lastWheel > 280) consumed = false;
-      lastWheel = event.timeStamp;
+      if (direction !== wheelDirection) stop();
       wheelDirection = direction;
-      // Hold only the downward trackpad tail at screen two. Upward scrolling
-      // can continue through that anchor to the first screen without a click.
-      if (consumed || tween) { event.preventDefault(); return; }
-      if (direction > 0 && scrollY >= second - 2 || direction < 0 && scrollY <= first + 2) return;
+      // Release native scrolling as soon as the destination is reached, even
+      // when the trackpad gesture continues without a pause.
+      if (direction > 0 && scrollY >= second - 2 || direction < 0 && scrollY <= first + 2) { stop(); return; }
+      if (tween) { event.preventDefault(); return; }
       event.preventDefault();
-      consumed = direction > 0;
       go(returning || direction > 0 ? 1 : 0, true);
     };
     const key = (event: KeyboardEvent) => {
@@ -95,15 +88,14 @@ export function mountOpeningVideo(root: HTMLElement, source = openingVideoSource
       if (scrollY < top(0) - 2 || scrollY > top(1) + 2) return;
       if (down && scrollY >= top(1) - 2 || up && scrollY <= top(0) + 2) return;
       event.preventDefault();
-      consumed = false;
       go(down ? 1 : 0, false);
     };
     const navigate = () => {
       const index = location.hash === '#ola' ? 1 : location.hash === '#top' ? 0 : null;
-      stop(); consumed = false;
+      stop();
       if (index !== null) go(index, false);
     };
-    const pointer = () => { stop(); consumed = false; };
+    const pointer = () => stop();
     const resize = () => {
       const index = settled;
       stop();
@@ -128,9 +120,9 @@ export function mountOpeningVideo(root: HTMLElement, source = openingVideoSource
         companionLayout.style.transform = offset ? `translate3d(0, ${offset}px, 0)` : previousTransform;
       }
       const elapsed = scrollProgress * duration;
-      const revealTime = 1.3 * reveal * 1.4;
+      const revealTime = transitionDuration * reveal * 1.4;
       // Scroll at constant speed; retime only the film's pre-reveal segment.
-      progress = elapsed <= revealTime ? elapsed / (1.3 * 1.4) : reveal + (elapsed - revealTime) / 1.3;
+      progress = elapsed <= revealTime ? elapsed / (transitionDuration * 1.4) : reveal + (elapsed - revealTime) / transitionDuration;
       if (!tween) settled = Math.abs(scrollY - first) < 2 ? 0 : Math.abs(scrollY - second) < 2 ? 1 : null;
       layer.dataset.poster = progress >= .5 ? 'end' : 'start';
       if (!motion || failed || document.hidden) return;

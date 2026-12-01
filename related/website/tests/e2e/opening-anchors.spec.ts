@@ -28,16 +28,21 @@ test('one mouse gesture lands on the second anchor, reverse returns to the first
   expect(await page.locator('#ola').evaluate(e => e.getBoundingClientRect().top + scrollY)).toBeLessThanOrEqual(901);
 });
 
-test('a long trackpad tail cannot skip the second screen, and a fresh gesture can leave it', async ({page}) => {
+test('a continuous trackpad gesture releases into native scrolling after the second anchor', async ({page}) => {
   await ready(page);
-  await page.evaluate(async () => {
-    for(let i=0;i<22;i++) {
-      document.querySelector('.lh-hero')!.dispatchEvent(new WheelEvent('wheel', {deltaY: Math.max(1, 50-i*3), bubbles:true,cancelable:true}));
+  const prevented = await page.evaluate(async () => {
+    const samples: boolean[] = [];
+    for(let i=0;i<26;i++) {
+      const event = new WheelEvent('wheel', {deltaY:24,bubbles:true,cancelable:true});
+      document.querySelector('.lh-hero')!.dispatchEvent(event);
+      samples.push(event.defaultPrevented);
       await new Promise(r=>setTimeout(r,60));
     }
+    return samples;
   });
   await at(page, '#ola');
-  await page.waitForTimeout(350);
+  expect(prevented[0]).toBe(true);
+  expect(prevented.slice(-4)).toEqual([false,false,false,false]);
   await page.mouse.move(900,450);
   await page.mouse.wheel(0,300);
   await expect.poll(()=>page.locator('#ola').evaluate(e=>e.getBoundingClientRect().top)).toBeLessThan(-80);
@@ -184,7 +189,7 @@ test('reversing a continuous wheel gesture returns without a click or a pause', 
   await at(page,'#top');
 });
 
-test('the Ola movement takes 40 percent longer while the Go reveal retains its duration', async ({page}) => {
+test('the opening completes in about one second and retains the full Go reveal', async ({page}) => {
   await ready(page);
   await expect(page.locator('.lh-opening')).toHaveAttribute('data-opening-anchors','true');
   const timing = await page.evaluate(()=>new Promise<{ola:number;go:number}>(resolve=>{
@@ -199,10 +204,11 @@ test('the Ola movement takes 40 percent longer while the Go reveal retains its d
     };
     requestAnimationFrame(sample);
   }));
-  expect(timing.ola).toBeGreaterThan(900);
-  expect(timing.ola).toBeLessThan(1250);
-  expect(timing.go).toBeGreaterThan(420);
-  expect(timing.go).toBeLessThan(720);
+  expect(timing.ola).toBeGreaterThan(500);
+  expect(timing.ola).toBeLessThan(850);
+  expect(timing.go).toBeGreaterThan(250);
+  expect(timing.go).toBeLessThan(550);
+  expect(timing.ola+timing.go).toBeLessThan(1200);
 });
 
 test('continuous upward scrolling passes the second anchor without a click', async ({page}) => {
@@ -234,8 +240,8 @@ test('second-screen text and photos arrive 40 percent faster without speeding up
     };
     requestAnimationFrame(sample);
   }),destination);
-  expect(arrival.time).toBeGreaterThan(950);
-  expect(arrival.time).toBeLessThan(1250);
+  expect(arrival.time).toBeGreaterThan(500);
+  expect(arrival.time).toBeLessThan(850);
   expect(arrival.film).toBeLessThan(.9);
   await at(page,'#ola');
   await expect(page.locator('.lh-ola-copy h2')).toBeInViewport();
