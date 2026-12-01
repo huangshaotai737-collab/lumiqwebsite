@@ -374,12 +374,12 @@
   .detailImage[data-projection=true] .characterMovie { object-position:center top; }
 }
 
-/* Scale the 2560 × 1300 cover as one composition. */
+/* Scale the cover as one composition, retaining its presence in smaller windows. */
 .hero { min-height:100svh; }
 .hero .scrollCue { position:absolute; left:50%; bottom:28px; margin:0; transform:translateX(-50%); }
 @media(min-width:901px), (min-width:601px) and (pointer:fine) {
   .hero { height:100svh; padding:0; }
-  .heroStage { position:absolute; left:50%; top:50%; width:min(100%,calc(100svh * 2560 / 1300)); height:auto; aspect-ratio:2560/1300; display:block; container-type:inline-size; transform:translate(-50%,-50%); }
+  .heroStage { position:absolute; left:50%; top:calc(50% + clamp(14px,calc(168px - 6vw),72px)); width:min(max(100%,calc(70vw + 768px)),calc((100svh - 120px) * 2560 / 900)); height:auto; aspect-ratio:2560/1300; display:block; container-type:inline-size; transform:translate(-50%,-50%); }
   .heroPortrait { position:absolute; left:22.5%; top:10.8%; width:34%; height:68%; transform-origin:center; }
   .heroHeading { position:absolute; left:58.9%; top:37%; width:34%; padding:0; transform:none; text-align:left; }
   .heroHeading .productName { font-size:.87890625cqw; margin-bottom:.41796875cqw!important; }
