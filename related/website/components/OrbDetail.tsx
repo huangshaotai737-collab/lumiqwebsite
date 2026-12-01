@@ -86,8 +86,8 @@ export default function OrbDetail() {
       id:feature.key,
       label:feature.key === "photos" ? copy.photoFrame : t(`${feature.key}.label`),
       description:<p><strong>{t(`${feature.key}.cardTitle`)}</strong><br/>{t(`${feature.key}.cardBody`)}</p>,
-      media:(feature.key === "recipes" || feature.key === "calendar") && !visualPreview
-        ? (active:boolean) => <OrbDetailFeatureVideo kind={feature.key} active={active} label={t(`${feature.key}.label`)}/>
+      media:!visualPreview
+        ? (active:boolean) => <OrbDetailFeatureVideo kind={feature.key} active={active} label={feature.key === "photos" ? copy.photoFrame : t(`${feature.key}.label`)}/>
         : <div className={styles.featureMedia}><OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/></div>,
     }))}/>
 

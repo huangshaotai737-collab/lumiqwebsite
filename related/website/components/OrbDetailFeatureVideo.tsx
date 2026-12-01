@@ -13,6 +13,10 @@ const media = {
     src:"/assets/orb-detail/calendar-video-20261201/calendar-alpha-1080p.webm",
     poster:"/assets/orb-detail/calendar-video-20261201/calendar-poster.png",
   },
+  photos: {
+    src:"/assets/orb-detail/photo-video-20261201/family-frame-always-on-trimmed.mp4",
+    poster:"/assets/orb-detail/photo-video-20261201/family-frame-poster.png",
+  },
 };
 
 export default function OrbDetailFeatureVideo({kind,active,label}:{kind:keyof typeof media;active:boolean;label:string}) {
