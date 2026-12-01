@@ -1761,13 +1761,17 @@
       "adapterFile": "components/OlaGoDetail.tsx",
       "expression": "cms.url(\"/assets/western-scenes-20260908/ola-go-schoolbag-v2.webp\")",
       "replacement": {
-        "expression": "[\"weather\", \"outdoor\", \"journal\", \"home\"]",
-        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The reviewed scene names feed the CMS-resolved olago-${name}.webp gallery, including outdoor and weather."
+        "expression": "\"/assets/product-scenes-20261103/olago-outdoor.webp\"",
+        "reason": "2026-12-01: the scene carousel now receives explicit sceneImages objects. This exact image source is passed through cms.url(item.src) to ProductSceneCarousel; retain original slot, locator and prior substitutions."
       },
       "previousReplacements": [
         {
           "expression": "cms.url(\"/assets/product-scenes-20261103/olago-outdoor.webp\")",
           "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
+        },
+        {
+          "expression": "[\"weather\", \"outdoor\", \"journal\", \"home\"]",
+          "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The reviewed scene names feed the CMS-resolved olago-${name}.webp gallery, including outdoor and weather."
         }
       ],
       "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
@@ -3351,13 +3355,17 @@
       "adapterFile": "components/OlaGoDetail.tsx",
       "expression": "cms.url(\"/assets/ola-go-detail/generated/ola-go-weather-walk-v2.png\")",
       "replacement": {
-        "expression": "[\"weather\", \"outdoor\", \"journal\", \"home\"]",
-        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The reviewed scene names feed the CMS-resolved olago-${name}.webp gallery, including outdoor and weather."
+        "expression": "\"/assets/product-scenes-20261103/olago-weather.webp\"",
+        "reason": "2026-12-01: the scene carousel now receives explicit sceneImages objects. This exact image source is passed through cms.url(item.src) to ProductSceneCarousel; retain original slot, locator and prior substitutions."
       },
       "previousReplacements": [
         {
           "expression": "cms.url(\"/assets/product-scenes-20261103/olago-outdoor.webp\")",
           "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
+        },
+        {
+          "expression": "[\"weather\", \"outdoor\", \"journal\", \"home\"]",
+          "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The reviewed scene names feed the CMS-resolved olago-${name}.webp gallery, including outdoor and weather."
         }
       ],
       "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
@@ -3404,15 +3412,29 @@
       "expression": "cms.url(\"/assets/web/nest15-rear.webp\")",
       "replacement": {
         "expression": "cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)",
-        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The old rear gallery remains historical; the replacement now renders real UI screens in OrbDeviceScene for both the switcher and rail."
+        "reason": "2026-12-01: the historical rear view remains mapped to the real UI screen in the feature showcase. The scene rail now renders the existing static scene photos through ProductSceneCarousel; preserve the historical rear slot and prior source substitutions."
       },
       "previousReplacements": [
         {
           "expression": "screenUrl(screenshots[feature.key][0])",
           "reason": "2026-11-03: remove duplicate bottom gallery; each feature now has one distinct lifestyle photo with its real UI and a detail gallery. Original media slot retained for historical versions."
+        },
+        {
+          "expression": "cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)",
+          "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The old rear gallery remains historical; the replacement now renders real UI screens in OrbDeviceScene for both the switcher and rail."
         }
       ],
       "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
+    }
+  ],
+  "mediaRenderers": [
+    {
+      "file": "components/ProductSceneCarousel.tsx",
+      "expressions": [
+        "slide.src",
+        "slide.alt"
+      ],
+      "reason": "2026-12-01: product scene images now render through this shared component. Keep the historical media slots and parent source expressions, and additionally verify the actual shared Image src/alt attributes."
     }
   ]
 }

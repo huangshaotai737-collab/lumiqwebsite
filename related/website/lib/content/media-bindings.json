@@ -190,13 +190,38 @@
   },
   "components/OlaGoDetail.tsx": {
     "occurrences": {
-      "\"/assets/product-scenes-20261103/olago-journal.webp\"": 1,
+      "\"/assets/product-scenes-20261103/olago-journal.webp\"": 2,
+      "\"/assets/product-scenes-20261103/olago-outdoor.webp\"": 1,
+      "\"/assets/product-scenes-20261103/olago-weather.webp\"": 1,
       "\"/assets/products/lumiq-ola-go.png\"": 1,
-      "[\"weather\", \"outdoor\", \"journal\", \"home\"]": 1,
       "cms.url(\"/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png\")": 1,
       "cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")": 1
     },
     "uses": [
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "\"/assets/product-scenes-20261103/olago-weather.webp\"",
+        "alt": null
+      },
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "\"/assets/product-scenes-20261103/olago-outdoor.webp\"",
+        "alt": null
+      },
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "\"/assets/product-scenes-20261103/olago-journal.webp\"",
+        "alt": null
+      },
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "\"/assets/product-scenes-20261103/olago-home.webp\"",
+        "alt": null
+      },
       {
         "kind": "Image",
         "property": "src",
@@ -210,10 +235,10 @@
         "alt": "{c.alts[index]}"
       },
       {
-        "kind": "Image",
+        "kind": "object",
         "property": "src",
-        "source": "{cms.url(`/assets/product-scenes-20261103/olago-${name}.webp`)}",
-        "alt": "{c.sceneAlts[index]}"
+        "source": "cms.url(item.src)",
+        "alt": "c.sceneAlts[index]"
       },
       {
         "kind": "Image",
@@ -271,7 +296,7 @@
       "cms.url(\"/assets/web/nest15-oak-front.webp\")": 1,
       "cms.url(\"/assets/web/nest15-walnut-angle.webp\")": 1,
       "cms.url(\"/assets/web/nest15-walnut-front.webp\")": 1,
-      "cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)": 2
+      "cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)": 1
     },
     "uses": [
       {
@@ -279,6 +304,30 @@
         "property": "src",
         "source": "{currentFinish.image}",
         "alt": "{t(\"finishes.alt\", {name:t(`finishes.${finish}`), productName:product.name})}"
+      },
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "cms.url(\"/assets/nest-detail/generated/nest-family-kitchen-v2.png\")",
+        "alt": "t(\"recipes.label\")"
+      },
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "cms.url(\"/assets/product-scenes-20261103/orb-calendar.webp\")",
+        "alt": "t(\"calendar.label\")"
+      },
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "cms.url(\"/assets/product-scenes-20261103/orb-chores.webp\")",
+        "alt": "t(\"chores.label\")"
+      },
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "cms.url(\"/assets/nest-detail/generated/nest-routine-closeup-v2.png\")",
+        "alt": "t(\"photos.label\")"
       },
       {
         "kind": "Image",
@@ -318,6 +367,24 @@
     },
     "uses": [
       {
+        "kind": "object",
+        "property": "src",
+        "source": "asset(\"reading\")",
+        "alt": "c.alts[3]"
+      },
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "asset(\"gift\")",
+        "alt": "c.alts[2]"
+      },
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "originalPages === \"/assets/print-detail/consistent-20260907/pages.webp\" ? \"/assets/print-detail/scenes-16x9-20261201/pages.webp\" : originalPages",
+        "alt": "c.alts[0]"
+      },
+      {
         "kind": "Image",
         "property": "src",
         "source": "{cms.url(\"/assets/products/lumiq-print.png\")}",
@@ -328,12 +395,20 @@
         "property": "src",
         "source": "{item.image}",
         "alt": "{item.alt}"
-      },
+      }
+    ]
+  },
+  "components/ProductSceneCarousel.tsx": {
+    "occurrences": {
+      "slide.alt": 1,
+      "slide.src": 1
+    },
+    "uses": [
       {
         "kind": "Image",
         "property": "src",
-        "source": "{item.image}",
-        "alt": "{item.alt}"
+        "source": "{slide.src}",
+        "alt": "{slide.alt}"
       }
     ]
   },
@@ -427,10 +502,10 @@
         "alt": "{experience.alt}"
       },
       {
-        "kind": "Image",
+        "kind": "object",
         "property": "src",
-        "source": "{src}",
-        "alt": "{c.alts[index]}"
+        "source": "useGalleryImage ? galleryImages[index] : resolved",
+        "alt": "c.alts[useGalleryImage ? galleryAltIndices[index] : index]"
       },
       {
         "kind": "Image",

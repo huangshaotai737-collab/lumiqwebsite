@@ -23,7 +23,8 @@ export async function verifyContentAdapters(app,root) {
   }
   const adminRetirement=await readFile(path.join(root,'related/admin/features/content/retired-account-fields.json'),'utf8');
   if(adminRetirement!==await read('lib/content/retired-account-fields.json'))throw Error('Editor retirement inventory out of sync');
-  const sources=new Map(await Promise.all([...new Set(ledger.static.map(x=>x.adapterFile ?? x.file).concat(ledger.media.map(x=>x.adapterFile)))].map(async file=>[file,await read(file)])));
+  const rendererFiles=ledger.mediaRenderers.map(entry=>entry.file);
+  const sources=new Map(await Promise.all([...new Set(ledger.static.map(x=>x.adapterFile ?? x.file).concat(ledger.media.map(x=>x.adapterFile),rendererFiles))].map(async file=>[file,await read(file)])));
   for(const entry of ledger.static) {
     const source=sources.get(entry.adapterFile ?? entry.file), replacement=entry.replacement;
     // Reviewed consolidation keeps historical fields/locators while requiring the
@@ -51,10 +52,10 @@ export async function verifyContentAdapters(app,root) {
     }
   }
   const bindings=JSON.parse(await read('lib/content/media-bindings.json'));
-  const adapterFiles=[...new Set(ledger.media.map(entry=>entry.adapterFile))].sort();
+  const adapterFiles=[...new Set([...ledger.media.map(entry=>entry.adapterFile),...rendererFiles])].sort();
   if(JSON.stringify(Object.keys(bindings).sort())!==JSON.stringify(adapterFiles))throw Error('Media binding files changed');
   for(const file of adapterFiles) {
-    const actual=contentMediaBindings(file,sources.get(file),ledger.media.filter(entry=>entry.adapterFile===file).map(entry=>entry.replacement?.expression ?? entry.expression));
+    const actual=contentMediaBindings(file,sources.get(file),[...ledger.media.filter(entry=>entry.adapterFile===file).map(entry=>entry.replacement?.expression ?? entry.expression),...ledger.mediaRenderers.filter(entry=>entry.file===file).flatMap(entry=>entry.expressions)]);
     if(JSON.stringify(actual)!==JSON.stringify(bindings[file]))throw Error(`Media binding changed: ${file}; review occurrence and per-use alt bindings`);
   }
   console.log(`Content adapters verified: preserved ${manifest.fields.length} historical fields (${retired.size} explicitly retired account fields; ${manifest.fields.length-retired.size} active inventory fields), ${Object.keys(seed.media).length} exact slots, ${ledger.media.length} media ledger records; ${adapterFiles.length} files checked for exact occurrence counts and media/alt bindings.`);
