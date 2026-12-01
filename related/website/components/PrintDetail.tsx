@@ -62,6 +62,7 @@ export default function PrintDetail() {
     {id: "delivery", image: asset("gift"), alt: c.alts[2]},
   ];
   const originalPages = asset("pages");
+  const specificationImage = cms.url("/assets/products/lumiq-print.png");
   const galleryImages = [
     "/assets/print-detail/scenes-wide-20261201/solo-reading.webp",
     "/assets/print-detail/scenes-wide-20261201/bookshelf.webp",
@@ -104,9 +105,9 @@ export default function PrintDetail() {
     <ProductSceneCarousel id="print-gallery" eyebrow={c.galleryLabel} title={<PrintDetailTitle text={c.galleryTitle}/>} label={c.galleryAria}
       previousLabel={c.previous} nextLabel={c.next} slides={scenes}/>
 
-    <section className={styles.specifications} aria-label={c.specsLabel}>
+    <section id="print-specifications" className={styles.specifications} aria-label={c.specsLabel}>
       <figure className={styles.closedBook}>
-        <Image src={cms.url("/assets/products/lumiq-print.png")} alt={locale === "zh-hant" ? "一本閉合的 Lumiq Print 精裝故事書，直立並稍微後傾的斜側視角" : locale === "ja" ? "立てて少し後ろに傾けた、一冊の Lumiq Print 絵本" : "One closed Lumiq Print hardcover standing upright and leaning gently back in three-quarter view"} width={1254} height={1254} unoptimized sizes="(max-width:900px) 88vw, 40vw"/>
+        <Image src={specificationImage === "/assets/products/lumiq-print.png" ? cms.url("/assets/print-detail/specifications-20261201/book-angle-reference.png") : specificationImage} alt={locale === "zh-hant" ? "一本閉合的 Lumiq Print 精裝故事書，直立並稍微後傾的斜側視角" : locale === "ja" ? "立てて少し後ろに傾けた、一冊の Lumiq Print 絵本" : "One closed Lumiq Print hardcover standing upright and leaning gently back in three-quarter view"} width={1254} height={1254} unoptimized sizes="(max-width:900px) 88vw, 40vw"/>
       </figure>
       <div><dl>{c.specs.map((label, index) => <div key={label}><dt>{label}</dt><dd>{c.values[index]}</dd></div>)}</dl><p className={styles.note}>{c.note}</p></div>
     </section>

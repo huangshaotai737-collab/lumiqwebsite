@@ -423,7 +423,7 @@
       {
         "kind": "Image",
         "property": "src",
-        "source": "{cms.url(\"/assets/products/lumiq-print.png\")}",
+        "source": "{specificationImage === \"/assets/products/lumiq-print.png\" ? cms.url(\"/assets/print-detail/specifications-20261201/book-angle-reference.png\") : specificationImage}",
         "alt": "{locale === \"zh-hant\" ? \"一本閉合的 Lumiq Print 精裝故事書，直立並稍微後傾的斜側視角\" : locale === \"ja\" ? \"立てて少し後ろに傾けた、一冊の Lumiq Print 絵本\" : \"One closed Lumiq Print hardcover standing upright and leaning gently back in three-quarter view\"}"
       }
     ]
