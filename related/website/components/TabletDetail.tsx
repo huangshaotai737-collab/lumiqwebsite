@@ -13,6 +13,7 @@ import type {Locale} from "@/i18n/routing";
 import ProductFeatureShowcase from "./ProductFeatureShowcase";
 import ProductFeatureVideo from "./ProductFeatureVideo";
 import ProductSceneCarousel from "./ProductSceneCarousel";
+import TabletDetailBranching from "./TabletDetailBranching";
 import styles from "./TabletDetail.module.css";
 
 const copy = {
@@ -103,7 +104,7 @@ export default function TabletDetail() {
         id: `tablet-story-${index + 1}`,
         label: brand(`stories.story${index + 1}Title`),
         description: brand(`stories.story${index + 1}Body`),
-        media: experience.video
+        media: index === 2 ? (active:boolean)=><TabletDetailBranching active={active}/> : experience.video
           ? (active:boolean)=><ProductFeatureVideo src={`/assets/tablet-detail/videos-20261201/${experience.video}`} poster={`/assets/tablet-detail/videos-20261201/${experience.poster}`} label={brand(`stories.story${index + 1}Title`)} active={active} fit={index === 0 ? "contain" : "cover"}/>
           : <Image src={experience.image} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit: "contain"}}/>,
       }))}/>
