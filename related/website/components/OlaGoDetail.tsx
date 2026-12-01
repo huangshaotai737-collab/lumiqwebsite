@@ -48,7 +48,7 @@ export default function OlaGoDetail() {
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
   const product = cms.snapshot.products["ola-go"];
   const detailImages = ["/assets/products/lumiq-ola-go.png", "/assets/product-scenes-20261103/olago-journal.webp", "/assets/product-scenes-20261103/olago-home.webp", "/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png"];
-  const featureVideos = ["weather", "voice", "dock"];
+  const featureVideos = ["weather", "voice-v2", "dock-v2"];
   const sceneImages = [
     {id:"weather",src:"/assets/product-scenes-20261103/olago-weather.webp"},
     {id:"outdoor",src:"/assets/product-scenes-20261103/olago-outdoor.webp"},
@@ -75,7 +75,7 @@ export default function OlaGoDetail() {
         : <div className={styles.featureMedia}><Image src={cms.url(src)} alt={c.alts[index]} fill sizes="(max-width:600px) 90vw, 65vw"/></div>,
     }))}/>
 
-    <ProductSceneCarousel id="olago-scenes" eyebrow={`02 / ${c.sceneLabel}`} title={c.sceneTitle} label={c.sceneLabel} previousLabel={c.previous} nextLabel={c.next} slides={sceneImages.map((item,index)=>({id:item.id,src:cms.url(item.src),alt:c.sceneAlts[index]}))}/>
+    <ProductSceneCarousel id="olago-scenes" eyebrow={`02 / ${c.sceneLabel}`} title={c.sceneTitle} label={c.sceneLabel} previousLabel={c.previous} nextLabel={c.next} slides={sceneImages.map((item,index)=>{const resolved=cms.url(item.src);return {id:item.id,src:resolved===item.src?`/assets/ola-go-detail/scenes-wide-20261201/${item.id}${["home","journal"].includes(item.id)?"-v2":""}.png`:resolved,alt:c.sceneAlts[index]};})}/>
 
     <section className={styles.pair} aria-labelledby="olago-pair-title">
       <div className={styles.pairVisual}><Image src={cms.url("/assets/product-scenes-20261103/olago-home.webp")} alt={c.alts[2]} width={2368} height={1776} sizes="(max-width:900px) 92vw, 45vw"/></div>
