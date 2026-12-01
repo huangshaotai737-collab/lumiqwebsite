@@ -56,5 +56,7 @@
 }
 @media(prefers-reduced-motion:reduce) { .page *, .page *::before, .page *::after { transition:none!important; animation:none!important; scroll-behavior:auto!important; } }
 
-.featureMedia { position:absolute; inset:6%; }
-.featureMedia img { object-fit:contain; }
+.featureVideo, .sosVideo { position:absolute; inset:0; overflow:hidden; }
+@media(max-width:600px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
+ .sosVideo { bottom:auto; aspect-ratio:1; }
+}

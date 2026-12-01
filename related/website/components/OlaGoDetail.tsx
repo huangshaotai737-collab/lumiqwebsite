@@ -47,8 +47,7 @@ export default function OlaGoDetail() {
   const root = useRef<HTMLElement>(null);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
   const product = cms.snapshot.products["ola-go"];
-  const detailImages = ["/assets/products/lumiq-ola-go.png", "/assets/product-scenes-20261103/olago-journal.webp", "/assets/product-scenes-20261103/olago-home.webp", "/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png"];
-  const featureVideos = ["weather", "voice", "dock-front-flash"];
+  const featureVideos = ["weather", "voice", "dock-front-flash", "sos-triangle-external"];
   const sceneImages = [
     {id:"weather",src:"/assets/product-scenes-20261103/olago-weather.webp"},
     {id:"outdoor",src:"/assets/product-scenes-20261103/olago-outdoor.webp"},
@@ -66,13 +65,12 @@ export default function OlaGoDetail() {
       <a href="#olago-design" className={styles.scrollCue} aria-label={c.explore}><ArrowDown size={17}/></a>
     </section>
 
-    <ProductFeatureShowcase id="olago-design" title={c.design} label={c.detailLabel} slides={detailImages.map((src,index)=>({
+    <ProductFeatureShowcase id="olago-design" title={c.design} label={c.detailLabel} slides={featureVideos.map((video,index)=>({
       id:["today","voice","charging","sos"][index], label:c.tabs[index], description:<p>{c.details[index]}</p>,
-      media:index < featureVideos.length ? (active:boolean)=><ProductFeatureVideo
-        src={`/assets/ola-go-detail/videos-720p-20261201/${featureVideos[index]}-transparent.webm`}
-        poster={`/assets/ola-go-detail/videos-720p-20261201/${featureVideos[index]}-transparent.png`}
-        label={c.tabs[index]} active={active} fit="contain"/>
-        : <div className={styles.featureMedia}><Image src={cms.url(src)} alt={c.alts[index]} fill sizes="(max-width:600px) 90vw, 65vw"/></div>,
+      media:(active:boolean)=><div className={index===3 ? styles.sosVideo : styles.featureVideo}><ProductFeatureVideo
+        src={`/assets/ola-go-detail/videos-720p-20261201/${video}${index===3 ? ".mp4" : "-transparent.webm"}`}
+        poster={`/assets/ola-go-detail/videos-720p-20261201/${video}${index===3 ? "" : "-transparent"}.png`}
+        label={c.tabs[index]} active={active} fit={index===3 ? "cover" : "contain"}/></div>,
     }))}/>
 
     <ProductSceneCarousel id="olago-scenes" eyebrow={`02 / ${c.sceneLabel}`} title={c.sceneTitle} label={c.sceneLabel} previousLabel={c.previous} nextLabel={c.next} slides={sceneImages.map((item,index)=>{const resolved=cms.url(item.src);return {id:item.id,src:resolved===item.src?`/assets/ola-go-detail/scenes-wide-20261201/${item.id}${["home","journal"].includes(item.id)?"-v2":""}.png`:resolved,alt:c.sceneAlts[index]};})}/>
