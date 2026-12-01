@@ -1,47 +1,129 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ola 首屏排版</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eeedf3;color:#172438;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}header{height:64px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid #e4e3eb}h1{font-size:18px;margin:0}header span{font-size:12px;color:#737c8d;margin-left:16px}.workspace{display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 64px)}aside{padding:22px;background:#fff;overflow:auto;border-right:1px solid #e4e3eb}label{display:block;margin:18px 0 8px;font-size:12px;color:#657080}button,input,textarea,select{font:inherit}button,select,input[type=number],textarea{border:1px solid #dcdde5;border-radius:10px;background:#fff;color:inherit;padding:9px 12px}button{cursor:pointer;min-height:38px}button:hover{background:#f0edf9}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #8268d5;outline-offset:2px}.primary{background:#172438;color:white}.primary:hover{background:#2b3c56}select,textarea{width:100%}textarea{resize:vertical;min-height:84px}.row{display:flex;gap:8px;align-items:center}.row input[type=range]{width:100%;min-width:0;accent-color:#8268d5}.row input[type=number]{width:76px;padding:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.hint{font-size:12px;line-height:1.7;color:#758094}#status{min-height:36px;margin-top:16px;font-size:12px;color:#566379}.stage{overflow:auto;display:flex;flex-direction:column;align-items:center;padding:24px;gap:12px}.viewport{position:relative;flex:none;overflow:hidden;background:white;box-shadow:0 12px 50px #17243815;border-radius:14px}iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}.caption{color:#778094;font-size:12px}.preview aside{display:none}.preview .workspace{grid-template-columns:1fr}@media(max-width:700px){.workspace{grid-template-columns:210px 1fr}aside{padding:12px}header{padding:0 12px}header span{display:none}.stage{padding:12px}}
+*{box-sizing:border-box}body{margin:0;background:#eeedf3;color:#172438;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}header{height:64px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid #e4e3eb}h1{font-size:18px;margin:0}header span{font-size:12px;color:#737c8d;margin-left:16px}.workspace{display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 64px)}aside{padding:22px;background:#fff;overflow:auto;border-right:1px solid #e4e3eb}label{display:block;margin:18px 0 8px;font-size:12px;color:#657080}button,input,textarea,select{font:inherit}button,select,input[type=number],textarea{border:1px solid #dcdde5;border-radius:10px;background:#fff;color:inherit;padding:9px 12px}button{cursor:pointer;min-height:38px}button:hover{background:#f0edf9}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #8268d5;outline-offset:2px}.primary{background:#172438;color:white}.primary:hover{background:#2b3c56}select,textarea{width:100%}textarea{resize:vertical;min-height:84px}.row{display:flex;gap:8px;align-items:center}.row input[type=range]{width:100%;min-width:0;accent-color:#8268d5}.row input[type=number]{width:76px;padding:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.hint{font-size:12px;line-height:1.7;color:#758094}#status{min-height:36px;margin-top:16px;font-size:12px;color:#566379}.stage{min-width:0;overflow:auto;display:flex;flex-direction:column;align-items:flex-start;padding:24px;gap:12px}.viewport{position:relative;flex:none;margin:0 auto;overflow:hidden;background:white;box-shadow:0 12px 50px #17243815;border-radius:14px}iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}.caption{color:#778094;font-size:12px;text-align:center;width:100%;flex:none}.sizeNav{display:flex;gap:6px;margin-top:10px}.sizeNav button{flex:1;padding:8px 5px;font-size:12px}.review{width:100%;margin-top:10px}.review[aria-pressed=true]{background:#eaf4ee;border-color:#9dc4ad;color:#286140}.sizeCount{font-size:12px;color:#758094;margin:8px 0}.zoom{display:flex;gap:8px;margin-top:8px}.zoom button{flex:1;padding:8px}.zoom button[aria-pressed=true]{background:#eeedf8;border-color:#b5a7d8}.preview aside{display:none}.preview .workspace{grid-template-columns:1fr}@media(max-width:700px){.workspace{grid-template-columns:210px 1fr}aside{padding:12px}header{padding:0 12px}header span{display:none}.stage{padding:12px}}
 </style>
 <header><div><h1>Ola 首屏排版 <span>拖动元素，直接调整画面</span></h1></div><button id="preview">隐藏面板</button></header>
 <div class="workspace"><aside>
+<label for="size" style="margin-top:0">检查尺寸</label><select id="size"></select>
+<div class="sizeNav"><button id="previous">← 上一尺寸</button><button id="next">下一尺寸 →</button></div>
+<p id="sizeCount" class="sizeCount"></p><button id="review" class="review" aria-pressed="false">标记为已检查</button>
+<div class="zoom"><button id="fit" aria-pressed="true">适应画布</button><button id="actual" aria-pressed="false">100% 查看</button></div>
 <label for="target">调整对象</label><select id="target"><option value="product">产品图片</option><option value="heading">标题文字</option><option value="purchase">价格与按钮</option></select>
 <label>左右位置（px）</label><div class="row"><input id="x" aria-label="左右位置" type="range" min="-700" max="700"><input id="xn" aria-label="左右位置数值" type="number" min="-700" max="700"></div>
 <label>上下位置（px）</label><div class="row"><input id="y" aria-label="上下位置" type="range" min="-500" max="500"><input id="yn" aria-label="上下位置数值" type="number" min="-500" max="500"></div>
 <label>大小（%）</label><div class="row"><input id="scale" aria-label="大小" type="range" min="30" max="200"><input id="scalen" aria-label="大小数值" type="number" min="30" max="200"></div>
-<div id="textControls"><label for="name">产品名称</label><input id="name" style="width:100%"><label for="title">标题（回车换行）</label><textarea id="title"></textarea><label>标题字号（px）</label><div class="row"><input id="font" aria-label="标题字号" type="range" min="24" max="110"><input id="fontn" aria-label="标题字号数值" type="number" min="24" max="110"></div><label for="align">文字对齐</label><select id="align"><option value="left">左对齐</option><option value="center">居中</option><option value="right">右对齐</option></select></div>
-<div class="actions"><button id="save" class="primary">保存到本机</button><button id="export">导出配置</button><button id="reset">恢复默认</button></div><p id="status" role="status"></p><p class="hint">点击画面中的图片、标题或价格区域即可选中并拖动。选中后用方向键微调，按住 Shift 每次移动 10px。<br>保存仅影响此调整页，官网保持当前版本。</p>
-<label for="size">画布尺寸</label><select id="size"><option value="current">当前浏览器 · 与官网一致</option><option value="1440,900">桌面 · 1440 × 900</option><option value="1920,1080">宽屏 · 1920 × 1080</option><option value="390,844">手机 · 390 × 844</option></select>
+<div id="textControls"><label for="name">产品名称</label><input id="name" style="width:100%"><label for="title">标题（回车换行）</label><textarea id="title"></textarea><label>标题字号（px）</label><div class="row"><input id="font" aria-label="标题字号" type="range" min="24" max="110"><input id="fontn" aria-label="标题字号数值" type="number" min="24" max="110"></div><label for="align">文字对齐</label><select id="align"><option value="">跟随官网</option><option value="left">左对齐</option><option value="center">居中</option><option value="right">右对齐</option></select></div>
+<div class="actions"><button id="save" class="primary">保存全部尺寸</button><button id="export">导出全部配置</button><button id="reset">重置当前尺寸</button></div><p id="status" role="status"></p><p class="hint">点击画面中的图片、标题或价格区域即可选中并拖动。选中后用方向键微调，按住 Shift 每次移动 10px。<br>每个尺寸单独保存，切换时会保留调整。完成后可导出全部配置。</p>
 </aside><div class="stage"><div class="viewport"><iframe title="Ola 首屏实时画布" ></iframe></div><div class="caption">实时首屏 · 按画布尺寸等比显示</div></div></div>
 <script>
 const $=id=>document.getElementById(id),frame=document.querySelector('iframe'),viewport=document.querySelector('.viewport');
-const defaults=()=>({product:{x:0,y:0,scale:100},heading:{x:0,y:0,scale:100},purchase:{x:0,y:0,scale:100},name:'LumiqOla',title:'全息 AI\n陪伴裝置。',font:null,align:'left'});
-const key='ola-hero-layout-v2';let state=defaults(),nodes={},ratio=1,ready=false;
-try{const saved=localStorage.getItem(key);if(saved)state=JSON.parse(saved)}catch{$('status').textContent='无法读取本机记录，已载入默认排版。'}
-function fit(){const [w,h]=$('size').value==='current'?[window.innerWidth,window.innerHeight]:$('size').value.split(',').map(Number),area=document.querySelector('.stage');ratio=Math.min((area.clientWidth-48)/w,(area.clientHeight-68)/h);ratio=Math.max(.15,ratio);frame.style.width=w+'px';frame.style.height=h+'px';frame.style.transform=`scale(${ratio})`;viewport.style.width=w*ratio+'px';viewport.style.height=h*ratio+'px'}
-function controls(){const s=state[$('target').value];for(const k of ['x','y','scale']){$(k).value=s[k];$(k+'n').value=s[k]}$('textControls').hidden=$('target').value!=='heading';$('name').value=state.name;$('title').value=state.title;$('font').value=$('fontn').value=state.font??(ready?parseFloat(frame.contentWindow.getComputedStyle(nodes.heading.querySelector('h1')).fontSize):64);$('align').value=state.align}
-function apply(){if(!ready)return;for(const [id,node] of Object.entries(nodes)){const s=state[id];node.style.transform=`translate(${s.x}px,${s.y}px) scale(${s.scale/100})`;node.style.transformOrigin='center';node.style.outline=(!document.body.classList.contains('preview')&&$('target').value===id)?'2px dashed #9074d6':'none';node.style.outlineOffset='6px'}nodes.heading.querySelector('p').textContent=state.name;const h=nodes.heading.querySelector('h1');h.textContent=state.title;h.style.whiteSpace='pre-line';h.style.fontSize=state.font===null?'':state.font+'px';nodes.heading.style.textAlign=state.align}
-function changed(){apply();$('status').textContent='有未保存的调整'}
-for(const k of ['x','y','scale','font'])for(const suffix of ['', 'n'])$(k+suffix).addEventListener('input',e=>{const value=Number(e.target.value);if(e.target.value==='')return;const v=Math.max(Number($(k).min),Math.min(Number($(k).max),value));if(k==='font')state.font=v;else state[$('target').value][k]=v;$(k).value=$(k+'n').value=v;changed()});
+const presets=[
+ ['current','当前浏览器'],['2560,1300','原版比例 · 2560 × 1300'],['2560,1440','2K 宽屏 · 2560 × 1440'],
+ ['1920,1080','全高清 · 1920 × 1080'],['1680,1050','桌面 · 1680 × 1050'],['1440,900','笔记本 · 1440 × 900'],
+ ['1366,768','笔记本 · 1366 × 768'],['1280,800','小窗口 · 1280 × 800'],['1024,768','小窗口 · 1024 × 768'],
+ ['1024,625','矮窗口 · 1024 × 625'],['820,768','窄窗口 · 820 × 768'],['390,844','手机 · 390 × 844'],['430,932','大屏手机 · 430 × 932']
+];
+const defaults=()=>({product:{x:0,y:0,scale:100},heading:{x:0,y:0,scale:100},purchase:{x:0,y:0,scale:100},name:'LumiqOla',title:'全息 AI\n陪伴裝置。',font:null,align:''});
+const key='ola-hero-layout-v3';
+let project={version:3,activeSize:'2560,1300',layouts:{},reviewed:[]},nodes={},ratio=1,ready=false,actualSize=false;
+try{const saved=localStorage.getItem(key);if(saved)project=JSON.parse(saved)}catch{$('status').textContent='无法读取本机记录，已载入当前官网排版。'}
+const requested=new URLSearchParams(location.search).get('size');
+if(presets.some(([id])=>id===requested))project.activeSize=requested;
+let state=project.layouts[project.activeSize]??defaults();
+function dimensions(){return project.activeSize==='current'?[innerWidth,innerHeight]:project.activeSize.split(',').map(Number)}
+function versions(){
+ const selected=presets.findIndex(([id])=>id===project.activeSize);
+ $('size').replaceChildren(...presets.map(([id,label])=>new Option((project.reviewed.includes(id)?'✓ ':'')+label,id,false,id===project.activeSize)));
+ $('sizeCount').textContent=`${selected+1} / ${presets.length} 个尺寸 · 已检查 ${project.reviewed.length} 个`;
+ const checked=project.reviewed.includes(project.activeSize);
+ $('review').setAttribute('aria-pressed',String(checked));$('review').textContent=checked?'✓ 已检查此尺寸':'标记为已检查';
+}
+function save(message){
+ project.layouts[project.activeSize]=state;
+ try{localStorage.setItem(key,JSON.stringify(project));$('status').textContent=message}catch{$('status').textContent='浏览器未允许保存，请导出全部配置'}
+}
+function fit(){
+ const [w,h]=dimensions(),area=document.querySelector('.stage'),style=getComputedStyle(area),padding=parseFloat(style.paddingLeft)*2;
+ ratio=actualSize?1:Math.min(1,(area.clientWidth-padding)/w,(area.clientHeight-padding-32)/h);
+ frame.style.width=w+'px';frame.style.height=h+'px';frame.style.transform=`scale(${ratio})`;
+ viewport.style.width=w*ratio+'px';viewport.style.height=h*ratio+'px';
+ document.querySelector('.caption').textContent=`${w} × ${h} px · 显示 ${Math.round(ratio*100)}% · 当前官网首屏`;
+ $('fit').setAttribute('aria-pressed',String(!actualSize));$('actual').setAttribute('aria-pressed',String(actualSize));
+}
+function controls(){
+ const s=state[$('target').value];for(const k of ['x','y','scale']){$(k).value=s[k];$(k+'n').value=s[k]}
+ $('textControls').hidden=$('target').value!=='heading';$('name').value=state.name;$('title').value=state.title;
+ $('font').value=$('fontn').value=state.font??(ready?parseFloat(frame.contentWindow.getComputedStyle(nodes.heading.querySelector('h1')).fontSize):64);
+ $('align').value=state.align;
+}
+function apply(){
+ if(!ready)return;
+ for(const [id,node] of Object.entries(nodes)){
+  const s=state[id];node.style.transform=`translate(${s.x}px,${s.y}px) scale(${s.scale/100})`;node.style.transformOrigin='center';
+  node.style.outline=(!document.body.classList.contains('preview')&&$('target').value===id)?'2px dashed #9074d6':'none';node.style.outlineOffset='6px';
+ }
+ nodes.heading.querySelector('p').textContent=state.name;const h=nodes.heading.querySelector('h1');h.textContent=state.title;h.style.whiteSpace='pre-line';h.style.fontSize=state.font===null?'':state.font+'px';nodes.heading.style.textAlign=state.align;
+}
+function changed(){
+ project.reviewed=project.reviewed.filter(id=>id!==project.activeSize);apply();versions();save('此尺寸的调整已暂存于本机');
+}
+function selectSize(id){
+ project.layouts[project.activeSize]=state;project.activeSize=id;state=project.layouts[id]??defaults();
+ history.replaceState(null,'','?size='+encodeURIComponent(id));fit();apply();controls();versions();save('已切换尺寸，位置和大小可独立调整');
+}
+for(const k of ['x','y','scale','font'])for(const suffix of ['', 'n'])$(k+suffix).addEventListener('input',e=>{
+ if(e.target.value==='')return;const value=Math.max(Number($(k).min),Math.min(Number($(k).max),Number(e.target.value)));
+ if(k==='font')state.font=value;else state[$('target').value][k]=value;$(k).value=$(k+'n').value=value;changed();
+});
 for(const k of ['name','title','align'])$(k).addEventListener('input',()=>{state[k]=$(k).value;changed()});
-$('target').onchange=()=>{controls();apply()};$('size').onchange=fit;
-$('save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify(state));$('status').textContent='已保存，重新打开仍会保留'}catch{$('status').textContent='浏览器未允许保存，请导出配置'}};
-$('reset').onclick=()=>{state=defaults();controls();changed()};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({page:'/zh-hant/products/ola',viewport:$('size').value,layout:state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ola-hero-layout.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent='已导出，可将配置交给我应用到官网'};
+$('target').onchange=()=>{controls();apply()};$('size').onchange=()=>selectSize($('size').value);
+for(const [id,step]of [['previous',-1],['next',1]])$(id).onclick=()=>selectSize(presets[(presets.findIndex(([id])=>id===project.activeSize)+step+presets.length)%presets.length][0]);
+$('fit').onclick=()=>{actualSize=false;fit()};$('actual').onclick=()=>{actualSize=true;fit()};
+$('review').onclick=()=>{
+ project.reviewed=project.reviewed.includes(project.activeSize)?project.reviewed.filter(id=>id!==project.activeSize):[...project.reviewed,project.activeSize];versions();save('检查状态已保存');
+};
+$('save').onclick=()=>save('全部尺寸已保存，重新打开仍会保留');
+$('reset').onclick=()=>{state=defaults();apply();controls();changed()};
+$('export').onclick=()=>{
+ project.layouts[project.activeSize]=state;
+ const output={page:'/zh-hant/products/ola',...project,versions:presets.filter(([id])=>id!=='current').map(([id,label])=>({id,label,viewport:id.split(',').map(Number),layout:project.layouts[id]??defaults(),reviewed:project.reviewed.includes(id)}))};
+ const blob=new Blob([JSON.stringify(output,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='ola-hero-all-sizes.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent='全部尺寸已导出，可交给我应用到官网';
+};
 $('preview').onclick=()=>{document.body.classList.toggle('preview');$('preview').textContent=document.body.classList.contains('preview')?'显示面板':'隐藏面板';fit();apply()};
-frame.onload=()=>{const d=frame.contentDocument;if(!d.querySelector('#overview'))return;nodes={product:d.querySelector('[data-hero-portrait]'),heading:d.querySelector('[class*=heroHeading]'),purchase:d.querySelector('[class*=heroPurchase]')};if(Object.values(nodes).some(n=>!n)){$('status').textContent='首屏未加载成功，请刷新页面';return}const css=d.createElement('style');css.textContent='html{overflow-y:scroll!important;overflow-x:hidden!important}body{overflow-x:hidden!important}#overview~section,footer,nextjs-portal{display:none!important}';d.head.append(css);d.addEventListener('click',e=>e.preventDefault(),true);ready=true;for(const [id,node]of Object.entries(nodes)){node.tabIndex=0;node.style.cursor='move';node.style.touchAction='none';node.style.userSelect='none';for(const img of node.querySelectorAll('img'))img.draggable=false;node.setAttribute('aria-label',{product:'拖动产品图片',heading:'拖动标题',purchase:'拖动价格与按钮'}[id]);node.addEventListener('pointerdown',e=>{if(document.body.classList.contains('preview'))return;e.preventDefault();$('target').value=id;controls();apply();node.focus();const start={x:e.clientX,y:e.clientY,ox:state[id].x,oy:state[id].y};node.setPointerCapture(e.pointerId);const move=e=>{state[id].x=Math.round(start.ox+e.clientX-start.x);state[id].y=Math.round(start.oy+e.clientY-start.y);controls();changed()};const end=()=>{node.removeEventListener('pointermove',move);node.removeEventListener('pointerup',end);node.removeEventListener('pointercancel',end)};node.addEventListener('pointermove',move);node.addEventListener('pointerup',end);node.addEventListener('pointercancel',end)});node.addEventListener('keydown',e=>{const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;e.preventDefault();const step=e.shiftKey?10:1;state[id].x+=delta[0]*step;state[id].y+=delta[1]*step;controls();changed()})}controls();apply();fit()};
-window.addEventListener('resize',fit);controls();fit();
+frame.onload=()=>{
+ const d=frame.contentDocument;if(!d.querySelector('#overview'))return;
+ nodes={product:d.querySelector('[data-hero-portrait]'),heading:d.querySelector('[class*=heroHeading]'),purchase:d.querySelector('[class*=heroPurchase]')};
+ const css=d.createElement('style');css.textContent='html{overflow-y:scroll!important;overflow-x:hidden!important}body{overflow-x:hidden!important}#overview~section,footer,nextjs-portal{display:none!important}';d.head.append(css);
+ d.addEventListener('click',e=>e.preventDefault(),true);ready=true;
+ for(const [id,node]of Object.entries(nodes)){
+  node.tabIndex=0;node.style.cursor='move';node.style.touchAction='none';node.style.userSelect='none';
+  for(const img of node.querySelectorAll('img'))img.draggable=false;
+  node.setAttribute('aria-label',{product:'拖动产品图片',heading:'拖动标题',purchase:'拖动价格与按钮'}[id]);
+  node.addEventListener('pointerdown',e=>{
+   if(document.body.classList.contains('preview'))return;
+   e.preventDefault();$('target').value=id;controls();apply();node.focus({preventScroll:true});
+   const start={x:e.clientX,y:e.clientY,ox:state[id].x,oy:state[id].y};node.setPointerCapture(e.pointerId);
+   const move=e=>{state[id].x=Math.round(start.ox+e.clientX-start.x);state[id].y=Math.round(start.oy+e.clientY-start.y);controls();changed()};
+   const end=()=>{node.removeEventListener('pointermove',move);node.removeEventListener('pointerup',end);node.removeEventListener('pointercancel',end)};
+   node.addEventListener('pointermove',move);node.addEventListener('pointerup',end);node.addEventListener('pointercancel',end);
+  });
+  node.addEventListener('keydown',e=>{
+   const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;
+   e.preventDefault();const step=e.shiftKey?10:1;state[id].x+=delta[0]*step;state[id].y+=delta[1]*step;controls();changed();
+  });
+ }
+ fit();apply();controls();document.body.dataset.ready='true';$('status').textContent='已连接官网，每个尺寸可单独调整';
+};
+window.addEventListener('resize',()=>{fit();controls()});versions();controls();fit();
 async function loadPage(){
  $('status').textContent='正在载入官网首屏…';
  try{
- const response=await fetch('/zh-hant/products/ola',{cache:'no-store'});
- if(!response.ok)throw new Error('HTTP '+response.status);
- const doc=new DOMParser().parseFromString(await response.text(),'text/html');
- if(!doc.querySelector('#overview'))throw new Error('缺少首屏内容');
- doc.querySelectorAll('script').forEach(el=>el.remove());
- const base=doc.createElement('base');base.href=location.origin+'/zh-hant/products/ola';doc.head.prepend(base);
- frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;
- $('status').textContent='已载入官网布局，调整会实时显示';
+  const response=await fetch('/zh-hant/products/ola',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
+  const doc=new DOMParser().parseFromString(await response.text(),'text/html');if(!doc.querySelector('#overview'))throw new Error('缺少首屏内容');
+  doc.querySelectorAll('script').forEach(el=>el.remove());const base=doc.createElement('base');base.href=location.origin+'/zh-hant/products/ola';doc.head.prepend(base);
+  frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;
  }catch(error){$('status').textContent='加载失败：'+error.message+'，请刷新重试'}
 }
 loadPage();
