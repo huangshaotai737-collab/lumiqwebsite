@@ -29,11 +29,8 @@
 .eyebrow { font-size:12px; letter-spacing:.08em; margin-bottom:20px!important; font-weight:500; }
 .primary:not(:disabled):active, .scrollCue:active { transform:scale(.97); }
 .page .specifications { width:min(1248px,80%); margin:auto; padding:80px 0 140px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9%; }
-.closedBooks { position:relative; align-self:center; width:100%; aspect-ratio:1; }
-.closedBooks img { position:absolute; width:78%; height:auto; top:10%; left:11%; object-fit:contain; transform-origin:50% 80%; }
-.closedBooks img:nth-child(1) { transform:translate(-12%,-3%) rotate(-15deg); }
-.closedBooks img:nth-child(2) { transform:translate(12%,-3%) rotate(14deg); }
-.closedBooks img:nth-child(3) { transform:translateY(7%) rotate(-2deg); }
+.closedBook { align-self:center; width:100%; }
+.closedBook img { display:block; width:100%; height:auto; object-fit:contain; }
 .page .specifications dl > div { display:grid; grid-template-columns:1fr 1.5fr; gap:20px; padding:17px 0; border-bottom:1px solid var(--line); font-size:14px; }
 .page .specifications dt { color:var(--muted); }
 .note { margin-top:22px!important; font-size:12px; line-height:1.8; color:var(--muted); }
@@ -51,7 +48,7 @@
   .page .hero h1 { font-size:clamp(34px,6vw,52px); }
   .purchase { margin-top:24px; justify-content:center; }
   .page .specifications { width:88%; grid-template-columns:1fr; gap:32px; padding:56px 0 90px; }
-  .closedBooks { width:min(100%,480px); justify-self:center; }
+  .closedBook { width:min(100%,560px); justify-self:center; }
 }
 @media(max-width:600px) {
   .back { font-size:15px; top:112px; }
