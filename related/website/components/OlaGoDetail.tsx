@@ -1,15 +1,16 @@
 "use client";
 
-import {useRef, useState, type CSSProperties} from "react";
+import {useRef, type CSSProperties} from "react";
 import Image from "next/image";
 import {useLocale} from "next-intl";
-import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight} from "lucide-react";
+import {ArrowDown, ArrowLeft, ArrowUpRight} from "lucide-react";
 import {Link} from "@/i18n/navigation";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {useProductTextReveal} from "@/components/useProductTextReveal";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import styles from "./OlaGoDetail.module.css";
 import ProductFeatureShowcase from "./ProductFeatureShowcase";
+import ProductSceneCarousel from "./ProductSceneCarousel";
 
 const copy = {
   "zh-hant": {
@@ -43,19 +44,15 @@ export default function OlaGoDetail() {
   const locale = useLocale() as keyof typeof copy;
   const c = copy[locale];
   const root = useRef<HTMLElement>(null);
-  const rail = useRef<HTMLDivElement>(null);
-  const [scene, setScene] = useState(0);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
   const product = cms.snapshot.products["ola-go"];
   const detailImages = ["/assets/products/lumiq-ola-go.png", "/assets/product-scenes-20261103/olago-journal.webp", "/assets/product-scenes-20261103/olago-home.webp", "/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png"];
-  const sceneImages = ["weather", "outdoor", "journal", "home"];
-
-  function moveScene(direction:number, animate:boolean) {
-    const gallery = rail.current!;
-    const step = (gallery.children[1] as HTMLElement).offsetLeft - (gallery.children[0] as HTMLElement).offsetLeft;
-    const next = (scene + direction + sceneImages.length) % sceneImages.length;
-    gallery.scrollTo({left:next * step, behavior:animate && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant"});
-  }
+  const sceneImages = [
+    {id:"weather",src:"/assets/product-scenes-20261103/olago-weather.webp"},
+    {id:"outdoor",src:"/assets/product-scenes-20261103/olago-outdoor.webp"},
+    {id:"journal",src:"/assets/product-scenes-20261103/olago-journal.webp"},
+    {id:"home",src:"/assets/product-scenes-20261103/olago-home.webp"},
+  ];
 
   return <main ref={root} className={styles.page} style={{"--pearl-image":`url("${cms.url("/assets/subpage-backgrounds-20260915/products.webp")}")`} as CSSProperties}>
     <section className={styles.hero} aria-labelledby="olago-title">
@@ -72,13 +69,7 @@ export default function OlaGoDetail() {
       media:<div className={styles.featureMedia}><Image src={cms.url(src)} alt={c.alts[index]} fill sizes="(max-width:600px) 90vw, 65vw"/></div>,
     }))}/>
 
-    <section className={styles.everyday} aria-labelledby="olago-scenes-title">
-      <div className={styles.galleryHeading}><p className={styles.eyebrow} data-scroll-copy="">02 / {c.sceneLabel}</p><h2 id="olago-scenes-title">{c.sceneTitle}</h2></div>
-      <div ref={rail} className={styles.rail} role="region" aria-label={c.sceneLabel} tabIndex={0} onScroll={()=>{const gallery=rail.current!; const step=(gallery.children[1] as HTMLElement).offsetLeft-(gallery.children[0] as HTMLElement).offsetLeft; setScene(Math.round(gallery.scrollLeft/step));}} onKeyDown={event=>{if(event.key==="ArrowLeft" || event.key==="ArrowRight"){event.preventDefault();moveScene(event.key==="ArrowLeft" ? -1 : 1,false);}}}>
-        {sceneImages.map((name,index)=><article key={name} className={styles.scene}><figure><Image src={cms.url(`/assets/product-scenes-20261103/olago-${name}.webp`)} alt={c.sceneAlts[index]} width={2368} height={1776} sizes="(max-width:900px) 90vw, 72vw"/></figure><p>{c.scenes[index]}</p></article>)}
-      </div>
-      <div className={styles.galleryControls}><div className={styles.progress} aria-hidden="true"><span style={{transform:`translateX(${scene*100}%)`}}/></div><span className={styles.counter} aria-live="polite">0{scene+1}<span>/ 04</span></span><button aria-label={c.previous} onClick={event=>moveScene(-1,event.detail>0)}><ArrowLeft size={20}/></button><button aria-label={c.next} onClick={event=>moveScene(1,event.detail>0)}><ArrowRight size={20}/></button></div>
-    </section>
+    <ProductSceneCarousel id="olago-scenes" eyebrow={`02 / ${c.sceneLabel}`} title={c.sceneTitle} label={c.sceneLabel} previousLabel={c.previous} nextLabel={c.next} slides={sceneImages.map((item,index)=>({id:item.id,src:cms.url(item.src),alt:c.sceneAlts[index]}))}/>
 
     <section className={styles.pair} aria-labelledby="olago-pair-title">
       <div className={styles.pairVisual}><Image src={cms.url("/assets/product-scenes-20261103/olago-home.webp")} alt={c.alts[2]} width={2368} height={1776} sizes="(max-width:900px) 92vw, 45vw"/></div>
