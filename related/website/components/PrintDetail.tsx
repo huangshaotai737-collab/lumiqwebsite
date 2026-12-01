@@ -12,6 +12,7 @@ import type {Locale} from "@/i18n/routing";
 import styles from "./PrintDetail.module.css";
 import ProductFeatureShowcase from "./ProductFeatureShowcase";
 import ProductSceneCarousel from "./ProductSceneCarousel";
+import PrintDetailStoryVideo from "./PrintDetailStoryVideo";
 
 const copy = {
   "zh-hant": {
@@ -83,7 +84,9 @@ export default function PrintDetail() {
         id: item.id,
         label: c.labels[index],
         description: c.descriptions[index],
-        media: <Image className={styles.featureImage} src={item.image} alt={item.alt} width={1800} height={1344} unoptimized sizes="(max-width:900px) 92vw, 62vw"/>,
+        media: index === 0 && item.image === "/assets/print-detail/consistent-20260907/pages.webp"
+          ? (active: boolean) => <PrintDetailStoryVideo active={active} label={c.labels[index]}/>
+          : <Image className={styles.featureImage} src={item.image} alt={item.alt} width={1800} height={1344} unoptimized sizes="(max-width:900px) 92vw, 62vw"/>,
       }))}/>
 
     <ProductSceneCarousel id="print-gallery" eyebrow={c.galleryLabel} title={<PrintDetailTitle text={c.galleryTitle}/>} label={c.galleryAria}

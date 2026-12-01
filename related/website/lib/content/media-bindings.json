@@ -229,6 +229,18 @@
         "alt": "{c.alts[3]}"
       },
       {
+        "kind": "ProductFeatureVideo",
+        "property": "src",
+        "source": "{`/assets/ola-go-detail/videos-20261201/${featureVideos[index]}-transparent.webm`}",
+        "alt": null
+      },
+      {
+        "kind": "ProductFeatureVideo",
+        "property": "poster",
+        "source": "{`/assets/ola-go-detail/videos-20261201/${featureVideos[index]}-transparent.png`}",
+        "alt": null
+      },
+      {
         "kind": "Image",
         "property": "src",
         "source": "{cms.url(src)}",
@@ -237,7 +249,7 @@
       {
         "kind": "object",
         "property": "src",
-        "source": "cms.url(item.src)",
+        "source": "resolved===item.src?`/assets/ola-go-detail/scenes-wide-20261201/${item.id}${[\"home\",\"journal\"].includes(item.id)?\"-v2\":\"\"}.png`:resolved",
         "alt": "c.sceneAlts[index]"
       },
       {
@@ -401,7 +413,7 @@
   "components/ProductSceneCarousel.tsx": {
     "occurrences": {
       "slide.alt": 1,
-      "slide.src": 1
+      "slide.src": 3
     },
     "uses": [
       {
@@ -490,10 +502,40 @@
     },
     "uses": [
       {
+        "kind": "object",
+        "property": "poster",
+        "source": "\"classic-stories-720p-transparent.png\"",
+        "alt": "c.angleAlt"
+      },
+      {
+        "kind": "object",
+        "property": "poster",
+        "source": "\"imagime-720p-poster.jpg\"",
+        "alt": "c.imagimeAlt"
+      },
+      {
         "kind": "Image",
         "property": "src",
         "source": "{hero}",
         "alt": "{c.deviceAlt}"
+      },
+      {
+        "kind": "Image",
+        "property": "src",
+        "source": "{cms.url(experience.image) === experience.image ? galleryReading : cms.url(experience.image)}",
+        "alt": "{c.alts[0]}"
+      },
+      {
+        "kind": "ProductFeatureVideo",
+        "property": "src",
+        "source": "{`/assets/tablet-detail/videos-20261201/${experience.video}`}",
+        "alt": null
+      },
+      {
+        "kind": "ProductFeatureVideo",
+        "property": "poster",
+        "source": "{`/assets/tablet-detail/videos-20261201/${experience.poster}`}",
+        "alt": null
       },
       {
         "kind": "Image",
@@ -505,7 +547,7 @@
         "kind": "object",
         "property": "src",
         "source": "useGalleryImage ? galleryImages[index] : resolved",
-        "alt": "c.alts[useGalleryImage ? galleryAltIndices[index] : index]"
+        "alt": "c.alts[index]"
       },
       {
         "kind": "Image",
