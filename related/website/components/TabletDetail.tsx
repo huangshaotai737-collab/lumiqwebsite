@@ -1,8 +1,8 @@
 "use client";
 
-import {useRef, useState, type CSSProperties} from "react";
+import {useRef, type CSSProperties} from "react";
 import {useLocale, useTranslations} from "next-intl";
-import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check} from "lucide-react";
+import {ArrowDown, ArrowLeft, ArrowUpRight, Check} from "lucide-react";
 import Image from "@/components/content/ContentImage";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {useCartCopy} from "@/components/content/useCartCopy";
@@ -11,6 +11,7 @@ import {useProductTextReveal} from "@/components/useProductTextReveal";
 import {Link} from "@/i18n/navigation";
 import type {Locale} from "@/i18n/routing";
 import ProductFeatureShowcase from "./ProductFeatureShowcase";
+import ProductSceneCarousel from "./ProductSceneCarousel";
 import styles from "./TabletDetail.module.css";
 
 const copy = {
@@ -65,8 +66,6 @@ export default function TabletDetail() {
   const cms = useContentAdapter();
   const product = cms.snapshot.products.tablet;
   const root = useRef<HTMLElement>(null);
-  const rail = useRef<HTMLDivElement>(null);
-  const [scene, setScene] = useState(0);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
 
   const experiences = [
@@ -76,13 +75,10 @@ export default function TabletDetail() {
     {image: "/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png", alt: c.alts[1]},
   ];
   const scenes = [reading, family, "/assets/product-scenes-20261103/tablet-growth.webp", "/assets/product-scenes-20261103/tablet-stages.webp"];
-
-  function moveScene(direction: number, animate: boolean) {
-    const gallery = rail.current!;
-    const target = gallery.children[scene + direction] as HTMLElement;
-    gallery.scrollTo({left: target.offsetLeft - (gallery.clientWidth - target.offsetWidth) / 2,
-      behavior: animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant"});
-  }
+  const galleryReading = "/assets/tablet-detail/scenes-16x9-20261201/tablet-reading.png";
+  const galleryGrowth = "/assets/tablet-detail/scenes-16x9-20261201/tablet-growth.png";
+  const galleryImages = [galleryReading, galleryReading, galleryGrowth, galleryGrowth];
+  const galleryAltIndices = [0, 0, 2, 2];
 
   return <main ref={root} className={styles.page} style={{"--tablet-background": `url("${cms.url("/assets/subpage-backgrounds-20260915/products.webp")}")`} as CSSProperties}>
     <section className={styles.hero} aria-labelledby="tablet-title">
@@ -110,24 +106,14 @@ export default function TabletDetail() {
         media: <Image src={experience.image} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit: "contain"}}/>,
       }))}/>
 
-    <section className={styles.everyday} aria-labelledby="tablet-everyday-title" aria-roledescription="carousel">
-      <header className={styles.galleryHeading}><p className={styles.eyebrow}>{t("activeTag")}</p><h2 id="tablet-everyday-title">{c.everyday}</h2><p className={styles.body} data-scroll-copy="">{c.everydayBody}</p></header>
-      <div id="tablet-scene-rail" ref={rail} className={styles.rail} tabIndex={0} role="region" aria-label={c.scene} onScroll={() => {
-        const gallery = rail.current!;
-        const center = gallery.scrollLeft + gallery.clientWidth / 2;
-        const cards = [...gallery.children] as HTMLElement[];
-        const nearest = cards.reduce((best, card, index) => Math.abs(card.offsetLeft + card.offsetWidth / 2 - center) < Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - center) ? index : best, 0);
-        setScene(nearest);
-      }}>
-        {scenes.map((src, index) => <article className={styles.scene} key={src} aria-label={`${index + 1} / ${scenes.length}`}><figure><Image src={src} alt={c.alts[index]} width={1448} height={1086} sizes="(max-width: 760px) 88vw, 72vw"/></figure><p>{c.scenes[index]}</p></article>)}
-      </div>
-      <div className={styles.galleryControls}>
-        <div className={styles.progress} aria-hidden="true"><span style={{transform: `scaleX(${(scene + 1) / scenes.length})`}}/></div>
-        <p className={styles.counter} aria-live="polite">0{scene + 1}<span> / 0{scenes.length}</span></p>
-        <button type="button" aria-label={c.previous} aria-controls="tablet-scene-rail" disabled={scene === 0} onClick={event => moveScene(-1, event.detail > 0)}><ArrowLeft size={19}/></button>
-        <button type="button" aria-label={c.next} aria-controls="tablet-scene-rail" disabled={scene === scenes.length - 1} onClick={event => moveScene(1, event.detail > 0)}><ArrowRight size={19}/></button>
-      </div>
-    </section>
+    <ProductSceneCarousel id="tablet-everyday" eyebrow={t("activeTag")} title={c.everyday} label={c.scene}
+      previousLabel={c.previous} nextLabel={c.next}
+      slides={scenes.map((src, index) => {
+        const resolved = cms.url(src);
+        const useGalleryImage = resolved === src;
+        return {id: `tablet-scene-${index + 1}`, src: useGalleryImage ? galleryImages[index] : resolved,
+          alt: c.alts[useGalleryImage ? galleryAltIndices[index] : index]};
+      })}/>
 
     <section className={styles.parents} aria-labelledby="tablet-parents-title">
       <header className={styles.sectionHeading}><p className={styles.eyebrow}>{brand("parents.eyebrow")}</p><h2 id="tablet-parents-title">{brand("parents.title")}</h2></header>

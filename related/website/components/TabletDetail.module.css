@@ -38,22 +38,6 @@
 .primary:disabled { cursor:wait; opacity:.5; }
 .scrollCue { position:absolute; left:calc(50% - 17px); bottom:28px; width:34px; height:34px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; }
 .sectionHeading { width:min(1440px,88%); margin:0 auto 32px; }
-.page .everyday { --rail-card-width:min(72vw,1180px); --rail-gutter:calc((100% - var(--rail-card-width))/2); padding:70px 0 110px; background:var(--tablet-background) center/cover no-repeat; }
-.galleryHeading { width:var(--rail-card-width); margin:0 0 32px var(--rail-gutter); }
-.galleryHeading .body { margin-top:20px; }
-.rail { position:relative; display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:var(--rail-gutter); padding-inline:var(--rail-gutter); scrollbar-width:none; overscroll-behavior-x:contain; }
-.rail::-webkit-scrollbar { display:none; }
-.scene { flex:0 0 var(--rail-card-width); min-width:0; scroll-snap-align:center; }
-.scene figure { overflow:hidden; border-radius:var(--card-radius); background:#f1eee9; }
-.scene img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; }
-.scene > p { margin-top:16px; font-size:14px; }
-.galleryControls { width:var(--rail-card-width); margin:25px 0 0 var(--rail-gutter); display:flex; justify-content:center; align-items:center; gap:12px; }
-.progress { height:2px; width:130px; margin-right:12px; background:#dedce1; overflow:hidden; }
-.progress span { display:block; height:100%; background:var(--ink); transform-origin:left; transition:transform 220ms var(--ease-out); }
-.counter { font-size:12px; font-variant-numeric:tabular-nums; margin-right:18px!important; }
-.counter > span { color:#96909a; }
-.page .galleryControls button { width:44px; height:44px; flex-shrink:0; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:transparent; transition:transform 140ms var(--ease-out),background-color 180ms ease; }
-.galleryControls button:disabled { opacity:.28; cursor:default; }
 .page .parents { padding:70px 0 100px; }
 .parentLayout { width:min(1440px,88%); margin:auto; display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:6%; align-items:center; }
 .parentLayout > figure { min-width:0; overflow:hidden; border-radius:var(--card-radius); }
@@ -82,7 +66,6 @@
 .privacy a { display:flex; justify-content:space-between; align-items:center; gap:22px; font-size:12px; }
 @media(hover:hover) and (pointer:fine) {
   .page .primary:hover { background:#fff; }
-  .page .galleryControls button:not(:disabled):hover { background:#eae6ee; }
 }
 .page :is(button:not(:disabled),.textLink):active { transform:scale(.97); }
 @media(min-width:1900px) {
@@ -121,14 +104,6 @@
   .page .primary { padding-inline:20px; }
   .sectionHeading { margin-bottom:25px; }
   .eyebrow { font-size:11px; margin-bottom:14px!important; }
-  .page .everyday { --rail-card-width:88vw; padding:45px 0 65px; }
-  .galleryHeading { margin-bottom:25px; }
-  .galleryHeading .body { font-size:13px; margin-top:17px; }
-  .rail { gap:16px; }
-  .scene > p { font-size:12px; }
-  .galleryControls { gap:10px; margin-top:20px; }
-  .progress { width:55px; margin-right:5px; }
-  .counter { margin-right:5px!important; }
   .page .parents { padding:45px 0 65px; }
   .parentCopy ul { grid-template-columns:1fr; gap:22px; }
   .page .print { padding:55px 6vw 65px; grid-template-columns:1fr; gap:32px; }
