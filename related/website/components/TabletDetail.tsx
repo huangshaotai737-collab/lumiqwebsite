@@ -119,7 +119,7 @@ export default function TabletDetail() {
       <header className={styles.sectionHeading}><p className={styles.eyebrow}>{brand("parents.eyebrow")}</p><h2 id="tablet-parents-title">{brand("parents.title")}</h2></header>
       <div className={styles.parentLayout}>
         <figure><Image src={parents} alt={c.parentAlt} width={3264} height={2448} sizes="(max-width: 900px) 88vw, 53vw"/></figure>
-        <div className={styles.parentCopy}><p className={styles.body} data-scroll-copy="">{brand("parents.body")}</p><ul>{[1, 2, 3, 4, 5].map(number => <li key={number}><Check size={16} aria-hidden="true"/><div><h3>{brand(`parents.item${number}Title`)}</h3><p>{brand(`parents.item${number}Body`)}</p></div></li>)}</ul></div>
+        <div className={styles.parentCopy}><ul>{[1, 2, 3, 4, 5].map(number => <li key={number}><Check size={16} aria-hidden="true"/><div><h3>{brand(`parents.item${number}Title`)}</h3><p>{brand(`parents.item${number}Body`)}</p></div></li>)}</ul></div>
       </div>
     </section>
 
