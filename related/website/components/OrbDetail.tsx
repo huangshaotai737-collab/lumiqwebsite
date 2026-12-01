@@ -2,13 +2,14 @@
 
 import {useRef, useState, type CSSProperties} from "react";
 import {useLocale, useTranslations} from "next-intl";
-import {ArrowDown, ArrowLeft, ArrowRight} from "lucide-react";
+import {ArrowDown, ArrowLeft} from "lucide-react";
 import Image from "@/components/content/ContentImage";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {Link} from "@/i18n/navigation";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import OrbDeviceScene from "@/components/OrbDeviceScene";
 import ProductFeatureShowcase from "./ProductFeatureShowcase";
+import ProductSceneCarousel from "./ProductSceneCarousel";
 import {useProductTextReveal} from "@/components/useProductTextReveal";
 import styles from "./OrbDetail.module.css";
 
@@ -40,13 +41,11 @@ const pageCopy = {
 
 export default function OrbDetail() {
   const root = useRef<HTMLElement>(null);
-  const rail = useRef<HTMLDivElement>(null);
   const cms = useContentAdapter();
   const locale = useLocale() as keyof typeof pageCopy;
   const copy = pageCopy[locale];
   const t = useTranslations("BrandOrb");
   const screens = useTranslations("BrandUpdate.screens");
-  const [scene, setScene] = useState(0);
   const [finishMotion, setFinishMotion] = useState(true);
   const [finish, setFinish] = useState("oak");
   useProductTextReveal(root, "h2, [data-scroll-copy]");
@@ -58,15 +57,6 @@ export default function OrbDetail() {
     {id:"black", swatch:"#17191d", image:cms.url("/assets/web/nest15-black-angle.webp"), front:cms.url("/assets/web/nest15-black-front.webp")},
   ];
   const currentFinish = finishes.find(item => item.id === finish)!;
-
-  function moveScene(direction:number, animate:boolean) {
-    const gallery = rail.current!;
-    const next = Math.max(0, Math.min(features.length - 1, scene + direction));
-    const first = gallery.children[0] as HTMLElement;
-    const target = gallery.children[next] as HTMLElement;
-    gallery.scrollTo({left:target.offsetLeft - first.offsetLeft,
-      behavior:animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant"});
-  }
 
   return <main ref={root} className={styles.page} style={{"--orb-background":`url("${cms.url("/assets/subpage-backgrounds-20260915/products.webp")}")`} as CSSProperties}>
     <section className={styles.hero} aria-labelledby="orb-title">
@@ -94,28 +84,12 @@ export default function OrbDetail() {
       media:<div className={styles.featureMedia}><OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/></div>,
     }))}/>
 
-    <section className={styles.gallery} aria-labelledby="orb-gallery-title">
-      <div className={styles.galleryHeading}>
-        <p className={styles.eyebrow}>{t("overview.eyebrow")}</p>
-        <h2 id="orb-gallery-title">{copy.gallery}</h2>
-      </div>
-      <div ref={rail} className={styles.rail} role="region" aria-roledescription="carousel" aria-label={copy.scenes} tabIndex={0} onScroll={() => {
-        const gallery = rail.current!;
-        const step = (gallery.children[1] as HTMLElement).offsetLeft - (gallery.children[0] as HTMLElement).offsetLeft;
-        setScene(Math.round(gallery.scrollLeft / step));
-      }}>
-        {features.map((feature,index) => <figure className={styles.scene} key={feature.key} role="group" aria-roledescription="slide" aria-label={`${index+1} / ${features.length} — ${t(`${feature.key}.label`)}`}>
-          <div className={styles.sceneImage}><OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/></div>
-          <figcaption><span>{String(index + 1).padStart(2,"0")}</span>{t(`${feature.key}.label`)}</figcaption>
-        </figure>)}
-      </div>
-      <div className={styles.galleryControls}>
-        <div className={styles.galleryProgress} aria-hidden="true"><span style={{transform:`scaleX(${(scene + 1) / features.length})`}}/></div>
-        <p className={styles.counter} aria-live="polite">{String(scene + 1).padStart(2,"0")}<span> / {String(features.length).padStart(2,"0")}</span></p>
-        <button type="button" aria-label={copy.previous} disabled={scene === 0} onClick={event => moveScene(-1,event.detail > 0)}><ArrowLeft size={18}/></button>
-        <button type="button" aria-label={copy.next} disabled={scene === features.length - 1} onClick={event => moveScene(1,event.detail > 0)}><ArrowRight size={18}/></button>
-      </div>
-    </section>
+    <ProductSceneCarousel id="orb-gallery" eyebrow={t("overview.eyebrow")} title={copy.gallery} label={copy.scenes} previousLabel={copy.previous} nextLabel={copy.next} slides={[
+      {id:"recipes", src:cms.url("/assets/nest-detail/generated/nest-family-kitchen-v2.png"), alt:t("recipes.label")},
+      {id:"calendar", src:cms.url("/assets/product-scenes-20261103/orb-calendar.webp"), alt:t("calendar.label")},
+      {id:"chores", src:cms.url("/assets/product-scenes-20261103/orb-chores.webp"), alt:t("chores.label")},
+      {id:"photos", src:cms.url("/assets/nest-detail/generated/nest-routine-closeup-v2.png"), alt:t("photos.label")},
+    ]}/>
 
     <section className={styles.finishes} aria-labelledby="orb-finishes-title">
       <figure className={styles.finishImage} data-motion={finishMotion}>

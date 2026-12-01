@@ -4,8 +4,6 @@
   --line:rgb(23 36 56 / 14%);
   --ease-out:cubic-bezier(.23,1,.32,1);
   --card-radius:24px;
-  --rail-width:min(72vw,1100px,max(540px,calc((100svh - 400px)*4/3)));
-  --rail-gutter:calc((100% - var(--rail-width)) / 2);
   --pearl-image:var(--orb-background);
   color:var(--ink);
   background:#faf9fc;
@@ -45,22 +43,6 @@
 .page :global(.orb-device-scene) { width:100%; height:100%; }
 .page :global(.orb-scene-photo) { display:block; width:100%; height:100%; object-fit:cover; border:0; padding:0; }
 .featureMedia { position:absolute; top:50%; width:100%; aspect-ratio:4/3; transform:translateY(-50%); }
-.page .gallery { padding:40px 0 110px; background:var(--orb-background) center bottom / cover no-repeat; }
-.galleryHeading { width:var(--rail-width); margin:0 0 36px var(--rail-gutter); }
-.galleryHeading h2 { max-width:14em; }
-.rail { position:relative; display:flex; gap:24px; width:100%; padding:0 var(--rail-gutter); overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:var(--rail-gutter); scrollbar-width:none; overscroll-behavior-x:contain; }
-.rail::-webkit-scrollbar { display:none; }
-.scene { width:var(--rail-width); flex:0 0 var(--rail-width); min-width:0; scroll-snap-align:start; }
-.sceneImage { aspect-ratio:4/3; border-radius:var(--card-radius); overflow:hidden; }
-.scene figcaption { display:flex; align-items:center; gap:18px; margin-top:18px; font-size:16px; font-weight:500; }
-.scene figcaption > span { font-size:12px; font-variant-numeric:tabular-nums; color:var(--muted); }
-.galleryControls { display:flex; align-items:center; justify-content:center; gap:12px; width:var(--rail-width); margin:24px 0 0 var(--rail-gutter); }
-.galleryProgress { width:130px; height:2px; margin-right:12px; overflow:hidden; background:#dedce1; }
-.galleryProgress span { display:block; height:100%; background:var(--ink); transform-origin:left; transition:transform 220ms var(--ease-out); }
-.counter { margin-right:18px!important; font-size:12px; font-variant-numeric:tabular-nums; }
-.counter span { margin-left:10px; color:var(--muted); }
-.galleryControls button { display:grid; place-items:center; width:44px; height:44px; flex:0 0 auto; border:1px solid var(--line); border-radius:50%; color:var(--ink); background:transparent; }
-.galleryControls button:disabled { opacity:.28; cursor:default; }
 .page .finishes { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; gap:5vw; padding:30px 0 100px; background:var(--orb-background) center bottom / cover no-repeat; }
 .finishImage { position:relative; width:100%; aspect-ratio:1; margin-left:5vw!important; }
 .finishImage img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; visibility:hidden; }
@@ -76,7 +58,6 @@
 .finishNote strong { font-weight:550; font-size:17px; }
 .finishNote span { font-size:14px; color:var(--muted); }
 @media(hover:hover) and (pointer:fine) {
-  .galleryControls button:not(:disabled):hover { background:#eae6ee; }
   .finishPicker button:not([aria-pressed=true]):hover { border-color:var(--line); }
 }
 @media(min-width:1600px) { .heroStage { width:min(1360px,76%); } }
@@ -86,7 +67,6 @@
   .finishCopy { padding-right:7vw; }
 }
 @media(max-width:700px) {
-  .page { --rail-width:84vw; --rail-gutter:8vw; }
   .page h2 { font-size:clamp(27px,6.7vw,38px); }
   .page .hero { padding:170px 6vw 74px; min-height:100svh; }
   .back { top:111px; left:6vw; font-size:16px; }
@@ -99,13 +79,6 @@
   .price strong { font-size:21px; }
   .scrollCue { bottom:20px; }
   .eyebrow { font-size:12px; margin-bottom:12px!important; }
-  .page .gallery { padding:20px 0 65px; }
-  .galleryHeading { margin-bottom:28px; }
-  .rail { gap:14px; }
-  .scene figcaption { font-size:14px; margin-top:14px; }
-  .galleryControls { margin-top:20px; gap:9px; }
-  .galleryProgress { width:65px; margin-right:5px; }
-  .counter { margin-right:8px!important; }
   .page .finishes { display:flex; flex-direction:column; gap:0; padding:10px 6vw 70px; }
   .finishImage { width:100%; max-width:520px; margin:0!important; }
   .finishCopy { width:100%; padding:0 2vw; }
