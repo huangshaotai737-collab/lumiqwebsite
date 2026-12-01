@@ -9,12 +9,14 @@ import styles from "./OlaPreview.module.css";
 import OlaDesignImages from "./OlaDesignImages";
 import {useProductTextReveal} from "@/components/useProductTextReveal";
 import AddToCartButton from "@/components/cart/AddToCartButton";
+import {useOlaCoverLayout} from "./useOlaCoverLayout";
 
 gsap.registerPlugin(ScrollTrigger);
 
 type Assets = Record<"ola"|"olaHero"|"olaAngle"|"detailProjection"|"detailProjectionAlt"|"detailVoice"|"detailCharacter"|"detailCharacterAvatar"|"living"|"go"|"background"|"family"|"conversation"|"work"|"reading",string>;
 export default function OlaPreview({assets, locale, price}: {assets:Assets;locale:string;price:number}) {
   const root = useRef<HTMLElement>(null);
+  useOlaCoverLayout(root);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
   const rail = useRef<HTMLDivElement>(null);
   const chat = useRef<HTMLDivElement>(null);
@@ -72,18 +74,6 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     layoutResize.observe(host);
     gallery.addEventListener("scroll",updateScene,{passive:true});
     gallery.addEventListener("scrollend",settleScene);
-    const media = gsap.matchMedia();
-    media.add({
-      desktop:"(min-width:901px)",
-      mobile:"(max-width:1180px) and (orientation:portrait) and (pointer:coarse), (max-width:960px) and (max-height:500px) and (pointer:coarse)",
-      motion:"(prefers-reduced-motion:no-preference)",
-    }, ({conditions}) => {
-      if (!conditions!.desktop || conditions!.mobile || !conditions!.motion) return;
-      const context = gsap.context(() => {
-        gsap.to("[data-hero-portrait]",{y:32,scale:1.035,ease:"none",scrollTrigger:{trigger:"#overview",start:"top top",end:"bottom top",scrub:.7}});
-      },host);
-      return ()=>context.revert();
-    });
     const pairCanvas = host.querySelector<HTMLCanvasElement>("[data-pair-canvas]")!;
     const pairMedia = gsap.matchMedia();
     pairMedia.add("(prefers-reduced-motion: no-preference)", () => {
@@ -171,7 +161,6 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       layoutResize.disconnect();
       gallery.removeEventListener("scroll",updateScene);
       gallery.removeEventListener("scrollend",settleScene);
-      media.revert();
       pairMedia.revert();
       window.removeEventListener("scroll",updateProgress);
     };
@@ -193,9 +182,9 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     <section id="overview" className={styles.hero} aria-labelledby="ola-title">
       <a className={styles.back} href={`/${locale}/products`}><ArrowLeft size={20}/>所有產品</a>
       <div className={styles.heroStage}>
-        <div className={styles.heroHeading}><p className={styles.productName}>LumiqOla</p><h1 id="ola-title">全息 AI<br/>陪伴裝置。</h1></div>
+        <div className={styles.heroHeading} data-hero-heading=""><p className={styles.productName}>LumiqOla</p><h1 id="ola-title">全息 AI<br/>陪伴裝置。</h1></div>
         <figure className={styles.heroPortrait} data-hero-portrait=""><Image src={assets.olaHero} width={1728} height={2304} alt="LumiqOla 香檳金主機與虛擬角色" priority sizes="(max-width:900px) 80vw, 42vw"/></figure>
-        <div className={styles.heroPurchase}><div className={styles.price}><span>建議售價</span><strong>USD {price}</strong></div><div className={styles.price}><span>VIP 起價</span><strong>USD 539</strong></div><AddToCartButton productId="ola" variant="buy-now" className={styles.primary}/></div>
+        <div className={styles.heroPurchase} data-hero-purchase=""><div className={styles.price}><span>建議售價</span><strong>USD {price}</strong></div><div className={styles.price}><span>VIP 起價</span><strong>USD 539</strong></div><AddToCartButton productId="ola" variant="buy-now" className={styles.primary}/></div>
       </div>
       <a href="#design" className={styles.scrollCue} aria-label="探索產品細節"><ArrowDown size={17}/></a>
     </section>
