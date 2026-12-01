@@ -70,7 +70,7 @@ export default function TabletDetail() {
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
 
   const experiences = [
-    {image: angle, alt: c.angleAlt, video:"classic-stories-transparent.webm", poster:"classic-stories-transparent.png"},
+    {image: angle, alt: c.angleAlt, video:"classic-stories-720p-transparent.webm", poster:"classic-stories-720p-transparent.png"},
     {image: imagime, alt: c.imagimeAlt, video:"imagime-720p.mp4", poster:"imagime-720p-poster.jpg"},
     {image: reading, alt: c.alts[0]},
     {image: "/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png", alt: locale === "zh-hant" ? "母親與孩子一起使用 LumiqTablet 閱讀" : locale === "ja" ? "LumiqTablet で一緒に読む母と子" : "A mother and child reading together on LumiqTablet"},
