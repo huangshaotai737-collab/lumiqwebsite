@@ -5,9 +5,11 @@ import {useLocale, useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft} from "lucide-react";
 import Image from "@/components/content/ContentImage";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
+import {useVisualPreview} from "@/components/content/SiteContentProvider";
 import {Link} from "@/i18n/navigation";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import OrbDeviceScene from "@/components/OrbDeviceScene";
+import OrbDetailCalendarVideo from "./OrbDetailCalendarVideo";
 import ProductFeatureShowcase from "./ProductFeatureShowcase";
 import ProductSceneCarousel from "./ProductSceneCarousel";
 import {useProductTextReveal} from "@/components/useProductTextReveal";
@@ -42,6 +44,7 @@ const pageCopy = {
 export default function OrbDetail() {
   const root = useRef<HTMLElement>(null);
   const cms = useContentAdapter();
+  const visualPreview = useVisualPreview();
   const locale = useLocale() as keyof typeof pageCopy;
   const copy = pageCopy[locale];
   const t = useTranslations("BrandOrb");
@@ -81,7 +84,9 @@ export default function OrbDetail() {
       id:feature.key,
       label:t(`${feature.key}.label`),
       description:<p><strong>{t(`${feature.key}.cardTitle`)}</strong><br/>{t(`${feature.key}.cardBody`)}</p>,
-      media:<div className={styles.featureMedia}><OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/></div>,
+      media:feature.key === "calendar" && !visualPreview
+        ? (active:boolean) => <OrbDetailCalendarVideo active={active} label={t("calendar.label")}/>
+        : <div className={styles.featureMedia}><OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/></div>,
     }))}/>
 
     <ProductSceneCarousel id="orb-gallery" eyebrow={t("overview.eyebrow")} title={copy.gallery} label={copy.scenes} previousLabel={copy.previous} nextLabel={copy.next} slides={[
