@@ -1,8 +1,8 @@
 "use client";
 
-import {useRef, useState, type CSSProperties, type KeyboardEvent} from "react";
+import {useRef, useState, type CSSProperties} from "react";
 import {useLocale, useTranslations} from "next-intl";
-import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Plus} from "lucide-react";
+import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check} from "lucide-react";
 import Image from "@/components/content/ContentImage";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {useCartCopy} from "@/components/content/useCartCopy";
@@ -10,6 +10,7 @@ import AddToCartButton from "@/components/cart/AddToCartButton";
 import {useProductTextReveal} from "@/components/useProductTextReveal";
 import {Link} from "@/i18n/navigation";
 import type {Locale} from "@/i18n/routing";
+import ProductFeatureShowcase from "./ProductFeatureShowcase";
 import styles from "./TabletDetail.module.css";
 
 const copy = {
@@ -65,35 +66,16 @@ export default function TabletDetail() {
   const product = cms.snapshot.products.tablet;
   const root = useRef<HTMLElement>(null);
   const rail = useRef<HTMLDivElement>(null);
-  const [selected, setSelected] = useState(0);
   const [scene, setScene] = useState(0);
-  const [withMotion, setWithMotion] = useState(true);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
 
   const experiences = [
-    {image: angle, alt: c.angleAlt, contain: true},
-    {image: imagime, alt: c.imagimeAlt, contain: false},
-    {image: reading, alt: c.alts[0], contain: false},
-    {image: "/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png", alt: c.alts[1], contain: false},
+    {image: angle, alt: c.angleAlt},
+    {image: imagime, alt: c.imagimeAlt},
+    {image: reading, alt: c.alts[0]},
+    {image: "/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png", alt: c.alts[1]},
   ];
   const scenes = [reading, family, "/assets/product-scenes-20261103/tablet-growth.webp", "/assets/product-scenes-20261103/tablet-stages.webp"];
-
-  function selectExperience(index: number, animate: boolean) {
-    setWithMotion(animate);
-    setSelected(index);
-  }
-
-  function moveExperience(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    let next: number;
-    if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % experiences.length;
-    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index + experiences.length - 1) % experiences.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = experiences.length - 1;
-    else return;
-    event.preventDefault();
-    selectExperience(next, false);
-    document.getElementById(`tablet-experience-${next}`)!.focus();
-  }
 
   function moveScene(direction: number, animate: boolean) {
     const gallery = rail.current!;
@@ -110,7 +92,6 @@ export default function TabletDetail() {
         <div className={styles.heroCopy}>
           <p className={styles.productName}>{product.name}</p>
           <h1 id="tablet-title">{c.title[0]}<br/>{c.title[1]}</h1>
-          <p className={styles.heroBody}>{brand("hero.body")}</p>
           <div className={styles.purchase}>
             <div className={styles.price}><span>{prices("msrp")}</span><strong>{product.price.kind === "usd" ? `USD ${product.price.amount}` : cart.pending}</strong></div>
             <div className={styles.price}><span>{prices("vip")}</span><strong>USD {prices("tabletVip")}</strong></div>
@@ -121,23 +102,13 @@ export default function TabletDetail() {
       <a href="#tablet-stories" className={styles.scrollCue} aria-label={c.explore}><ArrowDown size={17}/></a>
     </section>
 
-    <section id="tablet-stories" className={styles.stories} aria-labelledby="tablet-stories-title">
-      <header className={styles.sectionHeading}><p className={styles.eyebrow}>{brand("stories.eyebrow")}</p><h2 id="tablet-stories-title">{c.intro}</h2></header>
-      <div className={styles.showcase} data-motion={withMotion}>
-        <div className={styles.experienceVisual}>
-          {experiences.map((experience, index) => <figure key={experience.image} id={`tablet-panel-${index}`} className={styles.experienceImage} data-active={selected === index} data-contain={experience.contain} role="region" aria-labelledby={`tablet-experience-${index}`} aria-hidden={selected !== index}>
-            <Image src={experience.image} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 58vw"/>
-            <figcaption><span>0{index + 1}</span>{brand(`stories.story${index + 1}Eyebrow`)}</figcaption>
-          </figure>)}
-        </div>
-        <div className={styles.experienceCopy}>
-          <div className={styles.experienceButtons} role="group" aria-label={c.choices}>
-            {experiences.map((experience, index) => <button key={experience.image} id={`tablet-experience-${index}`} type="button" aria-pressed={selected === index} aria-controls={`tablet-panel-${index}`} onClick={event => selectExperience(index, event.detail > 0)} onKeyDown={event => moveExperience(event, index)}><span className={styles.buttonIcon}><Plus size={15} aria-hidden="true"/></span>{brand(`stories.story${index + 1}Title`)}</button>)}
-          </div>
-          <div className={styles.experienceDescription} aria-live="polite"><p>{brand(`stories.story${selected + 1}Body`)}</p></div>
-        </div>
-      </div>
-    </section>
+    <ProductFeatureShowcase id="tablet-stories" title={c.intro} label={c.choices}
+      slides={experiences.map((experience, index) => ({
+        id: `tablet-story-${index + 1}`,
+        label: brand(`stories.story${index + 1}Title`),
+        description: brand(`stories.story${index + 1}Body`),
+        media: <Image src={experience.image} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit: "contain"}}/>,
+      }))}/>
 
     <section className={styles.everyday} aria-labelledby="tablet-everyday-title" aria-roledescription="carousel">
       <header className={styles.galleryHeading}><p className={styles.eyebrow}>{t("activeTag")}</p><h2 id="tablet-everyday-title">{c.everyday}</h2><p className={styles.body} data-scroll-copy="">{c.everydayBody}</p></header>
