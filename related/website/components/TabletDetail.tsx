@@ -70,8 +70,8 @@ export default function TabletDetail() {
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
 
   const experiences = [
-    {image: angle, alt: c.angleAlt, video:"classic-stories"},
-    {image: imagime, alt: c.imagimeAlt, video:"imagime"},
+    {image: angle, alt: c.angleAlt, video:"classic-stories-transparent.webm", poster:"classic-stories-transparent.png"},
+    {image: imagime, alt: c.imagimeAlt, video:"imagime-720p.mp4", poster:"imagime-720p-poster.jpg"},
     {image: reading, alt: c.alts[0]},
     {image: "/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png", alt: locale === "zh-hant" ? "母親與孩子一起使用 LumiqTablet 閱讀" : locale === "ja" ? "LumiqTablet で一緒に読む母と子" : "A mother and child reading together on LumiqTablet"},
   ];
@@ -104,7 +104,7 @@ export default function TabletDetail() {
         label: brand(`stories.story${index + 1}Title`),
         description: brand(`stories.story${index + 1}Body`),
         media: experience.video
-          ? (active:boolean)=><ProductFeatureVideo src={`/assets/tablet-detail/videos-20261201/${experience.video}-480p.mp4`} poster={`/assets/tablet-detail/videos-20261201/${experience.video}-poster.jpg`} label={brand(`stories.story${index + 1}Title`)} active={active}/>
+          ? (active:boolean)=><ProductFeatureVideo src={`/assets/tablet-detail/videos-20261201/${experience.video}`} poster={`/assets/tablet-detail/videos-20261201/${experience.poster}`} label={brand(`stories.story${index + 1}Title`)} active={active} fit={index === 0 ? "contain" : "cover"}/>
           : <Image src={experience.image} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit: "contain"}}/>,
       }))}/>
 
