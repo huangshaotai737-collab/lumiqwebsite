@@ -92,8 +92,10 @@ export default function PrintDetail() {
     <ProductSceneCarousel id="print-gallery" eyebrow={c.galleryLabel} title={<PrintDetailTitle text={c.galleryTitle}/>} label={c.galleryAria}
       previousLabel={c.previous} nextLabel={c.next} slides={scenes}/>
 
-    <section className={styles.specifications} aria-labelledby="print-specs-title">
-      <div><p className={styles.eyebrow} data-scroll-copy="">{c.specsLabel}</p><h2 id="print-specs-title"><PrintDetailTitle text={c.specsTitle}/></h2></div>
+    <section className={styles.specifications} aria-label={c.specsLabel}>
+      <figure className={styles.closedBooks} aria-label={locale === "zh-hant" ? "三冊閉合的 Lumiq Print 精裝故事書" : locale === "ja" ? "閉じた Lumiq Print のハードカバー絵本3冊" : "Three closed Lumiq Print hardcover storybooks"}>
+        {[0, 1, 2].map(index => <Image key={index} src={cms.url("/assets/products/lumiq-print.png")} alt="" aria-hidden="true" width={1254} height={1254} unoptimized sizes="(max-width:900px) 60vw, 28vw"/>)}
+      </figure>
       <div><dl>{c.specs.map((label, index) => <div key={label}><dt>{label}</dt><dd>{c.values[index]}</dd></div>)}</dl><p className={styles.note}>{c.note}</p></div>
     </section>
   </main>;
