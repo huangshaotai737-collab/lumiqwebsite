@@ -1,13 +1,14 @@
 "use client";
 
-import {useRef, useState, type CSSProperties, type KeyboardEvent} from "react";
+import {useRef, useState, type CSSProperties} from "react";
 import {useLocale, useTranslations} from "next-intl";
-import {ArrowDown, ArrowLeft, ArrowRight, Check, Plus} from "lucide-react";
+import {ArrowDown, ArrowLeft, ArrowRight} from "lucide-react";
 import Image from "@/components/content/ContentImage";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {Link} from "@/i18n/navigation";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import OrbDeviceScene from "@/components/OrbDeviceScene";
+import ProductFeatureShowcase from "./ProductFeatureShowcase";
 import {useProductTextReveal} from "@/components/useProductTextReveal";
 import styles from "./OrbDetail.module.css";
 
@@ -20,20 +21,17 @@ const features = [
 
 const pageCopy = {
   "zh-hant": {
-    intro:"晚餐、行程、家務與相片，在同一塊螢幕上查看。",
     features:"一家人的日常，在這裡安排。",
     gallery:"家中的大小事，一起照顧。",
     previous:"上一個場景", next:"下一個場景", scenes:"家庭使用場景",
     explore:"探索 Orb", price:"建議售價",
   },
   en: {
-    intro:"Dinner plans, calendars, chores and family photos, all on one shared screen.",
     features:"A shared place for everyday life.", gallery:"At home, together.",
     previous:"Previous scene", next:"Next scene", scenes:"Family scenes",
     explore:"Explore Orb", price:"Suggested price",
   },
   ja: {
-    intro:"献立、予定、家事、家族の写真を、ひとつの画面で。",
     features:"家族の毎日を、この画面に。", gallery:"家の中で、一緒に過ごす時間に。",
     previous:"前のシーン", next:"次のシーン", scenes:"家族の利用シーン",
     explore:"Orbを見る", price:"希望小売価格",
@@ -48,9 +46,8 @@ export default function OrbDetail() {
   const copy = pageCopy[locale];
   const t = useTranslations("BrandOrb");
   const screens = useTranslations("BrandUpdate.screens");
-  const [selected, setSelected] = useState(0);
   const [scene, setScene] = useState(0);
-  const [withMotion, setWithMotion] = useState(true);
+  const [finishMotion, setFinishMotion] = useState(true);
   const [finish, setFinish] = useState("oak");
   useProductTextReveal(root, "h2, [data-scroll-copy]");
 
@@ -61,23 +58,6 @@ export default function OrbDetail() {
     {id:"black", swatch:"#17191d", image:cms.url("/assets/web/nest15-black-angle.webp"), front:cms.url("/assets/web/nest15-black-front.webp")},
   ];
   const currentFinish = finishes.find(item => item.id === finish)!;
-
-  function selectFeature(index:number, animate:boolean) {
-    setWithMotion(animate);
-    setSelected(index);
-  }
-
-  function moveFeature(event:KeyboardEvent<HTMLButtonElement>, index:number) {
-    let next = index;
-    if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % features.length;
-    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index + features.length - 1) % features.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = features.length - 1;
-    else return;
-    event.preventDefault();
-    selectFeature(next, false);
-    document.getElementById(`orb-feature-${features[next].key}`)!.focus();
-  }
 
   function moveScene(direction:number, animate:boolean) {
     const gallery = rail.current!;
@@ -98,7 +78,6 @@ export default function OrbDetail() {
         <div className={styles.heroCopy}>
           <p className={styles.productName}>{product.name}</p>
           <h1 id="orb-title">{locale === "zh-hant" ? t("hero.title").split("，").map((line,index,lines) => <span className={styles.titleLine} key={line}>{line}{index < lines.length - 1 ? "，" : ""}</span>) : t("hero.title")}</h1>
-          <p className={styles.intro}>{copy.intro}</p>
           <div className={styles.purchase}>
             {product.price.kind === "usd" && <div className={styles.price}><span>{copy.price}</span><strong>USD {product.price.amount}</strong></div>}
             <AddToCartButton productId="nest" variant="buy-now" className={styles.primary}/>
@@ -108,31 +87,12 @@ export default function OrbDetail() {
       <a className={styles.scrollCue} href="#orb-features" aria-label={copy.explore}><ArrowDown size={17}/></a>
     </section>
 
-    <section id="orb-features" className={styles.features} aria-labelledby="orb-features-title">
-      <div className={styles.sectionHeading}>
-        <p className={styles.eyebrow}>{t("hero.eyebrow")}</p>
-        <h2 id="orb-features-title">{copy.features}</h2>
-      </div>
-      <div className={styles.showcase} data-motion={withMotion}>
-        <div className={styles.showcaseVisual}>
-          {features.map((feature,index) => <div key={feature.key} id={`orb-panel-${feature.key}`} role="tabpanel" aria-labelledby={`orb-feature-${feature.key}`} aria-hidden={selected !== index} className={styles.featurePanel} data-active={selected === index}>
-            <OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/>
-          </div>)}
-        </div>
-        <div className={styles.featureCopy}>
-          <div className={styles.featureTabs} role="tablist" aria-orientation="vertical" aria-label={t("overview.navigation")}>
-            {features.map((feature,index) => <button key={feature.key} id={`orb-feature-${feature.key}`} role="tab" type="button" aria-selected={selected === index} aria-controls={`orb-panel-${feature.key}`} tabIndex={selected === index ? 0 : -1} onKeyDown={event => moveFeature(event,index)} onClick={event => selectFeature(index,event.detail > 0)}>
-              <span className={styles.tabIcon} aria-hidden="true">{selected === index ? <Check size={15}/> : <Plus size={15}/>}</span>
-              {t(`${feature.key}.label`)}
-            </button>)}
-          </div>
-          <div className={styles.featureDescription} aria-live="polite" aria-atomic="true">
-            <h3>{t(`${features[selected].key}.cardTitle`)}</h3>
-            <p>{t(`${features[selected].key}.cardBody`)}</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <ProductFeatureShowcase id="orb-features" title={copy.features} label={t("overview.navigation")} slides={features.map(feature => ({
+      id:feature.key,
+      label:t(`${feature.key}.label`),
+      description:<p><strong>{t(`${feature.key}.cardTitle`)}</strong><br/>{t(`${feature.key}.cardBody`)}</p>,
+      media:<div className={styles.featureMedia}><OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/></div>,
+    }))}/>
 
     <section className={styles.gallery} aria-labelledby="orb-gallery-title">
       <div className={styles.galleryHeading}>
@@ -158,7 +118,7 @@ export default function OrbDetail() {
     </section>
 
     <section className={styles.finishes} aria-labelledby="orb-finishes-title">
-      <figure className={styles.finishImage} data-motion={withMotion}>
+      <figure className={styles.finishImage} data-motion={finishMotion}>
         {finishes.map(item => <Image key={item.id} src={item.front} width={1200} height={1200} unoptimized sizes="(max-width: 700px) 92vw, 48vw" alt={t("finishes.alt", {name:t(`finishes.${item.id}`),productName:product.name})} aria-hidden={finish !== item.id} data-active={finish === item.id}/>)}
       </figure>
       <div className={styles.finishCopy}>
@@ -166,7 +126,7 @@ export default function OrbDetail() {
         <h2 id="orb-finishes-title">{t("finishes.title")}</h2>
         <p className={styles.finishBody} data-scroll-copy="">{t("finishes.body")}</p>
         <div className={styles.finishPicker} role="group" aria-label={t("finishes.choose")}>
-          {finishes.map(item => <button key={item.id} type="button" aria-label={t("finishes.show", {name:t(`finishes.${item.id}`)})} aria-pressed={finish === item.id} onClick={event => {setWithMotion(event.detail > 0);setFinish(item.id);}}><span style={{background:item.swatch}}/></button>)}
+          {finishes.map(item => <button key={item.id} type="button" aria-label={t("finishes.show", {name:t(`finishes.${item.id}`)})} aria-pressed={finish === item.id} onClick={event => {setFinishMotion(event.detail > 0);setFinish(item.id);}}><span style={{background:item.swatch}}/></button>)}
         </div>
         <div className={styles.finishNote} aria-live="polite"><strong>{t(`finishes.${finish}`)}</strong><span>{t(`finishes.${finish}Note`)}</span></div>
       </div>
