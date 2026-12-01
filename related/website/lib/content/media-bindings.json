@@ -141,61 +141,6 @@
     },
     "uses": []
   },
-  "app/products/tablet/page.tsx": {
-    "occurrences": {
-      "cms.url(\"/assets/tablet-detail/five-ways/imagime-v1.jpg\")": 1,
-      "cms.url(\"/assets/tablet-detail/generated/tablet-family-new-scene-20261026.png\")": 1,
-      "cms.url(\"/assets/tablet-detail/generated/tablet-passive-new-scene-20261026.png\")": 1,
-      "cms.url(\"/assets/tablet-detail/generated/tablet-reading-lifestyle-v2.png\")": 1,
-      "cms.url(\"/assets/tablet-detail/original-20260915/tablet-hero-original-transparent.png\")": 1,
-      "cms.url(\"/assets/tablet-detail/original-20260915/tablet-three-quarter-transparent.png\")": 1,
-      "cms.url(\"/assets/western-scenes-20260908/tablet-parent-controls-v2.webp\")": 1
-    },
-    "uses": [
-      {
-        "kind": "object",
-        "property": "src",
-        "source": "cms.url(\"/assets/tablet-detail/original-20260915/tablet-hero-original-transparent.png\")",
-        "alt": "t(\"deviceAlt\")"
-      },
-      {
-        "kind": "object",
-        "property": "src",
-        "source": "cms.url(\"/assets/tablet-detail/generated/tablet-reading-lifestyle-v2.png\")",
-        "alt": "brand(\"stories.story1Title\")"
-      },
-      {
-        "kind": "object",
-        "property": "src",
-        "source": "cms.url(\"/assets/tablet-detail/generated/tablet-passive-new-scene-20261026.png\")",
-        "alt": "t(\"passiveTitle\")"
-      },
-      {
-        "kind": "object",
-        "property": "src",
-        "source": "cms.url(\"/assets/tablet-detail/generated/tablet-family-new-scene-20261026.png\")",
-        "alt": "t(\"activeTitle\")"
-      },
-      {
-        "kind": "object",
-        "property": "src",
-        "source": "cms.url(\"/assets/tablet-detail/five-ways/imagime-v1.jpg\")",
-        "alt": "brand(\"stories.story2Title\")"
-      },
-      {
-        "kind": "object",
-        "property": "src",
-        "source": "cms.url(\"/assets/tablet-detail/original-20260915/tablet-three-quarter-transparent.png\")",
-        "alt": "t(\"deviceAlt\")"
-      },
-      {
-        "kind": "object",
-        "property": "src",
-        "source": "cms.url(\"/assets/western-scenes-20260908/tablet-parent-controls-v2.webp\")",
-        "alt": "brand(\"parents.title\")"
-      }
-    ]
-  },
   "app/stable-page-backgrounds.css": {
     "occurrences": {
       "--cms-asset_28eedc556a91dfad": 1,
@@ -243,77 +188,43 @@
       }
     ]
   },
-  "components/NestProductPage.tsx": {
+  "components/OlaGoDetail.tsx": {
     "occurrences": {
-      "cms.url(\"/assets/web/nest15-black-angle.webp\")": 1,
-      "cms.url(\"/assets/web/nest15-black-front.webp\")": 1,
-      "cms.url(\"/assets/web/nest15-oak-angle.webp\")": 1,
-      "cms.url(\"/assets/web/nest15-oak-front.webp\")": 1,
-      "cms.url(\"/assets/web/nest15-rear.webp\")": 0,
-      "cms.url(\"/assets/web/nest15-walnut-angle.webp\")": 1,
-      "cms.url(\"/assets/web/nest15-walnut-front.webp\")": 1
+      "\"/assets/product-scenes-20261103/olago-journal.webp\"": 1,
+      "\"/assets/products/lumiq-ola-go.png\"": 1,
+      "[\"weather\", \"outdoor\", \"journal\", \"home\"]": 1,
+      "cms.url(\"/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png\")": 1,
+      "cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")": 1
     },
     "uses": [
       {
-        "kind": "object",
+        "kind": "Image",
         "property": "src",
-        "source": "selected.image",
-        "alt": "t(\"finishes.alt\", {name:selected.name,productName})"
+        "source": "{cms.url(\"/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png\")}",
+        "alt": "{c.alts[3]}"
       },
       {
         "kind": "Image",
         "property": "src",
-        "source": "{selected.front}",
-        "alt": "{t(\"finishes.alt\", {name:selected.name,productName})}"
-      }
-    ]
-  },
-  "components/OlaGoProductPage.tsx": {
-    "occurrences": {
-      "cms.url(\"/assets/ola-go-detail/generated/ola-go-weather-walk-v2.png\")": 0,
-      "cms.url(\"/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png\")": 0,
-      "cms.url(\"/assets/products/lumiq-ola-go.png\")": 1,
-      "cms.url(\"/assets/western-scenes-20260908/ola-go-bedside-journal-v3.webp\")": 0,
-      "cms.url(\"/assets/western-scenes-20260908/ola-go-return-home-v3.webp\")": 0,
-      "cms.url(\"/assets/western-scenes-20260908/ola-go-schoolbag-v2.webp\")": 0
-    },
-    "uses": [
-      {
-        "kind": "object",
-        "property": "src",
-        "source": "cms.url(scenePath)",
-        "alt": "details(\"avatarAlt\")"
+        "source": "{cms.url(src)}",
+        "alt": "{c.alts[index]}"
       },
       {
-        "kind": "object",
+        "kind": "Image",
         "property": "src",
-        "source": "cms.url(\"/assets/products/lumiq-ola-go.png\")",
-        "alt": "t(\"alt\")"
+        "source": "{cms.url(`/assets/product-scenes-20261103/olago-${name}.webp`)}",
+        "alt": "{c.sceneAlts[index]}"
       },
       {
-        "kind": "object",
+        "kind": "Image",
         "property": "src",
-        "source": "cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")",
-        "alt": "details(\"homeAlt\")"
-      },
-      {
-        "kind": "object",
-        "property": "src",
-        "source": "index === 0\n              ? cms.url(\"/assets/product-scenes-20261103/olago-outdoor.webp\")\n              : index === 1\n                ? cms.url(\"/assets/product-scenes-20261103/olago-weather.webp\")\n                : cms.url(\"/assets/product-scenes-20261103/olago-journal.webp\")",
-        "alt": "details(index === 0 ? \"outdoorAlt\" : index === 1 ? \"weatherAlt\" : \"journalAlt\")"
-      },
-      {
-        "kind": "object",
-        "property": "src",
-        "source": "cms.url(\"/assets/product-scenes-20261103/olago-connected.webp\")",
-        "alt": "details(\"connectedAlt\")"
+        "source": "{cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")}",
+        "alt": "{c.alts[2]}"
       }
     ]
   },
   "components/OlaProductPage.tsx": {
     "occurrences": {
-      "cms.url(\"/assets/home-products-refined-20260907/ola-repaired.webp\")": 0,
-      "cms.url(\"/assets/ola-detail/original-20260915/ola-high-angle-crop.png\")": 0,
       "cms.url(\"/assets/web/ola-hero-front.webp\")": 1,
       "cms.url(\"/assets/western-scenes-20260908/ola-bedtime-story-v2.webp\")": 1,
       "cms.url(\"/assets/western-scenes-20260908/ola-family-kitchen-v2.webp\")": 1,
@@ -352,6 +263,31 @@
       }
     ]
   },
+  "components/OrbDetail.tsx": {
+    "occurrences": {
+      "cms.url(\"/assets/web/nest15-black-angle.webp\")": 1,
+      "cms.url(\"/assets/web/nest15-black-front.webp\")": 1,
+      "cms.url(\"/assets/web/nest15-oak-angle.webp\")": 1,
+      "cms.url(\"/assets/web/nest15-oak-front.webp\")": 1,
+      "cms.url(\"/assets/web/nest15-walnut-angle.webp\")": 1,
+      "cms.url(\"/assets/web/nest15-walnut-front.webp\")": 1,
+      "cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)": 2
+    },
+    "uses": [
+      {
+        "kind": "Image",
+        "property": "src",
+        "source": "{currentFinish.image}",
+        "alt": "{t(\"finishes.alt\", {name:t(`finishes.${finish}`), productName:product.name})}"
+      },
+      {
+        "kind": "Image",
+        "property": "src",
+        "source": "{item.front}",
+        "alt": "{t(\"finishes.alt\", {name:t(`finishes.${item.id}`),productName:product.name})}"
+      }
+    ]
+  },
   "components/OrbDeviceScene.tsx": {
     "occurrences": {
       "cms.url(\"/assets/nest-detail/generated/nest-family-kitchen-v2.png\")": 1,
@@ -372,32 +308,32 @@
       }
     ]
   },
-  "components/PrintProductPage.tsx": {
+  "components/PrintDetail.tsx": {
     "occurrences": {
-      "cms.url(\"/assets/print-detail/consistent-20260907/craft.webp\")": 0,
-      "cms.url(\"/assets/print-detail/consistent-20260907/gift.webp\")": 1,
-      "cms.url(\"/assets/print-detail/consistent-20260907/pages.webp\")": 0,
-      "cms.url(\"/assets/print-detail/consistent-20260907/reading.webp\")": 1,
+      "asset(\"craft\")": 1,
+      "asset(\"gift\")": 2,
+      "asset(\"pages\")": 2,
+      "asset(\"reading\")": 1,
       "cms.url(\"/assets/products/lumiq-print.png\")": 1
     },
     "uses": [
       {
-        "kind": "object",
+        "kind": "Image",
         "property": "src",
-        "source": "cms.url(\"/assets/products/lumiq-print.png\")",
-        "alt": "t(\"alt\")"
+        "source": "{cms.url(\"/assets/products/lumiq-print.png\")}",
+        "alt": "{c.heroAlt}"
       },
       {
-        "kind": "object",
+        "kind": "Image",
         "property": "src",
-        "source": "cms.url(\"/assets/print-detail/consistent-20260907/gift.webp\")",
-        "alt": "t(\"alt\")"
+        "source": "{item.image}",
+        "alt": "{item.alt}"
       },
       {
-        "kind": "object",
+        "kind": "Image",
         "property": "src",
-        "source": "cms.url(\"/assets/print-detail/consistent-20260907/reading.webp\")",
-        "alt": "t(\"alt\")"
+        "source": "{item.image}",
+        "alt": "{item.alt}"
       }
     ]
   },
@@ -464,6 +400,49 @@
         "property": "src",
         "source": "{cms.url(\"/assets/brand/lumiq-logo-transparent-dark.png\")}",
         "alt": "{isHomepage ? cms.text(\"field_430041fc9b25a88e\") : cms.text(\"field_b805d448f3a55978\")}"
+      }
+    ]
+  },
+  "components/TabletDetail.tsx": {
+    "occurrences": {
+      "\"/assets/tablet-detail/five-ways/imagime-v1.jpg\"": 1,
+      "\"/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png\"": 1,
+      "\"/assets/tablet-detail/generated/tablet-family-new-scene-20261026.png\"": 1,
+      "\"/assets/tablet-detail/generated/tablet-reading-lifestyle-v2.png\"": 1,
+      "\"/assets/tablet-detail/original-20260915/tablet-hero-original-transparent.png\"": 1,
+      "\"/assets/tablet-detail/original-20260915/tablet-three-quarter-transparent.png\"": 1,
+      "\"/assets/western-scenes-20260908/tablet-parent-controls-v2.webp\"": 1
+    },
+    "uses": [
+      {
+        "kind": "Image",
+        "property": "src",
+        "source": "{hero}",
+        "alt": "{c.deviceAlt}"
+      },
+      {
+        "kind": "Image",
+        "property": "src",
+        "source": "{experience.image}",
+        "alt": "{experience.alt}"
+      },
+      {
+        "kind": "Image",
+        "property": "src",
+        "source": "{src}",
+        "alt": "{c.alts[index]}"
+      },
+      {
+        "kind": "Image",
+        "property": "src",
+        "source": "{parents}",
+        "alt": "{c.parentAlt}"
+      },
+      {
+        "kind": "Image",
+        "property": "src",
+        "source": "{imagime}",
+        "alt": "{c.imagimeAlt}"
       }
     ]
   },

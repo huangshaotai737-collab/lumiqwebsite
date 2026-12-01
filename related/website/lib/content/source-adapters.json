@@ -426,9 +426,17 @@
       "path": "messages.{locale}.CmsStatic.field_fac072f6a017d02f",
       "expression": "cms.text(\"field_fac072f6a017d02f\")",
       "replacement": {
-        "reason": "2026-11-03: owner requested duplicate Print sections consolidated; obsolete numeric eyebrows retained only in historical snapshots.",
-        "expression": "title: t(\"sectionTitle\")"
-      }
+        "expression": "<PrintDetailTitle text={c.detailTitle}/>",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The consolidated story and craft chapters now render the corresponding localized title through PrintDetailTitle."
+      },
+      "adapterFile": "components/PrintDetail.tsx",
+      "previousReplacements": [
+        {
+          "reason": "2026-11-03: owner requested duplicate Print sections consolidated; obsolete numeric eyebrows retained only in historical snapshots.",
+          "expression": "title: t(\"sectionTitle\")"
+        }
+      ],
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "file": "components/PrintProductPage.tsx",
@@ -436,9 +444,17 @@
       "path": "messages.{locale}.CmsStatic.field_9886e4c94096599d",
       "expression": "cms.text(\"field_9886e4c94096599d\")",
       "replacement": {
-        "reason": "2026-11-03: owner requested duplicate Print sections consolidated; obsolete numeric eyebrows retained only in historical snapshots.",
-        "expression": "title: t(\"detailsTitle\")"
-      }
+        "expression": "<PrintDetailTitle text={c.specsTitle}/>",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The consolidated story and craft chapters now render the corresponding localized title through PrintDetailTitle."
+      },
+      "adapterFile": "components/PrintDetail.tsx",
+      "previousReplacements": [
+        {
+          "reason": "2026-11-03: owner requested duplicate Print sections consolidated; obsolete numeric eyebrows retained only in historical snapshots.",
+          "expression": "title: t(\"detailsTitle\")"
+        }
+      ],
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "file": "lib/metadata.ts",
@@ -508,8 +524,9 @@
       "originalExpression": "\"/assets/web/nest15-oak-front.webp\"",
       "altExpression": "",
       "originalAlt": "",
-      "adapterFile": "components/NestProductPage.tsx",
-      "expression": "cms.url(\"/assets/web/nest15-oak-front.webp\")"
+      "adapterFile": "components/OrbDetail.tsx",
+      "expression": "cms.url(\"/assets/web/nest15-oak-front.webp\")",
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_05a64ae32028cee9",
@@ -588,8 +605,13 @@
       "originalExpression": "\"/assets/tablet-detail/original-20260915/tablet-hero-original-transparent.png\"",
       "altExpression": "t(\"deviceAlt\")",
       "originalAlt": "",
-      "adapterFile": "app/products/tablet/page.tsx",
-      "expression": "cms.url(\"/assets/tablet-detail/original-20260915/tablet-hero-original-transparent.png\")"
+      "adapterFile": "components/TabletDetail.tsx",
+      "expression": "cms.url(\"/assets/tablet-detail/original-20260915/tablet-hero-original-transparent.png\")",
+      "replacement": {
+        "expression": "\"/assets/tablet-detail/original-20260915/tablet-hero-original-transparent.png\"",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The actual URL constant feeds ContentImage, which resolves the CMS media slot and visibility."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_1469a0e144ef7e2a",
@@ -698,8 +720,9 @@
       "originalExpression": "\"/assets/web/nest15-black-angle.webp\"",
       "altExpression": "",
       "originalAlt": "",
-      "adapterFile": "components/NestProductPage.tsx",
-      "expression": "cms.url(\"/assets/web/nest15-black-angle.webp\")"
+      "adapterFile": "components/OrbDetail.tsx",
+      "expression": "cms.url(\"/assets/web/nest15-black-angle.webp\")",
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_1ea544f965add638",
@@ -808,8 +831,13 @@
       "originalExpression": "\"/assets/tablet-detail/original-20260915/tablet-three-quarter-transparent.png\"",
       "altExpression": "t(\"deviceAlt\")",
       "originalAlt": "",
-      "adapterFile": "app/products/tablet/page.tsx",
-      "expression": "cms.url(\"/assets/tablet-detail/original-20260915/tablet-three-quarter-transparent.png\")"
+      "adapterFile": "components/TabletDetail.tsx",
+      "expression": "cms.url(\"/assets/tablet-detail/original-20260915/tablet-three-quarter-transparent.png\")",
+      "replacement": {
+        "expression": "\"/assets/tablet-detail/original-20260915/tablet-three-quarter-transparent.png\"",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The actual URL constant feeds ContentImage, which resolves the CMS media slot and visibility."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_210077b6875ebb01",
@@ -898,8 +926,13 @@
       "originalExpression": "\"/assets/tablet-detail/generated/tablet-reading-lifestyle-v2.png\"",
       "altExpression": "t(\"way1Title\")",
       "originalAlt": "",
-      "adapterFile": "app/products/tablet/page.tsx",
-      "expression": "cms.url(\"/assets/tablet-detail/generated/tablet-reading-lifestyle-v2.png\")"
+      "adapterFile": "components/TabletDetail.tsx",
+      "expression": "cms.url(\"/assets/tablet-detail/generated/tablet-reading-lifestyle-v2.png\")",
+      "replacement": {
+        "expression": "\"/assets/tablet-detail/generated/tablet-reading-lifestyle-v2.png\"",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The actual URL constant feeds ContentImage, which resolves the CMS media slot and visibility."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_27bcf70b57b916d5",
@@ -908,8 +941,13 @@
       "originalExpression": "\"/assets/tablet-detail/generated/tablet-passive-new-scene-20261026.png\"",
       "altExpression": "t(\"passiveTitle\")",
       "originalAlt": "",
-      "adapterFile": "app/products/tablet/page.tsx",
-      "expression": "cms.url(\"/assets/tablet-detail/generated/tablet-passive-new-scene-20261026.png\")"
+      "adapterFile": "components/TabletDetail.tsx",
+      "expression": "cms.url(\"/assets/tablet-detail/generated/tablet-passive-new-scene-20261026.png\")",
+      "replacement": {
+        "expression": "\"/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png\"",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The actual URL constant feeds ContentImage, which resolves the CMS media slot and visibility. The previous passive scene is replaced by the active story experience."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_28eedc556a91dfad",
@@ -1179,8 +1217,13 @@
       "originalExpression": "\"/assets/tablet-detail/generated/tablet-family-new-scene-20261026.png\"",
       "altExpression": "t(\"activeTitle\")",
       "originalAlt": "",
-      "adapterFile": "app/products/tablet/page.tsx",
-      "expression": "cms.url(\"/assets/tablet-detail/generated/tablet-family-new-scene-20261026.png\")"
+      "adapterFile": "components/TabletDetail.tsx",
+      "expression": "cms.url(\"/assets/tablet-detail/generated/tablet-family-new-scene-20261026.png\")",
+      "replacement": {
+        "expression": "\"/assets/tablet-detail/generated/tablet-family-new-scene-20261026.png\"",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The actual URL constant feeds ContentImage, which resolves the CMS media slot and visibility."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_50409433ee3449d3",
@@ -1549,9 +1592,14 @@
       "originalExpression": "\"/assets/print-detail/consistent-20260907/reading.webp\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/PrintProductPage.tsx",
+      "adapterFile": "components/PrintDetail.tsx",
       "expression": "cms.url(\"/assets/print-detail/consistent-20260907/reading.webp\")",
-      "reviewNote": "2026-11-03: reuse the historical adult / reading lifestyle photo in the current feature section; merged sections remain."
+      "reviewNote": "2026-11-03: reuse the historical adult / reading lifestyle photo in the current feature section; merged sections remain.",
+      "replacement": {
+        "expression": "asset(\"reading\")",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The named asset is resolved by the CMS URL helper and rendered in the detail switcher or scene rail."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_7145d3296daddfe8",
@@ -1710,12 +1758,19 @@
       "originalExpression": "\"/assets/western-scenes-20260908/ola-go-schoolbag-v2.webp\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/OlaGoProductPage.tsx",
+      "adapterFile": "components/OlaGoDetail.tsx",
       "expression": "cms.url(\"/assets/western-scenes-20260908/ola-go-schoolbag-v2.webp\")",
       "replacement": {
-        "expression": "cms.url(\"/assets/product-scenes-20261103/olago-outdoor.webp\")",
-        "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
-      }
+        "expression": "[\"weather\", \"outdoor\", \"journal\", \"home\"]",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The reviewed scene names feed the CMS-resolved olago-${name}.webp gallery, including outdoor and weather."
+      },
+      "previousReplacements": [
+        {
+          "expression": "cms.url(\"/assets/product-scenes-20261103/olago-outdoor.webp\")",
+          "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
+        }
+      ],
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_8cca076b45bb13bb",
@@ -1734,8 +1789,13 @@
       "originalExpression": "\"/assets/tablet-detail/five-ways/imagime-v1.jpg\"",
       "altExpression": "t(\"way2Title\")",
       "originalAlt": "",
-      "adapterFile": "app/products/tablet/page.tsx",
-      "expression": "cms.url(\"/assets/tablet-detail/five-ways/imagime-v1.jpg\")"
+      "adapterFile": "components/TabletDetail.tsx",
+      "expression": "cms.url(\"/assets/tablet-detail/five-ways/imagime-v1.jpg\")",
+      "replacement": {
+        "expression": "\"/assets/tablet-detail/five-ways/imagime-v1.jpg\"",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The actual URL constant feeds ContentImage, which resolves the CMS media slot and visibility."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_90f01db04a2a0b59",
@@ -1754,12 +1814,19 @@
       "originalExpression": "\"/assets/western-scenes-20260908/ola-go-return-home-v3.webp\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/OlaGoProductPage.tsx",
+      "adapterFile": "components/OlaGoDetail.tsx",
       "expression": "cms.url(\"/assets/western-scenes-20260908/ola-go-return-home-v3.webp\")",
       "replacement": {
         "expression": "cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")",
-        "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
-      }
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The home scene remains rendered beside the pairing copy."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer.",
+      "previousReplacements": [
+        {
+          "expression": "cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")",
+          "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
+        }
+      ]
     },
     {
       "slot": "asset_9a83c769ddc9caef",
@@ -1832,8 +1899,9 @@
       "originalExpression": "\"/assets/products/lumiq-print.png\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/PrintProductPage.tsx",
-      "expression": "cms.url(\"/assets/products/lumiq-print.png\")"
+      "adapterFile": "components/PrintDetail.tsx",
+      "expression": "cms.url(\"/assets/products/lumiq-print.png\")",
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_a13cd8b7515ae501",
@@ -1842,8 +1910,9 @@
       "originalExpression": "\"/assets/products/lumiq-print.png\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/PrintProductPage.tsx",
-      "expression": "cms.url(\"/assets/products/lumiq-print.png\")"
+      "adapterFile": "components/PrintDetail.tsx",
+      "expression": "cms.url(\"/assets/products/lumiq-print.png\")",
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_a3dc98ea847871b2",
@@ -2316,8 +2385,13 @@
       "originalExpression": "\"/assets/western-scenes-20260908/tablet-parent-controls-v2.webp\"",
       "altExpression": "t(\"parentsTitle\")",
       "originalAlt": "",
-      "adapterFile": "app/products/tablet/page.tsx",
-      "expression": "cms.url(\"/assets/western-scenes-20260908/tablet-parent-controls-v2.webp\")"
+      "adapterFile": "components/TabletDetail.tsx",
+      "expression": "cms.url(\"/assets/western-scenes-20260908/tablet-parent-controls-v2.webp\")",
+      "replacement": {
+        "expression": "\"/assets/western-scenes-20260908/tablet-parent-controls-v2.webp\"",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The actual URL constant feeds ContentImage, which resolves the CMS media slot and visibility."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_b7165aed3c49a200",
@@ -2346,8 +2420,13 @@
       "originalExpression": "\"/assets/products/lumiq-ola-go.png\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/OlaGoProductPage.tsx",
-      "expression": "cms.url(\"/assets/products/lumiq-ola-go.png\")"
+      "adapterFile": "components/OlaGoDetail.tsx",
+      "expression": "cms.url(\"/assets/products/lumiq-ola-go.png\")",
+      "replacement": {
+        "expression": "\"/assets/products/lumiq-ola-go.png\"",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The product URL is in detailImages, rendered through cms.url(src)."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_b81e23fdca833486",
@@ -2356,8 +2435,13 @@
       "originalExpression": "\"/assets/products/lumiq-ola-go.png\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/OlaGoProductPage.tsx",
-      "expression": "cms.url(\"/assets/products/lumiq-ola-go.png\")"
+      "adapterFile": "components/OlaGoDetail.tsx",
+      "expression": "cms.url(\"/assets/products/lumiq-ola-go.png\")",
+      "replacement": {
+        "expression": "\"/assets/products/lumiq-ola-go.png\"",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The product URL is in detailImages, rendered through cms.url(src)."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_b950c7cb7c70aa2d",
@@ -2376,12 +2460,19 @@
       "originalExpression": "\"/assets/print-detail/consistent-20260907/craft.webp\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/PrintProductPage.tsx",
+      "adapterFile": "components/PrintDetail.tsx",
       "expression": "cms.url(\"/assets/print-detail/consistent-20260907/craft.webp\")",
       "replacement": {
-        "expression": "cms.url(\"/assets/print-detail/consistent-20260907/reading.webp\")",
-        "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
-      }
+        "expression": "asset(\"craft\")",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The named asset is resolved by the CMS URL helper and rendered in the detail switcher or scene rail."
+      },
+      "previousReplacements": [
+        {
+          "expression": "cms.url(\"/assets/print-detail/consistent-20260907/reading.webp\")",
+          "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
+        }
+      ],
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_ba68d35d82376950",
@@ -2490,12 +2581,19 @@
       "originalExpression": "\"/assets/print-detail/consistent-20260907/pages.webp\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/PrintProductPage.tsx",
+      "adapterFile": "components/PrintDetail.tsx",
       "expression": "cms.url(\"/assets/print-detail/consistent-20260907/pages.webp\")",
       "replacement": {
-        "expression": "cms.url(\"/assets/print-detail/consistent-20260907/reading.webp\")",
-        "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
-      }
+        "expression": "asset(\"pages\")",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The named asset is resolved by the CMS URL helper and rendered in the detail switcher or scene rail."
+      },
+      "previousReplacements": [
+        {
+          "expression": "cms.url(\"/assets/print-detail/consistent-20260907/reading.webp\")",
+          "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
+        }
+      ],
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_c5465b6816a75f09",
@@ -2634,8 +2732,9 @@
       "originalExpression": "\"/assets/web/nest15-walnut-front.webp\"",
       "altExpression": "",
       "originalAlt": "",
-      "adapterFile": "components/NestProductPage.tsx",
-      "expression": "cms.url(\"/assets/web/nest15-walnut-front.webp\")"
+      "adapterFile": "components/OrbDetail.tsx",
+      "expression": "cms.url(\"/assets/web/nest15-walnut-front.webp\")",
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_cfab6960e3e4fad9",
@@ -2754,12 +2853,15 @@
       "originalExpression": "\"/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/OlaGoProductPage.tsx",
+      "adapterFile": "components/OlaGoDetail.tsx",
       "expression": "cms.url(\"/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png\")",
-      "replacement": {
-        "expression": "cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")",
-        "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
-      }
+      "previousReplacements": [
+        {
+          "expression": "cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")",
+          "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
+        }
+      ],
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_d44e0814abbebfad",
@@ -2768,8 +2870,13 @@
       "originalExpression": "\"/assets/print-detail/consistent-20260907/gift.webp\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/PrintProductPage.tsx",
-      "expression": "cms.url(\"/assets/print-detail/consistent-20260907/gift.webp\")"
+      "adapterFile": "components/PrintDetail.tsx",
+      "expression": "cms.url(\"/assets/print-detail/consistent-20260907/gift.webp\")",
+      "replacement": {
+        "expression": "asset(\"gift\")",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The named asset is resolved by the CMS URL helper and rendered in the detail switcher or scene rail."
+      },
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_d5fbac1e9755dc9c",
@@ -2928,12 +3035,19 @@
       "originalExpression": "\"/assets/western-scenes-20260908/ola-go-bedside-journal-v3.webp\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/OlaGoProductPage.tsx",
+      "adapterFile": "components/OlaGoDetail.tsx",
       "expression": "cms.url(\"/assets/western-scenes-20260908/ola-go-bedside-journal-v3.webp\")",
       "replacement": {
-        "expression": "cms.url(\"/assets/product-scenes-20261103/olago-journal.webp\")",
-        "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
-      }
+        "expression": "\"/assets/product-scenes-20261103/olago-journal.webp\"",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The journal URL is in detailImages, rendered through cms.url(src)."
+      },
+      "previousReplacements": [
+        {
+          "expression": "cms.url(\"/assets/product-scenes-20261103/olago-journal.webp\")",
+          "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
+        }
+      ],
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_de6d7af49ce01a95",
@@ -3202,8 +3316,9 @@
       "originalExpression": "\"/assets/web/nest15-oak-angle.webp\"",
       "altExpression": "",
       "originalAlt": "",
-      "adapterFile": "components/NestProductPage.tsx",
-      "expression": "cms.url(\"/assets/web/nest15-oak-angle.webp\")"
+      "adapterFile": "components/OrbDetail.tsx",
+      "expression": "cms.url(\"/assets/web/nest15-oak-angle.webp\")",
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_ee4b8b73451d2ca7",
@@ -3222,8 +3337,9 @@
       "originalExpression": "\"/assets/web/nest15-walnut-angle.webp\"",
       "altExpression": "",
       "originalAlt": "",
-      "adapterFile": "components/NestProductPage.tsx",
-      "expression": "cms.url(\"/assets/web/nest15-walnut-angle.webp\")"
+      "adapterFile": "components/OrbDetail.tsx",
+      "expression": "cms.url(\"/assets/web/nest15-walnut-angle.webp\")",
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_ef1229bce355c0a5",
@@ -3232,12 +3348,19 @@
       "originalExpression": "\"/assets/ola-go-detail/generated/ola-go-weather-walk-v2.png\"",
       "altExpression": "t(\"alt\")",
       "originalAlt": "",
-      "adapterFile": "components/OlaGoProductPage.tsx",
+      "adapterFile": "components/OlaGoDetail.tsx",
       "expression": "cms.url(\"/assets/ola-go-detail/generated/ola-go-weather-walk-v2.png\")",
       "replacement": {
-        "expression": "cms.url(\"/assets/product-scenes-20261103/olago-outdoor.webp\")",
-        "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
-      }
+        "expression": "[\"weather\", \"outdoor\", \"journal\", \"home\"]",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The reviewed scene names feed the CMS-resolved olago-${name}.webp gallery, including outdoor and weather."
+      },
+      "previousReplacements": [
+        {
+          "expression": "cms.url(\"/assets/product-scenes-20261103/olago-outdoor.webp\")",
+          "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
+        }
+      ],
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_f5b8b5725dbebcd8",
@@ -3246,8 +3369,9 @@
       "originalExpression": "\"/assets/web/nest15-black-front.webp\"",
       "altExpression": "",
       "originalAlt": "",
-      "adapterFile": "components/NestProductPage.tsx",
-      "expression": "cms.url(\"/assets/web/nest15-black-front.webp\")"
+      "adapterFile": "components/OrbDetail.tsx",
+      "expression": "cms.url(\"/assets/web/nest15-black-front.webp\")",
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     },
     {
       "slot": "asset_faca783fe64e017d",
@@ -3276,12 +3400,19 @@
       "originalExpression": "\"/assets/web/nest15-rear.webp\"",
       "altExpression": "t(\"portraitAlt\")",
       "originalAlt": "",
-      "adapterFile": "components/NestProductPage.tsx",
+      "adapterFile": "components/OrbDetail.tsx",
       "expression": "cms.url(\"/assets/web/nest15-rear.webp\")",
       "replacement": {
-        "expression": "screenUrl(screenshots[feature.key][0])",
-        "reason": "2026-11-03: remove duplicate bottom gallery; each feature now has one distinct lifestyle photo with its real UI and a detail gallery. Original media slot retained for historical versions."
-      }
+        "expression": "cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)",
+        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The old rear gallery remains historical; the replacement now renders real UI screens in OrbDeviceScene for both the switcher and rail."
+      },
+      "previousReplacements": [
+        {
+          "expression": "screenUrl(screenshots[feature.key][0])",
+          "reason": "2026-11-03: remove duplicate bottom gallery; each feature now has one distinct lifestyle photo with its real UI and a detail gallery. Original media slot retained for historical versions."
+        }
+      ],
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
     }
   ]
 }

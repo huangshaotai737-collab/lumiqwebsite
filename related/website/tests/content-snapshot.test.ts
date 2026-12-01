@@ -122,7 +122,8 @@ describe('content import', () => {
     const app = path.join(fixture, 'related/website');
     const root = path.resolve('../..');
     try {
-      const adapterSources = JSON.parse(readFileSync('lib/content/source-adapters.json', 'utf8')).media.map((entry: {adapterFile: string}) => entry.adapterFile);
+      const ledger = JSON.parse(readFileSync('lib/content/source-adapters.json', 'utf8'));
+      const adapterSources = [...ledger.media, ...ledger.static].map((entry: {file: string; adapterFile?: string}) => entry.adapterFile ?? entry.file);
       const files = [...new Set<string>([...fieldManifest.sourceFiles, ...adapterSources]), 'scripts/export-initial-content.mjs', 'scripts/verify-content-adapters.mjs', 'scripts/content-media-bindings.mjs', 'lib/content/media-bindings.json', 'lib/content/retired-account-fields.json', 'lib/content/source-adapters.json', 'lib/content/media-map.json', 'components/content/ContentImage.tsx', 'messages/en.json', 'messages/zh-hant.json', 'messages/ja.json', 'lib/content/initial-snapshot.json', 'lib/content/field-manifest.json'];
       for (const file of files) { mkdirSync(path.dirname(path.join(app, file)), { recursive: true }); cpSync(file, path.join(app, file)); }
       for (const file of ['contracts/content-icu.ts', 'contracts/content-policy.ts', 'related/admin/features/content/field-manifest.json', 'related/admin/features/content/initial-snapshot.json', 'related/admin/features/content/retired-account-fields.json']) {
@@ -133,12 +134,12 @@ describe('content import', () => {
       symlinkSync(path.resolve('node_modules'), path.join(app, 'node_modules'));
       const run = () => spawnSync(process.execPath, [path.join(app, 'scripts/export-initial-content.mjs'), '--check'], { encoding: 'utf8' });
       expect(run().status).toBe(0);
-      const printPage = path.join(app, 'components/PrintProductPage.tsx');
-      writeFileSync(printPage, readFileSync(printPage, 'utf8').replace('title: t("sectionTitle")', 'title: ""'));
+      const printPage = path.join(app, 'components/PrintDetail.tsx');
+      writeFileSync(printPage, readFileSync(printPage, 'utf8').replace('<PrintDetailTitle text={c.detailTitle}/>', ''));
       const missingReplacement = run();
       expect(missingReplacement.status).toBe(1);
       expect(missingReplacement.stderr).toContain('Invalid static substitution');
-      cpSync('components/PrintProductPage.tsx', printPage);
+      cpSync('components/PrintDetail.tsx', printPage);
       const retirementFile=path.join(app,'lib/content/retired-account-fields.json');
       const retirement=JSON.parse(readFileSync(retirementFile,'utf8'));
       writeFileSync(retirementFile,JSON.stringify({...retirement,fields:retirement.fields.slice(1)}));
@@ -161,7 +162,11 @@ describe('content import', () => {
       cpSync('app/contact/page.tsx', contact);
       for (const [file, before, after] of [
         ['components/home/HomeFilms.tsx', 'cms.url(`/assets/films-20260908/${films[active]}.mp4`)', '"/missing-one-use.mp4"'],
-        ['app/products/tablet/page.tsx', 'alt: t("deviceAlt"),', ''],
+        ['components/PrintDetail.tsx', 'image: asset("pages")', 'image: asset("reading")'],
+        ['components/PrintDetail.tsx', 'alt={c.heroAlt}', ''],
+        ['components/TabletDetail.tsx', 'alt={c.deviceAlt}', ''],
+        ['components/OlaGoDetail.tsx', 'alt={c.alts[3]}', ''],
+        ['components/OrbDetail.tsx', 'alt={t("finishes.alt", {name:t(`finishes.${finish}`), productName:product.name})}', ''],
       ]) {
         const target = path.join(app, file);
         writeFileSync(target, readFileSync(target, 'utf8').replace(before, after));
