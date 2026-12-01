@@ -48,7 +48,7 @@ export default function OlaGoDetail() {
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
   const product = cms.snapshot.products["ola-go"];
   const detailImages = ["/assets/products/lumiq-ola-go.png", "/assets/product-scenes-20261103/olago-journal.webp", "/assets/product-scenes-20261103/olago-home.webp", "/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png"];
-  const featureVideos = ["weather", "voice", "dock"];
+  const featureVideos = ["weather", "voice", "dock-edge-v2"];
   const sceneImages = [
     {id:"weather",src:"/assets/product-scenes-20261103/olago-weather.webp"},
     {id:"outdoor",src:"/assets/product-scenes-20261103/olago-outdoor.webp"},
