@@ -27,19 +27,22 @@ const pageCopy = {
     gallery:"家中的大小事，一起照顧。",
     previous:"上一個場景", next:"下一個場景", scenes:"家庭使用場景",
     explore:"探索 Orb", price:"建議售價",
-    photoFrame:"家庭相框",
+    photoFrame:"常亮家庭相框",
+    photoFrameBody:"螢幕日夜常亮，讓家人的照片一直陪在身邊。",
   },
   en: {
     features:"A shared place for everyday life.", gallery:"At home, together.",
     previous:"Previous scene", next:"Next scene", scenes:"Family scenes",
     explore:"Explore Orb", price:"Suggested price",
-    photoFrame:"Family Photo Frame",
+    photoFrame:"Always-On Family Photo Frame",
+    photoFrameBody:"The screen stays on day and night, keeping family photos in view.",
   },
   ja: {
     features:"家族の毎日を、この画面に。", gallery:"家の中で、一緒に過ごす時間に。",
     previous:"前のシーン", next:"次のシーン", scenes:"家族の利用シーン",
     explore:"Orbを見る", price:"希望小売価格",
-    photoFrame:"家族のフォトフレーム",
+    photoFrame:"常時表示の家族フォトフレーム",
+    photoFrameBody:"昼も夜も画面を表示し続け、家族の写真をいつでも楽しめます。",
   },
 };
 
@@ -85,7 +88,7 @@ export default function OrbDetail() {
     <ProductFeatureShowcase id="orb-features" title={copy.features} label={t("overview.navigation")} slides={features.map(feature => ({
       id:feature.key,
       label:feature.key === "photos" ? copy.photoFrame : t(`${feature.key}.label`),
-      description:<p><strong>{t(`${feature.key}.cardTitle`)}</strong><br/>{t(`${feature.key}.cardBody`)}</p>,
+      description:<p><strong>{t(`${feature.key}.cardTitle`)}</strong><br/>{feature.key === "photos" ? copy.photoFrameBody : t(`${feature.key}.cardBody`)}</p>,
       media:!visualPreview
         ? (active:boolean) => <OrbDetailFeatureVideo kind={feature.key} active={active} label={feature.key === "photos" ? copy.photoFrame : t(`${feature.key}.label`)}/>
         : <div className={styles.featureMedia}><OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/></div>,
