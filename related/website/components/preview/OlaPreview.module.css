@@ -176,7 +176,7 @@
   .galleryHeading { margin:0 0 35px var(--rail-gutter); display:block; }
   .rail { gap:18px; }
   .galleryControls { margin:15px 0 0 var(--rail-gutter); }
-  .pairHeading { top:7%; left:8%; right:auto; padding:14px 16px; border:1px solid #ffffffb3; border-radius:var(--card-radius); background:#ffffffd9; backdrop-filter:blur(12px); transform:none; }
+  .pairHeading { top:7%; left:8%; right:auto; padding:14px 16px; transform:none; }
   .pairHeading h2 { font-size:clamp(24px,4.8vw,36px); margin-bottom:12px; }
   .pairHeading .eyebrow { margin-bottom:10px; }
   .pairOla { left:50%; width:min(210vw,124svh); }

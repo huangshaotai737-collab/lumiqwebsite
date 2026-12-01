@@ -13,7 +13,9 @@ export function useOlaCoverLayout(root:RefObject<HTMLElement | null>) {
     const update=()=>{
       if(desktop.matches) {
         const layout=getOlaCoverLayout(innerWidth,innerHeight);
-        product.style.transform=`translate(${layout.x}px,${layout.y}px) scale(${layout.scale})`;
+        // Use the extra vertical room in tall windows without moving the composition.
+        const tallScale=1+Math.min(.3,Math.max(0,innerHeight/Math.max(900,innerWidth*.75)-1));
+        product.style.transform=`translate(${layout.x}px,${layout.y}px) scale(${layout.scale*tallScale})`;
         heading.style.transform=purchase.style.transform=`translateY(${layout.copyY}px)`;
       } else {
         for(const node of [product,heading,purchase])node.style.removeProperty("transform");
