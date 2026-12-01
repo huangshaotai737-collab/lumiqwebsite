@@ -1,9 +1,9 @@
 "use client";
 
-import {Fragment, useRef, useState, type CSSProperties} from "react";
+import {Fragment, useRef, type CSSProperties} from "react";
 import Image from "next/image";
 import {useLocale, useTranslations} from "next-intl";
-import {ArrowDown, ArrowLeft, ArrowRight} from "lucide-react";
+import {ArrowDown, ArrowLeft} from "lucide-react";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {useCartCopy} from "@/components/content/useCartCopy";
 import AddToCartButton from "@/components/cart/AddToCartButton";
@@ -11,6 +11,7 @@ import {useProductTextReveal} from "@/components/useProductTextReveal";
 import type {Locale} from "@/i18n/routing";
 import styles from "./PrintDetail.module.css";
 import ProductFeatureShowcase from "./ProductFeatureShowcase";
+import ProductSceneCarousel from "./ProductSceneCarousel";
 
 const copy = {
   "zh-hant": {
@@ -49,8 +50,6 @@ export default function PrintDetail() {
   const cms = useContentAdapter();
   const product = cms.snapshot.products.print;
   const root = useRef<HTMLElement>(null);
-  const rail = useRef<HTMLDivElement>(null);
-  const [scene, setScene] = useState(0);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
   const asset = (name: string) => cms.url(`/assets/print-detail/consistent-20260907/${name}.webp`);
   const details = [
@@ -58,17 +57,12 @@ export default function PrintDetail() {
     {id: "hardcover", image: asset("craft"), alt: c.alts[1]},
     {id: "delivery", image: asset("gift"), alt: c.alts[2]},
   ];
+  const originalPages = asset("pages");
   const scenes = [
-    {image: asset("reading"), alt: c.alts[3]},
-    {image: asset("gift"), alt: c.alts[2]},
-    {image: asset("pages"), alt: c.alts[0]},
+    {id: "reading", src: asset("reading"), alt: c.alts[3]},
+    {id: "gift", src: asset("gift"), alt: c.alts[2]},
+    {id: "pages", src: originalPages === "/assets/print-detail/consistent-20260907/pages.webp" ? "/assets/print-detail/scenes-16x9-20261201/pages.webp" : originalPages, alt: c.alts[0]},
   ];
-  function moveScene(direction: number, animate: boolean) {
-    const gallery = rail.current!;
-    const next = Math.max(0, Math.min(scenes.length - 1, scene + direction));
-    const step = (gallery.children[1] as HTMLElement).offsetLeft - (gallery.children[0] as HTMLElement).offsetLeft;
-    gallery.scrollTo({left: next * step, behavior: animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant"});
-  }
 
   return <main ref={root} className={styles.page} style={{"--pearl-image": `url("${cms.url("/assets/subpage-backgrounds-20260915/products.webp")}")`} as CSSProperties}>
     <section className={styles.hero} aria-labelledby="print-title">
@@ -92,13 +86,8 @@ export default function PrintDetail() {
         media: <Image className={styles.featureImage} src={item.image} alt={item.alt} width={1800} height={1344} unoptimized sizes="(max-width:900px) 92vw, 62vw"/>,
       }))}/>
 
-    <section className={styles.gallery} aria-labelledby="print-gallery-title">
-      <div className={styles.galleryHeading}><p className={styles.eyebrow} data-scroll-copy="">{c.galleryLabel}</p><h2 id="print-gallery-title"><PrintDetailTitle text={c.galleryTitle}/></h2><p className={styles.galleryIntro} data-scroll-copy="">{c.galleryIntro}</p></div>
-      <div className={styles.rail} ref={rail} tabIndex={0} role="region" aria-label={c.galleryAria} onKeyDown={event => {if(event.key === "ArrowLeft" || event.key === "ArrowRight") {event.preventDefault();moveScene(event.key === "ArrowLeft" ? -1 : 1, false);}}} onScroll={() => {const gallery = rail.current!;const step = (gallery.children[1] as HTMLElement).offsetLeft - (gallery.children[0] as HTMLElement).offsetLeft;setScene(Math.max(0, Math.min(scenes.length - 1, Math.round(gallery.scrollLeft / step))));}}>
-        {scenes.map((item, index) => <article className={styles.scene} key={item.image} aria-label={c.scenes[index]}><figure><Image src={item.image} alt={item.alt} width={1800} height={1344} unoptimized sizes="(max-width:900px) 88vw, 72vw"/></figure><p>{c.scenes[index]}</p></article>)}
-      </div>
-      <div className={styles.galleryControls}><div className={styles.galleryProgress} aria-hidden="true"><span style={{transform:`translateX(${scene * 100}%)`}}/></div><span className={styles.counter} aria-live="polite">0{scene + 1}<span>/ 03</span></span><button aria-label={c.previous} disabled={scene === 0} onClick={event => moveScene(-1, event.detail > 0)}><ArrowLeft size={20}/></button><button aria-label={c.next} disabled={scene === scenes.length - 1} onClick={event => moveScene(1, event.detail > 0)}><ArrowRight size={20}/></button></div>
-    </section>
+    <ProductSceneCarousel id="print-gallery" eyebrow={c.galleryLabel} title={<PrintDetailTitle text={c.galleryTitle}/>} label={c.galleryAria}
+      previousLabel={c.previous} nextLabel={c.next} slides={scenes}/>
 
     <section className={styles.specifications} aria-labelledby="print-specs-title">
       <div><p className={styles.eyebrow} data-scroll-copy="">{c.specsLabel}</p><h2 id="print-specs-title"><PrintDetailTitle text={c.specsTitle}/></h2></div>
