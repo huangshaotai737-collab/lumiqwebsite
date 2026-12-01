@@ -444,14 +444,18 @@
       "path": "messages.{locale}.CmsStatic.field_9886e4c94096599d",
       "expression": "cms.text(\"field_9886e4c94096599d\")",
       "replacement": {
-        "expression": "<PrintDetailTitle text={c.specsTitle}/>",
-        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The consolidated story and craft chapters now render the corresponding localized title through PrintDetailTitle."
+        "expression": "<dl>{c.specs.map((label, index)",
+        "reason": "2026-12-01: the reviewed Print specifications layout now presents its localized specification table without a duplicate heading. Preserve the historical field and locator, and require the actual rendered specification labels and values."
       },
       "adapterFile": "components/PrintDetail.tsx",
       "previousReplacements": [
         {
           "reason": "2026-11-03: owner requested duplicate Print sections consolidated; obsolete numeric eyebrows retained only in historical snapshots.",
           "expression": "title: t(\"detailsTitle\")"
+        },
+        {
+          "expression": "<PrintDetailTitle text={c.specsTitle}/>",
+          "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The consolidated story and craft chapters now render the corresponding localized title through PrintDetailTitle."
         }
       ],
       "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."

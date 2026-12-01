@@ -375,7 +375,7 @@
       "asset(\"gift\")": 2,
       "asset(\"pages\")": 2,
       "asset(\"reading\")": 1,
-      "cms.url(\"/assets/products/lumiq-print.png\")": 1
+      "cms.url(\"/assets/products/lumiq-print.png\")": 2
     },
     "uses": [
       {
@@ -393,8 +393,20 @@
       {
         "kind": "object",
         "property": "src",
-        "source": "originalPages === \"/assets/print-detail/consistent-20260907/pages.webp\" ? \"/assets/print-detail/scenes-16x9-20261201/pages.webp\" : originalPages",
+        "source": "originalPages",
         "alt": "c.alts[0]"
+      },
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "useGalleryImage ? galleryImages[index] : item.src",
+        "alt": "useGalleryImage ? c.galleryAlts[index] : item.alt"
+      },
+      {
+        "kind": "object",
+        "property": "src",
+        "source": "cms.url(\"/assets/print-detail/scenes-wide-20261201/tablet-book.webp\")",
+        "alt": "c.galleryAlts[3]"
       },
       {
         "kind": "Image",
@@ -407,6 +419,12 @@
         "property": "src",
         "source": "{item.image}",
         "alt": "{item.alt}"
+      },
+      {
+        "kind": "Image",
+        "property": "src",
+        "source": "{cms.url(\"/assets/products/lumiq-print.png\")}",
+        "alt": "{locale === \"zh-hant\" ? \"一本閉合的 Lumiq Print 精裝故事書，直立並稍微後傾的斜側視角\" : locale === \"ja\" ? \"立てて少し後ろに傾けた、一冊の Lumiq Print 絵本\" : \"One closed Lumiq Print hardcover standing upright and leaning gently back in three-quarter view\"}"
       }
     ]
   },
