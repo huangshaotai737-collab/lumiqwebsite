@@ -11,6 +11,7 @@ import {useProductTextReveal} from "@/components/useProductTextReveal";
 import {Link} from "@/i18n/navigation";
 import type {Locale} from "@/i18n/routing";
 import ProductFeatureShowcase from "./ProductFeatureShowcase";
+import ProductFeatureVideo from "./ProductFeatureVideo";
 import ProductSceneCarousel from "./ProductSceneCarousel";
 import styles from "./TabletDetail.module.css";
 
@@ -23,7 +24,7 @@ const copy = {
     printTitle: "把自己的故事，\n留在書頁裡。", printBody: "Lumiq Print 將 Tablet 上的 ImagiMe 故事製成精裝書。孩子的名字與樣貌，成為書中熟悉的主角。", printLink: "認識 Lumiq Print",
     specs: "為閱讀而設計", specsTitle: "專心讀，也自在探索。", privacy: "家人的資料", faq: "常見問題",
     scenes: ["自己讀，跟著好奇心探索。", "靠在一起，讀一段故事。", "和爸爸一起，聊聊故事裡的選擇。", "一個故事，連起不同世代。"],
-    alts: ["孩子在家中使用橙色 LumiqTablet 閱讀", "母親與孩子一起使用橙色 LumiqTablet", "父親和孩子一起讀故事", "祖母和孩子們一起使用 LumiqTablet"],
+    alts: ["孩子在家中使用橙色 LumiqTablet 閱讀", "母親陪女兒在 LumiqTablet 上選擇故事走向", "父親和孩子一起讀故事", "祖母和孫子一起使用 LumiqTablet 讀童話"],
     deviceAlt: "LumiqTablet 橙色機身正面與背面", angleAlt: "LumiqTablet 螢幕與橙色邊框", imagimeAlt: "孩子展示以自己為主角的 ImagiMe 故事", parentAlt: "家長與孩子一起查看 Tablet 閱讀管理畫面",
   },
   en: {
@@ -33,7 +34,7 @@ const copy = {
     printTitle: "Their own story,\nbound to keep.", printBody: "Lumiq Print turns ImagiMe stories from Tablet into hardcover books, with your child’s name and likeness as the hero.", printLink: "Discover Lumiq Print",
     specs: "Designed for reading", specsTitle: "Room to read and explore.", privacy: "Family data", faq: "Frequently asked questions",
     scenes: ["Follow their curiosity, one page at a time.", "Settle in for a story together.", "Talk through the story’s choices with Dad.", "Share a story across generations."],
-    alts: ["A child reading with an orange LumiqTablet at home", "A mother and child reading with an orange LumiqTablet", "A father and child sharing a story", "A grandmother and children using LumiqTablet together"],
+    alts: ["A child reading with an orange LumiqTablet at home", "A mother and daughter choosing a story path on LumiqTablet", "A father and child sharing a story", "A grandmother and grandson reading a fairy tale on LumiqTablet"],
     deviceAlt: "Front and back of the orange LumiqTablet", angleAlt: "LumiqTablet display and orange frame", imagimeAlt: "A child showing an ImagiMe story with herself as the hero", parentAlt: "A parent and child reviewing reading controls on Tablet",
   },
   ja: {
@@ -43,7 +44,7 @@ const copy = {
     printTitle: "自分だけの物語を、\n一冊の本に。", printBody: "Lumiq Print は、Tablet の ImagiMe ストーリーをハードカバーの本に仕上げます。お子さまの名前と姿が、物語の主人公になります。", printLink: "Lumiq Print を見る",
     specs: "読書のためのデザイン", specsTitle: "読むこと、探ることに集中。", privacy: "家族のデータ", faq: "よくある質問",
     scenes: ["好奇心のままに、ページをめくる。", "寄り添って、一緒に物語を読む。", "パパと物語の選択について話す。", "世代を超えて、一緒に楽しむ物語。"],
-    alts: ["自宅でオレンジ色の LumiqTablet を読む子ども", "LumiqTablet で一緒に読む親子", "物語を読む父親と子ども", "LumiqTablet を一緒に使う祖母と子どもたち"],
+    alts: ["自宅でオレンジ色の LumiqTablet を読む子ども", "LumiqTablet で物語の展開を選ぶ母と娘", "物語を読む父親と子ども", "LumiqTablet で童話を読む祖母と孫の男の子"],
     deviceAlt: "オレンジ色の LumiqTablet の前面と背面", angleAlt: "LumiqTablet の画面とオレンジ色のフレーム", imagimeAlt: "自分が主人公の ImagiMe ストーリーを見せる子ども", parentAlt: "Tablet の読書管理画面を見る親子",
   },
 };
@@ -69,16 +70,15 @@ export default function TabletDetail() {
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
 
   const experiences = [
-    {image: angle, alt: c.angleAlt},
-    {image: imagime, alt: c.imagimeAlt},
+    {image: angle, alt: c.angleAlt, video:"classic-stories"},
+    {image: imagime, alt: c.imagimeAlt, video:"imagime"},
     {image: reading, alt: c.alts[0]},
-    {image: "/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png", alt: c.alts[1]},
+    {image: "/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png", alt: locale === "zh-hant" ? "母親與孩子一起使用 LumiqTablet 閱讀" : locale === "ja" ? "LumiqTablet で一緒に読む母と子" : "A mother and child reading together on LumiqTablet"},
   ];
   const scenes = [reading, family, "/assets/product-scenes-20261103/tablet-growth.webp", "/assets/product-scenes-20261103/tablet-stages.webp"];
   const galleryReading = "/assets/tablet-detail/scenes-16x9-20261201/tablet-reading.png";
   const galleryGrowth = "/assets/tablet-detail/scenes-16x9-20261201/tablet-growth.png";
-  const galleryImages = [galleryReading, galleryReading, galleryGrowth, galleryGrowth];
-  const galleryAltIndices = [0, 0, 2, 2];
+  const galleryImages = [galleryReading, "/assets/tablet-detail/scenes-16x9-20261201/tablet-retale-family.png", galleryGrowth, "/assets/tablet-detail/scenes-16x9-20261201/tablet-adfree-grandparent.png"];
 
   return <main ref={root} className={styles.page} style={{"--tablet-background": `url("${cms.url("/assets/subpage-backgrounds-20260915/products.webp")}")`} as CSSProperties}>
     <section className={styles.hero} aria-labelledby="tablet-title">
@@ -103,7 +103,9 @@ export default function TabletDetail() {
         id: `tablet-story-${index + 1}`,
         label: brand(`stories.story${index + 1}Title`),
         description: brand(`stories.story${index + 1}Body`),
-        media: <Image src={experience.image} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit: "contain"}}/>,
+        media: experience.video
+          ? (active:boolean)=><ProductFeatureVideo src={`/assets/tablet-detail/videos-20261201/${experience.video}-480p.mp4`} poster={`/assets/tablet-detail/videos-20261201/${experience.video}-poster.jpg`} label={brand(`stories.story${index + 1}Title`)} active={active}/>
+          : <Image src={experience.image} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit: "contain"}}/>,
       }))}/>
 
     <ProductSceneCarousel id="tablet-everyday" eyebrow={t("activeTag")} title={c.everyday} label={c.scene}
@@ -112,7 +114,7 @@ export default function TabletDetail() {
         const resolved = cms.url(src);
         const useGalleryImage = resolved === src;
         return {id: `tablet-scene-${index + 1}`, src: useGalleryImage ? galleryImages[index] : resolved,
-          alt: c.alts[useGalleryImage ? galleryAltIndices[index] : index]};
+          alt: c.alts[index]};
       })}/>
 
     <section className={styles.parents} aria-labelledby="tablet-parents-title">

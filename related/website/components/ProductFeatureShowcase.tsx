@@ -4,7 +4,7 @@ import {useState, type CSSProperties, type KeyboardEvent, type ReactNode} from "
 import {Plus} from "lucide-react";
 import styles from "./ProductFeatureShowcase.module.css";
 
-export type ProductFeatureSlide = {id:string;label:string;description:ReactNode;media:ReactNode};
+export type ProductFeatureSlide = {id:string;label:string;description:ReactNode;media:ReactNode | ((active:boolean)=>ReactNode)};
 
 export default function ProductFeatureShowcase({id,title,label,slides}:{id:string;title:ReactNode;label:string;slides:ProductFeatureSlide[]}) {
   const [selected,setSelected] = useState(0);
@@ -33,7 +33,7 @@ export default function ProductFeatureShowcase({id,title,label,slides}:{id:strin
     <h2 id={`${id}-title`} className={styles.heading}>{title}</h2>
     <div className={styles.stage} data-showcase-stage="" data-motion={motion}>
       <div className={styles.visual}>
-        {slides.map((slide,index)=><div key={slide.id} className={styles.media} data-showcase-media={slide.id} data-active={selected===index} aria-hidden={selected!==index} inert={selected!==index}>{slide.media}</div>)}
+        {slides.map((slide,index)=><div key={slide.id} className={styles.media} data-showcase-media={slide.id} data-active={selected===index} aria-hidden={selected!==index} inert={selected!==index}>{typeof slide.media === "function" ? slide.media(selected===index) : slide.media}</div>)}
       </div>
       <div className={styles.controls} data-showcase-controls="" aria-label={label}>
         {slides.map((slide,index)=><div key={slide.id} className={styles.item} style={{"--pill-letters":slide.label.length} as CSSProperties} data-showcase-item={slide.id} data-open={expanded===index}>

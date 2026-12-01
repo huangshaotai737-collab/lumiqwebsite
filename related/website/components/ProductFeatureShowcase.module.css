@@ -48,9 +48,9 @@
 @media(max-width:600px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
  .chapter.chapter { padding:36px 0; }
  .chapter .heading { font-size:30px!important; margin-bottom:24px; }
- .stage { --detail-stage-height:780px; }
- .visual { inset:0 0 36%; }
- .controls { inset:auto 6% 5%; width:auto; transform:none; gap:8px; }
+ .stage { --detail-stage-height:780px; display:flex; flex-direction:column; }
+ .visual { position:relative; inset:auto; flex:1; min-height:0; }
+ .controls { position:relative; inset:auto; width:auto; margin:22px 6% 5%; flex-shrink:0; transform:none; gap:8px; }
  .item { min-height:44px; font-size:12px; }
  .chapter .item button { min-height:44px; font-size:12px; padding:10px 16px; }
  .descriptionCopy { padding:16px; font-size:13px; }
