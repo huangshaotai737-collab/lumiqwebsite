@@ -48,7 +48,7 @@ export default function OlaGoDetail() {
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
   const product = cms.snapshot.products["ola-go"];
   const detailImages = ["/assets/products/lumiq-ola-go.png", "/assets/product-scenes-20261103/olago-journal.webp", "/assets/product-scenes-20261103/olago-home.webp", "/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png"];
-  const featureVideos = ["weather", "voice-v2", "dock-v2"];
+  const featureVideos = ["weather", "voice", "dock"];
   const sceneImages = [
     {id:"weather",src:"/assets/product-scenes-20261103/olago-weather.webp"},
     {id:"outdoor",src:"/assets/product-scenes-20261103/olago-outdoor.webp"},
@@ -69,8 +69,8 @@ export default function OlaGoDetail() {
     <ProductFeatureShowcase id="olago-design" title={c.design} label={c.detailLabel} slides={detailImages.map((src,index)=>({
       id:["today","voice","charging","sos"][index], label:c.tabs[index], description:<p>{c.details[index]}</p>,
       media:index < featureVideos.length ? (active:boolean)=><ProductFeatureVideo
-        src={`/assets/ola-go-detail/videos-20261201/${featureVideos[index]}-transparent.webm`}
-        poster={`/assets/ola-go-detail/videos-20261201/${featureVideos[index]}-transparent.png`}
+        src={`/assets/ola-go-detail/videos-720p-20261201/${featureVideos[index]}-transparent.webm`}
+        poster={`/assets/ola-go-detail/videos-720p-20261201/${featureVideos[index]}-transparent.png`}
         label={c.tabs[index]} active={active} fit="contain"/>
         : <div className={styles.featureMedia}><Image src={cms.url(src)} alt={c.alts[index]} fill sizes="(max-width:600px) 90vw, 65vw"/></div>,
     }))}/>
