@@ -1,6 +1,6 @@
 "use client";
 
-import {useRef, useState, type CSSProperties} from "react";
+import {Fragment, useRef, useState, type CSSProperties} from "react";
 import Image from "next/image";
 import {useLocale, useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft, ArrowRight, BookOpen, Package, Sparkles} from "lucide-react";
@@ -35,6 +35,10 @@ const copy = {
     specsLabel: "03 / 製作と仕様", specsTitle: "想像の世界を、\n一冊の本に。", specs: ["製本", "物語", "パーソナライズ", "お届け方法", "本のサイズ", "ページ数"], values: ["上質なハードカバー", "LumiqTablet の ImagiMe", "お子さまが物語の主人公に", "ご自宅へ配送", "19.5 × 19.5 cm*", "20 ページ*"], note: "* 初期仕様です。正式な生産前に、本のサイズやページ数が変更される場合があります。", heroAlt: "子どもと氷の城が描かれた LumiqPrint のハードカバー", alts: ["開いた絵本とカラーイラストの見開き", "表紙、背表紙、本文の仕上がり", "自分が主人公の LumiqPrint を受け取る子ども", "親子で LumiqPrint を読む様子"],
   },
 };
+
+function PrintDetailTitle({text}: {text: string}) {
+  return text.split("\n").map((phrase, index) => <Fragment key={phrase}>{index > 0 && <br/>}<span className={styles.titlePhrase}>{phrase}</span></Fragment>);
+}
 
 export default function PrintDetail() {
   const locale = useLocale() as Locale;
@@ -83,7 +87,7 @@ export default function PrintDetail() {
     </section>
 
     <section id="print-details" className={styles.detailChapter} aria-labelledby="print-detail-title">
-      <div className={styles.heading}><p className={styles.eyebrow} data-scroll-copy="">{c.detailLabel}</p><h2 id="print-detail-title">{c.detailTitle}</h2></div>
+      <div className={styles.heading}><p className={styles.eyebrow} data-scroll-copy="">{c.detailLabel}</p><h2 id="print-detail-title"><PrintDetailTitle text={c.detailTitle}/></h2></div>
       <div className={styles.showcase} data-motion={motion}>
         <div className={styles.visual}>
           {details.map((item, index) => <figure key={item.image} className={styles.detailImage} data-active={selected === index} aria-hidden={selected !== index}><Image src={item.image} alt={item.alt} width={1800} height={1344} unoptimized sizes="(max-width:900px) 92vw, 62vw"/></figure>)}
@@ -98,7 +102,7 @@ export default function PrintDetail() {
     </section>
 
     <section className={styles.gallery} aria-labelledby="print-gallery-title">
-      <div className={styles.galleryHeading}><p className={styles.eyebrow} data-scroll-copy="">{c.galleryLabel}</p><h2 id="print-gallery-title">{c.galleryTitle}</h2><p className={styles.galleryIntro} data-scroll-copy="">{c.galleryIntro}</p></div>
+      <div className={styles.galleryHeading}><p className={styles.eyebrow} data-scroll-copy="">{c.galleryLabel}</p><h2 id="print-gallery-title"><PrintDetailTitle text={c.galleryTitle}/></h2><p className={styles.galleryIntro} data-scroll-copy="">{c.galleryIntro}</p></div>
       <div className={styles.rail} ref={rail} tabIndex={0} role="region" aria-label={c.galleryAria} onKeyDown={event => {if(event.key === "ArrowLeft" || event.key === "ArrowRight") {event.preventDefault();moveScene(event.key === "ArrowLeft" ? -1 : 1, false);}}} onScroll={() => {const gallery = rail.current!;const step = (gallery.children[1] as HTMLElement).offsetLeft - (gallery.children[0] as HTMLElement).offsetLeft;setScene(Math.max(0, Math.min(scenes.length - 1, Math.round(gallery.scrollLeft / step))));}}>
         {scenes.map((item, index) => <article className={styles.scene} key={item.image} aria-label={c.scenes[index]}><figure><Image src={item.image} alt={item.alt} width={1800} height={1344} unoptimized sizes="(max-width:900px) 88vw, 72vw"/></figure><p>{c.scenes[index]}</p></article>)}
       </div>
@@ -106,7 +110,7 @@ export default function PrintDetail() {
     </section>
 
     <section className={styles.specifications} aria-labelledby="print-specs-title">
-      <div><p className={styles.eyebrow} data-scroll-copy="">{c.specsLabel}</p><h2 id="print-specs-title">{c.specsTitle}</h2></div>
+      <div><p className={styles.eyebrow} data-scroll-copy="">{c.specsLabel}</p><h2 id="print-specs-title"><PrintDetailTitle text={c.specsTitle}/></h2></div>
       <div><dl>{c.specs.map((label, index) => <div key={label}><dt>{label}</dt><dd>{c.values[index]}</dd></div>)}</dl><p className={styles.note}>{c.note}</p></div>
     </section>
   </main>;
