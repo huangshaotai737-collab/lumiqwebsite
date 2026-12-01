@@ -88,7 +88,7 @@
 .question { background:#e9e4f7; border-bottom-left-radius:5px; }
 .question svg { flex-shrink:0; }
 .answer { align-self:flex-end; background:#ffffffa1; border-bottom-right-radius:5px; }
-.everyday { min-height:calc(100svh - 80px); --rail-card-width:calc(min(46vw,800px,calc((100svh - 380px)*16/9))*1.3); --rail-gutter:calc((100% - var(--rail-card-width))/2); padding:100px 0 200px; background:#faf9fc url("/assets/ola-detail/backgrounds-builtin-20261120/background-10.webp") center bottom/cover no-repeat; }
+.everyday { min-height:calc(100svh - 80px); --rail-card-width:calc(min(46vw,800px,calc((100svh - 380px)*16/9))*1.56); --rail-gutter:calc((100% - var(--rail-card-width))/2); padding:100px 0 200px; background:#faf9fc url("/assets/ola-detail/backgrounds-builtin-20261120/background-10.webp") center bottom/cover no-repeat; }
 .galleryHeading { width:var(--rail-card-width); margin:0 0 28px var(--rail-gutter); display:flex; justify-content:space-between; align-items:flex-end; gap:50px; }
 .galleryHeading h2 { font-size:clamp(38px,4.1vw,64px); }
 .mobileBreak { display:none; }
