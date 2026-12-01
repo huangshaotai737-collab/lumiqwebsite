@@ -35,8 +35,8 @@ export default function PrintDetailStoryVideo({active, label}: {active: boolean;
   }, [active]);
 
   return <video ref={ref} className={styles.featureVideo}
-    src="/assets/print-detail/videos-20261201/imagime-story-r2-480p.mp4"
-    poster="/assets/print-detail/videos-20261201/imagime-story-r2-poster.png"
-    width={752} height={560} muted playsInline preload="metadata"
+    src="/assets/print-detail/videos-20261201/imagime-story-r3-720p.mp4"
+    poster="/assets/print-detail/videos-20261201/imagime-story-r3-poster.png"
+    width={1112} height={834} muted playsInline preload="metadata"
     controls={false} disablePictureInPicture aria-label={label}/>;
 }
