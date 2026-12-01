@@ -18,7 +18,7 @@ const copy = {
     intro: "故事、互動與想像，都在這裡。",
     everyday: "一起讀，也能自己探索。", everydayBody: "一個人的冒險，或全家人的故事時光。",
     explore: "探索故事世界", previous: "上一個場景", next: "下一個場景", scene: "故事場景", choices: "選擇故事體驗",
-    printTitle: "把自己的故事，\n留在書頁裡。", printBody: "LumiqPrint 將 Tablet 上的 ImagiMe 故事製成精裝書。孩子的名字與樣貌，成為書中熟悉的主角。", printLink: "認識 LumiqPrint",
+    printTitle: "把自己的故事，\n留在書頁裡。", printBody: "Lumiq Print 將 Tablet 上的 ImagiMe 故事製成精裝書。孩子的名字與樣貌，成為書中熟悉的主角。", printLink: "認識 Lumiq Print",
     specs: "為閱讀而設計", specsTitle: "專心讀，也自在探索。", privacy: "家人的資料", faq: "常見問題",
     scenes: ["自己讀，跟著好奇心探索。", "靠在一起，讀一段故事。", "和爸爸一起，聊聊故事裡的選擇。", "一個故事，連起不同世代。"],
     alts: ["孩子在家中使用橙色 LumiqTablet 閱讀", "母親與孩子一起使用橙色 LumiqTablet", "父親和孩子一起讀故事", "祖母和孩子們一起使用 LumiqTablet"],
@@ -28,7 +28,7 @@ const copy = {
     title: ["Make screen time", "story time."], intro: "Stories, choices, and a little imagination.",
     everyday: "Read together. Explore on their own.", everydayBody: "An adventure for one, or story time for the whole family.",
     explore: "Explore the stories", previous: "Previous scene", next: "Next scene", scene: "Story scenes", choices: "Choose a story experience",
-    printTitle: "Their own story,\nbound to keep.", printBody: "LumiqPrint turns ImagiMe stories from Tablet into hardcover books, with your child’s name and likeness as the hero.", printLink: "Discover LumiqPrint",
+    printTitle: "Their own story,\nbound to keep.", printBody: "Lumiq Print turns ImagiMe stories from Tablet into hardcover books, with your child’s name and likeness as the hero.", printLink: "Discover Lumiq Print",
     specs: "Designed for reading", specsTitle: "Room to read and explore.", privacy: "Family data", faq: "Frequently asked questions",
     scenes: ["Follow their curiosity, one page at a time.", "Settle in for a story together.", "Talk through the story’s choices with Dad.", "Share a story across generations."],
     alts: ["A child reading with an orange LumiqTablet at home", "A mother and child reading with an orange LumiqTablet", "A father and child sharing a story", "A grandmother and children using LumiqTablet together"],
@@ -38,7 +38,7 @@ const copy = {
     title: ["スクリーンの時間を、", "物語の時間に。"], intro: "物語と選択、そして想像する楽しさ。",
     everyday: "一緒に読んで、自分でも探検。", everydayBody: "ひとりの冒険にも、家族の読み聞かせにも。",
     explore: "物語の世界へ", previous: "前のシーン", next: "次のシーン", scene: "読書のシーン", choices: "物語の体験を選ぶ",
-    printTitle: "自分だけの物語を、\n一冊の本に。", printBody: "LumiqPrint は、Tablet の ImagiMe ストーリーをハードカバーの本に仕上げます。お子さまの名前と姿が、物語の主人公になります。", printLink: "LumiqPrint を見る",
+    printTitle: "自分だけの物語を、\n一冊の本に。", printBody: "Lumiq Print は、Tablet の ImagiMe ストーリーをハードカバーの本に仕上げます。お子さまの名前と姿が、物語の主人公になります。", printLink: "Lumiq Print を見る",
     specs: "読書のためのデザイン", specsTitle: "読むこと、探ることに集中。", privacy: "家族のデータ", faq: "よくある質問",
     scenes: ["好奇心のままに、ページをめくる。", "寄り添って、一緒に物語を読む。", "パパと物語の選択について話す。", "世代を超えて、一緒に楽しむ物語。"],
     alts: ["自宅でオレンジ色の LumiqTablet を読む子ども", "LumiqTablet で一緒に読む親子", "物語を読む父親と子ども", "LumiqTablet を一緒に使う祖母と子どもたち"],
@@ -168,7 +168,7 @@ export default function TabletDetail() {
 
     <section className={styles.print} aria-labelledby="tablet-print-title">
       <figure><Image src={imagime} alt={c.imagimeAlt} width={1448} height={1086} sizes="(max-width: 760px) 88vw, 45vw"/></figure>
-      <div><p className={styles.eyebrow}>LumiqTablet × LumiqPrint</p><h2 id="tablet-print-title">{c.printTitle.split("\n").map((line, index) => <span key={line}>{index > 0 && <br/>}{line}</span>)}</h2><p className={styles.body} data-scroll-copy="">{c.printBody}</p><Link href="/products/print" className={styles.textLink}>{c.printLink}<ArrowUpRight size={17}/></Link></div>
+      <div><p className={styles.eyebrow}>LumiqTablet × Lumiq Print</p><h2 id="tablet-print-title">{c.printTitle.split("\n").map((line, index) => <span key={line}>{index > 0 && <br/>}{line}</span>)}</h2><p className={styles.body} data-scroll-copy="">{c.printBody}</p><Link href="/products/print" className={styles.textLink}>{c.printLink}<ArrowUpRight size={17}/></Link></div>
     </section>
 
     <section className={styles.specs} aria-labelledby="tablet-specs-title"><div><p className={styles.eyebrow}>{c.specs}</p><h2 id="tablet-specs-title">{c.specsTitle}</h2></div><dl>{[1, 2, 3, 4].map(number => <div key={number}><dt>{presentation(`spec${number}Title`)}</dt><dd>{t(`spec${number}`)}</dd></div>)}</dl></section>
