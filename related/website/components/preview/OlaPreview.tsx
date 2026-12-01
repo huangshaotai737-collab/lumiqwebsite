@@ -12,7 +12,7 @@ import AddToCartButton from "@/components/cart/AddToCartButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Assets = Record<"logoWhite"|"ola"|"olaHero"|"olaAngle"|"detailProjection"|"detailProjectionAlt"|"detailVoice"|"detailCharacter"|"detailCharacterAvatar"|"living"|"go"|"background"|"family"|"conversation"|"work"|"reading",string>;
+type Assets = Record<"ola"|"olaHero"|"olaAngle"|"detailProjection"|"detailProjectionAlt"|"detailVoice"|"detailCharacter"|"detailCharacterAvatar"|"living"|"go"|"background"|"family"|"conversation"|"work"|"reading",string>;
 export default function OlaPreview({assets, locale, price}: {assets:Assets;locale:string;price:number}) {
   const root = useRef<HTMLElement>(null);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
@@ -20,7 +20,6 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
   const chat = useRef<HTMLDivElement>(null);
   const [scene,setScene] = useState(1);
   const sceneIndex = useRef(1);
-  const waitlist = `/${locale}/prelaunch`;
   const scenes = [
     {image:assets.family,title:"家庭交流",alt:"成人與長輩在客廳使用 LumiqOla"},
     {image:assets.conversation,title:"餐桌使用",alt:"在餐桌旁使用 LumiqOla"},
@@ -196,9 +195,5 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       </div>
     </section>
 
-    <section id="reserve" className={styles.reserve} aria-labelledby="reserve-title">
-      <div className={styles.reserveTop}><div><p className={styles.eyebrow} data-scroll-copy="">LumiqOla</p><h2 id="reserve-title">加入產品<br/>候補名單。</h2><p className={styles.body} data-scroll-copy="">接收開放訂購通知與產品消息。</p></div><div className={styles.reserveAction}><p className={styles.reservePrice}><span>建議售價</span><strong>USD {price}</strong><small>VIP 起價 USD 539</small></p><a href={waitlist} className={styles.primary}>加入候補名單<ArrowUpRight size={17}/></a><p className={styles.reserveNote} data-scroll-copy="">上市前預覽 · 供貨與配送資訊將於開放訂購時公布。</p></div></div>
-      <footer className={styles.footer}><a href={`/${locale}`} aria-label="LUMIQ 首頁"><Image src={assets.logoWhite} width={120} height={40} alt="LUMIQ Studio"/></a><a href={`/${locale}/products`}>所有產品<ArrowUpRight size={14}/></a><a href={`/${locale}/faq`}>常見問題</a></footer>
-    </section>
   </main>;
 }

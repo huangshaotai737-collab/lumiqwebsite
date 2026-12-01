@@ -3,6 +3,7 @@ import {NextIntlClientProvider} from "next-intl";
 import SiteContentProvider from "@/components/content/SiteContentProvider";
 import CartProvider from "@/components/cart/CartProvider";
 import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import LocaleDocument from "@/components/LocaleDocument";
 import {withBrandContent} from "@/lib/generated/platform/brand-content";
 import OlaPreview from "@/components/preview/OlaPreview";
@@ -19,7 +20,6 @@ export default async function OlaPage() {
         <OlaPreview locale={cms.locale}
           price={product.price.kind === "usd" ? product.price.amount : 899}
           assets={{
-            logoWhite:cms.url("/assets/brand/lumiq-logo-white-transparent-v2.png"),
             ola:cms.url("/assets/web/ola-hero-front.webp"),
             olaHero:cms.url("/assets/ola-detail/generated/ola-hero-b-original-cutout-20261119.png"),
             olaAngle:cms.url("/assets/ola-detail/original-20260915/ola-high-angle-crop.png"),
@@ -36,6 +36,7 @@ export default async function OlaPage() {
             work:cms.url("/assets/ola-scenes-20261124/work-v2.webp"),
             reading:cms.url("/assets/ola-scenes-20261124/reading-v2.webp"),
           }}/>
+        <div className={`lumiq-root locale-${cms.locale}`} style={{...cms.css(),minHeight:0}}><SiteFooter/></div>
       </CartProvider>
     </SiteContentProvider>
   </NextIntlClientProvider>;

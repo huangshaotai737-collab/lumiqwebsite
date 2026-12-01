@@ -116,22 +116,6 @@
 .pairGo img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 20px 22px #2d28352b); }
 .pairFoot { position:absolute; bottom:5%; left:74%; right:7%; font-size:11px; color:#766b7d; z-index:2; }
 .pairFoot > span:first-child { display:flex; gap:8px; align-items:center; }
-.reserve { color:#f4f0e8; background:#172438; padding:120px var(--content-gutter) 0; min-height:calc(100svh - var(--nav-height)); display:flex; flex-direction:column; }
-.reserveTop { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:3vw; align-items:center; padding-bottom:110px; flex:1; }
-.reserve h2 { font-size:clamp(32px,4vw,72px); margin-bottom:30px; }
-.reserve .eyebrow { color:#b7a687; }
-.reserve .body { color:#a4adbc; }
-.reserveAction { min-width:0; padding-left:3vw; border-left:1px solid #ffffff26; }
-.reservePrice { display:flex; flex-direction:column; gap:12px; }
-.reservePrice > span { font-size:12px; color:#a4adbc; }
-.reservePrice strong { font-size:48px; line-height:1.1; font-weight:500; letter-spacing:-.06em; }
-.reservePrice small { font-size:12px; color:#a4adbc; }
-.reserveAction .primary { background:#f4efe6; color:#172438!important; border-color:#f4efe6; margin-top:35px; gap:20px; }
-.reserveNote { font-size:11px; line-height:18px; margin-top:20px!important; color:#929daf; max-width:250px; }
-.footer { border-top:1px solid #ffffff20; display:flex; align-items:center; gap:32px; padding:32px 0; color:#a4adbc; }
-.footer img { width:105px; height:auto; }
-.footer > a:first-child { margin-right:auto; }
-.footer > a { display:flex; gap:8px; align-items:center; font-size:11px; }
 @keyframes chatEnter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 @media(prefers-reduced-motion:no-preference) {
   :global(html):has(.page) { scroll-behavior:smooth; }
@@ -145,7 +129,6 @@
 }
 @media(hover:hover) and (pointer:fine) {
   .primary:hover { background:#33445b; }
-  .reserveAction .primary:hover { background:#fff; }
   .primary:hover svg,.textLink:hover svg { transform:translate(2px,-2px); }
   .scrollCue:hover { transform:translateY(3px); }
   .galleryControls button:not(:disabled):hover { background:#eae6ee; }
@@ -199,11 +182,6 @@
   .pairOla { left:50%; width:min(210vw,124svh); }
   .pairGo { left:50%; top:58%; width:min(76vw,52svh); }
   .pairFoot { left:8%; right:8%; bottom:4%; }
-  .reserve { padding:85px var(--content-gutter) 0; }
-  .reserveTop { grid-template-columns:minmax(0,1fr); gap:30px; padding-bottom:70px; }
-  .reserveAction { padding:30px 0 0; border-left:0; border-top:1px solid #ffffff26; }
-  .reserveAction .primary { min-width:0; gap:24px; }
-  .footer { flex-wrap:wrap; gap:24px; }
 }
 @media(max-width:600px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse), (max-width:960px) and (max-height:500px) and (pointer:coarse) {
   .page { --nav-height:92px; }
@@ -256,24 +234,11 @@
   .pairStage { height:calc(100svh - var(--nav-height) - 28px); }
   .pairHeading h2 { font-size:26px; margin-bottom:12px; }
   .textLink { font-size:12px; gap:12px; }
-  .reserve { padding:75px var(--content-gutter) 0; }
-  .reserveTop { grid-template-columns:1fr; gap:45px; padding-bottom:60px; }
-  .reserve h2 { font-size:28px; }
-  .reserveAction { display:grid; grid-template-columns:minmax(0,1fr); align-items:center; gap:24px; }
-  .reservePrice { gap:10px; }
-  .reservePrice strong { font-size:35px; }
-  .reservePrice > span,.reservePrice small { font-size:11px; }
-  .reserveAction .primary { margin-top:0; gap:10px; padding-inline:16px; }
-  .reserveNote { grid-column:1/-1; margin-top:0!important; max-width:none; }
-  .footer { gap:22px 16px; padding-block:30px; }
-  .footer img { width:90px; }
 }
 @media(max-width:359px) {
   .hero h1 { font-size:30px; }
   .heroPurchase { gap:16px; }
   .heroPurchase .primary { padding-inline:13px; gap:5px; font-size:12px; }
-  .reserveAction { grid-template-columns:1fr; gap:24px; }
-  .reserveAction .primary { justify-self:start; }
 }
 @media(prefers-reduced-motion:reduce) {
   .page *, .page *:before,.page *:after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
