@@ -113,7 +113,7 @@ export default function TabletDetail() {
         const useGalleryImage = resolved === src;
         return {id: `tablet-scene-${index + 1}`, src: useGalleryImage ? galleryImages[index] : resolved,
           alt: c.alts[useGalleryImage ? galleryAltIndices[index] : index]};
-      })}/>
+      }).filter((slide, index, slides) => slides.findIndex(candidate => candidate.src === slide.src) === index)}/>
 
     <section className={styles.parents} aria-labelledby="tablet-parents-title">
       <header className={styles.sectionHeading}><p className={styles.eyebrow}>{brand("parents.eyebrow")}</p><h2 id="tablet-parents-title">{brand("parents.title")}</h2></header>
