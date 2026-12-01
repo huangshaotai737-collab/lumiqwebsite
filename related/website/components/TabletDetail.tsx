@@ -106,7 +106,7 @@ export default function TabletDetail() {
         label: brand(`stories.story${index + 1}Title`),
         description: brand(`stories.story${index + 1}Body`),
         media: index === 2 ? (active:boolean)=><TabletDetailBranching active={active}/> : index === 3
-          ? (active:boolean)=><TabletDetailAdFree active={active} label={brand("stories.story4Title")}><Image src={cms.url(experience.image) === experience.image ? galleryReading : cms.url(experience.image)} alt={c.alts[0]} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit:"cover"}}/></TabletDetailAdFree>
+          ? (active:boolean)=><TabletDetailAdFree active={active} label={brand("stories.story4Title")}><Image src={cms.url(experience.image) === experience.image ? "/assets/tablet-detail/adfree-20261201/side-reading.png" : cms.url(experience.image)} alt={locale === "zh-hant" ? "孩子側背對鏡頭，閱讀橙色平板上的童話故事" : locale === "ja" ? "横後ろから見た、オレンジ色のタブレットで童話を読む子ども" : "A child seen from the side and behind, reading a fairy tale on an orange tablet"} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit:"contain"}}/></TabletDetailAdFree>
           : experience.video
           ? (active:boolean)=><ProductFeatureVideo src={`/assets/tablet-detail/videos-20261201/${experience.video}`} poster={`/assets/tablet-detail/videos-20261201/${experience.poster}`} label={brand(`stories.story${index + 1}Title`)} active={active} fit={index === 0 ? "contain" : "cover"}/>
           : <Image src={experience.image} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit: "contain"}}/>,
