@@ -106,7 +106,7 @@ export default function PrintDetail() {
 
     <section className={styles.specifications} aria-label={c.specsLabel}>
       <figure className={styles.closedBook}>
-        <Image src={cms.url("/assets/print-detail/specifications-20261201/closed-book-side.png")} alt={locale === "zh-hant" ? "一本閉合的 Lumiq Print 精裝故事書，斜側視角呈現封面、書脊與厚度" : locale === "ja" ? "斜め横から見た、表紙と背表紙と厚みがわかる一冊の Lumiq Print 絵本" : "One closed Lumiq Print hardcover in three-quarter view, showing the cover, spine and thickness"} width={1800} height={1344} unoptimized sizes="(max-width:900px) 88vw, 40vw"/>
+        <Image src={cms.url("/assets/products/lumiq-print.png")} alt={locale === "zh-hant" ? "一本閉合的 Lumiq Print 精裝故事書，直立並稍微後傾的斜側視角" : locale === "ja" ? "立てて少し後ろに傾けた、一冊の Lumiq Print 絵本" : "One closed Lumiq Print hardcover standing upright and leaning gently back in three-quarter view"} width={1254} height={1254} unoptimized sizes="(max-width:900px) 88vw, 40vw"/>
       </figure>
       <div><dl>{c.specs.map((label, index) => <div key={label}><dt>{label}</dt><dd>{c.values[index]}</dd></div>)}</dl><p className={styles.note}>{c.note}</p></div>
     </section>

@@ -29,8 +29,8 @@
 .eyebrow { font-size:12px; letter-spacing:.08em; margin-bottom:20px!important; font-weight:500; }
 .primary:not(:disabled):active, .scrollCue:active { transform:scale(.97); }
 .page .specifications { width:min(1248px,80%); margin:auto; padding:80px 0 140px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9%; }
-.closedBook { align-self:center; width:100%; }
-.closedBook img { display:block; width:100%; height:auto; object-fit:contain; }
+.closedBook { align-self:center; width:100%; perspective:1100px; }
+.closedBook img { display:block; width:100%; height:auto; object-fit:contain; transform:rotateX(14deg) rotateY(-24deg) rotateZ(-4deg); }
 .page .specifications dl > div { display:grid; grid-template-columns:1fr 1.5fr; gap:20px; padding:17px 0; border-bottom:1px solid var(--line); font-size:14px; }
 .page .specifications dt { color:var(--muted); }
 .note { margin-top:22px!important; font-size:12px; line-height:1.8; color:var(--muted); }
