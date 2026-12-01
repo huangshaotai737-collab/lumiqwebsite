@@ -18,7 +18,6 @@ import styles from "./OrbDetail.module.css";
 const features = [
   {key:"recipes", screen:"cook", scene:"kitchen"},
   {key:"calendar", screen:"calendar", scene:"calendar"},
-  {key:"chores", screen:"tasks", scene:"chores"},
   {key:"photos", screen:"gallery", scene:"closeup"},
 ] as const;
 
@@ -28,16 +27,19 @@ const pageCopy = {
     gallery:"家中的大小事，一起照顧。",
     previous:"上一個場景", next:"下一個場景", scenes:"家庭使用場景",
     explore:"探索 Orb", price:"建議售價",
+    photoFrame:"家庭相框",
   },
   en: {
     features:"A shared place for everyday life.", gallery:"At home, together.",
     previous:"Previous scene", next:"Next scene", scenes:"Family scenes",
     explore:"Explore Orb", price:"Suggested price",
+    photoFrame:"Family Photo Frame",
   },
   ja: {
     features:"家族の毎日を、この画面に。", gallery:"家の中で、一緒に過ごす時間に。",
     previous:"前のシーン", next:"次のシーン", scenes:"家族の利用シーン",
     explore:"Orbを見る", price:"希望小売価格",
+    photoFrame:"家族のフォトフレーム",
   },
 };
 
@@ -82,7 +84,7 @@ export default function OrbDetail() {
 
     <ProductFeatureShowcase id="orb-features" title={copy.features} label={t("overview.navigation")} slides={features.map(feature => ({
       id:feature.key,
-      label:t(`${feature.key}.label`),
+      label:feature.key === "photos" ? copy.photoFrame : t(`${feature.key}.label`),
       description:<p><strong>{t(`${feature.key}.cardTitle`)}</strong><br/>{t(`${feature.key}.cardBody`)}</p>,
       media:(feature.key === "recipes" || feature.key === "calendar") && !visualPreview
         ? (active:boolean) => <OrbDetailFeatureVideo kind={feature.key} active={active} label={t(`${feature.key}.label`)}/>
@@ -93,7 +95,7 @@ export default function OrbDetail() {
       {id:"recipes", src:cms.url("/assets/nest-detail/generated/nest-family-kitchen-v2.png"), alt:t("recipes.label")},
       {id:"calendar", src:cms.url("/assets/product-scenes-20261103/orb-calendar.webp"), alt:t("calendar.label")},
       {id:"chores", src:cms.url("/assets/product-scenes-20261103/orb-chores.webp"), alt:t("chores.label")},
-      {id:"photos", src:cms.url("/assets/nest-detail/generated/nest-routine-closeup-v2.png"), alt:t("photos.label")},
+      {id:"photos", src:cms.url("/assets/nest-detail/generated/nest-routine-closeup-v2.png"), alt:copy.photoFrame},
     ]}/>
 
     <section className={styles.finishes} aria-labelledby="orb-finishes-title">
