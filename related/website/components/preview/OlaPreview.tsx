@@ -84,32 +84,78 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       },host);
       return ()=>context.revert();
     });
-    const pairVideo = host.querySelector<HTMLVideoElement>("[data-pair-video]")!;
+    const pairCanvas = host.querySelector<HTMLCanvasElement>("[data-pair-canvas]")!;
     const pairMedia = gsap.matchMedia();
     pairMedia.add("(prefers-reduced-motion: no-preference)", () => {
-      let progress = 0;
-      const seek = () => {
-        if (pairVideo.readyState < 2 || pairVideo.seeking) return;
-        const end = Math.max(0, pairVideo.duration - 1 / 24);
-        const time = Math.min(end, Math.round(progress * end * 24) / 24);
-        if (Math.abs(pairVideo.currentTime - time) > 1 / 48) pairVideo.currentTime = time;
+      const context = pairCanvas.getContext("2d")!;
+      const frames = new Map<number, ImageBitmap>();
+      const sources = new Map<number, Promise<Blob>>();
+      const decoding = new Set<number>();
+      const playhead = {frame:0};
+      let targetFrame = 0;
+      let active = false;
+      let disposed = false;
+      const source = (index:number) => {
+        if (!sources.has(index)) sources.set(index, fetch(`/assets/ola-detail/go-scroll-20261201/frames/${String(index).padStart(3,"0")}.webp`).then(response => response.blob()));
+        return sources.get(index)!;
       };
-      pairVideo.addEventListener("loadeddata", seek);
-      pairVideo.addEventListener("seeked", seek);
-      const trigger = ScrollTrigger.create({
-        trigger: host.querySelector("#olago"),
-        start:()=>`top top+=${parseFloat(getComputedStyle(host).getPropertyValue("--nav-height"))+14}`,
-        end:"bottom bottom",
-        invalidateOnRefresh:true,
-        onUpdate: self => { progress = self.progress; seek(); },
-        onRefresh: self => { progress = self.progress; seek(); },
+      const draw = () => {
+        const frame = frames.get(targetFrame);
+        if (!frame) return;
+        context.clearRect(0,0,1664,1248);
+        context.drawImage(frame,0,0);
+        pairCanvas.dataset.ready = "";
+      };
+      const prepare = () => {
+        // Keep only nearby decoded frames; compressed sources stay cached for reversal.
+        for (const [index,frame] of frames) {
+          if (Math.abs(index-targetFrame)>6) { frame.close(); frames.delete(index); }
+        }
+        for (let offset=0;offset<=4;offset++) {
+          for (const index of offset ? [targetFrame+offset,targetFrame-offset] : [targetFrame]) {
+            if (index<0 || index>96 || frames.has(index) || decoding.has(index)) continue;
+            decoding.add(index);
+            void source(index).then(blob=>createImageBitmap(blob)).then(frame=>{
+              decoding.delete(index);
+              if (disposed || Math.abs(index-targetFrame)>6) { frame.close(); return; }
+              frames.set(index,frame);
+              if (index===targetFrame) draw();
+            });
+          }
+        }
+      };
+      const section = host.querySelector("#olago")!;
+      const preload = new IntersectionObserver(entries=>{
+        if (!entries.some(entry=>entry.isIntersecting)) return;
+        active = true;
+        prepare();
+        for (let index=0;index<97;index++) void source(index);
+        preload.disconnect();
+      },{rootMargin:"100% 0px"});
+      preload.observe(section);
+      const motion = gsap.to(playhead,{
+        frame:96,
+        ease:"none",
+        scrollTrigger:{
+          trigger:section,
+          start:"top top",
+          end:"bottom bottom",
+          scrub:.2,
+          invalidateOnRefresh:true,
+        },
+        onUpdate:()=>{
+          const frame = Math.round(playhead.frame);
+          if (frame===targetFrame) return;
+          targetFrame = frame;
+          if (active) { draw(); prepare(); }
+        },
       });
-      progress = trigger.progress;
-      seek();
       return () => {
-        trigger.kill();
-        pairVideo.removeEventListener("loadeddata", seek);
-        pairVideo.removeEventListener("seeked", seek);
+        disposed = true;
+        preload.disconnect();
+        motion.scrollTrigger?.kill();
+        motion.kill();
+        frames.forEach(frame=>frame.close());
       };
     });
     const progress = host.querySelector<HTMLElement>("[data-reading-progress]")!;
@@ -188,7 +234,8 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       <div className={styles.pairStage}>
         <div className={styles.pairHeading}><p className={styles.eyebrow} data-scroll-copy="">04 / LumiqOlaGo</p><h2 id="pairing-title">隨身攜帶，<br/>方便出門。</h2><a className={styles.textLink} href={`/${locale}/products/ola-go`}>了解 LumiqOlaGo<ArrowUpRight size={17}/></a></div>
         <div className={styles.pairVisual} role="img" aria-label="LumiqOla 主機底座與可獨立攜帶的 OlaGo 圓盤">
-          <video data-pair-video="" className={styles.pairMovie} src="/assets/ola-detail/go-scroll-20261201/go-detach-scrub.webm" poster="/assets/ola-detail/go-scroll-20261201/start.png" muted playsInline preload="auto" disablePictureInPicture aria-label="隨滾動展示 OlaGo 圓盤從機身分離，再轉至側面近景"/>
+          <canvas data-pair-canvas="" className={styles.pairMovie} width={1664} height={1248} aria-hidden="true"/>
+          <Image className={styles.pairPoster} src="/assets/ola-detail/go-scroll-20261201/start.png" width={1664} height={1248} alt="" unoptimized/>
           <Image className={styles.pairStill} src="/assets/ola-detail/go-scroll-20261201/end.png" width={1664} height={1248} alt="可獨立攜帶的 OlaGo 圓盤" unoptimized/>
         </div>
         <div className={styles.pairFoot}><span><Check size={15}/>隨 LumiqOla 提供</span></div>
