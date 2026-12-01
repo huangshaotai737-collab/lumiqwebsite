@@ -17,7 +17,7 @@ import styles from "./TabletDetail.module.css";
 const copy = {
   "zh-hant": {
     title: ["讓螢幕時間，", "變成故事時間。"],
-    intro: "故事、互動與想像，都在這裡。",
+    intro: "故事、互動與想像。",
     everyday: "一起讀，也能自己探索。", everydayBody: "一個人的冒險，或全家人的故事時光。",
     explore: "探索故事世界", previous: "上一個場景", next: "下一個場景", scene: "故事場景", choices: "選擇故事體驗",
     printTitle: "把自己的故事，\n留在書頁裡。", printBody: "Lumiq Print 將 Tablet 上的 ImagiMe 故事製成精裝書。孩子的名字與樣貌，成為書中熟悉的主角。", printLink: "認識 Lumiq Print",
