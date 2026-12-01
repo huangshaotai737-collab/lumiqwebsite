@@ -6699,7 +6699,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.en.BrandTablet",
-    "initialValue": "PLAY, LEARN, EXPLORE"
+    "initialValue": "JUST THE STORY"
   },
   {
     "path": "messages.en.BrandTablet.stories.story4Title",
@@ -6714,7 +6714,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.en.BrandTablet",
-    "initialValue": "LumiqOriginal"
+    "initialValue": "Ad-free reading"
   },
   {
     "path": "messages.en.BrandTablet.stories.story4Body",
@@ -6729,7 +6729,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.en.BrandTablet",
-    "initialValue": "Discover original interactive stories, games, and activities that bring everyday learning into play."
+    "initialValue": "No ads. No web browsing. Just room to enjoy the story."
   },
   {
     "path": "messages.en.BrandTablet.growth",
@@ -7773,7 +7773,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.zh-hant.BrandTablet",
-    "initialValue": "玩樂、學習、探索"
+    "initialValue": "專心讀故事"
   },
   {
     "path": "messages.zh-hant.BrandTablet.stories.story4Title",
@@ -7788,7 +7788,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.zh-hant.BrandTablet",
-    "initialValue": "LumiqOriginal"
+    "initialValue": "純淨體驗"
   },
   {
     "path": "messages.zh-hant.BrandTablet.stories.story4Body",
@@ -7803,7 +7803,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.zh-hant.BrandTablet",
-    "initialValue": "探索原創互動故事、遊戲與活動，讓日常學習融入玩樂。"
+    "initialValue": "無廣告，不開放網頁瀏覽，讓孩子專心享受故事。"
   },
   {
     "path": "messages.zh-hant.BrandTablet.growth",
@@ -8847,7 +8847,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.ja.BrandTablet",
-    "initialValue": "遊ぶ、学ぶ、探る"
+    "initialValue": "物語に集中"
   },
   {
     "path": "messages.ja.BrandTablet.stories.story4Title",
@@ -8862,7 +8862,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.ja.BrandTablet",
-    "initialValue": "LumiqOriginal"
+    "initialValue": "広告のない読書"
   },
   {
     "path": "messages.ja.BrandTablet.stories.story4Body",
@@ -8877,7 +8877,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.ja.BrandTablet",
-    "initialValue": "オリジナルのインタラクティブな物語、ゲーム、アクティビティで、毎日の学びを遊びにつなげます。"
+    "initialValue": "広告もウェブ閲覧もなし。物語をじっくり楽しめます。"
   },
   {
     "path": "messages.ja.BrandTablet.growth",
