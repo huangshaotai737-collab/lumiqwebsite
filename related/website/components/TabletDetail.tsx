@@ -14,6 +14,7 @@ import ProductFeatureShowcase from "./ProductFeatureShowcase";
 import ProductFeatureVideo from "./ProductFeatureVideo";
 import ProductSceneCarousel from "./ProductSceneCarousel";
 import TabletDetailBranching from "./TabletDetailBranching";
+import TabletDetailAdFree from "./TabletDetailAdFree";
 import styles from "./TabletDetail.module.css";
 
 const copy = {
@@ -104,7 +105,9 @@ export default function TabletDetail() {
         id: `tablet-story-${index + 1}`,
         label: brand(`stories.story${index + 1}Title`),
         description: brand(`stories.story${index + 1}Body`),
-        media: index === 2 ? (active:boolean)=><TabletDetailBranching active={active}/> : experience.video
+        media: index === 2 ? (active:boolean)=><TabletDetailBranching active={active}/> : index === 3
+          ? (active:boolean)=><TabletDetailAdFree active={active} label={brand("stories.story4Title")}><Image src={cms.url(experience.image) === experience.image ? galleryReading : cms.url(experience.image)} alt={c.alts[0]} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit:"cover"}}/></TabletDetailAdFree>
+          : experience.video
           ? (active:boolean)=><ProductFeatureVideo src={`/assets/tablet-detail/videos-20261201/${experience.video}`} poster={`/assets/tablet-detail/videos-20261201/${experience.poster}`} label={brand(`stories.story${index + 1}Title`)} active={active} fit={index === 0 ? "contain" : "cover"}/>
           : <Image src={experience.image} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit: "contain"}}/>,
       }))}/>
