@@ -85,19 +85,34 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       },host);
       return ()=>context.revert();
     });
-    const pairMotion = gsap.context(() => {
-      const timeline = gsap.timeline({scrollTrigger:{
-        trigger:"#olago",
+    const pairVideo = host.querySelector<HTMLVideoElement>("[data-pair-video]")!;
+    const pairMedia = gsap.matchMedia();
+    pairMedia.add("(prefers-reduced-motion: no-preference)", () => {
+      let progress = 0;
+      const seek = () => {
+        if (pairVideo.readyState < 2 || pairVideo.seeking) return;
+        const end = Math.max(0, pairVideo.duration - 1 / 24);
+        const time = Math.min(end, Math.round(progress * end * 24) / 24);
+        if (Math.abs(pairVideo.currentTime - time) > 1 / 48) pairVideo.currentTime = time;
+      };
+      pairVideo.addEventListener("loadeddata", seek);
+      pairVideo.addEventListener("seeked", seek);
+      const trigger = ScrollTrigger.create({
+        trigger: host.querySelector("#olago"),
         start:()=>`top top+=${parseFloat(getComputedStyle(host).getPropertyValue("--nav-height"))+14}`,
         end:"bottom bottom",
-        scrub:true,
         invalidateOnRefresh:true,
-      }});
-      timeline.to("[data-pair-ola]",{opacity:1,duration:.2,ease:"none"})
-        .fromTo("[data-pair-ola]",{opacity:1},{opacity:0,duration:.35,ease:"none"},.2)
-        .fromTo("[data-pair-go]",{opacity:0},{opacity:1,duration:.35,ease:"none"},.5)
-        .to("[data-pair-go]",{opacity:1,duration:.15,ease:"none"},.85);
-    },host);
+        onUpdate: self => { progress = self.progress; seek(); },
+        onRefresh: self => { progress = self.progress; seek(); },
+      });
+      progress = trigger.progress;
+      seek();
+      return () => {
+        trigger.kill();
+        pairVideo.removeEventListener("loadeddata", seek);
+        pairVideo.removeEventListener("seeked", seek);
+      };
+    });
     const progress = host.querySelector<HTMLElement>("[data-reading-progress]")!;
     const updateProgress = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -112,7 +127,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       gallery.removeEventListener("scroll",updateScene);
       gallery.removeEventListener("scrollend",settleScene);
       media.revert();
-      pairMotion.revert();
+      pairMedia.revert();
       window.removeEventListener("scroll",updateProgress);
     };
   },[]);
@@ -174,8 +189,8 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       <div className={styles.pairStage}>
         <div className={styles.pairHeading}><p className={styles.eyebrow} data-scroll-copy="">04 / LumiqOlaGo</p><h2 id="pairing-title">隨身攜帶，<br/>方便出門。</h2><a className={styles.textLink} href={`/${locale}/products/ola-go`}>了解 LumiqOlaGo<ArrowUpRight size={17}/></a></div>
         <div className={styles.pairVisual} role="img" aria-label="LumiqOla 主機底座與可獨立攜帶的 OlaGo 圓盤">
-          <figure className={styles.pairOla} data-pair-ola="" aria-hidden="true"><Image src={assets.ola} width={1800} height={2411} alt="" sizes="(max-width:900px) 210vw, (max-width:1180px) and (orientation:portrait) 210vw, 76vw"/></figure>
-          <figure className={styles.pairGo} data-pair-go="" aria-hidden="true"><Image src={assets.go} width={1254} height={1254} alt="" sizes="(max-width:900px) 76vw, (max-width:1180px) and (orientation:portrait) 76vw, 40vw"/></figure>
+          <video data-pair-video="" className={styles.pairMovie} src="/assets/ola-detail/go-scroll-20261201/go-detach-scrub.webm" poster="/assets/ola-detail/go-scroll-20261201/start.png" muted playsInline preload="auto" disablePictureInPicture aria-label="隨滾動展示 OlaGo 圓盤從機身分離，再轉至側面近景"/>
+          <Image className={styles.pairStill} src="/assets/ola-detail/go-scroll-20261201/end.png" width={1664} height={1248} alt="可獨立攜帶的 OlaGo 圓盤" unoptimized/>
         </div>
         <div className={styles.pairFoot}><span><Check size={15}/>隨 LumiqOla 提供</span></div>
       </div>

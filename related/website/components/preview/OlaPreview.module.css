@@ -390,3 +390,15 @@
   .heroPurchase .price strong { font-size:.859375cqw; line-height:1.09375cqw; }
   .heroPurchase .primary { font-size:.6640625cqw; min-height:2.0703125cqw; padding:.5078125cqw .859375cqw; gap:.546875cqw; border-radius:3.8671875cqw; }
 }
+
+/* The transparent film supplies the separation and depth; scroll only seeks time. */
+.pairMovie, .pairStill { position:absolute; left:43%; top:0; height:100%; width:auto; aspect-ratio:4/3; max-width:none; transform:translateX(-50%); object-fit:contain; }
+.pairStill { display:none; }
+@media(max-width:900px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
+  .pairMovie, .pairStill { left:50%; top:28%; height:64%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pairing { min-height:100svh; }
+  .pairMovie { display:none; }
+  .pairStill { display:block; }
+}
