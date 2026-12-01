@@ -9,7 +9,7 @@ import {useVisualPreview} from "@/components/content/SiteContentProvider";
 import {Link} from "@/i18n/navigation";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import OrbDeviceScene from "@/components/OrbDeviceScene";
-import OrbDetailCalendarVideo from "./OrbDetailCalendarVideo";
+import OrbDetailFeatureVideo from "./OrbDetailFeatureVideo";
 import ProductFeatureShowcase from "./ProductFeatureShowcase";
 import ProductSceneCarousel from "./ProductSceneCarousel";
 import {useProductTextReveal} from "@/components/useProductTextReveal";
@@ -84,8 +84,8 @@ export default function OrbDetail() {
       id:feature.key,
       label:t(`${feature.key}.label`),
       description:<p><strong>{t(`${feature.key}.cardTitle`)}</strong><br/>{t(`${feature.key}.cardBody`)}</p>,
-      media:feature.key === "calendar" && !visualPreview
-        ? (active:boolean) => <OrbDetailCalendarVideo active={active} label={t("calendar.label")}/>
+      media:(feature.key === "recipes" || feature.key === "calendar") && !visualPreview
+        ? (active:boolean) => <OrbDetailFeatureVideo kind={feature.key} active={active} label={t(`${feature.key}.label`)}/>
         : <div className={styles.featureMedia}><OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/></div>,
     }))}/>
 
