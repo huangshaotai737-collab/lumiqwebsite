@@ -3,7 +3,18 @@
 import {useEffect, useRef} from "react";
 import styles from "./PrintDetail.module.css";
 
-export default function PrintDetailStoryVideo({active, label}: {active: boolean; label: string}) {
+const media = {
+  story: {
+    src: "/assets/print-detail/videos-20261201/imagime-story-r3-720p.mp4",
+    poster: "/assets/print-detail/videos-20261201/imagime-story-r3-poster.png",
+  },
+  hardcover: {
+    src: "/assets/print-detail/videos-20261201/hardcover-close-center-r2-720p.mp4",
+    poster: "/assets/print-detail/videos-20261201/hardcover-close-center-r2-poster.png",
+  },
+};
+
+export default function PrintDetailStoryVideo({active, label, kind}: {active: boolean; label: string; kind: keyof typeof media}) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -35,8 +46,7 @@ export default function PrintDetailStoryVideo({active, label}: {active: boolean;
   }, [active]);
 
   return <video ref={ref} className={styles.featureVideo}
-    src="/assets/print-detail/videos-20261201/imagime-story-r3-720p.mp4"
-    poster="/assets/print-detail/videos-20261201/imagime-story-r3-poster.png"
+    {...media[kind]}
     width={1112} height={834} muted playsInline preload="metadata"
     controls={false} disablePictureInPicture aria-label={label}/>;
 }

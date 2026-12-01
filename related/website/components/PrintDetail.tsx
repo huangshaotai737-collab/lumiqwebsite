@@ -84,8 +84,8 @@ export default function PrintDetail() {
         id: item.id,
         label: c.labels[index],
         description: c.descriptions[index],
-        media: index === 0 && item.image === "/assets/print-detail/consistent-20260907/pages.webp"
-          ? (active: boolean) => <PrintDetailStoryVideo active={active} label={c.labels[index]}/>
+        media: index < 2 && item.image === `/assets/print-detail/consistent-20260907/${index === 0 ? "pages" : "craft"}.webp`
+          ? (active: boolean) => <PrintDetailStoryVideo active={active} label={c.labels[index]} kind={index === 0 ? "story" : "hardcover"}/>
           : <Image className={styles.featureImage} src={item.image} alt={item.alt} width={1800} height={1344} unoptimized sizes="(max-width:900px) 92vw, 62vw"/>,
       }))}/>
 

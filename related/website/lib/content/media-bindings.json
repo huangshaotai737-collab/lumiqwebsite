@@ -231,13 +231,13 @@
       {
         "kind": "ProductFeatureVideo",
         "property": "src",
-        "source": "{`/assets/ola-go-detail/videos-20261201/${featureVideos[index]}-transparent.webm`}",
+        "source": "{`/assets/ola-go-detail/videos-720p-20261201/${featureVideos[index]}-transparent.webm`}",
         "alt": null
       },
       {
         "kind": "ProductFeatureVideo",
         "property": "poster",
-        "source": "{`/assets/ola-go-detail/videos-20261201/${featureVideos[index]}-transparent.png`}",
+        "source": "{`/assets/ola-go-detail/videos-720p-20261201/${featureVideos[index]}-transparent.png`}",
         "alt": null
       },
       {
@@ -339,7 +339,7 @@
         "kind": "object",
         "property": "src",
         "source": "cms.url(\"/assets/nest-detail/generated/nest-routine-closeup-v2.png\")",
-        "alt": "t(\"photos.label\")"
+        "alt": "copy.photoFrame"
       },
       {
         "kind": "Image",
@@ -522,8 +522,8 @@
       {
         "kind": "Image",
         "property": "src",
-        "source": "{cms.url(experience.image) === experience.image ? galleryReading : cms.url(experience.image)}",
-        "alt": "{c.alts[0]}"
+        "source": "{cms.url(experience.image) === experience.image ? \"/assets/tablet-detail/adfree-20261201/side-reading.png\" : cms.url(experience.image)}",
+        "alt": "{locale === \"zh-hant\" ? \"孩子側背對鏡頭，閱讀橙色平板上的童話故事\" : locale === \"ja\" ? \"横後ろから見た、オレンジ色のタブレットで童話を読む子ども\" : \"A child seen from the side and behind, reading a fairy tale on an orange tablet\"}"
       },
       {
         "kind": "ProductFeatureVideo",
