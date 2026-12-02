@@ -367,7 +367,6 @@ export default function Home() {
               </Heading>
             </div>
             <div className="lh-wrap lh-trust-notes">
-              <p className="lh-trust-caption">{t("safetySeal")}</p>
               <div className="lh-principles">
                 {principles.map(({ key, icon: Icon, href }) => (
                   <Link

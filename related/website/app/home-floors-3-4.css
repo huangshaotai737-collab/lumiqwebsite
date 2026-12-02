@@ -214,3 +214,11 @@
   pointer-events: none;
 }
 .lh-products[data-glass-3d] .lh-products-controls button { pointer-events: auto; }
+
+@media(min-width:1200px) {
+  .lh-room-product-tablet .lh-room-label,
+  .lh-room-product-ola .lh-room-label {
+    position:absolute; bottom:100%; left:50%; width:max-content;
+    margin:0 0 2px; transform:translateX(-50%);
+  }
+}

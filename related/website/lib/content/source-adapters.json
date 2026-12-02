@@ -1825,14 +1825,18 @@
       "adapterFile": "components/OlaGoDetail.tsx",
       "expression": "cms.url(\"/assets/western-scenes-20260908/ola-go-return-home-v3.webp\")",
       "replacement": {
-        "expression": "cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")",
-        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The home scene remains rendered beside the pairing copy."
+        "expression": "pairImage===\"/assets/product-scenes-20261103/olago-home.webp\"?\"/assets/ola-go-detail/cutout-20261202/ola-and-go-transparent.png\":pairImage",
+        "reason": "2026-12-02: use the user-approved original-pixel segmentation cutout as the pairing default; retain the historical CMS slot and custom URL priority."
       },
       "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer.",
       "previousReplacements": [
         {
           "expression": "cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")",
           "reason": "2026-11-03: requested lifestyle imagery for every section below the hero; historical media slots and rollback URLs retained."
+        },
+        {
+          "expression": "cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")",
+          "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The home scene remains rendered beside the pairing copy."
         }
       ]
     },
@@ -2431,10 +2435,16 @@
       "adapterFile": "components/OlaGoDetail.tsx",
       "expression": "cms.url(\"/assets/products/lumiq-ola-go.png\")",
       "replacement": {
-        "expression": "\"/assets/products/lumiq-ola-go.png\"",
-        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The product URL is in detailImages, rendered through cms.url(src)."
+        "expression": "cms.url(\"/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png\")",
+        "reason": "2026-12-02: reconcile the existing approved hero reference with its retained historical slot; no image change."
       },
-      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer.",
+      "previousReplacements": [
+        {
+          "expression": "\"/assets/products/lumiq-ola-go.png\"",
+          "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The product URL is in detailImages, rendered through cms.url(src)."
+        }
+      ]
     },
     {
       "slot": "asset_b81e23fdca833486",
@@ -2446,10 +2456,16 @@
       "adapterFile": "components/OlaGoDetail.tsx",
       "expression": "cms.url(\"/assets/products/lumiq-ola-go.png\")",
       "replacement": {
-        "expression": "\"/assets/products/lumiq-ola-go.png\"",
-        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The product URL is in detailImages, rendered through cms.url(src)."
+        "expression": "cms.url(\"/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png\")",
+        "reason": "2026-12-02: reconcile the existing approved hero reference with its retained historical slot; no image change."
       },
-      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer.",
+      "previousReplacements": [
+        {
+          "expression": "\"/assets/products/lumiq-ola-go.png\"",
+          "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The product URL is in detailImages, rendered through cms.url(src)."
+        }
+      ]
     },
     {
       "slot": "asset_b950c7cb7c70aa2d",

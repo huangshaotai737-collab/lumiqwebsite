@@ -52,11 +52,12 @@
 /* The same avatar layer stays mounted while only the shell fades. */
 .detailCharacter { position:absolute; left:18.9%; top:14.6%; width:67.6%; height:67.6%; }
 .detailCharacter img { object-fit:contain; }
-.detailImage[data-voice=true] { --voice-shift:3vw; }
+.detailImage[data-voice=true] { --voice-shift:3vw; translate:calc(-1 * clamp(24px,3.2vw,52px)) 0; }
 .detailImage[data-voice=true] .detailProduct { transform:translateX(calc(-50% + var(--voice-shift))); }
 .detailImage[data-voice=true][data-revealed=true] .detailProduct { transform:translateX(-50%); }
 .detailImages[data-animate=true] .detailImage[data-voice=true][data-revealed=true] .detailProduct { transition:transform 800ms var(--ease-out); }
 .detailImage[data-voice=true] .detailProduct { top:7%; left:50%; width:min(48vw,67svh); height:87%; }
+.detailImage[data-voice=true] .detailProduct > img { object-position:center; }
 .detailImage[data-character=true] .detailProduct { top:-8%; left:57%; width:auto; height:120%; aspect-ratio:3/4; }
 /* The front PNG has a 133px transparent left inset within its 1086px width. */
 .detailVoice { --voice-card-width:min(21vw,280px); --voice-product-half-width:calc(min(24vw,33.5svh,calc(var(--detail-stage-height)*.87*.75/2))*(1 - 2*133/1086)); position:absolute; top:32%; right:max(16px,calc(50% - var(--voice-product-half-width) - var(--voice-card-width) - 24px)); width:var(--voice-card-width); display:flex; flex-direction:column; gap:14px; font-size:16px; line-height:1.6; }
@@ -82,7 +83,7 @@
 .conversationStage { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,18vw); gap:2vw; align-items:center; padding-bottom:36px; }
 .conversationPhoto { position:relative; min-width:0; }
 .conversationPhoto img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; border-radius:var(--card-radius); }
-.conversationConsole { min-width:0; padding:clamp(14px,1.5vw,30px); background:#fcfaf6; border:1px solid #fff9; border-radius:var(--card-radius); box-shadow:0 20px 60px #3b29191a; }
+.conversationConsole { min-width:0; scale:.85; padding:clamp(14px,1.5vw,30px); background:#fcfaf6; border:1px solid #fff9; border-radius:var(--card-radius); box-shadow:0 20px 60px #3b29191a; }
 .chat { display:flex; flex-direction:column; align-items:flex-start; gap:14px; width:min(100%,380px); min-height:108px; }
 .question,.answer { font-size:14px; line-height:21px; padding:12px 18px; border-radius:var(--card-radius); display:flex; gap:8px; align-items:center; }
 .question { background:#e9e4f7; border-bottom-left-radius:5px; }
@@ -97,7 +98,7 @@
 .scene { width:var(--rail-card-width); flex-shrink:0; scroll-snap-align:center; }
 .scene figure { position:relative; overflow:hidden; border-radius:var(--card-radius); background:#ede7df; }
 .scene figure img { width:100%; height:auto; display:block; aspect-ratio:16/9; object-fit:contain; }
-.galleryControls { display:flex; justify-content:center; gap:12px; align-items:center; width:var(--rail-card-width); margin:24px 0 0 var(--rail-gutter); }
+.galleryControls { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; width:var(--rail-card-width); margin:24px 0 0 var(--rail-gutter); }
 .galleryProgress { width:130px; height:2px; background:#dedce1; overflow:hidden; margin-right:12px; }
 .galleryProgress > span { display:block; height:100%; background:var(--ink); transition:transform 220ms var(--ease-in-out); }
 .counter { font-size:12px; font-variant-numeric:tabular-nums; margin-right:18px; }
@@ -171,6 +172,7 @@
   .conversationHeading { margin-bottom:40px; }
   .conversation h2 { font-size:clamp(24px,4.8vw,42px); }
   .conversationStage { grid-template-columns:1fr; gap:52px; padding-bottom:0; }
+  .conversationPhoto { width:130%; max-width:88vw; justify-self:center; }
   .conversationConsole { width:min(100%,380px); justify-self:center; }
   .everyday { --rail-card-width:94vw; padding:85px 0 180px; }
   .galleryHeading { margin:0 0 35px var(--rail-gutter); display:block; }
@@ -368,4 +370,33 @@
   .pairing { min-height:100svh; }
   .pairMovie, .pairPoster { display:none; }
   .pairStill { display:block; }
+}
+
+/* Keep navigation at the scene edges and the progress centered. */
+.galleryStatus { display:flex; justify-content:center; align-items:center; gap:12px; }
+.galleryStatus .counter { margin-right:0; }
+@media(max-width:600px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
+  /* A stable stage prevents tab changes from moving the rest of the page. */
+  .design, .design[data-view="0"] { height:640px; aspect-ratio:auto; }
+  .designVisual { left:0; right:0; bottom:250px; }
+  .detailImage[data-video=true] .detailProduct,
+  .detailImage[data-video=true][data-projection=true] .detailProduct {
+    inset:0; width:100%; height:100%; aspect-ratio:auto; transform:none;
+  }
+  .characterMovie { object-fit:contain; object-position:center top; }
+  .detailImage[data-character=true] .characterMovie { transform:none; }
+  .detailImage[data-voice=true] .detailProduct { top:0; left:50%; width:80%; height:100%; }
+  .detailList { position:static; }
+  .conversation { padding-inline:6vw; }
+  .conversationStage { gap:24px; }
+  .conversationPhoto img { aspect-ratio:auto; }
+  .conversationConsole { width:100%; max-width:none; }
+  .galleryStatus { gap:8px; }
+}
+
+@media(max-width:900px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
+  .pairHeading { right:4%; display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:12px; align-items:end; }
+  .pairHeading .eyebrow { grid-column:1 / -1; }
+  .pairHeading h2 { margin-bottom:0; }
+  .pairHeading .textLink { justify-self:end; padding:0 0 3px; white-space:nowrap; }
 }

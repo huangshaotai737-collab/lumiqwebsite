@@ -12,7 +12,7 @@ html:has(.cart-drawer) { scrollbar-gutter: stable; }
 .cart-eyebrow { margin: 0 0 10px; color: #647386; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
 .cart-header h2 { margin: 0; color: #182b41; font: 700 clamp(26px, 3vw, 32px)/1.2 var(--font-sans, sans-serif); letter-spacing: -.03em; }
 .cart-count { margin: 8px 0 0; color: #647386; font-size: 12px; }
-.cart-icon-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 1px solid #182b4014; border-radius: 50%; background: #ffffffaa; color: #182b41; cursor: pointer; }
+.cart-icon-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #182b41; cursor: pointer; }
 .cart-content { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 28px; }
 .cart-items { margin: 0; padding: 0; list-style: none; }
 .cart-item { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 18px; padding-block: 24px; border-bottom: 1px solid #172b4014; }

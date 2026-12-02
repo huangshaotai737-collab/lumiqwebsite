@@ -190,12 +190,11 @@
   },
   "components/OlaGoDetail.tsx": {
     "occurrences": {
-      "\"/assets/product-scenes-20261103/olago-journal.webp\"": 2,
+      "\"/assets/product-scenes-20261103/olago-journal.webp\"": 1,
       "\"/assets/product-scenes-20261103/olago-outdoor.webp\"": 1,
       "\"/assets/product-scenes-20261103/olago-weather.webp\"": 1,
-      "\"/assets/products/lumiq-ola-go.png\"": 1,
       "cms.url(\"/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png\")": 1,
-      "cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")": 1
+      "pairImage===\"/assets/product-scenes-20261103/olago-home.webp\"?\"/assets/ola-go-detail/cutout-20261202/ola-and-go-transparent.png\":pairImage": 1
     },
     "uses": [
       {
@@ -231,20 +230,14 @@
       {
         "kind": "ProductFeatureVideo",
         "property": "src",
-        "source": "{`/assets/ola-go-detail/videos-720p-20261201/${featureVideos[index]}-transparent.webm`}",
+        "source": "{`/assets/ola-go-detail/videos-720p-20261201/${video}-transparent.webm`}",
         "alt": null
       },
       {
         "kind": "ProductFeatureVideo",
         "property": "poster",
-        "source": "{`/assets/ola-go-detail/videos-720p-20261201/${featureVideos[index]}-transparent.png`}",
+        "source": "{`/assets/ola-go-detail/videos-720p-20261201/${video}-transparent.png`}",
         "alt": null
-      },
-      {
-        "kind": "Image",
-        "property": "src",
-        "source": "{cms.url(src)}",
-        "alt": "{c.alts[index]}"
       },
       {
         "kind": "object",
@@ -255,7 +248,7 @@
       {
         "kind": "Image",
         "property": "src",
-        "source": "{cms.url(\"/assets/product-scenes-20261103/olago-home.webp\")}",
+        "source": "{pairImage===\"/assets/product-scenes-20261103/olago-home.webp\"?\"/assets/ola-go-detail/cutout-20261202/ola-and-go-transparent.png\":pairImage}",
         "alt": "{c.alts[2]}"
       }
     ]

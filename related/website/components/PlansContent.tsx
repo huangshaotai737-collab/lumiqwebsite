@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "@/components/content/ContentImage";
 import RevealObserver from "@/components/RevealObserver";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 import { useContentAdapter } from "@/components/content/useContentAdapter";
 import { parsePlanPrice, type PlanPrice } from "@/lib/plan-price";
 
@@ -186,7 +187,7 @@ export default function PlansContent() {
               <div className={`hw-price serif${item.price === null ? " hw-price-pending" : ""}`}>
                 {item.price === null ? t("pricePending") : <>{item.msrp && <span className="hw-price-label">{brand("hardware.vip")}</span>}<span className="hw-currency">USD</span> {item.price}</>}
               </div>
-              <div className="hw-actions"><Link href="/prelaunch" className="btn btn-navy hw-reserve">{t("reserve")}</Link><Link href={item.href} className="hw-more">{t("learn")}</Link></div>
+              <div className="hw-actions"><AddToCartButton productId={item.id} className="btn btn-navy hw-reserve"/><Link href={item.href} className="hw-more">{t("learn")}</Link></div>
             </article>
           ))}
         </div>

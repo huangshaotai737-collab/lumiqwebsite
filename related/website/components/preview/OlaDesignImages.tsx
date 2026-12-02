@@ -67,7 +67,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
     else return;
     event.preventDefault();
     selectTab(next,false);
-    document.getElementById(`detail-tab-${next}`)!.focus();
+    document.getElementById(`detail-tab-${next}`)!.focus({preventScroll:true});
   }
 
   return <>
@@ -90,7 +90,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
     <div className={styles.designCopy}>
       <div className={styles.detailList} aria-label="產品細節">
         {slides.map((slide,index)=><div key={slide.label} className={styles.detailItem} style={{"--pill-letters":slide.label.length} as CSSProperties} data-open={expanded===index} data-motion={animate}>
-          <button id={`detail-tab-${index}`} aria-label={expanded===index?`收起${slide.label}`:slide.label} aria-expanded={expanded===index} aria-controls={`detail-description-${index}`} onClick={event=>{
+          <button type="button" id={`detail-tab-${index}`} aria-label={expanded===index?`收起${slide.label}`:slide.label} aria-expanded={expanded===index} aria-controls={`detail-description-${index}`} onClick={event=>{
             if (expanded===index) { setAnimate(event.detail>0); setExpanded(null); }
             else selectTab(index,event.detail>0);
           }} onKeyDown={event=>moveTab(event,index)}>

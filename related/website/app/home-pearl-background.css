@@ -29,3 +29,14 @@
 .lumiq-root .lh-home .lh-join :is(label, .lh-consent, .lh-consent a) { color: #526174; }
 .lumiq-root .lh-join .lh-email-row { background: #ffffffed; border-color: #cbd4e0; }
 .lumiq-root :is(.lh-family, .lh-join) :focus-visible { outline-color: #334656; }
+
+/* Continue the subscription veil through the footer without a seam. */
+.lumiq-root .lh-home .lh-join { isolation:isolate; }
+.lumiq-root .lh-home .lh-join::before {
+  content:""; display:block; position:absolute; inset:0; height:auto;
+  background:rgb(248 247 252 / 66%); pointer-events:none; z-index:-1;
+}
+.lumiq-root:has(.lh-home) > .footer {
+  background:rgb(248 247 252 / 66%);
+  border-top-color:transparent;
+}

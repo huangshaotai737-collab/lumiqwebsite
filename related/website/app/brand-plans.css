@@ -25,7 +25,8 @@
 .brand-plans-page .hw-price-label { display: block; color: var(--ink-2); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; }
 .brand-plans-page .hw-currency { font-size: 1rem; color: var(--gold); margin-right: .25rem; }
 .brand-plans-page .hw-price.serif.hw-price-pending { font-size: 1rem; line-height: 1.5; }
-.brand-plans-page .hw-actions { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; min-width: 0; margin-top: auto; }
+.brand-plans-page .hw-actions { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; min-width: 0; margin-top: auto; }
+.brand-plans-page .hw-actions .hw-reserve { gap: 1em; }
 .brand-plans-page .hw-reserve { flex: 0 1 auto; min-width: 0; min-height: 44px; padding: .55rem .75rem; font-size: .9rem; text-align: center; white-space: normal; }
 .brand-plans-page .hw-more { display: inline-flex; align-items: center; flex: 0 0 auto; min-height: 44px; color: var(--ink-2); font-size: .95rem; font-weight: 500; border-bottom: 1px solid var(--ink-4); transition: color .25s, border-color .25s; }
 .brand-plans-page .hw-more:hover { color: var(--ink); border-color: var(--ink); }
