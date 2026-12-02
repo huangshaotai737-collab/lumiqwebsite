@@ -40,12 +40,14 @@ html:has(.cart-drawer) { scrollbar-gutter: stable; }
 .cart-footer .cart-primary { width: 100%; margin-top: 20px; }
 .cart-continue { display: block; min-height: 44px; width: 100%; margin-top: 4px; padding: 9px; border: 0; background: none; color: #40566c; font-size: 12px; cursor: pointer; }
 .cart-drawer :is(button, a):focus-visible, .cart-add-button:focus-visible { outline: 2px solid #bc7949; outline-offset: 3px; }
+.cart-drawer .cart-icon-button:focus-visible { outline: none; box-shadow: none; background: transparent; color: #bc7949; }
 .cart-add-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 11px 21px; border: 1px solid #ffffff78; border-radius: 999px; background: #ffffff0d; color: #fff; font: 600 14px/1.4 var(--font-sans, sans-serif); cursor: pointer; }
 .cart-add-button:disabled { opacity: .55; cursor: default; }
 .pd-cart-action { margin-top: 16px; }
 @media (hover: hover) and (pointer: fine) {
   .lumiq-root .site-nav .cart-nav-trigger:hover { background: #ffffff70; }
-  .cart-icon-button:hover, .cart-quantity button:not(:disabled):hover { background: #e9eef9; }
+  .cart-icon-button:hover { background: transparent; color: #bc7949; }
+  .cart-quantity button:not(:disabled):hover { background: #e9eef9; }
   .cart-add-button:not(:disabled):hover { background: #ffffff24; }
 }
 @media (prefers-reduced-motion: no-preference) {

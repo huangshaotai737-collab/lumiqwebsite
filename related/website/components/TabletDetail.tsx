@@ -63,7 +63,6 @@ export default function TabletDetail() {
   const c = copy[locale];
   const t = useTranslations("Tablet");
   const brand = useTranslations("BrandTablet");
-  const presentation = useTranslations("BrandPresentation.tablet");
   const prices = useTranslations("BrandPlans.hardware");
   const cart = useCartCopy();
   const cms = useContentAdapter();
@@ -88,8 +87,8 @@ export default function TabletDetail() {
       <div className={styles.heroStage}>
         <figure className={styles.heroProduct}><Image src={hero} alt={c.deviceAlt} width={2400} height={1376} priority sizes="(max-width: 900px) 88vw, 45vw"/></figure>
         <div className={styles.heroCopy}>
-          <p className={styles.productName}>{product.name}</p>
-          <h1 id="tablet-title">{c.title[0]}<br/>{c.title[1]}</h1>
+          <div className={styles.heroHeading}><p className={styles.productName}>{product.name}</p>
+          <h1 id="tablet-title">{c.title[0]}<br/>{c.title[1]}</h1></div>
           <div className={styles.purchase}>
             <div className={styles.price}><span>{prices("msrp")}</span><strong>{product.price.kind === "usd" ? `USD ${product.price.amount}` : cart.pending}</strong></div>
             <div className={styles.price}><span>{prices("vip")}</span><strong>USD {prices("tabletVip")}</strong></div>
@@ -134,7 +133,7 @@ export default function TabletDetail() {
       <div><p className={styles.eyebrow}>LumiqTablet × Lumiq Print</p><h2 id="tablet-print-title">{c.printTitle.split("\n").map((line, index) => <span key={line}>{index > 0 && <br/>}{line}</span>)}</h2><p className={styles.body} data-scroll-copy="">{c.printBody}</p><Link href="/products/print" className={styles.textLink}>{c.printLink}<ArrowUpRight size={17}/></Link></div>
     </section>
 
-    <section className={styles.specs} aria-labelledby="tablet-specs-title"><div><p className={styles.eyebrow}>{c.specs}</p><h2 id="tablet-specs-title">{c.specsTitle}</h2></div><dl>{[1, 2, 3, 4].map(number => <div key={number}><dt>{presentation(`spec${number}Title`)}</dt><dd>{t(`spec${number}`)}</dd></div>)}</dl></section>
+    <section id="tablet-reading-design" className={styles.specs} aria-label={c.specs}><div className={styles.specsVideo}><ProductFeatureVideo src="/assets/tablet-detail/reading-design-20261202/tablet-turn-720p.mp4" poster="/assets/tablet-detail/reading-design-20261202/poster.jpg" label={c.deviceAlt} active fit="contain"/></div></section>
     <aside className={styles.privacy}><div><h2>{brand("privacy.title")}</h2><p>{brand("privacy.body")}</p></div><nav aria-label={c.privacy}><Link href="/legal/privacy">{brand("privacy.link")}<ArrowUpRight size={15}/></Link><Link href="/faq#faq-question-9">{c.faq}<ArrowUpRight size={15}/></Link></nav></aside>
   </main>;
 }

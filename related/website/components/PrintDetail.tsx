@@ -84,8 +84,8 @@ export default function PrintDetail() {
       <div className={styles.heroStage}>
         <figure className={styles.heroPortrait}><Image src={cms.url("/assets/products/lumiq-print.png")} alt={c.heroAlt} width={1254} height={1254} preload unoptimized sizes="(max-width:900px) 88vw, 38vw"/></figure>
         <div className={styles.heroCopy}>
-          <p className={styles.productName}>{product.name}</p>
-          <h1 id="print-title">{c.title[0]}<br/>{c.title[1]}</h1>
+          <div className={styles.heroHeading}><p className={styles.productName}>{product.name}</p>
+          <h1 id="print-title">{c.title[0]}<br/>{c.title[1]}</h1></div>
           <div className={styles.purchase}><div className={styles.price}><span>{c.price}</span><strong>{product.price.kind === "usd" ? `USD ${product.price.amount}` : cartCopy.pending}</strong></div><AddToCartButton productId="print" variant="buy-now" className={styles.primary}/></div>
         </div>
       </div>

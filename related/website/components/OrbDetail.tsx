@@ -74,8 +74,8 @@ export default function OrbDetail() {
           <Image src={currentFinish.image} alt={t("finishes.alt", {name:t(`finishes.${finish}`), productName:product.name})} width={1200} height={1200} priority unoptimized sizes="(max-width: 700px) 92vw, 46vw"/>
         </figure>
         <div className={styles.heroCopy}>
-          <p className={styles.productName}>{product.name}</p>
-          <h1 id="orb-title">{locale === "zh-hant" ? t("hero.title").split("，").map((line,index,lines) => <span className={styles.titleLine} key={line}>{line}{index < lines.length - 1 ? "，" : ""}</span>) : t("hero.title")}</h1>
+          <div className={styles.heroHeading}><p className={styles.productName}>{product.name}</p>
+          <h1 id="orb-title">{locale === "zh-hant" ? t("hero.title").split("，").map((line,index,lines) => <span className={styles.titleLine} key={line}>{line}{index < lines.length - 1 ? "，" : line.endsWith("。") ? "" : "。"}</span>) : t("hero.title")}</h1></div>
           <div className={styles.purchase}>
             {product.price.kind === "usd" && <div className={styles.price}><span>{copy.price}</span><strong>USD {product.price.amount}</strong></div>}
             <AddToCartButton productId="nest" variant="buy-now" className={styles.primary}/>
@@ -107,8 +107,7 @@ export default function OrbDetail() {
       </figure>
       <div className={styles.finishCopy}>
         <p className={styles.eyebrow}>{t("finishes.eyebrow")}</p>
-        <h2 id="orb-finishes-title">{t("finishes.title")}</h2>
-        <p className={styles.finishBody} data-scroll-copy="">{t("finishes.body")}</p>
+        <h2 id="orb-finishes-title">{locale === "zh-hant" ? <><span className={styles.titleLine}>找到家庭空間</span><span className={styles.titleLine}>合適的配色</span></> : t("finishes.title")}</h2>
         <div className={styles.finishPicker} role="group" aria-label={t("finishes.choose")}>
           {finishes.map(item => <button key={item.id} type="button" aria-label={t("finishes.show", {name:t(`finishes.${item.id}`)})} aria-pressed={finish === item.id} onClick={event => {setFinishMotion(event.detail > 0);setFinish(item.id);}}><span style={{background:item.swatch}}/></button>)}
         </div>
