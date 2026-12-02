@@ -400,3 +400,8 @@
   .pairHeading h2 { margin-bottom:0; }
   .pairHeading .textLink { justify-self:end; padding:0 0 3px; white-space:nowrap; }
 }
+
+@media(max-width:600px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
+  .everyday { min-height:0; padding-bottom:calc(var(--rail-card-width) * 9 / 16 / 3); }
+  .everyday + .pairing .pairHeading { top:0; padding-top:0; }
+}

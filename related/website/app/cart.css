@@ -77,3 +77,8 @@ html:has(.cart-drawer) { scrollbar-gutter: stable; }
   .cart-local-note { font-size: 10px; }
   .cart-continue { min-height: 32px; padding-block: 4px; }
 }
+
+/* Keep the close control unframed, including native dialog autofocus. */
+.cart-drawer .cart-icon-button,
+.cart-drawer .cart-icon-button:is(:hover, :active, :focus, :focus-visible) { appearance:none; -webkit-appearance:none; border:0; outline:none; box-shadow:none; background:transparent; -webkit-tap-highlight-color:transparent; }
+.cart-drawer .cart-icon-button:focus-visible svg { stroke-width:3; }
