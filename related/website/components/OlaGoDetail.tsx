@@ -75,7 +75,7 @@ export default function OlaGoDetail() {
         label={c.tabs[index]} active={active} fit="contain"/>}</div>,
     }))}/>
 
-    <ProductSceneCarousel id="olago-scenes" eyebrow={`02 / ${c.sceneLabel}`} title={c.sceneTitle} label={c.sceneLabel} previousLabel={c.previous} nextLabel={c.next} slides={sceneImages.map((item,index)=>{const resolved=cms.url(item.src);return {id:item.id,src:resolved===item.src?`/assets/ola-go-detail/scenes-wide-20261201/${item.id}${["home","journal"].includes(item.id)?"-v2":""}.png`:resolved,alt:c.sceneAlts[index]};})}/>
+    <ProductSceneCarousel id="olago-scenes" eyebrow={`02 / ${c.sceneLabel}`} title={c.sceneTitle} label={c.sceneLabel} previousLabel={c.previous} nextLabel={c.next} slides={sceneImages.map((item,index)=>{const resolved=cms.url(item.src);return {id:item.id,src:resolved===item.src?(item.id==="home"?"/assets/ola-go-detail/scenes-20261202/home-close-16x9.png":`/assets/ola-go-detail/scenes-wide-20261201/${item.id}${item.id==="journal"?"-v2":""}.png`):resolved,alt:c.sceneAlts[index]};})}/>
 
     <section className={styles.pair} aria-labelledby="olago-pair-title">
       <div className={styles.pairVisual}><Image src={pairImage==="/assets/product-scenes-20261103/olago-home.webp"?"/assets/ola-go-detail/cutout-20261202/ola-and-go-transparent.png":pairImage} alt={c.alts[2]} width={1090} height={1034} sizes="(max-width:900px) 92vw, 45vw"/></div>
