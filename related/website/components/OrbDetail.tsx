@@ -107,8 +107,7 @@ export default function OrbDetail() {
       </figure>
       <div className={styles.finishCopy}>
         <p className={styles.eyebrow}>{t("finishes.eyebrow")}</p>
-        <h2 id="orb-finishes-title">{t("finishes.title")}</h2>
-        <p className={styles.finishBody} data-scroll-copy="">{t("finishes.body")}</p>
+        <h2 id="orb-finishes-title">{locale === "zh-hant" ? <><span className={styles.titleLine}>找到家庭空間</span><span className={styles.titleLine}>合適的配色</span></> : t("finishes.title")}</h2>
         <div className={styles.finishPicker} role="group" aria-label={t("finishes.choose")}>
           {finishes.map(item => <button key={item.id} type="button" aria-label={t("finishes.show", {name:t(`finishes.${item.id}`)})} aria-pressed={finish === item.id} onClick={event => {setFinishMotion(event.detail > 0);setFinish(item.id);}}><span style={{background:item.swatch}}/></button>)}
         </div>
