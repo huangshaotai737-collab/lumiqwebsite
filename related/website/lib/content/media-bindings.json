@@ -571,6 +571,18 @@
         "property": "src",
         "source": "{imagime}",
         "alt": "{c.imagimeAlt}"
+      },
+      {
+        "kind": "ProductFeatureVideo",
+        "property": "src",
+        "source": "\"/assets/tablet-detail/reading-design-20261202/tablet-turn-720p.mp4\"",
+        "alt": null
+      },
+      {
+        "kind": "ProductFeatureVideo",
+        "property": "poster",
+        "source": "\"/assets/tablet-detail/reading-design-20261202/poster.jpg\"",
+        "alt": null
       }
     ]
   },

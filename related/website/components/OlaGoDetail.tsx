@@ -62,7 +62,7 @@ export default function OlaGoDetail() {
       <Link href="/products" className={styles.back}><ArrowLeft size={20}/>{c.all}</Link>
       <div className={styles.heroStage}>
         <figure className={styles.heroVisual}><Image src={cms.url("/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png")} alt={c.alts[3]} fill preload sizes="(max-width:900px) 80vw, 36vw"/></figure>
-        <div className={styles.heroCopy}><p className={styles.productName}>{product.name}</p><h1 id="olago-title">{c.title}</h1><div className={styles.purchase}><span>{product.price.kind === "usd" ? `USD ${product.price.amount}` : c.included}</span><AddToCartButton productId="ola-go" variant="buy-now" className={styles.primary}/></div></div>
+        <div className={styles.heroCopy}><div className={styles.heroHeading}><p className={styles.productName}>{product.name}</p><h1 id="olago-title">{c.title}</h1></div><div className={styles.purchase}><span>{product.price.kind === "usd" ? `USD ${product.price.amount}` : c.included}</span><AddToCartButton productId="ola-go" variant="buy-now" className={styles.primary}/></div></div>
       </div>
       <a href="#olago-design" className={styles.scrollCue} aria-label={c.explore}><ArrowDown size={17}/></a>
     </section>
@@ -81,6 +81,5 @@ export default function OlaGoDetail() {
       <div className={styles.pairVisual}><Image src={pairImage==="/assets/product-scenes-20261103/olago-home.webp"?"/assets/ola-go-detail/cutout-20261202/ola-and-go-transparent.png":pairImage} alt={c.alts[2]} width={1090} height={1034} sizes="(max-width:900px) 92vw, 45vw"/></div>
       <div className={styles.pairCopy}><p className={styles.eyebrow} data-scroll-copy="">03 / LumiqOla + OlaGo</p><h2 id="olago-pair-title">{c.pair}</h2><p data-scroll-copy="">{c.pairBody}</p><Link href="/products/ola" className={styles.textLink}>{c.meet}<ArrowUpRight size={17}/></Link></div>
     </section>
-    <div className={styles.specs}>{c.specs.map((label,index)=><p key={label}><span>0{index+1}</span>{label}</p>)}</div>
   </main>;
 }

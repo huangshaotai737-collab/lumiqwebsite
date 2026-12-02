@@ -74,8 +74,8 @@ export default function OrbDetail() {
           <Image src={currentFinish.image} alt={t("finishes.alt", {name:t(`finishes.${finish}`), productName:product.name})} width={1200} height={1200} priority unoptimized sizes="(max-width: 700px) 92vw, 46vw"/>
         </figure>
         <div className={styles.heroCopy}>
-          <p className={styles.productName}>{product.name}</p>
-          <h1 id="orb-title">{locale === "zh-hant" ? t("hero.title").split("，").map((line,index,lines) => <span className={styles.titleLine} key={line}>{line}{index < lines.length - 1 ? "，" : ""}</span>) : t("hero.title")}</h1>
+          <div className={styles.heroHeading}><p className={styles.productName}>{product.name}</p>
+          <h1 id="orb-title">{locale === "zh-hant" ? t("hero.title").split("，").map((line,index,lines) => <span className={styles.titleLine} key={line}>{line}{index < lines.length - 1 ? "，" : line.endsWith("。") ? "" : "。"}</span>) : t("hero.title")}</h1></div>
           <div className={styles.purchase}>
             {product.price.kind === "usd" && <div className={styles.price}><span>{copy.price}</span><strong>USD {product.price.amount}</strong></div>}
             <AddToCartButton productId="nest" variant="buy-now" className={styles.primary}/>
