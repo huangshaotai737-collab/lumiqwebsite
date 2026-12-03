@@ -19,8 +19,8 @@ export const brandContentMessages = {
   ja: {BrandSceneDetails:brandSceneDetailsMessages["ja"], BrandPrintPresentation:brandPrintPresentationMessages.ja, BrandPresentation:brandPresentationMessages.ja, BrandFaq:brandFaqMessages.ja, BrandStoryFaq:brandStoryFaqMessages.ja, BrandTablet:brandTabletMessages.ja, BrandOrb:brandOrbMessages.ja, BrandPlans:brandPlansMessages.ja, BrandOlaGo:brandOlaGoMessages.ja, BrandProducts:brandProductsMessages.ja, BrandUpdate:brandUpdateMessages.ja, BrandFooter:brandFooterMessages.ja},
 };
 
-/** Renderer/editor defaults for newly introduced namespaces, never overrides
- * saved copy and never mutates the input or a historical release in storage. */
+/** Renderer/editor defaults plus exact migrations of superseded pricing copy.
+ * Never mutates the input or a historical release in storage. */
 export function withBrandContent(snapshot:ContentSnapshot):ContentSnapshot {
   const messages={...snapshot.messages};
   for(const locale of ['en','zh-hant','ja'] as const) {
@@ -37,6 +37,22 @@ export function withBrandContent(snapshot:ContentSnapshot):ContentSnapshot {
     const leaf=keys.pop()!;
     const parent=keys.reduce<unknown>((node,key)=>(node as Record<string,unknown>)[key],messages[language][namespace]);
     (parent as Record<string,unknown>)[leaf]=value;
+  }
+  // Published snapshots may still carry the previous pricing defaults.
+  const oldPricing = {
+    en: {faq: 'LumiqTablet: MSRP USD599, VIP starts from USD359. LumiqOla: MSRP USD899, VIP starts from USD539.', annual: '{amount} total per year'},
+    'zh-hant': {faq: 'LumiqTablet：建議售價 USD599，VIP USD359 起。LumiqOla：建議售價 USD899，VIP USD539 起。', annual: '每年實付 {amount}'},
+    ja: {faq: 'LumiqTablet：希望小売価格 USD599、VIP は USD359 から。LumiqOla：希望小売価格 USD899、VIP は USD539 から。', annual: '年間の支払総額 {amount}'},
+  };
+  for (const locale of ['en', 'zh-hant', 'ja'] as const) {
+    const faq = messages[locale].BrandFaq as MessageTree;
+    if (faq.a8 === oldPricing[locale].faq) messages[locale].BrandFaq = {...faq, a8: brandFaqMessages[locale].a8};
+    const plans = messages[locale].BrandPlans as MessageTree;
+    const hardware = plans.hardware as MessageTree;
+    messages[locale].BrandPlans = {...plans,
+      annualTotal: plans.annualTotal === oldPricing[locale].annual ? brandPlansMessages[locale].annualTotal as string : plans.annualTotal,
+      hardware: {...hardware, msrp: hardware.msrp === 'MSRP' ? 'Suggested price' : hardware.msrp},
+    };
   }
   return result;
 }
