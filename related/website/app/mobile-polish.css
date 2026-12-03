@@ -33,7 +33,6 @@
   .lumiq-root .navbar.site-nav .cart-nav-trigger { width: 40px; height: 40px; min-width: 40px; }
   .lumiq-root .cart-nav-count { min-width: 17px; height: 17px; font-size: 11px; }
   .lumiq-root .navbar.site-nav .site-mobile-menu { max-height: calc(100dvh - 88px); }
-  .lumiq-root .navbar.site-nav .site-mobile-menu > a { font-size: 16px; min-height: 44px; padding-block: 10px; }
   .lumiq-root .navbar.site-nav .site-mobile-languages button { font-size: 13px; min-height: 40px; }
 
   /* Home chapters: strong headlines, compact supporting cards and controls. */

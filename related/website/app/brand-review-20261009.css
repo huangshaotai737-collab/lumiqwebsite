@@ -37,7 +37,6 @@
 @media (min-width: 1200px) and (max-width: 1279px) {
   .lumiq-root .navbar.site-nav .nav-logo { width: clamp(140px, 12vw, 154px); }
 }
-.lumiq-root .navbar.site-nav .site-mobile-menu a { font-size: 18px; }
 @media (max-width: 1199px) {
   .lumiq-root .navbar.site-nav .site-desktop-nav,
   .lumiq-root .navbar.site-nav .site-desktop-action { display: none !important; }

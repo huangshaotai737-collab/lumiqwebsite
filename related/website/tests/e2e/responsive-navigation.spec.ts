@@ -119,3 +119,23 @@ test("the removed media route remains a 404", async ({page}) => {
   const response = await page.goto("/en/media");
   expect(response?.status()).toBe(404);
 });
+
+
+test("all mobile destinations keep the home link typography across breakpoints", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  for (const locale of ["zh-hant", "en", "ja"]) {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(`/${locale}/plans`);
+    await page.locator(".site-mobile-trigger").click();
+    for (const width of [320, 390, 767, 768, 820, 1199]) {
+      await page.setViewportSize({ width, height: 900 });
+      const typography = await page.locator("#mobile-navigation > a, #mobile-navigation .product-navigation-trigger").evaluateAll(items => items.map(item => {
+        const style = getComputedStyle(item);
+        return {size: style.fontSize, weight: style.fontWeight, lineHeight: style.lineHeight};
+      }));
+      expect(typography).toHaveLength(6);
+      expect(typography[0].size).toBe(width <= 767 ? "16px" : "18px");
+      for (const item of typography) expect(item).toEqual(typography[0]);
+    }
+  }
+});
