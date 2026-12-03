@@ -7,3 +7,8 @@
 .scene[data-active=true] .badge { animation:reveal 3s cubic-bezier(.77,0,.175,1) .3s both; }
 @keyframes reveal { from { opacity:0; } to { opacity:1; } }
 @media(prefers-reduced-motion:reduce) { .scene[data-active=true] .badge { animation:none; opacity:1; } }
+
+.scene { container-type:inline-size; }
+.badge { gap:1.5cqw; padding:1.5cqw 2.5cqw 1.5cqw 1.5cqw; border-radius:2.5cqw; }
+.badge svg { width:6.5cqw; height:6.5cqw; }
+.badge span { font-size:3cqw; }

@@ -56,3 +56,21 @@
  .descriptionCopy { padding:16px; font-size:13px; }
 }
 @media(prefers-reduced-motion:reduce) { .chapter *, .chapter *::before, .chapter *::after { transition:none!important; animation:none!important; } }
+
+/* Match Ola: all desktop geometry shares one proportional canvas. */
+@media (min-width:601px) and (pointer:fine), (min-width:1181px) {
+ .chapter .heading { width:88%; margin-bottom:2.2%; }
+ .stage { width:88%; height:auto; aspect-ratio:1440/740; margin-bottom:5%; transform:none; container-type:inline-size; }
+ .controls { right:5%; width:27%; gap:.83cqw; }
+ .item { min-height:3.75cqw; width:calc(5.14cqw + var(--pill-letters)*1em); font-size:.972cqw; border-radius:1.94cqw; }
+ .chapter .item button { min-height:3.75cqw; padding:.9cqw 1.46cqw .9cqw 1.04cqw; gap:.83cqw; font-size:inherit; }
+ .icon { width:1.5cqw; height:1.5cqw; }
+ .icon svg { width:1cqw; height:1cqw; }
+ .pillLabel { gap:.83cqw; }
+ .descriptionCopy { padding:1.53cqw 1.39cqw; font-size:.972cqw; }
+}
+@media(max-width:600px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
+ .stage { width:92%; height:auto; margin-bottom:5%; transform:none; }
+ .visual { flex:none; width:100%; aspect-ratio:4/3; }
+ .controls { margin:6% 6% 7%; }
+}

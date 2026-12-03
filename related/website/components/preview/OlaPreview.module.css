@@ -417,3 +417,26 @@
   .everyday { min-height:0; padding-bottom:calc(var(--rail-card-width) * 9 / 16 / 3); }
   .everyday + .pairing .pairHeading { top:0; padding-top:0; }
 }
+
+/* A single proportional canvas keeps desktop resolutions visually consistent. */
+@media (min-width:601px) and (pointer:fine), (min-width:1181px) {
+  .page .designHeading { width:88%; margin-bottom:2.2%; }
+  .design {
+    width:88%; height:auto; aspect-ratio:1440/740;
+    margin-bottom:5%; transform:none; container-type:inline-size;
+  }
+  .designVisual { inset:0 26% 0 -26%; }
+  .designCopy { inset:50% 5% auto auto; width:27%; }
+  .detailImage[data-voice=true] { --voice-shift:5cqw; translate:-3.5% 0; }
+  .detailImage[data-voice=true] .detailProduct { top:7%; left:50%; width:48%; height:87%; }
+  .detailVoice { top:32%; left:65%; right:auto; width:21%; padding:0; gap:1cqw; font-size:1.11cqw; }
+  .voiceBubble { padding:1.25cqw 1.53cqw; border-radius:1.67cqw; }
+  .detailList { gap:.83cqw; }
+  .detailItem { min-height:3.75cqw; width:calc(5.14cqw + var(--pill-letters)*1em); font-size:.972cqw; border-radius:1.94cqw; }
+  .detailList .detailItem button { min-height:3.75cqw; padding:.9cqw 1.46cqw .9cqw 1.04cqw; gap:.83cqw; font-size:.972cqw; }
+  .detailPillLabel { gap:.83cqw; }
+  .detailTabIcon { width:1.5cqw; height:1.5cqw; }
+  .detailTabIcon svg { width:1cqw; height:1cqw; }
+  .detailDescription p { padding:1.53cqw 1.39cqw; font-size:.972cqw; }
+  .detailImage[data-character=true] .characterMovie { transform:translateX(.56cqw); }
+}

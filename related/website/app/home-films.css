@@ -49,3 +49,6 @@
    Start that edge at viewport x=0, not 12% inside the page. No asset crop needed. */
 @keyframes filmCharacterIn { from { opacity: 0; transform: translateX(-78%); } to { opacity: 1; transform: translateX(0); } }
 @media(prefers-reduced-motion:reduce) { .lh-film-character { display: none; } }
+
+/* Let the mobile film stage follow the card width instead of a fixed height. */
+@media(max-width:767px) { .lh-films-stage { height:auto; aspect-ratio:77/90; } }

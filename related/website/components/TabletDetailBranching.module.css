@@ -17,3 +17,8 @@
 
 .icon svg { width:21px; height:21px; }
 @container(max-width:480px) { .icon svg { width:17px; height:17px; } }
+
+/* Story cards share the tablet media container's scale. */
+.choice { min-height:19cqw; padding:2.8cqw 1.2cqw; gap:2cqw; border-radius:3.5cqw; }
+.icon { width:4.8cqw; height:4.8cqw; }
+.icon svg { width:2.7cqw; height:2.7cqw; }
