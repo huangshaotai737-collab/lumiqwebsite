@@ -35,7 +35,7 @@ function cell(value: PlanValue, billing: Billing, labels: Labels) {
       <span className="fee-cell">
         <span className="hw-price-label">{labels.suggestedPrice}</span>
         <span className="plan-fee-amount"><strong className="serif">{amount}</strong> {billing === "yearly" ? labels.perYear : labels.perMonth}</span>
-        <em>{billing === "yearly" ? labels.annualTotal.replace("__AMOUNT__", amount) : labels.billedMonthly}</em>
+        {billing === "monthly" && <em>{labels.billedMonthly}</em>}
       </span>
     );
   }
@@ -132,7 +132,6 @@ export default function PlansContent() {
     days: t("days", { count: "__COUNT__" }),
     suggestedPrice: brand("hardware.msrp"),
     perYear: brand("perYear"),
-    annualTotal: brand("annualTotal", { amount: "__AMOUNT__" }),
     minutesPerMonth: brand("ola.minutesPerMonth", { count: "__COUNT__" }),
     included: brand("included"),
     notIncluded: brand("notIncluded"),
