@@ -4,11 +4,21 @@
 .brand-plans-page .plans-intro h1 { margin: 1rem 0 1.25rem; max-width: 900px; }
 .brand-plans-page .plans-intro > .lq-body { color: var(--ink-2); max-width: 700px; }
 .brand-plans-page .plans-preview-notice { margin: 1.5rem 0 0; padding: 1.1rem 1.25rem; max-width: 900px; border: 1px solid var(--border-h); border-radius: 16px; color: var(--ink-2); font-size: 1rem; line-height: 1.65; }
-.brand-plans-page .plans-preview-notice strong { color: var(--ink); }
+.brand-plans-page .plans-preview-notice { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:1.25em; row-gap:.5em; }
+.brand-plans-page .plans-preview-notice strong { color: var(--ink); white-space:nowrap; }
+.brand-plans-page .plans-preview-notice > span { flex:1; min-width:min(100%,20em); }
 .brand-plans-page .plans-hardware { padding: 0 2rem 4rem; }
 .brand-plans-page .hw-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.lumiq-root .brand-plans-page .plans-hardware { --hardware-scale:1.1; --hardware-frame-scale:1.15; max-width:calc((1200px * var(--hardware-scale) - 8.5rem) * var(--hardware-frame-scale) + 8.5rem); width:100%; }
 .brand-plans-page .hw-card { min-width: 0; background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 1.25rem 1.25rem 1.75rem; display: flex; flex-direction: column; transition: transform .4s, box-shadow .4s, border-color .4s; }
 .brand-plans-page .hw-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--border-h); }
+.brand-plans-page .hw-card { padding:8%; min-height:calc(32.8rem * var(--hardware-scale) * var(--hardware-frame-scale)); }
+.lumiq-root .brand-plans-page .plans-hardware .hw-grid .hw-card { background:#fff; opacity:1; }
+.brand-plans-page .hw-card > * { align-self:center; width:100%; }
+@media (min-width:1101px) {
+  .brand-plans-page .hw-card > * { max-width:15.4rem; }
+}
+.brand-plans-page .hw-copy { min-height:3.2em; }
 .brand-plans-page .hw-img { aspect-ratio: 4/3; border-radius: 14px; overflow: hidden; margin-bottom: 1.25rem; background: rgba(255,255,255,.68); }
 .brand-plans-page .hw-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
 .brand-plans-page .hw-img-contain-ola img, .brand-plans-page .hw-img-contain-print img { object-fit: contain; }

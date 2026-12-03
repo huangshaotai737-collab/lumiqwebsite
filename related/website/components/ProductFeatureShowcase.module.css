@@ -74,3 +74,18 @@
  .visual { flex:none; width:100%; aspect-ratio:4/3; }
  .controls { margin:6% 6% 7%; }
 }
+
+/* Go's desktop card is 80% of the shared composition; controls retain 90%. */
+@media (min-width:601px) and (pointer:fine), (min-width:1181px) {
+ .chapter:global(#olago-design) .heading { width:70.4%; }
+ :global(#olago-design) .stage { width:70.4%; }
+ :global(#olago-design) .visual { right:35%; }
+ :global(#olago-design) .controls { right:4%; width:30.375%; gap:.93375cqw; }
+ :global(#olago-design) .item { min-height:4.21875cqw; width:calc(5.7825cqw + var(--pill-letters)*1em); font-size:1.0935cqw; border-radius:2.1825cqw; }
+ :global(#olago-design) .item[data-open=true] { width:100%; }
+ .chapter:global(#olago-design) .item button { min-height:4.21875cqw; padding:1.0125cqw 1.6425cqw 1.0125cqw 1.17cqw; gap:.93375cqw; white-space:normal; overflow-wrap:anywhere; }
+ :global(#olago-design) .icon { width:1.6875cqw; height:1.6875cqw; }
+ :global(#olago-design) .icon svg { width:1.125cqw; height:1.125cqw; }
+ :global(#olago-design) .pillLabel { gap:.93375cqw; }
+ :global(#olago-design) .descriptionCopy { padding:1.72125cqw 1.56375cqw; font-size:1.0935cqw; overflow-wrap:anywhere; }
+}

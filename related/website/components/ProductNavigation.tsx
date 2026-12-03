@@ -3,6 +3,7 @@
 import {useEffect, useId, useRef, useState} from "react";
 import {Link} from "@/i18n/navigation";
 import {ChevronDown} from "lucide-react";
+import NavigationPending from "./NavigationPending";
 import {PRODUCT_CATALOG} from "@/lib/products";
 
 export default function ProductNavigation({label, active, mobile = false, onNavigate, onIntent}: {
@@ -47,7 +48,7 @@ export default function ProductNavigation({label, active, mobile = false, onNavi
         className={`product-navigation-trigger${active ? " active" : ""}`}
         aria-current={active ? "page" : undefined}
         aria-expanded={mobile ? undefined : open} aria-controls={mobile ? undefined : id}
-        onMouseEnter={() => onIntent("/products")} onFocus={() => onIntent("/products")}
+        onMouseEnter={() => onIntent("/products")} onFocus={() => onIntent("/products")} onTouchStart={() => onIntent("/products")}
         onClick={() => {setOpen(false); onNavigate();}}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") {
@@ -55,7 +56,7 @@ export default function ProductNavigation({label, active, mobile = false, onNavi
             requestAnimationFrame(() => root.current?.querySelector<HTMLAnchorElement>(".product-navigation-panel a")?.focus());
           }
         }}>
-        {label}
+        {label}<NavigationPending />
       </Link>
       {mobile && (
         <button type="button" className="product-navigation-toggle" aria-label={label}
@@ -69,9 +70,9 @@ export default function ProductNavigation({label, active, mobile = false, onNavi
           {PRODUCT_CATALOG.map((product) => (
             <li key={product.id}>
               <Link href={product.href} prefetch={false}
-                onMouseEnter={() => onIntent(product.href)} onFocus={() => onIntent(product.href)}
+                onMouseEnter={() => onIntent(product.href)} onFocus={() => onIntent(product.href)} onTouchStart={() => onIntent(product.href)}
                 onClick={() => {setOpen(false); onNavigate();}}>
-                {product.name}
+                {product.name}<NavigationPending />
               </Link>
             </li>
           ))}
