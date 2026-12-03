@@ -4,6 +4,7 @@ import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {useVisualPreview} from '@/components/content/SiteContentProvider';
 import { Link, useRouter } from "@/i18n/navigation";
 import { useSearchParams, useRouter as useNextRouter } from "next/navigation";
+import VideoLoadingProgress from "./VideoLoadingProgress";
 import NavigationPending from "./NavigationPending";
 import {PrefetchKind} from "next/dist/client/components/router-reducer/router-reducer-types";
 import { useLocale, useTranslations } from "next-intl";
@@ -167,6 +168,7 @@ export default function SiteHeader() {
       aria-label={t("primaryNavigation")}
       className={`navbar site-nav${isHomepage ? " home-nav" : ""}${scrolled || menuOpen ? " scrolled" : ""}${menuOpen ? " menu-open" : ""}`}
     >
+      <VideoLoadingProgress />
       {isHomepage && (
         <a href="#main-content" className="lh-skip">
           {home("skip")}

@@ -8,7 +8,7 @@ export default function ProductFeatureVideo({src,poster,label,active,fit="cover"
 
   useProductVideo(ref,active,src);
 
-  return <video ref={ref} src={src} poster={poster} muted playsInline preload={active ? "auto" : "none"}
+  return <video ref={ref} poster={poster} muted playsInline preload="auto"
     controls={false} disablePictureInPicture aria-label={label}
     style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:fit,display:"block"}}/>;
 }

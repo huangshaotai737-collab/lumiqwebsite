@@ -708,7 +708,11 @@
 .product-navigation-mobile .product-navigation-trigger { padding-right: 52px; }
 
 /* All first-level mobile destinations use the same type scale. */
-.lumiq-root .navbar.site-nav .site-mobile-menu > a,
-.lumiq-root .navbar.site-nav .product-navigation-mobile .product-navigation-trigger {
-  font-size:16px; font-weight:600; line-height:1.5; min-height:44px; padding-block:10px;
+.site-mobile-menu { --mobile-destination-size:18px; }
+@media (max-width:767px) {
+  .site-mobile-menu { --mobile-destination-size:16px; }
+}
+#mobile-navigation > a,
+#mobile-navigation .product-navigation-mobile .product-navigation-trigger {
+  font-size:var(--mobile-destination-size); font-weight:600; line-height:1.5; min-height:44px; padding-block:10px;
 }
