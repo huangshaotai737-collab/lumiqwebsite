@@ -21,7 +21,7 @@ export default function PrintDetailStoryVideo({active, label, kind}: {active: bo
   useProductVideo(ref,active,media[kind].src);
 
   return <video ref={ref} className={styles.featureVideo}
-    {...media[kind]}
-    width={1112} height={834} muted playsInline preload={active ? "auto" : "none"}
+    poster={media[kind].poster}
+    width={1112} height={834} muted playsInline preload="auto"
     controls={false} disablePictureInPicture aria-label={label}/>;
 }
