@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import {useTranslations} from "next-intl";
 import { useCart } from "@/components/cart/CartProvider";
 import type {
   ApiResult,
@@ -42,6 +43,7 @@ export function CheckoutForm({
   const [staleTermsVersion, setStaleTermsVersion] = useState<string | null>(
     null,
   );
+  const prices = useTranslations("BrandPlans.hardware");
   const t = orderCopy[locale],
     a = accountCopy[locale],
     cart = useCart();
@@ -333,12 +335,12 @@ export function CheckoutForm({
           {rows.map(({ item, offer }) => (
             <li key={item.id}>
               {offer?.name || item.id} × {item.quantity}{" "}
-              {offer &&
+              {offer && `${prices("msrp")} ${
                 orderMoney(
                   offer.unitMinor * item.quantity,
                   offer.currency,
                   locale,
-                )}
+                )}`}
               {!offer && (
                 <p role="alert">
                   {item.id === "ola-go" ? t.go : t.unsupported}
@@ -351,7 +353,7 @@ export function CheckoutForm({
         {currencies.size > 1 && <p role="alert">{t.mixed}</p>}
         {!blocked && (
           <p>
-            {t.subtotal}:{" "}
+            {prices("msrp")} · {t.subtotal}:{" "}
             {orderMoney(subtotal, rows[0].offer!.currency, locale)}
           </p>
         )}

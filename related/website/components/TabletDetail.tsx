@@ -91,7 +91,6 @@ export default function TabletDetail() {
           <h1 id="tablet-title">{c.title[0]}<br/>{c.title[1]}</h1></div>
           <div className={styles.purchase}>
             <div className={styles.price}><span>{prices("msrp")}</span><strong>{product.price.kind === "usd" ? `USD ${product.price.amount}` : cart.pending}</strong></div>
-            <div className={styles.price}><span>{prices("vip")}</span><strong>USD {prices("tabletVip")}</strong></div>
             <AddToCartButton productId="tablet" variant="buy-now" className={styles.primary}/>
           </div>
         </div>

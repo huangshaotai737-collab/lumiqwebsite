@@ -2,7 +2,7 @@
 
 import {useRef, type CSSProperties} from "react";
 import Image from "next/image";
-import {useLocale} from "next-intl";
+import {useLocale, useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft, ArrowUpRight} from "lucide-react";
 import {Link} from "@/i18n/navigation";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
@@ -43,6 +43,7 @@ const copy = {
 
 export default function OlaGoDetail() {
   const cms = useContentAdapter();
+  const prices = useTranslations("BrandPlans.hardware");
   const locale = useLocale() as keyof typeof copy;
   const c = copy[locale];
   const root = useRef<HTMLElement>(null);
@@ -62,7 +63,7 @@ export default function OlaGoDetail() {
       <Link href="/products" className={styles.back}><ArrowLeft size={20}/>{c.all}</Link>
       <div className={styles.heroStage}>
         <figure className={styles.heroVisual}><Image src={cms.url("/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png")} alt={c.alts[3]} fill preload sizes="(max-width:900px) 80vw, 36vw"/></figure>
-        <div className={styles.heroCopy}><div className={styles.heroHeading}><p className={styles.productName}>{product.name}</p><h1 id="olago-title">{c.title}</h1></div><div className={styles.purchase}><span>{product.price.kind === "usd" ? `USD ${product.price.amount}` : c.included}</span><AddToCartButton productId="ola-go" variant="buy-now" className={styles.primary}/></div></div>
+        <div className={styles.heroCopy}><div className={styles.heroHeading}><p className={styles.productName}>{product.name}</p><h1 id="olago-title">{c.title}</h1></div><div className={styles.purchase}><span>{product.price.kind === "usd" ? `${prices("msrp")} USD ${product.price.amount}` : c.included}</span><AddToCartButton productId="ola-go" variant="buy-now" className={styles.primary}/></div></div>
       </div>
       <a href="#olago-design" className={styles.scrollCue} aria-label={c.explore}><ArrowDown size={17}/></a>
     </section>

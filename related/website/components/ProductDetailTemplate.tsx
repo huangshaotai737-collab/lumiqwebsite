@@ -76,8 +76,6 @@ export default function ProductDetailTemplate({
   const cms = useContentAdapter();
   const copy = useCartCopy();
   const prices = useTranslations("BrandPlans");
-  const vip = slug === "tablet" || slug === "ola" ? prices(`hardware.${slug}Vip`) : null;
-  if (vip) priceQualifier=prices("hardware.msrp");
   if (isProductId(slug)) {
     const product = cms.snapshot.products[slug];
     productName = product.name;
@@ -92,7 +90,6 @@ export default function ProductDetailTemplate({
   const price = <p className={`pd-price${usdPrice ? " pd-price--usd" : ""}${compactHeroPriceLabel ? " pd-price--compact" : ""}`}>
     {priceQualifier && <span className="pd-price-qualifier">{priceQualifier}</span>}
     <span className="pd-price-value">{priceLabel}</span>
-    {vip && <span className="pd-vip-price"><span>{prices("hardware.vip")}</span><span>USD {vip}</span></span>}
   </p>;
 
   return <ProductPageFrame slug={slug} accent={accent}>

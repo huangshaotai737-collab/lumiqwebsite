@@ -33,6 +33,7 @@ function cell(value: PlanValue, billing: Billing, labels: Labels) {
     const amount = `$${price[billing]}`;
     return (
       <span className="fee-cell">
+        <span className="hw-price-label">{labels.suggestedPrice}</span>
         <span className="plan-fee-amount"><strong className="serif">{amount}</strong> {billing === "yearly" ? labels.perYear : labels.perMonth}</span>
         <em>{billing === "yearly" ? labels.annualTotal.replace("__AMOUNT__", amount) : labels.billedMonthly}</em>
       </span>
@@ -128,6 +129,7 @@ export default function PlansContent() {
     ...Object.fromEntries(["billing", "yearly", "monthly", "save", "perMonth", "billedYearly", "billedMonthly", "subscription", "popular", "unlimited"].map(key => [key, t(key)])),
     choose: t("choose", { name: "__NAME__" }),
     days: t("days", { count: "__COUNT__" }),
+    suggestedPrice: brand("hardware.msrp"),
     perYear: brand("perYear"),
     annualTotal: brand("annualTotal", { amount: "__AMOUNT__" }),
     minutesPerMonth: brand("ola.minutesPerMonth", { count: "__COUNT__" }),
@@ -151,7 +153,7 @@ export default function PlansContent() {
   ];
   const hardware = (["tablet", "ola", "print", "nest"] as const).map((id, index) => {
     const product = cms.snapshot.products[id];
-    return { id, name: product.name, price: id === "tablet" || id === "ola" ? brand(`hardware.${id}Vip`) : product.price.kind === "usd" ? String(product.price.amount) : null, img: cms.url(product.image), href: product.href, imageFit: ["cover", "contain-ola", "contain-print", "cover"][index], blurbKey: ["tabletBlurb", "palBlurb", "printBlurb", "nestBlurb"][index], msrp: id === "tablet" ? brand("hardware.tabletMsrp") : id === "ola" ? brand("hardware.olaMsrp") : null };
+    return { id, name: product.name, price: product.price.kind === "usd" ? String(product.price.amount) : null, img: cms.url(product.image), href: product.href, imageFit: ["cover", "contain-ola", "contain-print", "cover"][index], blurbKey: ["tabletBlurb", "palBlurb", "printBlurb", "nestBlurb"][index] };
   });
   function handleTabKey(event: KeyboardEvent<HTMLButtonElement>, tab: ProductTab) {
     const index = PRODUCT_TABS.indexOf(tab);
@@ -183,9 +185,8 @@ export default function PlansContent() {
               <div className={`hw-img${item.imageFit !== "cover" ? ` hw-img-${item.imageFit}` : ""}`}><Image src={item.img} alt={item.name} width={900} height={900} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" /></div>
               <Heading as="h2" className="serif hw-name">{item.name}</Heading>
               <p className="hw-copy">{t(item.blurbKey)}</p>
-              {item.msrp && <p className="hw-msrp">{brand("hardware.msrp")} <span>USD {item.msrp}</span></p>}
               <div className={`hw-price serif${item.price === null ? " hw-price-pending" : ""}`}>
-                {item.price === null ? t("pricePending") : <>{item.msrp && <span className="hw-price-label">{brand("hardware.vip")}</span>}<span className="hw-currency">USD</span> {item.price}</>}
+                {item.price === null ? t("pricePending") : <><span className="hw-price-label">{brand("hardware.msrp")}</span><span className="hw-currency">USD</span> {item.price}</>}
               </div>
               <div className="hw-actions"><AddToCartButton productId={item.id} className="btn btn-navy hw-reserve"/><Link href={item.href} className="hw-more">{t("learn")}</Link></div>
             </article>
