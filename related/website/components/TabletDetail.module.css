@@ -167,12 +167,10 @@
  .purchase { position:static; margin:0; flex-wrap:wrap; max-width:100%; }
 }
 
-/* Move both compositions by 13% of their original content width. */
-.page { --reading-shift:calc(76% * .13); }
-.page .print { padding-inline:calc(12% + var(--reading-shift)) calc(12% - var(--reading-shift)); }
-.page .specs { width:auto; margin-inline:calc(12% + var(--reading-shift)) calc(12% - var(--reading-shift)); }
+/* Share the Parent Center image's left edge across the following chapters. */
+.page { --tablet-media-inset:max(6%,calc((100% - 1440px) / 2)); --tablet-story-width:min(76%,1440px); }
+.page .print { padding-inline:var(--tablet-media-inset) calc(100% - var(--tablet-media-inset) - var(--tablet-story-width)); }
+.page .specs { width:var(--tablet-story-width); margin-inline:var(--tablet-media-inset) auto; }
 @media(max-width:760px) {
- .page { --reading-shift:calc(88% * .13); }
- .page .print { padding-inline:calc(6% + var(--reading-shift)) 6%; }
- .page .specs { margin-inline:calc(6% + var(--reading-shift)) 6%; }
+ .page { --tablet-story-width:88%; }
 }
