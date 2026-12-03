@@ -110,3 +110,19 @@
   .lumiq-root main.lh-home .lh-products .lh-reflection-title { font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.035em; color: #202d40; }
   .lumiq-root main.lh-home .lh-products :is(.lh-product-slot[data-active=true], .lh-product-slot:not([data-offset]):first-child) .lh-reflection-title { font-size: 26px; }
 }
+
+/* Measure the gap from the tallest card, including its rise above the rail. */
+@media(min-width:1200px) {
+  .lumiq-root main.lh-home .lh-products {
+    --fallback-unit:min(calc(var(--carousel-height) / 8.8),calc(100vw / 16.8));
+    --heading-card-gap:2vw;
+  }
+  .lumiq-root main.lh-home .lh-products .lh-products-stage {
+    gap:calc(var(--heading-card-gap) + max(0px,calc(var(--fallback-unit) * 6.2 - var(--carousel-height) * .62)));
+  }
+  .lumiq-root main.lh-home .lh-products .lh-glass-products { display:none; }
+  .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-products-viewport { position:relative; bottom:auto; }
+}
+@media(max-width:1199px) {
+  .lumiq-root main.lh-home .lh-products .lh-products-stage { gap:max(1.5rem,2vw); }
+}

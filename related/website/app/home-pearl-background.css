@@ -14,8 +14,8 @@
 
 .lh-fixed-backgrounds { position: fixed; inset: 0; pointer-events: none; background: #f8f7fc; }
 .lh-fixed-backgrounds > div { position: absolute; inset: 0; background-position: center; background-size: cover; background-repeat: no-repeat; }
-/* Soften only the chapter background by 20%; products and copy stay untouched. */
-.lh-fixed-backgrounds::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgb(248 247 252 / 20%); }
+/* Match the former subscription veil: 20% base plus 66% overlay = 72.8%. */
+.lh-fixed-backgrounds::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgb(248 247 252 / 72.8%); }
 .lh-home :is(.lh-products, .lh-films-section, .lh-experiences, .lh-safety, .lh-family, .lh-join)::before { display: none; }
 
 /* Foregrounds no longer depend on video readiness: every frame stays light. */
@@ -30,13 +30,11 @@
 .lumiq-root .lh-join .lh-email-row { background: #ffffffed; border-color: #cbd4e0; }
 .lumiq-root :is(.lh-family, .lh-join) :focus-visible { outline-color: #334656; }
 
-/* Continue the subscription veil through the footer without a seam. */
-.lumiq-root .lh-home .lh-join { isolation:isolate; }
-.lumiq-root .lh-home .lh-join::before {
-  content:""; display:block; position:absolute; inset:0; height:auto;
-  background:rgb(248 247 252 / 66%); pointer-events:none; z-index:-1;
-}
-.lumiq-root:has(.lh-home) > .footer {
-  background:rgb(248 247 252 / 66%);
-  border-top-color:transparent;
+/* The shared background veil continues through the footer without stacking. */
+.lumiq-root .lh-home .lh-join::before { display:none; }
+.lumiq-root:has(.lh-home) > .footer { background:transparent; border-top-color:transparent; }
+@media(max-width:1199px) {
+  .lumiq-root main.lh-home section[data-home-section]:not(#top):not(#ola)::before {
+    background-image:linear-gradient(rgb(248 247 252 / 72.8%),rgb(248 247 252 / 72.8%)),var(--mobile-chapter-art);
+  }
 }
