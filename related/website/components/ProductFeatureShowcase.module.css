@@ -108,3 +108,15 @@
 .chapter .item:not([data-open=true]) .description { width:0; }
 .chapter .item button { --pill-inset:max(.9em,1.04cqw); padding-inline:var(--pill-inset); }
 .chapter .pillLabel { gap:var(--pill-inset); }
+
+/* A shared 90% composition, capped by the space below the navigation/title. */
+@media (min-width:601px) and (pointer:fine), (min-width:1181px) {
+ .chapter.chapter { --compact-card-width:min(79.2%,calc(max(22rem,100svh - 18rem) * 1440 / 740)); padding-block:clamp(24px,3svh,48px); }
+ .stage, .chapter .heading { width:var(--compact-card-width); }
+ .stage { margin-bottom:0; }
+ .chapter .heading { margin-bottom:clamp(20px,2svh,32px); }
+ .chapter:global(#olago-design) .stage, .chapter:global(#olago-design) .heading { width:min(63.36%,calc(max(22rem,100svh - 18rem) * 1440 / 740 * .8)); }
+}
+@media(max-width:600px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
+ .stage, .chapter .heading { width:82.8%; }
+}
