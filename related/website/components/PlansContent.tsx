@@ -39,6 +39,7 @@ function cell(value: PlanValue, billing: Billing, labels: Labels) {
       </span>
     );
   }
+  if (typeof value === "string" && /^\$\d+(?:\.\d{1,2})?$/.test(value)) return <span><span className="hw-price-label">{labels.suggestedPrice}</span>{value}</span>;
   if (value === "Unlimited") return <span>{labels.unlimited}</span>;
   const days = typeof value === "string" ? value.match(/^(\d+) days$/) : null;
   const minutes = typeof value === "string" ? value.match(/^(\d+) min \/ month$/) : null;
