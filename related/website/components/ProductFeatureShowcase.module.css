@@ -89,3 +89,8 @@
  :global(#olago-design) .pillLabel { gap:.93375cqw; }
  :global(#olago-design) .descriptionCopy { padding:1.72125cqw 1.56375cqw; font-size:1.0935cqw; overflow-wrap:anywhere; }
 }
+
+/* Closed labels grow with translated text; open descriptions retain their inset. */
+.chapter .item:not([data-open=true]) button { position:relative; height:auto; white-space:normal; }
+.pillLabel { min-width:0; overflow-wrap:break-word; }
+.descriptionCopy { overflow-wrap:break-word; }

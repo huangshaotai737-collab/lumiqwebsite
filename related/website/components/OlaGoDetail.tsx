@@ -28,7 +28,7 @@ const copy = {
     pair:"Ola 的陪伴，隨你同行。", pairBody:"出門時帶走 OlaGo，回家後放回磁吸底座。角色、資訊與日常互動，延續在兩部裝置之間。", meet:"認識 LumiqOla", specs:["可拆卸圓形螢幕", "一鍵錄音", "磁吸充電與自動同步", "高響度 SOS 警報"],
   },
   en: {
-    all:"All products", title:<>Take your companion<br/>with you.</>, included:"Included with LumiqOla", explore:"Explore product details",
+    all:"All products", title:<>Your companion,<br/>on the go.</>, included:"Included with LumiqOla", explore:"Explore product details",
     design:"A small disc. An everyday companion.", detailLabel:"Explore OlaGo features", sceneTitle:"Along for your everyday.", sceneLabel:"Everyday scenes", previous:"Previous scene", next:"Next scene",
     tabs:["Today at a glance", "One-touch voice", "Charge and sync", "SOS alarm"], details:["See the time, weather, steps and reminders on the round display, with your familiar character along for the day.", "Record a thought with one touch, and interact with friends and your character.", "Place OlaGo back on Ola’s magnetic dock to charge and sync automatically.", "Use the loud SOS alarm when you need to draw attention nearby."],
     alts:["OlaGo round screen showing time, weather and steps", "Holding OlaGo at home to record a voice note", "Detached OlaGo disc alongside the LumiqOla device", "OlaGo disc and side buttons"], scenes:["Check your day before heading out.", "Bring a familiar companion on your walk.", "Capture a thought with your voice.", "Back home, reconnect with Ola."], sceneAlts:["Woman checking OlaGo by the doorway", "Woman holding OlaGo outdoors", "Man holding OlaGo beside a sofa", "Woman bringing OlaGo back to Ola at home"],
