@@ -478,5 +478,5 @@
  .design[data-view="1"] .designVisual { aspect-ratio:auto; min-height:26rem; }
  .design[data-view="1"] .detailImages { position:absolute; inset:0; height:auto; }
  .detailVoice { top:7%; right:0; width:35%; font-size:1rem; }
- .detailImage[data-voice=true] .detailProduct { left:43%; width:70%; }
+ .detailImage[data-voice=true] .detailProduct { left:39%; width:70%; }
 }
