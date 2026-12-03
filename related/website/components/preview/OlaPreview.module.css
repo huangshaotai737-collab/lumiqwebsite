@@ -496,4 +496,5 @@
 }
 @media(max-width:600px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
  .design, .page .designHeading { width:82.8%; }
+ .design { transform:none; }
 }
