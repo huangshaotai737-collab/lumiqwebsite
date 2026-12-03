@@ -12,7 +12,7 @@ export const orderCopy = {
       "Payments are not open. Submitting will not charge you or confirm a purchase.",
     waitlist: "Join the waitlist",
     unavailable:
-      "Ordering is unavailable. You can still edit your cart or join the waitlist.",
+      "Ordering is unavailable. You can still edit your cart.",
     signIn: "Sign in to continue",
     empty: "Your cart is empty.",
     unsupported:
@@ -54,7 +54,7 @@ export const orderCopy = {
     checkout: "結帳",
     notice: "支付尚未開放，提交不會扣款，也不代表已確認購買。",
     waitlist: "加入候補名單",
-    unavailable: "目前無法下單。您仍可編輯購物車或加入候補名單。",
+    unavailable: "目前無法下單，您仍可編輯購物車。",
     signIn: "登入以繼續",
     empty: "購物車目前沒有商品。",
     unsupported: "此商品無法獨立下單，請從購物車移除後繼續。",
@@ -93,7 +93,7 @@ export const orderCopy = {
       "決済はまだ利用できません。送信しても請求されず、購入確定にもなりません。",
     waitlist: "ウェイトリストに登録",
     unavailable:
-      "現在注文できません。カートの編集やウェイトリストへの登録は可能です。",
+      "現在注文できません。カートの編集は可能です。",
     signIn: "ログインして続行",
     empty: "カートは空です。",
     unsupported: "この商品は単独で注文できません。カートから削除してください。",

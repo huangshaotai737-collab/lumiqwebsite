@@ -84,7 +84,6 @@ export default function CartDrawer({ dialogRef }: { dialogRef: RefObject<HTMLDia
             {summary.unpricedQuantity ? <p className="cart-price-note">{copy.unpriced(summary.unpricedQuantity)}</p> : null}
             <p className="cart-price-note">{copy.priceNote}</p>
             <Link href="/checkout" className="cart-primary" onClick={() => closeCart(false)}>{orderCopy[locale as Locale].checkout}</Link>
-            <Link href="/prelaunch" className="cart-continue" onClick={() => closeCart(false)}>{copy.interest}</Link>
             <button type="button" className="cart-continue" onClick={(event) => closeCart(event.detail !== 0)}>{copy.continue}</button>
           </> : null}
           <p id="cart-local-note" className="cart-local-note">{storageAvailable ? copy.note : `${copy.note} ${copy.storageUnavailable}`}</p>

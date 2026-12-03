@@ -58,7 +58,6 @@ export default function ProductDetailTemplate({
   priceLabel,
   priceQualifier,
   compactHeroPriceLabel = false,
-  ctaLabel,
   heroImage,
   heroOptions,
   story,
@@ -106,8 +105,7 @@ export default function ProductDetailTemplate({
     <ProductClosing name={productName} title={finalTitle} image={heroImage}
       body={<>{finalBody}{conceptNotice && <p>{conceptNotice}</p>}</>}>
       {price}
-      <Link href="/prelaunch" className="pd-primary-action">{ctaLabel}</Link>
-      <AddToCartButton productId={slug}/>
+      <AddToCartButton productId={slug} variant="buy-now" className="pd-primary-action"/>
       {secondaryAction && <Link href={secondaryAction.href} className="pd-secondary-action">{secondaryAction.label}</Link>}
     </ProductClosing>
     {afterContent}
