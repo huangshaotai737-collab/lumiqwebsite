@@ -13,7 +13,10 @@
 .brand-plans-page .hw-card { min-width: 0; background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 1.25rem 1.25rem 1.75rem; display: flex; flex-direction: column; transition: transform .4s, box-shadow .4s, border-color .4s; }
 .brand-plans-page .hw-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--border-h); }
 .brand-plans-page .hw-card { padding:8%; min-height:calc(32.8rem * var(--hardware-scale) * var(--hardware-frame-scale)); }
-.lumiq-root .brand-plans-page .plans-hardware .hw-grid .hw-card { background:#fff; opacity:1; }
+.lumiq-root .brand-plans-page .plans-hardware .hw-grid .hw-card {
+  background:#fff; opacity:1; border-color:#ffffffb3;
+  box-shadow:inset 1px 1px 1px #fffffff2,inset -1px -1px 1px #9aacc340,inset 0 0 0 3px #ffffff20,0 8px 24px #9b8eb414;
+}
 .brand-plans-page .hw-card > * { align-self:center; width:100%; }
 @media (min-width:1101px) {
   .brand-plans-page .hw-card > * { max-width:15.4rem; }
