@@ -1,20 +1,24 @@
 "use client";
 
 import {useEffect, useRef, useState, type CSSProperties, type KeyboardEvent} from "react";
+import {useLocale} from "next-intl";
 import Image from "next/image";
 import {Plus} from "lucide-react";
 import {useProductVideo} from "../../hooks/useProductVideo";
+import {olaCopy} from "./ola-copy";
+import type {Locale} from "@/i18n/routing";
 import styles from "./OlaPreview.module.css";
 
 type DetailSlide = {image:string; alternative?:string; video?:string; projection?:boolean; character?:string; label:string; alt:string; transparent?:boolean};
 
 export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
+  const c = olaCopy[useLocale() as Locale];
   const [selected,setSelected] = useState(0);
   const [expanded,setExpanded] = useState<number|null>(null);
   const details = [
-    "透過透明視窗，看見角色的立體身影。熟悉的陪伴，就在眼前。",
-    "說說今天發生的事，也聊聊日常的小發現。用聲音，和熟悉的角色互動。",
-    "選擇喜歡的角色形象，讓每天的對話，多一點自己的風格。",
+    c.projectionBody,
+    c.voiceBody,
+    c.characterBody,
   ];
   const [animate,setAnimate] = useState(true);
   const [inView,setInView] = useState(false);
@@ -74,7 +78,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   }
 
   return <>
-    <h2 id="design-title" className={styles.designHeading}>全息投影，一體成型。</h2>
+    <h2 id="design-title" className={styles.designHeading}>{c.designTitle}</h2>
     <div className={styles.design} data-view={selected}>
     <div className={styles.designVisual}>
       <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>
@@ -84,16 +88,16 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
             {slide.alternative&&<Image className={styles.detailAlternative} src={slide.alternative} alt="" aria-hidden="true" fill loading="eager" unoptimized sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.alternative!)}/>}
             {slide.character&&<div className={styles.detailCharacter}><Image src={slide.character} alt={slide.alt} fill loading="eager" unoptimized sizes="(max-width:600px) 60vw, 40vw" onLoad={()=>markLoaded(slide.character!)}/></div>}</>}
           </div>
-          {index===1&&<div className={styles.detailVoice} aria-label="LumiqOla 說" aria-hidden={selected!==1 || !revealed}>
-            {["今天有什麼開心的事？", "明天有什麼安排？一起理一理吧。", "最近有沒有喜歡的電影？聊聊吧。"].map((message,i)=><p key={message} className={styles.voiceBubble} style={{"--bubble-order":i} as CSSProperties}>{message}</p>)}
+          {index===1&&<div className={styles.detailVoice} aria-label={c.speaks} aria-hidden={selected!==1 || !revealed}>
+            {[c.bubble1, c.bubble2, c.bubble3].map((message,i)=><p key={message} className={styles.voiceBubble} style={{"--bubble-order":i} as CSSProperties}>{message}</p>)}
           </div>}
         </div>)}
       </div>
     </div>
     <div className={styles.designCopy}>
-      <div className={styles.detailList} aria-label="產品細節">
+      <div className={styles.detailList} aria-label={c.details}>
         {slides.map((slide,index)=><div key={slide.label} className={styles.detailItem} style={{"--pill-letters":slide.label.length} as CSSProperties} data-open={expanded===index} data-motion={animate}>
-          <button type="button" id={`detail-tab-${index}`} aria-label={expanded===index?`收起${slide.label}`:slide.label} aria-expanded={expanded===index} aria-controls={`detail-description-${index}`} onClick={event=>{
+          <button type="button" id={`detail-tab-${index}`} aria-label={expanded===index?`${c.collapse} ${slide.label}`:slide.label} aria-expanded={expanded===index} aria-controls={`detail-description-${index}`} onClick={event=>{
             if (expanded===index) { setAnimate(event.detail>0); setExpanded(null); }
             else selectTab(index,event.detail>0);
           }} onKeyDown={event=>moveTab(event,index)}>
