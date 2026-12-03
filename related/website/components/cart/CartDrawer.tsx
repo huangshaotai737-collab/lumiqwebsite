@@ -1,7 +1,7 @@
 "use client";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "@/components/content/ContentImage";
 import { Minus, Plus, ShoppingCart, X } from "lucide-react";
 import type { RefObject } from "react";
@@ -15,6 +15,7 @@ import { useCart } from "./CartProvider";
 export default function CartDrawer({ dialogRef }: { dialogRef: RefObject<HTMLDialogElement | null> }) {
   const cms = useContentAdapter();
   const locale = useLocale();
+  const prices = useTranslations("BrandPlans.hardware");
   const copy = useCartCopy();
   const { items, storageAvailable, closeCart, remove, setQuantity } = useCart();
   const summary = summarizeCart(items, cms.snapshot.products);
@@ -55,7 +56,7 @@ export default function CartDrawer({ dialogRef }: { dialogRef: RefObject<HTMLDia
             <ul className="cart-items">
               {items.map(({ id, quantity }) => {
                 const product = cms.snapshot.products[id];
-                const priceLabel = product.price.kind === "usd" ? formatPrice(product.price.amount) : product.price.kind === "included" ? copy.included : copy.pending;
+                const priceLabel = product.price.kind === "usd" ? `${prices("msrp")} ${formatPrice(product.price.amount)}` : product.price.kind === "included" ? copy.included : copy.pending;
                 return <li className="cart-item" key={id} data-cart-product={id}>
                   <Link href={product.href} className="cart-product-art" aria-label={product.name} onClick={() => closeCart(false)}><Image src={product.image} alt="" width={120} height={120} sizes="96px" /></Link>
                   <div className="cart-item-copy">
@@ -79,7 +80,7 @@ export default function CartDrawer({ dialogRef }: { dialogRef: RefObject<HTMLDia
         </div>
         <footer className="cart-footer">
           {items.length ? <>
-            <div className="cart-total"><span>{copy.referenceTotal}</span><strong>{summary.pricedQuantity ? formatPrice(summary.referenceTotal) : copy.noPublishedTotal}</strong></div>
+            <div className="cart-total"><span>{prices("msrp")} · {copy.referenceTotal}</span><strong>{summary.pricedQuantity ? formatPrice(summary.referenceTotal) : copy.noPublishedTotal}</strong></div>
             {summary.unpricedQuantity ? <p className="cart-price-note">{copy.unpriced(summary.unpricedQuantity)}</p> : null}
             <p className="cart-price-note">{copy.priceNote}</p>
             <Link href="/checkout" className="cart-primary" onClick={() => closeCart(false)}>{orderCopy[locale as Locale].checkout}</Link>

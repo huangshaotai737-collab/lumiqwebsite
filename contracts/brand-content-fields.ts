@@ -4905,7 +4905,7 @@ const fields1: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.en.BrandFaq",
-    "initialValue": "LumiqTablet: MSRP USD599, VIP starts from USD359. LumiqOla: MSRP USD899, VIP starts from USD539."
+    "initialValue": "LumiqTablet: Suggested price USD599. LumiqOla: Suggested price USD899."
   },
   {
     "path": "messages.en.BrandFaq.q9",
@@ -5429,7 +5429,7 @@ const fields1: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.zh-hant.BrandFaq",
-    "initialValue": "LumiqTablet：建議售價 USD599，VIP USD359 起。LumiqOla：建議售價 USD899，VIP USD539 起。"
+    "initialValue": "LumiqTablet：建議售價 USD599。LumiqOla：建議售價 USD899。"
   },
   {
     "path": "messages.zh-hant.BrandFaq.q9",
@@ -5953,7 +5953,7 @@ const fields1: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.ja.BrandFaq",
-    "initialValue": "LumiqTablet：希望小売価格 USD599、VIP は USD359 から。LumiqOla：希望小売価格 USD899、VIP は USD539 から。"
+    "initialValue": "LumiqTablet：希望小売価格 USD599。LumiqOla：希望小売価格 USD899。"
   },
   {
     "path": "messages.ja.BrandFaq.q9",
@@ -13706,7 +13706,7 @@ const fields4: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.en.BrandPlans",
-    "initialValue": "{amount} total per year"
+    "initialValue": "Suggested annual total {amount}"
   },
   {
     "path": "messages.en.BrandPlans.perYear",
@@ -13780,7 +13780,7 @@ const fields4: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.en.BrandPlans",
-    "initialValue": "MSRP"
+    "initialValue": "Suggested price"
   },
   {
     "path": "messages.en.BrandPlans.hardware.vip",
@@ -14462,7 +14462,7 @@ const fields4: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.zh-hant.BrandPlans",
-    "initialValue": "每年實付 {amount}"
+    "initialValue": "建議年費 {amount}"
   },
   {
     "path": "messages.zh-hant.BrandPlans.perYear",
@@ -15220,7 +15220,7 @@ const fields5: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.ja.BrandPlans",
-    "initialValue": "年間の支払総額 {amount}"
+    "initialValue": "年間参考価格 {amount}"
   },
   {
     "path": "messages.ja.BrandPlans.perYear",

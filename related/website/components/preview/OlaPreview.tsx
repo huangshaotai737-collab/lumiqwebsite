@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, useState, type CSSProperties} from "react";
 import Image from "next/image";
+import {useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, MessageCircle} from "lucide-react";
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
@@ -15,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 type Assets = Record<"ola"|"olaHero"|"olaAngle"|"detailProjection"|"detailProjectionAlt"|"detailVoice"|"detailCharacter"|"detailCharacterAvatar"|"living"|"go"|"background"|"family"|"conversation"|"work"|"reading",string>;
 export default function OlaPreview({assets, locale, price}: {assets:Assets;locale:string;price:number}) {
+  const prices = useTranslations("BrandPlans.hardware");
   const root = useRef<HTMLElement>(null);
   useOlaCoverLayout(root);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
@@ -184,7 +186,7 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
       <div className={styles.heroStage}>
         <div className={styles.heroHeading} data-hero-heading=""><p className={styles.productName}>LumiqOla</p><h1 id="ola-title">全息 AI<br/>陪伴裝置。</h1></div>
         <figure className={styles.heroPortrait} data-hero-portrait=""><Image src={assets.olaHero} width={1728} height={2304} alt="LumiqOla 香檳金主機與虛擬角色" priority sizes="(max-width:900px) 80vw, 42vw"/></figure>
-        <div className={styles.heroPurchase} data-hero-purchase=""><div className={styles.price}><span>建議售價</span><strong>USD {price}</strong></div><div className={styles.price}><span>VIP 起價</span><strong>USD 539</strong></div><AddToCartButton productId="ola" variant="buy-now" className={styles.primary}/></div>
+        <div className={styles.heroPurchase} data-hero-purchase=""><div className={styles.price}><span>{prices("msrp")}</span><strong>USD {price}</strong></div><AddToCartButton productId="ola" variant="buy-now" className={styles.primary}/></div>
       </div>
       <a href="#design" className={styles.scrollCue} aria-label="探索產品細節"><ArrowDown size={17}/></a>
     </section>
