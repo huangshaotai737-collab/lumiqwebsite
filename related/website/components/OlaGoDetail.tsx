@@ -1,5 +1,7 @@
 "use client";
 
+import OlaGoVoice from "./OlaGoVoice";
+
 import {useRef, type CSSProperties} from "react";
 import Image from "next/image";
 import {useLocale, useTranslations} from "next-intl";
@@ -70,7 +72,7 @@ export default function OlaGoDetail() {
 
     <ProductFeatureShowcase id="olago-design" title={c.design} label={c.detailLabel} slides={featureVideos.map((video,index)=>({
       id:["today","voice","charging","sos"][index], label:c.tabs[index], description:<p>{c.details[index]}</p>,
-      media:(active:boolean)=><div className={index===3 ? styles.sosVideo : styles.featureVideo}>{index===3 ? <OlaGoDetailSos active={active} label={c.tabs[index]}/> : <ProductFeatureVideo
+      media:(active:boolean)=><div className={index===3 ? styles.sosVideo : styles.featureVideo}>{index===3 ? <OlaGoDetailSos active={active} label={c.tabs[index]}/> : index===1 ? <OlaGoVoice active={active} label={c.tabs[index]}/> : <ProductFeatureVideo
         src={`/assets/ola-go-detail/videos-720p-20261201/${video}-transparent.webm`}
         poster={`/assets/ola-go-detail/videos-720p-20261201/${video}-transparent.png`}
         label={c.tabs[index]} active={active} fit="contain"/>}</div>,

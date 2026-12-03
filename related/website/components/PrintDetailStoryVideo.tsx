@@ -1,6 +1,7 @@
 "use client";
 
-import {useEffect, useRef} from "react";
+import {useRef} from "react";
+import {useProductVideo} from "@/hooks/useProductVideo";
 import styles from "./PrintDetail.module.css";
 
 const media = {
@@ -17,36 +18,10 @@ const media = {
 export default function PrintDetailStoryVideo({active, label, kind}: {active: boolean; label: string; kind: keyof typeof media}) {
   const ref = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
-    const video = ref.current!;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    function update() {
-      video.controls = reduced.matches;
-      if (active && visible && !reduced.matches && !document.hidden) {
-        void video.play().catch(() => { video.controls = true; });
-      } else {
-        video.pause();
-      }
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= .25;
-      update();
-    }, {threshold: [0, .25]});
-    observer.observe(video);
-    reduced.addEventListener("change", update);
-    document.addEventListener("visibilitychange", update);
-    return () => {
-      observer.disconnect();
-      reduced.removeEventListener("change", update);
-      document.removeEventListener("visibilitychange", update);
-      video.pause();
-      video.currentTime = 0;
-    };
-  }, [active]);
+  useProductVideo(ref,active,media[kind].src);
 
   return <video ref={ref} className={styles.featureVideo}
     {...media[kind]}
-    width={1112} height={834} muted playsInline preload="metadata"
+    width={1112} height={834} muted playsInline preload={active ? "auto" : "none"}
     controls={false} disablePictureInPicture aria-label={label}/>;
 }

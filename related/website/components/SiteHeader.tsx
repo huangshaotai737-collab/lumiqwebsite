@@ -4,7 +4,7 @@ import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {useVisualPreview} from '@/components/content/SiteContentProvider';
 import { Link, useRouter } from "@/i18n/navigation";
 import { useSearchParams, useRouter as useNextRouter } from "next/navigation";
-import {useLinkStatus} from "next/link";
+import NavigationPending from "./NavigationPending";
 import {PrefetchKind} from "next/dist/client/components/router-reducer/router-reducer-types";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -14,21 +14,6 @@ import Image from "@/components/content/ContentImage";
 import CartTrigger from "@/components/cart/CartTrigger";
 import ProductNavigation from "@/components/ProductNavigation";
 
-function NavigationPending() {
-  const {pending} = useLinkStatus();
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    if (!pending) {
-      setVisible(false);
-      return;
-    }
-    const timer = window.setTimeout(() => setVisible(true), 1000);
-    return () => window.clearTimeout(timer);
-  }, [pending]);
-
-  return pending && visible ? <span className="site-navigation-pending" aria-hidden="true" /> : null;
-}
 
 export default function SiteHeader() {
   const cms = useContentAdapter();
