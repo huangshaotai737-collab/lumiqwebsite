@@ -480,3 +480,9 @@
  .detailVoice { top:7%; right:0; width:35%; font-size:1rem; }
  .detailImage[data-voice=true] .detailProduct { left:39%; width:70%; }
 }
+
+/* Size closed controls from the rendered label, not a character-count estimate. */
+.detailList .detailItem:not([data-open=true]) { width:fit-content; max-width:100%; }
+.detailList .detailItem:not([data-open=true]) .detailDescription { width:0; }
+.detailList .detailItem button { --pill-inset:max(.9em,1.04cqw); padding-inline:var(--pill-inset); }
+.detailList .detailPillLabel { gap:var(--pill-inset); }

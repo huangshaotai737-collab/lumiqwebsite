@@ -149,9 +149,13 @@
   .purchase .primary { font-size:max(var(--site-body-min, 1rem), .6640625cqw)!important; min-height:2.0703125cqw; padding:.5078125cqw .859375cqw; }
 }
 
-/* Reading design: standalone full-frame video. */
-.page .specs { display:block; scroll-margin-top:120px; }
-.specsVideo { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:24px; }
+/* Match the preceding product/image column, with one title alongside. */
+.page .specs { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; gap:6%; width:76%; max-width:none; padding:clamp(48px,6vw,100px) 0; scroll-margin-top:120px; }
+.specsVideo { position:relative; width:100%; aspect-ratio:16/9; }
+@media(max-width:760px) {
+ .page .specs { width:88%; grid-template-columns:1fr; gap:2rem; }
+ .page .specs h2 { max-width:none; }
+}
 .specsVideo video { pointer-events:none; }
 .specsVideo video::-webkit-media-controls { display:none !important; }
 

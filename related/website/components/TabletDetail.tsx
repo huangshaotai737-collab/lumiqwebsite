@@ -132,7 +132,7 @@ export default function TabletDetail() {
       <div><p className={styles.eyebrow}>LumiqTablet × Lumiq Print</p><h2 id="tablet-print-title">{c.printTitle.split("\n").map((line, index) => <span key={line}>{index > 0 && <br/>}{line}</span>)}</h2><p className={styles.body} data-scroll-copy="">{c.printBody}</p><Link href="/products/print" className={styles.textLink}>{c.printLink}<ArrowUpRight size={17}/></Link></div>
     </section>
 
-    <section id="tablet-reading-design" className={styles.specs} aria-label={c.specs}><div className={styles.specsVideo}><ProductFeatureVideo src="/assets/tablet-detail/reading-design-20261202/tablet-turn-720p.mp4" poster="/assets/tablet-detail/reading-design-20261202/poster.jpg" label={c.deviceAlt} active fit="contain"/></div></section>
+    <section id="tablet-reading-design" className={styles.specs} aria-labelledby="tablet-reading-title"><div className={styles.specsVideo}><ProductFeatureVideo src="/assets/tablet-detail/reading-design-20261202/tablet-turn-transparent.webm" poster="/assets/tablet-detail/reading-design-20261202/poster-transparent.png" label={c.deviceAlt} active fit="contain"/></div><h2 id="tablet-reading-title">{c.specsTitle}</h2></section>
     <aside className={styles.privacy}><div><h2>{brand("privacy.title")}</h2><p>{brand("privacy.body")}</p></div><nav aria-label={c.privacy}><Link href="/legal/privacy">{brand("privacy.link")}<ArrowUpRight size={15}/></Link><Link href="/faq#faq-question-9">{c.faq}<ArrowUpRight size={15}/></Link></nav></aside>
   </main>;
 }
