@@ -166,3 +166,13 @@
  .page .hero h1 { max-width:none; white-space:normal; overflow-wrap:break-word; }
  .purchase { position:static; margin:0; flex-wrap:wrap; max-width:100%; }
 }
+
+/* Move both compositions by 13% of their original content width. */
+.page { --reading-shift:calc(76% * .13); }
+.page .print { padding-inline:calc(12% + var(--reading-shift)) calc(12% - var(--reading-shift)); }
+.page .specs { width:auto; margin-inline:calc(12% + var(--reading-shift)) calc(12% - var(--reading-shift)); }
+@media(max-width:760px) {
+ .page { --reading-shift:calc(88% * .13); }
+ .page .print { padding-inline:calc(6% + var(--reading-shift)) 6%; }
+ .page .specs { margin-inline:calc(6% + var(--reading-shift)) 6%; }
+}
