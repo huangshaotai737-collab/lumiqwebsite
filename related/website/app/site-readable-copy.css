@@ -105,3 +105,18 @@
 @media (max-width: 420px) {
   .lumiq-root .navbar.site-nav .login-btn { max-width: 104px; }
 }
+
+/* Shared language-independent minimums; proportional component sizes may grow. */
+.lumiq-root, .cart-drawer {
+  --site-body-min: 1rem;
+  --site-small-size: .875rem;
+}
+.lumiq-root main :is(input,textarea,select), .cart-drawer :is(input,textarea,select) {
+  font-size: max(1rem, 1em);
+}
+
+/* Keep mobile route overrides and animated action labels above the same floor. */
+.lumiq-root.lumiq-root main :is(.btn, .prod-product-link, .prod-ghost-link, .prod-story-link, .hw-more, .hw-reserve, .plan-fee-amount, .members-primary, .members-avatar strong),
+.lumiq-root.lumiq-root main label {
+  font-size: var(--site-body-min, 1rem) !important;
+}

@@ -10,7 +10,7 @@
 .chapter * { box-sizing:border-box; }
 .heading { width:var(--rail-card-width); margin:0 0 28px var(--rail-gutter); display:flex; justify-content:space-between; align-items:flex-end; gap:50px; }
 .chapter .heading h2 { margin:0; font-size:clamp(38px,4.1vw,64px); font-weight:600; line-height:1.13; letter-spacing:-.055em; text-wrap:balance; }
-.chapter .eyebrow { margin:0 0 22px; font-size:12px!important; font-weight:500; letter-spacing:.08em; }
+.chapter .eyebrow { margin:0 0 22px; font-size:var(--site-small-size, .875rem)!important; font-weight:500; letter-spacing:.08em; }
 .rail { width:100%; display:flex; gap:24px; padding:0; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; position:relative; overscroll-behavior-x:contain; }
 .rail::-webkit-scrollbar { display:none; }
 .finiteRail { padding-inline:var(--rail-gutter); }
@@ -21,7 +21,7 @@
 .status { display:flex; justify-content:center; align-items:center; gap:12px; }
 .progress { width:130px; height:2px; background:#dedce1; overflow:hidden; margin-right:12px; }
 .progress > span { display:block; height:100%; background:var(--ink); transition:transform 220ms var(--ease-in-out); }
-.counter { font-size:12px; font-variant-numeric:tabular-nums; margin-right:0; }
+.counter { font-size:var(--site-small-size, .875rem); font-variant-numeric:tabular-nums; margin-right:0; }
 .counter > span { margin-left:12px; color:#96909a; }
 .chapter .controls button { display:grid; place-items:center; width:42px; height:42px; border:1px solid var(--line); border-radius:50%; color:var(--ink); background:transparent; padding:0; cursor:pointer; transition:transform 140ms var(--ease-out),background 180ms ease; }
 .chapter :is(button,[tabindex]):focus-visible { outline:2px solid #8b6dff; outline-offset:6px; }
@@ -40,7 +40,7 @@
  .rail { gap:16px; }
  .controls { margin:10px 0 0 var(--rail-gutter); gap:8px; }
  .progress { width:48px; }
- .counter { font-size:11px; margin-right:0; }
+ .counter { font-size:var(--site-small-size, .875rem); margin-right:0; }
  .counter > span { margin-left:7px; }
  .chapter .controls button { width:32px; height:32px; flex-shrink:0; }
 }

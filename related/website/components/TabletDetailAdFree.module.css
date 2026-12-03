@@ -11,4 +11,4 @@
 .scene { container-type:inline-size; }
 .badge { gap:1.5cqw; padding:1.5cqw 2.5cqw 1.5cqw 1.5cqw; border-radius:2.5cqw; }
 .badge svg { width:6.5cqw; height:6.5cqw; }
-.badge span { font-size:3cqw; }
+.badge span { font-size:max(var(--site-body-min, 1rem), 3cqw); }
