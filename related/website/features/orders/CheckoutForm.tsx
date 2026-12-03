@@ -319,7 +319,6 @@ export function CheckoutForm({
     <>
       <p>{t.notice}</p>
       {!data?.orderingEnabled && <p>{t.unavailable}</p>}
-      <a href={`/${locale}/prelaunch`}>{t.waitlist}</a>
       {!userId && (
         <p>
           <a

@@ -6,7 +6,7 @@ import {useCartCopy} from "@/components/content/useCartCopy";
 import { isProductId } from "@/lib/cart";
 import { useCart } from "./CartProvider";
 
-const buyNowLabels = {"zh-hant":"立即購買", en:"Buy now", ja:"今すぐ購入"};
+export const buyNowLabels = {"zh-hant":"立即購買", en:"Buy now", ja:"今すぐ購入"};
 
 export default function AddToCartButton({ productId, variant = "add", className = "cart-add-button" }: { productId: string; variant?:"add"|"buy-now"; className?:string }) {
   const copy = useCartCopy();

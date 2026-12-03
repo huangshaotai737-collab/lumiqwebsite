@@ -13,6 +13,7 @@ import LocaleDocument from '@/components/LocaleDocument';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ScrollWords from '@/components/ScrollWords';
+import {withPurchaseContent} from '@/lib/generated/platform/purchase-copy';
 import {withBrandContent} from '@/lib/generated/platform/brand-content';
 
 export async function siteRequestLocale() {
@@ -24,7 +25,7 @@ export async function siteRequestLocale() {
  * the entire visible shell and renderer, including media CSS and cart prices. */
 export default async function SiteContentBoundary({children, publishedOnly = false, home = false}: {children: ReactNode; publishedOnly?: boolean; home?: boolean}) {
   const locale = await siteRequestLocale();
-  const snapshot = withBrandContent(publishedOnly ? (await readPublishedContent()).snapshot : await readSiteContent());
+  const snapshot = withPurchaseContent(withBrandContent(publishedOnly ? (await readPublishedContent()).snapshot : await readSiteContent()));
   const preview = !publishedOnly && Boolean((await headers()).get('x-lumiq-preview-draft'));
   return (
     <NextIntlClientProvider locale={locale} messages={snapshot.messages[locale]}

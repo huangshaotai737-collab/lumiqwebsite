@@ -2,11 +2,11 @@
 
 import Heading from "@/components/Heading";
 import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "@/components/content/ContentImage";
 import RevealObserver from "@/components/RevealObserver";
-import AddToCartButton from "@/components/cart/AddToCartButton";
+import AddToCartButton, {buyNowLabels} from "@/components/cart/AddToCartButton";
 import { useContentAdapter } from "@/components/content/useContentAdapter";
 import { parsePlanPrice, type PlanPrice } from "@/lib/plan-price";
 
@@ -92,7 +92,7 @@ function PlanTable({ id, columns, rows, billing, labels, caption, featured = "Pr
               <th scope="row"><span className="plan-sr-only">{labels.choose}</span></th>
               {columns.map(column => (
                 <td key={column.id} className={column.id === featured ? "is-featured" : ""}>
-                  {!column.free && <Link href="/prelaunch" className={`btn plan-choose${column.id === featured ? " is-dark" : ""}`}>{labels.choose.replace("__NAME__", column.name)}</Link>}
+                  {!column.free && <button type="button" className={`btn plan-choose${column.id === featured ? " is-dark" : ""}`}>{labels.choose}</button>}
                 </td>
               ))}
             </tr>
@@ -108,7 +108,7 @@ function PlanTable({ id, columns, rows, billing, labels, caption, featured = "Pr
             <ul className="plan-list">
               {featureRows.map(row => <li key={row.id}><span>{row.label}</span><span>{cell(row.values[index], billing, labels)}</span></li>)}
             </ul>
-            {!column.free && <Link href="/prelaunch" className="btn plan-choose is-dark">{labels.choose.replace("__NAME__", column.name)}</Link>}
+            {!column.free && <button type="button" className="btn plan-choose is-dark">{labels.choose}</button>}
           </article>
         ))}
       </div>
@@ -118,6 +118,7 @@ function PlanTable({ id, columns, rows, billing, labels, caption, featured = "Pr
 
 export default function PlansContent() {
   const cms = useContentAdapter();
+  const locale = useLocale() as keyof typeof buyNowLabels;
   const t = useTranslations("Plans");
   const brand = useTranslations("BrandPlans");
   const all = useTranslations();
@@ -128,7 +129,7 @@ export default function PlansContent() {
   const ola = cms.snapshot.plans.find(plan => plan.group === "ola")!;
   const labels: Labels = {
     ...Object.fromEntries(["billing", "yearly", "monthly", "save", "perMonth", "billedYearly", "billedMonthly", "subscription", "popular", "unlimited"].map(key => [key, t(key)])),
-    choose: t("choose", { name: "__NAME__" }),
+    choose: buyNowLabels[locale],
     days: t("days", { count: "__COUNT__" }),
     suggestedPrice: brand("hardware.msrp"),
     perYear: brand("perYear"),

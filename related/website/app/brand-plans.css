@@ -99,3 +99,16 @@
   .brand-plans-page :is(.hw-card, .hw-img img, button, a) { transition: none; }
   .brand-plans-page .hw-card:hover, .brand-plans-page .plan-choose:hover { transform: none; }
 }
+
+/* Subscription buttons acknowledge presses without navigating or submitting. */
+.brand-plans-page button.plan-choose {
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), opacity 160ms ease;
+}
+.brand-plans-page button.plan-choose:hover { transform: none; }
+.brand-plans-page button.plan-choose:active { transform: scale(.97); opacity: .8; }
+.brand-plans-page button.plan-choose:focus-visible { transform: none; transition: none; outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-plans-page button.plan-choose { transition: opacity 160ms ease; }
+  .brand-plans-page button.plan-choose:active { transform: none; }
+}
