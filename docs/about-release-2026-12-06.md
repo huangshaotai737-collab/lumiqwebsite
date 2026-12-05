@@ -33,6 +33,18 @@
 
 修復後重新通過正式建置、264 項單元測試及三語 × 三種寬度完整檢查；另以刻意延後 JavaScript 的方式驗證「關於我們」與「品牌故事」的按鈕就緒狀態及一次點擊播放，並確認 `#brand-film` 靜音自動播放仍正常。原失敗、診斷及重驗記錄均保留。
 
-## 發布目標
+## 已發布與線上核驗
 
-沿用 Vercel 專案 `lumiq-parallax-collab-public`（`prj_zO810xMFZdV1iMq4v3fYFZG9i0Nf`），團隊 `team_DC7oN1DCAY8xx5gvn9NwUCLr`。同步分支為 `codex/brand-review-20261205`，沿用已核驗的 GitHub 來源包及校驗值部署流程。實際部署與線上核驗結果於完成後追加。
+正式「關於我們」已發布：[繁中](https://lumiq-parallax-collab-public.vercel.app/zh-hant/about) · [English](https://lumiq-parallax-collab-public.vercel.app/en/about) · [日本語](https://lumiq-parallax-collab-public.vercel.app/ja/about)。
+
+- Vercel 專案：`lumiq-parallax-collab-public`（`prj_zO810xMFZdV1iMq4v3fYFZG9i0Nf`），團隊 `team_DC7oN1DCAY8xx5gvn9NwUCLr`。
+- 最終生產部署：`dpl_6zGWzHFpafzF7gk2vDAM5VLMT7MF`，狀態 **READY**，公開網域別名已指向本次部署，無別名錯誤。Vercel 建置採用 Node 24 與 Next.js 16.4.5。
+- 應用程式來源提交：`1fbca35690f2b62dc82f1b5ac0c0c1be776c6db4`，已同步至 [codex/brand-review-20261205](https://github.com/huangshaotai737-collab/lumiqwebsite/tree/codex/brand-review-20261205)。後續發布紀錄提交只修改文件，沒有改動已驗收的應用程式。
+- [完整來源包](https://github.com/huangshaotai737-collab/lumiqwebsite/releases/tag/delivery-about-security-final-20261206)：`lumiq-frontend-admin-1fbca35690f2.tar.gz`，包含真實 Git LFS 素材；SHA-256 為 `0f73e4eb48545ef0cdff8b831c952be765915efc5edab36045359adb1dd6e9f6`。部署先驗證來源包與鎖定檔，再安裝依賴及建置。
+- 最終公開站三語 × 1440／390／320 px 的 9 組檢查全部通過：文案、SEO、無橫向溢出／文字裁切、影片播放與控制列、產品連結及瀏覽器錯誤；樣例路由生產 404 亦通過。
+- 最終公開站另通過 3 項影片就緒檢查：刻意延遲腳本時，「關於我們」及「品牌故事」按鈕會等待互動準備完成，首次點擊即可播放；`#brand-film` 靜音自動播放仍正常。
+- 既有方案與購物車 48 項線上回歸已在首輪發布通過；最終補充提交只修正共用影片播放按鈕，未改動方案、價格或購物車。
+
+最終部署與線上證據位於 `outputs/lumiq-about-release-20261206/final/`（工作區 Documents 目錄），包括 `deployment-ready.json`、`build-success.json`、`online/results.json`、三語截圖及 `video-ready-online.json`。已人工核對最終繁中桌面全頁截圖。
+
+本次更新的是上述公開 Vercel 專案；`www.lumiq.studio` 仍由品牌方既有對接方部署。
