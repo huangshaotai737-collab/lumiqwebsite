@@ -317,7 +317,6 @@ export function CheckoutForm({
     );
   return (
     <>
-      <p>{t.notice}</p>
       {!data?.orderingEnabled && <p>{t.unavailable}</p>}
       {!userId && (
         <p>

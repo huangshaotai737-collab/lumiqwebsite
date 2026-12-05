@@ -178,7 +178,6 @@ export default function PlansContent() {
         <span className="kicker">{t("eyebrow")}</span>
         <Heading as="h1" className="lq-h1 serif">{t("title")}</Heading>
         <p className="lq-body">{t("intro")}</p>
-        <p className="plans-preview-notice"><strong>{brand("previewLabel")}</strong><span>{brand("previewNotice")}</span></p>
       </section>
       <section className="container reveal plans-hardware" aria-label={t("title")}>
         <div className="hw-grid">

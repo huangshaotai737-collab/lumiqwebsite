@@ -8,8 +8,6 @@ export const orderCopy = {
     mixed:
       "A single order must use one currency. Update your cart to continue.",
     checkout: "Checkout",
-    notice:
-      "Payments are not open. Submitting will not charge you or confirm a purchase.",
     waitlist: "Join the waitlist",
     unavailable:
       "Ordering is unavailable. You can still edit your cart.",
@@ -52,7 +50,6 @@ export const orderCopy = {
     invalid: "請檢查收件資料，並使用有效的兩碼國家代碼。",
     mixed: "每筆訂單僅可使用一種幣種，請調整購物車。",
     checkout: "結帳",
-    notice: "支付尚未開放，提交不會扣款，也不代表已確認購買。",
     waitlist: "加入候補名單",
     unavailable: "目前無法下單，您仍可編輯購物車。",
     signIn: "登入以繼續",
@@ -89,8 +86,6 @@ export const orderCopy = {
     invalid: "配送先を確認し、有効な2文字の国コードを入力してください。",
     mixed: "1 つの注文は単一通貨のみです。カートを変更してください。",
     checkout: "チェックアウト",
-    notice:
-      "決済はまだ利用できません。送信しても請求されず、購入確定にもなりません。",
     waitlist: "ウェイトリストに登録",
     unavailable:
       "現在注文できません。カートの編集は可能です。",

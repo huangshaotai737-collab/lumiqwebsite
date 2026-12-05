@@ -27,7 +27,7 @@ export default function CartDrawer({ dialogRef }: { dialogRef: RefObject<HTMLDia
       id="lumiq-cart"
       className="cart-drawer"
       aria-labelledby="cart-title"
-      aria-describedby="cart-local-note"
+      aria-describedby={storageAvailable ? undefined : "cart-local-note"}
       onCancel={(event) => { event.preventDefault(); closeCart(false); }}
       onKeyDown={(event) => {
         if (event.key !== "Tab") return;
@@ -78,16 +78,15 @@ export default function CartDrawer({ dialogRef }: { dialogRef: RefObject<HTMLDia
             <div className="cart-empty"><ShoppingCart size={44} strokeWidth={1.25} aria-hidden="true" /><h3>{copy.emptyTitle}</h3><p>{copy.emptyBody}</p><Link className="cart-primary" href="/products" onClick={() => closeCart(false)}>{copy.browse}</Link></div>
           )}
         </div>
-        <footer className="cart-footer">
+        {items.length || !storageAvailable ? <footer className="cart-footer">
           {items.length ? <>
             <div className="cart-total"><span>{prices("msrp")} · {copy.referenceTotal}</span><strong>{summary.pricedQuantity ? formatPrice(summary.referenceTotal) : copy.noPublishedTotal}</strong></div>
             {summary.unpricedQuantity ? <p className="cart-price-note">{copy.unpriced(summary.unpricedQuantity)}</p> : null}
-            <p className="cart-price-note">{copy.priceNote}</p>
             <Link href="/checkout" className="cart-primary" onClick={() => closeCart(false)}>{orderCopy[locale as Locale].checkout}</Link>
             <button type="button" className="cart-continue" onClick={(event) => closeCart(event.detail !== 0)}>{copy.continue}</button>
           </> : null}
-          <p id="cart-local-note" className="cart-local-note">{storageAvailable ? copy.note : `${copy.note} ${copy.storageUnavailable}`}</p>
-        </footer>
+          {!storageAvailable ? <p id="cart-local-note" className="cart-local-note">{copy.storageUnavailable}</p> : null}
+        </footer> : null}
       </div>
     </dialog>
   );

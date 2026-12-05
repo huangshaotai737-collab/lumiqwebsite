@@ -5,7 +5,10 @@ import sitemap from '@/app/sitemap';
 import robots from '@/app/robots';
 it('sitemap uses the published canonical origin across existing locale routes',async()=>{
   const entries=await sitemap();
-  expect(entries).toHaveLength(39);
+  expect(entries).toHaveLength(42);
+  for (const locale of ['en', 'zh-hant', 'ja']) {
+    expect(entries.some(entry => entry.url === `https://published.example.test/${locale}/products/friends`)).toBe(true);
+  }
   expect(entries[0].url).toBe('https://published.example.test/en');
   expect(entries.every(entry=>entry.url.startsWith('https://published.example.test/'))).toBe(true);
   expect(entries[0].alternates?.languages?.ja).toBe('https://published.example.test/ja');

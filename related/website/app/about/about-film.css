@@ -1,3 +1,5 @@
+.lumiq-root main.about-page > .subpage-hero { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.lumiq-root main.about-page > .subpage-body { padding-top: clamp(2rem, 4vw, 3rem); }
 .about-page .story-hero-media { position: relative; aspect-ratio: 16 / 9; margin: 0; overflow: hidden; border: 1px solid rgba(20, 20, 20, .08); border-radius: 28px; background: #111827; box-shadow: 0 30px 80px rgba(24, 18, 10, .14); }
 .about-page .story-hero-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .about-page .story-hero-media::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(180deg, transparent, rgba(2, 6, 18, .72)); opacity: 1; pointer-events: none; transition: opacity .25s ease; }

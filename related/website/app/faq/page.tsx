@@ -18,7 +18,7 @@ export default function FaqPage() {
   const faqs = useMemo(() => Array.from({length:17},(_,index)=>index+1).map((i) => ({
     q: faq(`q${i}`),
     a: faq(`a${i}`),
-  })).concat({q: storyFaq("question"), a: storyFaq("answer")}), [faq, storyFaq]);
+  })).filter(item => item.a.trim()).concat({q: storyFaq("question"), a: storyFaq("answer")}), [faq, storyFaq]);
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

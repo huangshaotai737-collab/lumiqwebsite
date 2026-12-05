@@ -1,6 +1,7 @@
 "use client";
 
 import {useLocale, useTranslations} from "next-intl";
+import {useEffect, useRef, useState} from "react";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import Heading from "@/components/Heading";
 import {parsePlanPrice, type PlanPrice} from "@/lib/plan-price";
@@ -16,6 +17,18 @@ export default function PlansOverview({tabletRows, olaRows, oneRows, tabletColum
   const t = useTranslations("Plans");
   const b = useTranslations("BrandPlans");
   const cms = useContentAdapter();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [horizontalOverflow, setHorizontalOverflow] = useState(false);
+  useEffect(() => {
+    const region = scrollRef.current;
+    if (!region) return;
+    const measure = () => setHorizontalOverflow(region.scrollWidth > region.clientWidth + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(region);
+    if (region.firstElementChild) observer.observe(region.firstElementChild);
+    measure();
+    return () => observer.disconnect();
+  }, []);
   const L = (en: string, zh: string, ja: string) => locale === "zh-hant" ? zh : locale === "ja" ? ja : en;
   const name = (id: "tablet" | "ola" | "print" | "nest") => cms.snapshot.products[id].name;
   const none = "—";
@@ -56,9 +69,12 @@ export default function PlansOverview({tabletRows, olaRows, oneRows, tabletColum
           <Heading as="h2" id="plans-overview-title">{L("All your options, together", "裝置與訂閱方案總表", "デバイスとプランをまとめて比較")}</Heading>
           <p>{b("one.intro")}</p>
         </div>
-        <span id="plans-overview-hint" className={styles.hint}>{L("Scroll to compare all options", "滑動比較所有方案", "スクロールしてプランを比較")} <span aria-hidden>↔</span></span>
+        <span id="plans-overview-hint" className={styles.hint}>
+          {horizontalOverflow ? L("Swipe horizontally to compare plans", "左右滑動比較所有方案", "左右にスクロールしてプランを比較") : L("Scroll vertically to view all details", "上下滾動查看完整內容", "上下にスクロールして詳細を確認")}
+          <span aria-hidden>{horizontalOverflow ? "↔" : "↕"}</span>
+        </span>
       </div>
-      <div className={styles.scroll} role="region" tabIndex={0} aria-labelledby="plans-overview-title" aria-describedby="plans-overview-hint">
+      <div ref={scrollRef} className={styles.scroll} role="region" tabIndex={0} aria-labelledby="plans-overview-title" aria-describedby="plans-overview-hint">
         <table className={styles.table}>
           <caption className="plan-sr-only">{L("Device prices, subscriptions and included features", "裝置價格、訂閱費用與完整權益", "デバイス価格、利用料金と機能の比較")}</caption>
           <colgroup><col className={styles.labelColumn} />{Array.from({length: 8}, (_,i) => <col key={i} />)}</colgroup>
@@ -90,7 +106,6 @@ export default function PlansOverview({tabletRows, olaRows, oneRows, tabletColum
             {row("one-ola", b("one.ola"), [none,none,none,none,none,b("one.olaIncluded"),none,none])}
             {group("06", L("Trial & payment details", "試用與付款說明", "無料体験とお支払い"))}
             {rule(L("Trial & payment", "試用與付款規則", "無料体験とお支払い"), b("trialNotice"))}
-            {rule(L("Shopping cart", "購物車說明", "カートについて"), b("previewNotice"))}
             {rule(L("Reading this table", "表格說明", "表の見方"), L("Device prices and subscription fees are listed separately. LumiqOne includes Tablet Pro and Ola Pro. A dash means not applicable or not specified.", "裝置售價與訂閱費用分列。LumiqOne 包含 Tablet Pro 與 Ola Pro。「—」表示不適用或未提供該項資料。", "デバイス価格と利用料金は別々に表示しています。LumiqOne は Tablet Pro と Ola Pro を含みます。「—」は対象外または情報未提供を示します。"))}
           </tbody>
         </table>

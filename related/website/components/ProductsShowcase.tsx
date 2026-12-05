@@ -12,14 +12,10 @@ import Image from "@/components/content/ContentImage";
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   Box,
   Cpu,
   GraduationCap,
-  Lock,
-  RotateCcw,
   ShieldCheck,
-  Truck,
 } from "lucide-react";
 import { CarouselInput } from "@/lib/carousel-input";
 import {usePhoneLayout} from "@/components/home/usePhoneLayout";
@@ -32,7 +28,7 @@ export default function ProductsShowcase() {
   const isPhone = usePhoneLayout();
   const friends = friendsCopy[useLocale() as Locale];
   const rootRef = useRef<HTMLElement>(null);
-  useProductTextReveal(rootRef, ".prod-hero-text h1, .prod-lead, .prod-feat strong, .prod-feat small, .prod-lineup-head h2, .prod-comparison-heading h2, .prod-comparison-row h3, .prod-comparison-row p, .prod-story-invite h2, .prod-story-invite-copy > p, .prod-promise strong, .prod-promise small");
+  useProductTextReveal(rootRef, ".prod-hero-text h1, .prod-lead, .prod-feat strong, .prod-feat small, .prod-lineup-head h2, .prod-comparison-heading h2, .prod-comparison-row h3, .prod-comparison-row p, .prod-story-invite h2, .prod-story-invite-copy > p");
   const heroMediaRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [carouselInput] = useState(() => new CarouselInput());
@@ -104,12 +100,6 @@ export default function ProductsShowcase() {
       sub: t(`f${index + 1}Sub`),
     }),
   );
-  const promises = [
-    {Icon:Truck,title:brand('shippingTitle'),sub:brand('shippingBody')},
-    {Icon:RotateCcw,title:brand('returnsTitle'),sub:brand('returnsBody')},
-    {Icon:BadgeCheck,title:t('pr3Title'),sub:brand('warrantyBody')},
-    {Icon:Lock,title:brand('waitlistTitle'),sub:brand('waitlistBody')},
-  ];
 
   const changeProduct = useCallback((target: number | ((current: number) => number)) => {
     const current = activeRef.current;
@@ -459,7 +449,7 @@ export default function ProductsShowcase() {
             <Image src={product.img} alt="" width={192} height={192} sizes="96px" />
             <div><Heading as="h3">{product.name}</Heading><p>{product.audience}</p></div>
             <div className="prod-comparison-purpose"><span>{brand('purpose')}</span><p>{product.desc}</p></div>
-            <div><span className="prod-comparison-status">{brand('upcoming')}</span><Link href={product.href} prefetch={false}>{brand('explore')} <ArrowRight size={16} aria-hidden /></Link></div>
+            <div><Link href={product.href} prefetch={false}>{brand('explore')} <ArrowRight size={16} aria-hidden /></Link></div>
           </article>)}
         </div>
       </section>
@@ -478,21 +468,6 @@ export default function ProductsShowcase() {
               <ArrowRight size={16} strokeWidth={1.7} aria-hidden="true" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Trust strip */}
-      <section className="prod-promise reveal">
-        <div className="container prod-promise-grid">
-          {promises.map(({ Icon, title, sub }) => (
-            <div key={title} className="prod-promise-item">
-              <span className="prod-promise-ico">
-                <Icon size={22} strokeWidth={1.6} />
-              </span>
-              <strong>{title}</strong>
-              <small>{sub}</small>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -567,7 +542,7 @@ export default function ProductsShowcase() {
         .prod-tab-name { display: block; font-family: var(--font-serif); font-size: 1.375rem; margin-top: 0.35rem; }
         .prod-tab-sub { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.35rem; }
 
-        .prod-carousel { --center-width: min(70%, 1125px, calc(100% - 350px)); --side-width: calc((100% - var(--center-width)) / 2 - .75rem); --carousel-gutter: clamp(1.5rem, 3.5vw, 4.5rem); position: relative; width: calc(100vw - var(--carousel-gutter) - var(--carousel-gutter)); height: clamp(560px, calc(100vh - 7.25rem), 700px); margin-left: 50%; transform: translateX(-50%); perspective: 1800px; }
+        .prod-carousel { --center-width: min(70%, 960px, calc(100% - 350px)); --side-width: calc((100% - var(--center-width)) / 2 - .75rem); --carousel-gutter: clamp(1.5rem, 3.5vw, 4.5rem); position: relative; width: min(1440px, calc(100vw - var(--carousel-gutter) - var(--carousel-gutter))); height: 560px; margin-left: 50%; transform: translateX(-50%); perspective: 1800px; }
         .prod-slide { position: absolute; top: 50%; left: 50%; z-index: 0; isolation: isolate; width: var(--center-width); height: 100%; overflow: visible; border: 0; border-radius: 38px; background: transparent; color: var(--ink); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transform: translate(-50%,-50%) rotateY(0deg); transition: opacity 220ms cubic-bezier(.23,1,.32,1); }
         .prod-slide[data-slot="center"] { left: 50%; z-index: 2; width: var(--center-width); height: 100%; opacity: 1; }
         .prod-slide[data-slot="previous"], .prod-slide[data-slot="far-previous"] { left: calc(var(--side-width) / 2); width: var(--side-width); height: 76%; transform: translate(-50%,-50%) rotateY(5deg); }
@@ -618,13 +593,9 @@ export default function ProductsShowcase() {
         .prod-story-link:hover svg { transform: translateX(3px); }
         .prod-story-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
 
-        .prod-page > .prod-promise { padding-top: 0; padding-bottom: 0; }
-        .prod-promise-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-        .prod-promise-item { display: flex; flex-direction: column; gap: 0.35rem; padding: 2.75rem 1.75rem; border-left: 1px solid var(--border); }
-        .prod-promise-item:first-child { border-left: none; }
-        .prod-promise-ico { color: var(--gold); margin-bottom: 0.5rem; }
-        .prod-promise-item strong { font-size: 0.9375rem; color: var(--ink); }
-        .prod-promise-item small { font-size: 0.8125rem; color: var(--ink-3); line-height: 1.5; }
+        @media (min-width: 961px) and (max-width: 1200px) {
+          .prod-carousel { height: 620px; }
+        }
 
         @media (max-width: 960px) {
           .prod-page > .prod-hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 3.5rem; padding-bottom: 3.5rem; }
@@ -645,17 +616,12 @@ export default function ProductsShowcase() {
           .prod-carousel .prod-slide .prod-stage-media { position: relative; top: auto; left: auto; width: 100%; }
           .prod-carousel .prod-slide .prod-stage-panel { position: relative; top: auto; left: auto; width: 100%; height: auto; opacity: 1; padding: 10px 0 2px; }
           .prod-page > .prod-story-invite .prod-story-invite-inner { grid-template-columns: 1fr; gap: 2rem; min-height: 0; padding-top: 5rem; padding-bottom: 5rem; }
-          .prod-promise-grid { grid-template-columns: repeat(2, 1fr); }
-          .prod-promise-item:nth-child(odd) { border-left: none; }
-          .prod-promise-item:nth-child(n+3) { border-top: 1px solid var(--border); }
         }
         @media (max-width: 640px) {
           .prod-page > .prod-hero { padding-top: 3rem; padding-bottom: 3rem; }
           .prod-page > .prod-lineup { padding-top: 3.5rem; padding-bottom: 3rem; }
-          .prod-feats-grid, .prod-promise-grid { grid-template-columns: 1fr; }
+          .prod-feats-grid { grid-template-columns: 1fr; }
           .prod-feat { flex-basis: 100%; padding: .72rem .9rem; border: 1px solid rgba(255,255,255,.58) !important; }
-          .prod-promise-item { border-left: none !important; border-top: 1px solid var(--border); padding: 1.4rem .5rem; }
-          .prod-promise-item:first-child { border-top: none; }
           .prod-topbar-inner { gap: 0.5rem 1rem; letter-spacing: 0.12em; }
           .prod-hero-media img { width: 108%; height: 108%; transform: scale(.98); }
           .prod-page .prod-product-link { width: 100%; min-height: 48px; }

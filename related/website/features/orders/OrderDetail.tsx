@@ -100,7 +100,6 @@ export function OrderDetail({ locale, id }: { locale: Locale; id: string }) {
         <section className="orders-card">
           <h2>{order.id}</h2>
           <p>{order.status === "cancelled" ? t.cancelled : t.waiting}</p>
-          <p>{t.notice}</p>
           <p>{t.payment}</p>
           <ul>
             {order.items.map((item) => (
