@@ -51,7 +51,7 @@ export async function pageMetadata(
 ): Promise<Metadata> {
   const cms = await readContentAdapter();
   const activeLocale = locale ?? routing.defaultLocale;
-  const namespace = `Metadata.${key}` as const;
+  const namespace = key === "about" ? "BrandAbout.metadata" : `Metadata.${key}` as const;
   const t = await getTranslations({ locale: activeLocale, namespace });
   const path = paths[key];
   const canonical = `${cms.snapshot.settings.siteUrl}/${activeLocale}${path}`;

@@ -32,6 +32,8 @@
 }
 
 .title span { display: inline-block; }
+.page:lang(en) .title { font-size: clamp(44px, 4.6vw, 66px); }
+.page:lang(en) .title span:not(:last-child) { margin-right: .2em; }
 .keepTogether { display: inline-block; }
 
 .page .subtitle {

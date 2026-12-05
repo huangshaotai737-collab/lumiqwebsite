@@ -18954,6 +18954,2297 @@ const fields6: readonly (ContentField & {optionalGroup:string})[] = [
     "initialValue": "家族のフォトフレーム"
   },
   {
+    "path": "messages.en.BrandAbout",
+    "pages": [
+      "/about"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout"
+  },
+  {
+    "path": "messages.en.BrandAbout.eyebrow",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "ABOUT LUMIQ STUDIO"
+  },
+  {
+    "path": "messages.en.BrandAbout.title1",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Remembering you."
+  },
+  {
+    "path": "messages.en.BrandAbout.title2",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Caring for you."
+  },
+  {
+    "path": "messages.en.BrandAbout.title3",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Always with you."
+  },
+  {
+    "path": "messages.en.BrandAbout.subtitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "An AI that remembers you, understands you, and is always by your side."
+  },
+  {
+    "path": "messages.en.BrandAbout.videoEyebrow",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "ABOUT US"
+  },
+  {
+    "path": "messages.en.BrandAbout.videoLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "LUMIQ brand film"
+  },
+  {
+    "path": "messages.en.BrandAbout.videoPlayLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Play the LUMIQ brand film"
+  },
+  {
+    "path": "messages.en.BrandAbout.introductionLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "OUR PURPOSE"
+  },
+  {
+    "path": "messages.en.BrandAbout.introductionTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Technology that brings families together."
+  },
+  {
+    "path": "messages.en.BrandAbout.introductionP1",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "LUMIQ builds AI experiences for every stage of family life, connecting information, daily tasks, decisions, and companionship across the household."
+  },
+  {
+    "path": "messages.en.BrandAbout.introductionP2",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "From a child’s first story to an older adult’s daily routine, we make care easier to express, support easier to reach, and connection part of everyday life."
+  },
+  {
+    "path": "messages.en.BrandAbout.foundationsLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "WHAT WE BELIEVE"
+  },
+  {
+    "path": "messages.en.BrandAbout.foundationsTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Four principles, one connected companion."
+  },
+  {
+    "path": "messages.en.BrandAbout.foundation1Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Warmth"
+  },
+  {
+    "path": "messages.en.BrandAbout.foundation1Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Attentive, natural, and reassuring interactions."
+  },
+  {
+    "path": "messages.en.BrandAbout.foundation2Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "All ages"
+  },
+  {
+    "path": "messages.en.BrandAbout.foundation2Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "From a child’s first story to an older adult’s daily routine."
+  },
+  {
+    "path": "messages.en.BrandAbout.foundation3Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Intelligence"
+  },
+  {
+    "path": "messages.en.BrandAbout.foundation3Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Learning each person’s needs and responding at the right moment."
+  },
+  {
+    "path": "messages.en.BrandAbout.foundation4Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Connected"
+  },
+  {
+    "path": "messages.en.BrandAbout.foundation4Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "One family account, multiple devices, one continuous AI."
+  },
+  {
+    "path": "messages.en.BrandAbout.everydayLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "EVERYDAY FAMILY LIFE"
+  },
+  {
+    "path": "messages.en.BrandAbout.everydayTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "One family, many everyday moments."
+  },
+  {
+    "path": "messages.en.BrandAbout.everyday1Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Share information"
+  },
+  {
+    "path": "messages.en.BrandAbout.everyday1Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Family calendars, photos, and reminders, at a glance on a shared screen."
+  },
+  {
+    "path": "messages.en.BrandAbout.everyday2Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Organize daily life"
+  },
+  {
+    "path": "messages.en.BrandAbout.everyday2Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Bring meals, groceries, routines, and chores together in one place."
+  },
+  {
+    "path": "messages.en.BrandAbout.everyday3Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Decide together"
+  },
+  {
+    "path": "messages.en.BrandAbout.everyday3Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "With help from AI, make choices about family meals and everyday plans."
+  },
+  {
+    "path": "messages.en.BrandAbout.everyday4Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Stay connected"
+  },
+  {
+    "path": "messages.en.BrandAbout.everyday4Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Familiar characters and voices keep companionship continuous across devices."
+  },
+  {
+    "path": "messages.en.BrandAbout.momentsLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "CONNECTED EXPERIENCES"
+  },
+  {
+    "path": "messages.en.BrandAbout.momentsTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Start with the moments that matter today."
+  },
+  {
+    "path": "messages.en.BrandAbout.moment1Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Step into stories together"
+  },
+  {
+    "path": "messages.en.BrandAbout.moment1Products",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "LumiqTablet · LumiqPrint"
+  },
+  {
+    "path": "messages.en.BrandAbout.moment1Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Children and parents explore stories together. Their own stories can become personalized hardcover books, turning shared moments into lasting keepsakes."
+  },
+  {
+    "path": "messages.en.BrandAbout.moment2Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Bring companionship into daily life"
+  },
+  {
+    "path": "messages.en.BrandAbout.moment2Products",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "LumiqOla · LumiqOlaGo"
+  },
+  {
+    "path": "messages.en.BrandAbout.moment2Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "From home to time on the go, everyday reminders and familiar characters stay close. Companionship moves with you, keeping each day connected."
+  },
+  {
+    "path": "messages.en.BrandAbout.moment3Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Share the everyday work of home"
+  },
+  {
+    "path": "messages.en.BrandAbout.moment3Products",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "LumiqOrb"
+  },
+  {
+    "path": "messages.en.BrandAbout.moment3Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Bring meal planning, family calendars, and photos onto one shared screen, so the whole family can plan together and share everyday life."
+  },
+  {
+    "path": "messages.en.BrandAbout.closingLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "A LIGHT THROUGH EVERY CHAPTER."
+  },
+  {
+    "path": "messages.en.BrandAbout.closingLine1",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Life’s little moments, remembered."
+  },
+  {
+    "path": "messages.en.BrandAbout.closingLine2",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Every feeling deserves to be heard."
+  },
+  {
+    "path": "messages.en.BrandAbout.action",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "Explore our products"
+  },
+  {
+    "path": "messages.en.BrandAbout.metadata",
+    "pages": [
+      "/about"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout"
+  },
+  {
+    "path": "messages.en.BrandAbout.metadata.title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "About LUMIQ Studio — Remembering you. Caring for you. Always with you."
+  },
+  {
+    "path": "messages.en.BrandAbout.metadata.description",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAbout",
+    "initialValue": "LUMIQ builds AI experiences for every stage of family life, connecting information, daily tasks, decisions, and companionship to bring families closer."
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout",
+    "pages": [
+      "/about"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.eyebrow",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "關於 LUMIQ STUDIO"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.title1",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "記得你，"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.title2",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "關心你，"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.title3",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "陪著你。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.subtitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "一個記得你、懂得你，始終陪伴你的 AI。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.videoEyebrow",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "關於我們"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.videoLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "LUMIQ 品牌宣傳片"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.videoPlayLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "播放 LUMIQ 品牌宣傳片"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.introductionLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "我們的初衷"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.introductionTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "讓科技，拉近家人的距離。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.introductionP1",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "LUMIQ 為家庭生活的每個階段打造 AI 體驗，串連全家人的資訊、日常任務、決策與陪伴。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.introductionP2",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "從孩子的第一個故事，到長者的日常生活，我們讓關懷更容易表達，讓支持更容易獲得，讓連結成為日常生活的一部分。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.foundationsLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "品牌理念"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.foundationsTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "四個理念，一份完整的陪伴。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.foundation1Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "溫暖"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.foundation1Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "細心、自然，讓人安心的互動。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.foundation2Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "全齡"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.foundation2Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "從孩子的第一個故事，到長者的日常生活。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.foundation3Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "智慧"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.foundation3Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "學習每個人的需求，在合適的時刻回應。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.foundation4Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "互聯"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.foundation4Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "一個家庭帳戶、多個裝置、一個持續連貫的 AI。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.everydayLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "家庭日常"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.everydayTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "一個家庭，多種生活時刻。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.everyday1Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "共享資訊"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.everyday1Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "家庭行事曆、照片與提醒，在共享螢幕上一目了然。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.everyday2Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "安排日常"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.everyday2Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "將餐點、採買、生活作息與家務，集中在一起。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.everyday3Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "一起決定"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.everyday3Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "透過 AI 的協助，為全家人的餐點與日常安排做出選擇。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.everyday4Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "延續陪伴"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.everyday4Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "熟悉的角色與聲音，讓陪伴在不同裝置之間延續。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.momentsLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "相連的體驗"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.momentsTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "從今天在意的時刻開始。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.moment1Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "一起走進故事"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.moment1Products",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "LumiqTablet · LumiqPrint"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.moment1Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "孩子與家長一起探索故事。專屬的故事也能化為個人化精裝故事書，成為值得珍藏的回憶。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.moment2Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "讓陪伴走進日常"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.moment2Products",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "LumiqOla · LumiqOlaGo"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.moment2Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "從家中到外出，讓日常提醒與熟悉的角色持續相伴。陪伴隨著生活移動，延續每一天的連結。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.moment3Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "一起安排家中的大小事"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.moment3Products",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "LumiqOrb"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.moment3Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "把餐點規劃、家庭行事曆與照片放在同一個共享螢幕上，讓全家人一起安排日常，分享生活。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.closingLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "每一段生活，都有光相伴。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.closingLine1",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "生活的點滴，有人記得。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.closingLine2",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "每一種心情，都值得被接住。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.action",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "探索產品系列"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.metadata",
+    "pages": [
+      "/about"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.metadata.title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "關於 LUMIQ Studio — 記得你，關心你，陪著你。"
+  },
+  {
+    "path": "messages.zh-hant.BrandAbout.metadata.description",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAbout",
+    "initialValue": "LUMIQ 為家庭生活的每個階段打造 AI 體驗，串連資訊、日常任務、決策與陪伴，讓科技拉近家人的距離。"
+  },
+  {
+    "path": "messages.ja.BrandAbout",
+    "pages": [
+      "/about"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout"
+  },
+  {
+    "path": "messages.ja.BrandAbout.eyebrow",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "LUMIQ STUDIO について"
+  },
+  {
+    "path": "messages.ja.BrandAbout.title1",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "あなたを覚え、"
+  },
+  {
+    "path": "messages.ja.BrandAbout.title2",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "あなたを想い、"
+  },
+  {
+    "path": "messages.ja.BrandAbout.title3",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "そばにいる。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.subtitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "あなたを覚え、理解し、いつもそばで寄り添う AI。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.videoEyebrow",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "私たちについて"
+  },
+  {
+    "path": "messages.ja.BrandAbout.videoLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "LUMIQ ブランドムービー"
+  },
+  {
+    "path": "messages.ja.BrandAbout.videoPlayLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "LUMIQ ブランドムービーを再生"
+  },
+  {
+    "path": "messages.ja.BrandAbout.introductionLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "私たちの想い"
+  },
+  {
+    "path": "messages.ja.BrandAbout.introductionTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "テクノロジーで、家族の距離を近づける。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.introductionP1",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "LUMIQ は、家族のあらゆるライフステージに寄り添う AI 体験をつくります。情報、日々の用事、意思決定、そして心のつながりを、家族みんなで共有できるように。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.introductionP2",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "子どもが初めて出会う物語から、シニアの日々の暮らしまで。思いやりを伝えやすく、支えを受け取りやすくし、人と人とのつながりを日常の一部にしていきます。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.foundationsLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "ブランドの理念"
+  },
+  {
+    "path": "messages.ja.BrandAbout.foundationsTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "4 つの理念で、暮らしに寄り添う。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.foundation1Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "温かさ"
+  },
+  {
+    "path": "messages.ja.BrandAbout.foundation1Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "心を配り、自然で安心できるやりとりを。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.foundation2Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "すべての世代に"
+  },
+  {
+    "path": "messages.ja.BrandAbout.foundation2Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "子どもの初めての物語から、シニアの日々の暮らしまで。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.foundation3Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "知性"
+  },
+  {
+    "path": "messages.ja.BrandAbout.foundation3Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "一人ひとりのニーズを学び、ふさわしいタイミングで応える。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.foundation4Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "つながり"
+  },
+  {
+    "path": "messages.ja.BrandAbout.foundation4Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "ひとつの家族アカウント、複数のデバイス、途切れることなく寄り添う AI。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.everydayLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "家族の日常"
+  },
+  {
+    "path": "messages.ja.BrandAbout.everydayTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "ひとつの家族に、さまざまな暮らしの時間。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.everyday1Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "情報を共有する"
+  }
+];
+const fields7: readonly (ContentField & {optionalGroup:string})[] = [
+  {
+    "path": "messages.ja.BrandAbout.everyday1Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "家族のカレンダー、写真、リマインダーを、共有画面でひと目で確認。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.everyday2Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "日々を整える"
+  },
+  {
+    "path": "messages.ja.BrandAbout.everyday2Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "食事、買い物、生活の習慣、家事をひとつにまとめます。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.everyday3Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "一緒に決める"
+  },
+  {
+    "path": "messages.ja.BrandAbout.everyday3Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "AI のサポートで、家族の食事や毎日の予定を一緒に考えます。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.everyday4Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "寄り添い続ける"
+  },
+  {
+    "path": "messages.ja.BrandAbout.everyday4Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "慣れ親しんだキャラクターと声が、デバイスを越えてつながりを保ちます。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.momentsLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "つながる体験"
+  },
+  {
+    "path": "messages.ja.BrandAbout.momentsTitle",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "今日、大切にしたい時間から。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.moment1Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "一緒に物語の世界へ"
+  },
+  {
+    "path": "messages.ja.BrandAbout.moment1Products",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "LumiqTablet · LumiqPrint"
+  },
+  {
+    "path": "messages.ja.BrandAbout.moment1Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "子どもと保護者が一緒に物語を楽しむ。自分だけの物語は、パーソナライズされたハードカバーの本にもなり、大切な思い出として残せます。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.moment2Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "日々の暮らしに寄り添う"
+  },
+  {
+    "path": "messages.ja.BrandAbout.moment2Products",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "LumiqOla · LumiqOlaGo"
+  },
+  {
+    "path": "messages.ja.BrandAbout.moment2Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "家でも外出先でも、日々のリマインダーと親しみのあるキャラクターがそばに。暮らしの動きに合わせて、毎日のつながりが続きます。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.moment3Title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "家の大小さまざまなことを一緒に"
+  },
+  {
+    "path": "messages.ja.BrandAbout.moment3Products",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "LumiqOrb"
+  },
+  {
+    "path": "messages.ja.BrandAbout.moment3Text",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "献立づくり、家族のカレンダー、写真をひとつの共有画面に。家族みんなで日々の予定を立て、暮らしを分かち合えます。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.closingLabel",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "人生のどの章にも、寄り添う光を。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.closingLine1",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "暮らしの小さな瞬間を、覚えている。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.closingLine2",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "どんな気持ちも、受け止めたい。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.action",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "製品シリーズを見る"
+  },
+  {
+    "path": "messages.ja.BrandAbout.metadata",
+    "pages": [
+      "/about"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout"
+  },
+  {
+    "path": "messages.ja.BrandAbout.metadata.title",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "LUMIQ Studio について — あなたを覚え、あなたを想い、そばにいる。"
+  },
+  {
+    "path": "messages.ja.BrandAbout.metadata.description",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAbout",
+    "initialValue": "LUMIQ は、家族のあらゆるライフステージに寄り添う AI 体験をつくり、情報、日々の用事、意思決定、心のつながりを通じて家族の距離を近づけます。"
+  },
+  {
     "path": "media.asset_dc26b27fe3117728",
     "pages": [
       "/products/nest"
@@ -20538,5 +22829,5 @@ const fields6: readonly (ContentField & {optionalGroup:string})[] = [
     "fixedValue": "asset_60e4bc7ccaae7717"
   }
 ];
-export const brandContentFields: readonly (ContentField & {optionalGroup:string})[] = [...fields0,...fields1,...fields2,...fields3,...fields4,...fields5,...fields6];
+export const brandContentFields: readonly (ContentField & {optionalGroup:string})[] = [...fields0,...fields1,...fields2,...fields3,...fields4,...fields5,...fields6,...fields7];
 export const brandContentPolicy: readonly ContentRule[] = brandContentFields;

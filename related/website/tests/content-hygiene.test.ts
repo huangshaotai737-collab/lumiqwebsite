@@ -16,7 +16,8 @@ describe("public content hygiene", () => {
   const content = files.map((file) => readFileSync(file, "utf8")).join("\n");
 
   it("does not expose deprecated product names", () => {
-    expect(content).not.toMatch(/LumiqPal|LumiqKobi|LumiqPrint/);
+    // LumiqPrint is part of the approved product lineup and About copy.
+    expect(content).not.toMatch(/LumiqPal|LumiqKobi/);
   });
 
   it("does not contain empty placeholder links", () => {
