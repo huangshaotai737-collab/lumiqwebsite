@@ -7,7 +7,7 @@ import Heading from "@/components/Heading";
 import {parsePlanPrice, type PlanPrice} from "@/lib/plan-price";
 import styles from "./PlansOverview.module.css";
 
-type Value = string | boolean | PlanPrice;
+type Value = string | boolean | PlanPrice | null;
 type Row = {id: string; label: string; values: Value[]};
 type Column = {id: string; name: string; description: string};
 type Props = {tabletRows: Row[]; olaRows: Row[]; oneRows: Row[]; tabletColumns: Column[]; olaColumns: Column[]};
@@ -42,6 +42,7 @@ export default function PlansOverview({tabletRows, olaRows, oneRows, tabletColum
     return price ? `USD ${price[period]}` : none;
   };
   const format = (value: Value | undefined) => {
+    if (value === null) return "";
     if (typeof value === "boolean") return value ? b("included") : b("notIncluded");
     if (typeof value !== "string" || value === "-" || !value) return none;
     if (value === "Unlimited") return t("unlimited");
@@ -83,15 +84,15 @@ export default function PlansOverview({tabletRows, olaRows, oneRows, tabletColum
             {tabletColumns.map(c => <th scope="col" key={c.id}><small>LumiqTablet</small><strong>{c.name}</strong></th>)}
             {olaColumns.map(c => <th scope="col" key={c.id}><small>LumiqOla</small><strong>{c.name}</strong></th>)}
             <th scope="col" className={styles.one}><small>Tablet Pro + Ola Pro</small><strong>{b("one.name")}</strong></th>
-            <th scope="col"><small>{L("Personalized book", "個人化故事書", "パーソナライズ絵本")}</small><strong>{name("print")}</strong></th>
             <th scope="col"><small>{L("Family display", "家庭共享螢幕", "家族用ディスプレイ")}</small><strong>{name("nest")}</strong></th>
+            <th scope="col"><small>{L("Personalized book", "個人化故事書", "パーソナライズ絵本")}</small><strong>{name("print")}</strong></th>
           </tr></thead>
           <tbody>
             {group("01", L("Devices & prices", "裝置與價格", "デバイスと価格"))}
-            {row("device", L("Device", "對應裝置", "対応デバイス"), [name("tablet"),name("tablet"),name("tablet"),t("palTitle"),t("palTitle"),"Tablet + Ola",name("print"),name("nest")])}
-            {row("audience", L("Experience", "產品內容", "体験"), [b("tablet.audience"),b("tablet.audience"),b("tablet.audience"),b("ola.audience"),b("ola.audience"),b("tierDescriptions.one"),t("printBlurb"),t("nestBlurb")])}
-            {row("hardware-price", L("Device suggested price", "裝置建議售價", "デバイス希望小売価格"), [hardwarePrice("tablet"),hardwarePrice("tablet"),hardwarePrice("tablet"),hardwarePrice("ola"),hardwarePrice("ola"),none,hardwarePrice("print"),hardwarePrice("nest")])}
-            {row("vip-price", L("Device VIP price from", "裝置 VIP 起價", "デバイス VIP 最低価格"), [0,0,0,1,1,2,2,2].map(i => i === 2 ? none : `USD ${b(i === 0 ? "hardware.tabletVip" : "hardware.olaVip")}`))}
+            {row("device", L("Device", "對應裝置", "対応デバイス"), [name("tablet"),name("tablet"),name("tablet"),t("palTitle"),t("palTitle"),"Tablet + Ola",name("nest"),name("print")])}
+            {row("audience", L("Experience", "產品內容", "体験"), [b("tablet.audience"),b("tablet.audience"),b("tablet.audience"),b("ola.audience"),b("ola.audience"),b("tierDescriptions.one"),t("nestBlurb"),t("printBlurb")])}
+            {row("hardware-price", L("Device suggested price", "裝置建議售價", "デバイス希望小売価格"), [hardwarePrice("tablet"),hardwarePrice("tablet"),hardwarePrice("tablet"),hardwarePrice("ola"),hardwarePrice("ola"),none,hardwarePrice("nest"),hardwarePrice("print")])}
+            {row("vip-price", L("Device VIP price from", "裝置 VIP 起價", "デバイス VIP 最低価格"), Array.from({length: 8}, () => null))}
             {group("02", L("Subscriptions & trial", "訂閱費用與試用", "料金と無料体験"))}
             {row("monthly", L("Suggested monthly price", "建議月費", "月額参考価格"), [fee(tabletRows,0,"monthly"),fee(tabletRows,1,"monthly"),fee(tabletRows,2,"monthly"),fee(olaRows,0,"monthly"),fee(olaRows,1,"monthly"),fee(oneRows,0,"monthly"),none,none])}
             {row("yearly", L("Suggested annual total", "建議年費（全年）", "年間参考価格（総額）"), [fee(tabletRows,0,"yearly"),fee(tabletRows,1,"yearly"),fee(tabletRows,2,"yearly"),fee(olaRows,0,"yearly"),fee(olaRows,1,"yearly"),fee(oneRows,0,"yearly"),none,none])}

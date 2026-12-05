@@ -26,7 +26,12 @@ export function withBrandContent(snapshot:ContentSnapshot):ContentSnapshot {
   for(const locale of ['en','zh-hant','ja'] as const) {
     messages[locale]={...structuredClone(brandContentMessages[locale]) as Record<string,MessageTree>,...snapshot.messages[locale]};
   }
-  const result={...snapshot,messages,media:{...structuredClone(brandMediaDefaults),...snapshot.media}};
+  // The brand confirmed Orb's suggested price on 2026-12-06. Upgrade only the
+  // former pending value; retain separately edited prices and stored releases.
+  const products = snapshot.products.nest.price.kind === 'pending'
+    ? {...snapshot.products, nest: {...snapshot.products.nest, price: {kind: 'usd' as const, amount: 289}}}
+    : snapshot.products;
+  const result={...snapshot,products,messages,media:{...structuredClone(brandMediaDefaults),...snapshot.media}};
   for(const replacement of brandContentReplacements) {
     const [,locale,namespace,...keys]=replacement.pathTo.split('.');
     const language=locale as keyof typeof messages;
