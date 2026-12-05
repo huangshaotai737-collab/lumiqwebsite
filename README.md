@@ -2,6 +2,12 @@
 
 官网位于 `related/website/`，独立控制中台位于 `related/admin/`，两站共用根目录的合约与数据库迁移。生产分支为 `main`。
 
+## 關於我們文案樣例（2026-12-06，本機核驗）
+
+新增 [完整繁中文案](docs/about-page-copy-2026-12-06.md)，依官方介紹與品牌方三句原文編排品牌主張、宣傳片、初衷、理念、家庭日常、相連體驗及結尾。本機樣例：`http://127.0.0.1:4316/zh-hant/about-sample`，使用現有背景、導航與品牌影片；正式關於我們頁與 CMS 未更新。本路由限開發模式及繁中，生產模式回傳 404，未部署 Vercel。
+
+啟動樣例：在 `related/website/` 執行 `LUMIQ_NEXT_DIST_DIR=.next-about-sample npm run dev -- --hostname 127.0.0.1 --port 4316`。原 4315 核驗站保留。已通過 TypeScript、改動檔案 ESLint，以及 Chromium 1440／820／390／320px 的文字完整性、橫向溢出、影片播放與產品入口檢查。
+
 ## 品牌修改與 Vercel 發布（2026-12-06）
 
 `codex/brand-review-20261205` 已加入核准商標、LUMIQ Friends 產品入口與原版 Companions 頁面、「關於我們」頂部宣傳片，以及三個方案子表下方的完整方案總表。依使用者確認，原始碼提交 `9b4f590c680d1730c85a836e80abbbf38b94e84c` 已發布至 Vercel 專案 `lumiq-parallax-collab-public`，部署狀態 READY。[線上方案總表](https://lumiq-parallax-collab-public.vercel.app/zh-hant/plans#plans-overview) · [GitHub 核驗分支](https://github.com/huangshaotai737-collab/lumiqwebsite/tree/codex/brand-review-20261205)。素材來源、測試範圍、發布方式與已知限制見[本次實施記錄](docs/brand-review-2026-12-05.md)。

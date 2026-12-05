@@ -1,0 +1,189 @@
+.page {
+  --sample-ink: #17283e;
+  --sample-muted: #4c6078;
+  --sample-line: rgba(71, 96, 128, .2);
+  padding: 164px 0 0;
+  color: var(--sample-ink);
+}
+
+.container {
+  width: calc(100% - 64px);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.page .hero { padding: 0; }
+
+.page .eyebrow {
+  margin: 0 0 20px;
+  color: var(--sample-muted);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  line-height: 1.7;
+}
+
+.page .title {
+  margin: 0;
+  font-size: clamp(44px, 5.15vw, 74px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.35;
+}
+
+.title span { display: inline-block; }
+.keepTogether { display: inline-block; }
+
+.page .subtitle {
+  margin: 26px 0 0;
+  color: var(--sample-muted);
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.8;
+}
+
+.film { margin-top: 36px; }
+.film :global(.story-hero-media) { margin-top: 0; }
+
+.page h2 {
+  margin: 0;
+  font-size: clamp(27px, 2.6vw, 38px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.page h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .015em;
+  line-height: 1.5;
+}
+
+.page p {
+  margin: 16px 0 0;
+  color: var(--sample-muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.page .introduction {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 48px;
+  padding: 46px 0 64px;
+}
+
+.introduction > .eyebrow { padding-top: 10px; }
+.introduction p:not(.eyebrow) { max-width: 760px; font-size: 19px; }
+
+.page .section {
+  padding: 64px 0;
+  border-top: 1px solid var(--sample-line);
+}
+
+.foundations {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 38px;
+}
+
+.foundation { padding-right: 24px; border-right: 1px solid var(--sample-line); }
+.foundation:last-child { border-right: 0; padding-right: 0; }
+.foundation svg { margin-bottom: 22px; color: #607c95; }
+.foundation p { margin-top: 12px; }
+
+.everyday {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 64px;
+}
+
+.everyday h2 { max-width: 340px; }
+.everydayGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 40px; }
+.number { display: block; margin-bottom: 15px; color: #617a93; font-size: 14px; letter-spacing: .06em; }
+.everydayGrid p { margin-top: 10px; }
+
+.moments { margin-top: 32px; }
+.moment { display: grid; grid-template-columns: 1fr 1.45fr; gap: 64px; padding: 27px 0; border-top: 1px solid var(--sample-line); }
+.moment > p { margin: 0; }
+.page .products { margin-top: 8px; font-size: 14px; letter-spacing: .02em; }
+.moment:last-child { padding-bottom: 0; }
+
+.page .closing {
+  padding: 64px 0 88px;
+  border-top: 1px solid var(--sample-line);
+  text-align: center;
+}
+
+.closing h2 { font-size: clamp(27px, 2.8vw, 42px); line-height: 1.7; }
+.closing h2 span { display: block; }
+.closing .eyebrow { margin-bottom: 24px; }
+
+.page .action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 52px;
+  margin-top: 30px;
+  padding: 13px 27px;
+  border: 1px solid var(--sample-ink);
+  border-radius: 999px;
+  background: var(--sample-ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+
+.page .action:hover { background: #304b66; }
+.page .action:focus-visible { outline: 3px solid #607c95; outline-offset: 5px; }
+
+@media (max-width: 900px) {
+  .page { padding-top: 136px; }
+  .foundations { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .foundation:nth-child(2n) { border-right: 0; padding-right: 0; }
+  .page .introduction { grid-template-columns: 1fr; gap: 10px; }
+  .introduction > .eyebrow { padding-top: 0; margin: 0; }
+  .everyday { grid-template-columns: 1fr; gap: 30px; }
+  .everyday h2 { max-width: none; }
+  .moment { gap: 32px; }
+}
+
+@media (max-width: 600px) {
+  .page { padding-top: 124px; }
+  .container { width: calc(100% - 40px); }
+  .page .eyebrow { font-size: 13px; margin-bottom: 15px; }
+  .page .hero .title { font-size: clamp(38px, 10.2vw, 52px) !important; line-height: 1.4; }
+  .title span { display: block; }
+  .page .subtitle { max-width: 28ch; margin-top: 20px; font-size: 17px; }
+  .film { margin-top: 26px; }
+  .film :global(.story-hero-media) { border-radius: 20px; }
+  .page h2 { font-size: 26px; line-height: 1.5; }
+  .page h3 { font-size: 20px; }
+  .page p { font-size: 16px; line-height: 1.85; }
+  .page .introduction { padding: 30px 0 40px; gap: 0; }
+  .introduction p:not(.eyebrow) { font-size: 17px; }
+  .page .section { padding: 40px 0; }
+  .foundations { gap: 30px 22px; margin-top: 28px; }
+  .foundation { padding-right: 18px; }
+  .foundation svg { margin-bottom: 16px; }
+  .foundation p { font-size: 15px; }
+  .everydayGrid { grid-template-columns: 1fr; gap: 25px; }
+  .everydayGrid article { position: relative; padding-left: 38px; }
+  .number { position: absolute; top: 5px; left: 0; }
+  .moment { grid-template-columns: 1fr; gap: 12px; padding: 25px 0; }
+  .page .products { font-size: 13px; }
+  .page .closing { padding: 42px 0 56px; text-align: left; }
+  .page .container .closing h2 { font-size: clamp(20px, 5.8vw, 28px) !important; line-height: 1.7; }
+  .closing .eyebrow { margin-bottom: 20px; }
+  .page .action { margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action { transition: none; }
+}

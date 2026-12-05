@@ -5,6 +5,7 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
   distDir: process.env.LUMIQ_NEXT_DIST_DIR ?? ".next",
+  devIndicators: false,
   images: {
     // Self-hosted QA can bypass cold-transform abort hangs; Vercel keeps its optimizer.
     unoptimized: process.env.LUMIQ_STATIC_IMAGES === "1",
