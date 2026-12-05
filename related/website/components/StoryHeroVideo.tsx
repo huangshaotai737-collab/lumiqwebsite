@@ -21,9 +21,11 @@ export default function StoryHeroVideo({
   src,
 }: StoryHeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isReady, setIsReady] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
 
   useEffect(() => {
+    setIsReady(true);
     if (window.location.hash !== "#brand-film") return;
 
     const video = videoRef.current;
@@ -88,6 +90,7 @@ export default function StoryHeroVideo({
             type="button"
             className="story-video-play"
             aria-label={playLabel}
+            disabled={!isReady}
             onClick={playVideo}
           >
             <Play size={24} strokeWidth={1.8} fill="currentColor" aria-hidden />
