@@ -1,6 +1,18 @@
 # 品牌修改本機核驗版
 
-本次依使用者與品牌方溝通內容實作，基於 `main` 的 `54b3205276447a7c9ef10393a9c888433e202730`，工作分支為 `codex/brand-review-20261205`。僅本機預覽，未推送 GitHub、未部署 Vercel、未寫入正式 CMS 或資料庫。
+本次依使用者與品牌方溝通內容實作，基於 `main` 的 `54b3205276447a7c9ef10393a9c888433e202730`，工作分支為 `codex/brand-review-20261205`。完成本機核驗後，已於 2026-12-06 依使用者指示推送該分支並發布至下列 Vercel 專案，未寫入正式 CMS 或資料庫。
+
+## 2026-12-06 Vercel 發布
+
+- [線上方案總表](https://lumiq-parallax-collab-public.vercel.app/zh-hant/plans#plans-overview)，對應專案 `lumiq-parallax-collab-public`，團隊 `team_DC7oN1DCAY8xx5gvn9NwUCLr`。
+- 發布原始碼：`9b4f590c680d1730c85a836e80abbbf38b94e84c`。部署 `dpl_5RuwhUxT6Xi9wfhrwxiMrNgxfErf` 狀態 READY，兩個既有 Vercel 網域別名均已指向新版。
+- [本次固定部署網址](https://lumiq-parallax-collab-public-mdc951xbo-cccircccle-s-projects.vercel.app/zh-hant/plans#plans-overview) · [GitHub 原始碼與素材包](https://github.com/huangshaotai737-collab/lumiqwebsite/releases/tag/delivery-brand-review-20261206)。來源包共 1,703 個檔案、714 個真實 LFS 素材；SHA-256 為 `6b1a8e3367e572935fd28e58862e51307e889a587db83cdbf589449f48ad45ce`，GitHub 上傳後摘要與雲端下載摘要均已核對。
+- 沿用既有來源包部署方式，網站檔案解包至 Vercel 實際工作目錄。首輪因舊解包位置導致安裝找不到鎖定檔；修正後，生產編譯排除僅供本機使用的單元／E2E 測試檔及跨目錄測試 fixture，保留網站應用的 TypeScript 檢查。本機完整類型檢查與 264 項單元測試已通過；雲端應用編譯、類型檢查與 119 個靜態頁面生成均完成。
+- 正式 Vercel 網址的三語 × 1440／390 px 六組、48 項總表與購物車檢查通過。涵蓋整欄對應、Orb USD 289、八格 VIP 留白、原有訂閱價格、產品頁價格及兩件合計 USD 578。
+- 三語「關於我們」與 Friends 共六個頁面核驗通過：宣傳片可播放、時長 96.2 秒，Friends 圖片與新商標正常載入。18 個新素材的線上檔案均與來源 SHA-256 一致；核驗報告為 `online-verification/results.json` 與 `online-verification/media-results.json`。
+- 本次沒有合併 GitHub main、部署獨立後臺、改動 CMS／資料庫或設定自有網域；`www.lumiq.studio` 由品牌方既有對接方部署。
+
+完整來源清單、部署請求、解包與編譯設定、失敗及成功部署記錄與線上截圖保存在 `/Users/huangshaotai/Documents/outputs/lumiq-brand-release-20261206/`。之後重用部署方式時，以本目錄的 `create-deployment-production.json` 為準，更新來源提交、來源包與校驗值，不沿用舊的 `.vercel` 連結。
 
 ## 2026-12-06 品牌價格與欄位確認
 
@@ -68,7 +80,7 @@ Chromium 核驗包括三語 × 六款產品 × 六種視窗寬度（390／1024�
 
 ## 已知提示及發布邊界
 
-建置工具提示現有 Next.js 16.4.2 需要安全升級；重試後建置完成。本次為品牌內容與介面修改，未升級框架，正式發布前需另行處理。現有 middleware 慣例也有棄用提示。此記錄不代表正式支付、後台全功能或手機真機重新驗收。
+建置工具提示現有 Next.js 16.4.2 需要安全升級；本次沿用已核驗的框架版本，安全修補尚未執行，需獨立處理。現有 middleware 慣例也有棄用提示。此記錄不代表正式支付、後台全功能或手機真機重新驗收。
 
 本機重啟方式（於 `related/website/`）：
 

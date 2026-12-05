@@ -2,8 +2,8 @@
 
 开始工作前阅读 README.md、docs/review-2026-10-22.md 与 docs/brand-revision-2026-10-22.md。交接信息统一以这些文件为准。
 
-- 正式网站：main 分支的 related/website/。
-- Vercel 项目：lumiqwebsite；部署根目录 related/website；启用 Git LFS。
+- 網站原始碼位於 related/website/。main 為協作主分支；目前 Vercel 已發布版本以 README 的最新發布記錄為準。
+- 目前可操作的網站 Vercel 專案為 lumiq-parallax-collab-public（prj_zO810xMFZdV1iMq4v3fYFZG9i0Nf），團隊為 team_DC7oN1DCAY8xx5gvn9NwUCLr；發布流程與核驗見 docs/brand-review-2026-12-05.md。不要使用 related/website/.vercel/project.json 的舊展示專案連結。正式自有網域 www.lumiq.studio 由品牌方既有對接方部署。
 - 修改前检查现有代码与素材，保留产品外形、数量、文字层级、导航和人物身份。
 - 在 codex/ 分支工作，验证后提交；不得覆盖其他未提交工作。
 - 不提交账号密钥、真实环境变量、浏览器缓存或构建输出。

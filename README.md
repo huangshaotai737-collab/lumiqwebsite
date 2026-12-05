@@ -2,11 +2,11 @@
 
 官网位于 `related/website/`，独立控制中台位于 `related/admin/`，两站共用根目录的合约与数据库迁移。生产分支为 `main`。
 
-## 本機品牌修改預覽（2026-12-05）
+## 品牌修改與 Vercel 發布（2026-12-06）
 
-`codex/brand-review-20261205` 已加入核准商標、LUMIQ Friends 產品入口與原版 Companions 頁面、「關於我們」頂部宣傳片，以及三個方案子表下方的完整方案總表。僅供本機核驗，未推送 GitHub、未部署 Vercel。預覽入口為 `http://127.0.0.1:4315/zh-hant/plans#plans-overview`，素材來源、測試範圍與已知限制見[本次實施記錄](docs/brand-review-2026-12-05.md)。
+`codex/brand-review-20261205` 已加入核准商標、LUMIQ Friends 產品入口與原版 Companions 頁面、「關於我們」頂部宣傳片，以及三個方案子表下方的完整方案總表。依使用者確認，原始碼提交 `9b4f590c680d1730c85a836e80abbbf38b94e84c` 已發布至 Vercel 專案 `lumiq-parallax-collab-public`，部署狀態 READY。[線上方案總表](https://lumiq-parallax-collab-public.vercel.app/zh-hant/plans#plans-overview) · [GitHub 核驗分支](https://github.com/huangshaotai737-collab/lumiqwebsite/tree/codex/brand-review-20261205)。素材來源、測試範圍、發布方式與已知限制見[本次實施記錄](docs/brand-review-2026-12-05.md)。
 
-2026-12-06 回饋已併入本機預覽：縮短影片下方間距、縮小產品輪播卡片、依總表實際捲動方向顯示箭頭，並同步清理全站三語的舊上市預告與購物車免扣款提示。仍未發布至正式網站。
+2026-12-06 回饋已一併發布：縮短影片下方間距、縮小產品輪播卡片、依總表實際捲動方向顯示箭頭，並同步清理全站三語的舊上市預告與購物車免扣款提示。總表末三欄為 LumiqOne、LumiqOrb、LumiqPrint，Orb 建議售價為 USD 289，VIP 價格留白。GitHub main、獨立後臺、正式 CMS 與資料庫未變更；www.lumiq.studio 仍由品牌方既有對接方部署。本機入口保留為 `http://127.0.0.1:4315/zh-hant/plans#plans-overview`。
 
 ## 合并版本｜供双方复核（2026-10-25）
 
