@@ -29,6 +29,7 @@ import "./product-feature-layout.css";
 import "./site-backgrounds.css";
 import "./product-card-surfaces.css";
 import "./home-loading.css";
+import "./companions.css";
 
 export async function generateMetadata() {
   const cms = await readContentAdapter({publishedOnly:true});

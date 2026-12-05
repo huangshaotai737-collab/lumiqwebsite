@@ -1,9 +1,13 @@
 import Heading from "@/components/Heading";
 import SubPage from "@/components/SubPage";
 import {useTranslations} from "next-intl";
+import StoryHeroVideo from "@/components/StoryHeroVideo";
+import RevealObserver from "@/components/RevealObserver";
+import "./about-film.css";
 
 export default function AboutPage() {
   const t = useTranslations("About");
+  const story = useTranslations("Story");
 
   return (
     <SubPage
@@ -11,7 +15,16 @@ export default function AboutPage() {
       eyebrow={t("eyebrow")}
       title={t("title")}
       intro={t("intro")}
+      heroMedia={<StoryHeroVideo
+        eyebrow={t("eyebrow")}
+        label={story("heroVideoLabel")}
+        playLabel={story("heroVideoPlay")}
+        poster="/assets/story/review-20261205/brand-film-poster.jpg"
+        quote="YOU MATTER. ALWAYS."
+        src="/assets/story/review-20261205/brand-film.mp4"
+      />}
     >
+      <RevealObserver />
       <p>{t.rich("p1", {strong: (chunks) => <strong>{chunks}</strong>})}</p>
 
       <p>{t("p2")}</p>

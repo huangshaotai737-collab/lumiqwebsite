@@ -1,6 +1,6 @@
 import loadingImages from "@/lib/home-loading-image-manifest.json";
 
-export const loadingLogo = "/assets/brand/lumiq-logo-transparent-dark.png";
+export const loadingLogo = "/assets/brand/review-20261205/lumiq-logo.svg";
 export const flowVideoSource = "/assets/site-backgrounds-20261108/pearl-flow-scroll.mp4";
 export const flowPoster = "/assets/site-backgrounds-20261108/pearl-flow-poster.webp";
 export const legacyBackgroundVideo = "/assets/background-variants-20260911/version-5-tail-wave-20260914.mp4";

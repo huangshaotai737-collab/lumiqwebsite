@@ -3,6 +3,7 @@ import {useSitePathname} from "@/components/content/useSitePathname";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {productCatalogue} from "@/lib/products";
 import Heading from "@/components/Heading";
+import {friendsProduct} from "@/lib/friends";
 
 
 import { Link } from "@/i18n/navigation";
@@ -21,6 +22,7 @@ export default function SiteFooter() {
   const groups = [
     {id: "products", title: t("products"), content: <ul>
       {productCatalogue(cms.snapshot).map(product => <li key={product.id}><Link prefetch={false} href={product.href}>{product.name}</Link></li>)}
+      <li><Link prefetch={false} href={friendsProduct.href}>{friendsProduct.name}</Link></li>
       <li><Link prefetch={false} href="/plans">{t("plansPricing")}</Link></li>
     </ul>},
     {id: "company", title: t("company"), content: <ul>
@@ -49,13 +51,13 @@ export default function SiteFooter() {
           <div className="foot-brand">
             <div className="foot-logo">
               <Image
-                src={cms.url("/assets/brand/lumiq-logo-transparent-dark.png")}
+                src={cms.url("/assets/brand/review-20261205/lumiq-logo.svg")}
                 alt={isHomepage ? cms.text("field_f9f5468863713928") : cms.text("field_a291c2c8ec1af322")}
                 className="foot-logo-img"
                 width={360}
                 height={96}
               />
-              <Image src={cms.url("/assets/brand/lumiq-logo-white-transparent-v2.png")} alt="" className="foot-logo-img foot-logo-light" width={360} height={96} />
+              <Image src={cms.url("/assets/brand/review-20261205/lumiq-logo.svg")} alt="" className="foot-logo-img foot-logo-light" width={360} height={96} />
             </div>
             <span className="foot-mobile-tag">{t("tagline")}</span>
             <p className="foot-blurb">{isHomepage ? t("blurb").replace(/lumiq/gi, "LUMIQ") : t("blurb")}</p>

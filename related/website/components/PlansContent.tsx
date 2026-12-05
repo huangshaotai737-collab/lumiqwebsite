@@ -9,6 +9,7 @@ import RevealObserver from "@/components/RevealObserver";
 import AddToCartButton, {buyNowLabels} from "@/components/cart/AddToCartButton";
 import { useContentAdapter } from "@/components/content/useContentAdapter";
 import { parsePlanPrice, type PlanPrice } from "@/lib/plan-price";
+import PlansOverview from "@/components/PlansOverview";
 
 type Billing = "yearly" | "monthly";
 type ProductTab = "one" | "tablet" | "ola";
@@ -207,6 +208,8 @@ export default function PlansContent() {
         ))}
         <p className="plans-trial-notice">{brand("trialNotice")}</p>
       </section>
+      <PlansOverview tabletRows={tabletRows} olaRows={olaRows} oneRows={oneRows}
+        tabletColumns={tabletColumns} olaColumns={olaColumns} />
     </main>
   );
 }

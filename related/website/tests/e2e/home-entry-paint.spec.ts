@@ -79,7 +79,7 @@ test('a delayed logo keeps both entry animations paused until the artwork is dec
     const state = window as typeof window & {releaseLogo: Array<() => void>};
     state.releaseLogo = [];
     HTMLImageElement.prototype.decode = function () {
-      return this.src.endsWith('/assets/brand/lumiq-logo-transparent-dark.png')
+      return this.src.endsWith('/assets/brand/review-20261205/lumiq-logo.svg')
         ? new Promise<void>(resolve => state.releaseLogo.push(resolve)) : Promise.resolve();
     };
     const originalFetch = window.fetch;
@@ -88,7 +88,8 @@ test('a delayed logo keeps both entry animations paused until the artwork is dec
       : originalFetch(input, init);
   });
   await page.goto('/zh-hant', {waitUntil:'domcontentloaded'});
-  await page.waitForFunction(() => (window as typeof window & {releaseLogo:Array<() => void>}).releaseLogo.length === 2);
+  // The same unoptimized vector is also decoded by the header and footer.
+  await page.waitForFunction(() => (window as typeof window & {releaseLogo:Array<() => void>}).releaseLogo.length >= 2);
   await page.waitForTimeout(900);
   await expect(page.locator('.lh-home')).toBeHidden();
   await expect(page.locator('.lh-loader')).toHaveAttribute('data-state', 'loading');
@@ -106,7 +107,7 @@ test('a failed full logo can be retried without leaving the loading page stuck',
       : originalFetch(input, init);
   });
   let failed = true;
-  await page.route('**/assets/brand/lumiq-logo-transparent-dark.png', route => failed
+  await page.route('**/assets/brand/review-20261205/lumiq-logo.svg', route => failed
     ? route.fulfill({status:503, body:'logo temporarily unavailable'}) : route.continue());
   await page.goto('/zh-hant', {waitUntil:'domcontentloaded'});
   await expect(page.locator('.lh-loader')).toHaveAttribute('data-state', 'error');

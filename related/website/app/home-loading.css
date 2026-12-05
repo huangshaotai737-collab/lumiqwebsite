@@ -52,9 +52,9 @@ body:has(.lumiq-root[data-home-entry]:not(:has(.lh-home[data-home-state="open"])
 }
 .lh-loader-studio { animation-name: lh-studio-arrive; animation-duration: 850ms; animation-delay: calc(640ms + var(--letter-index) * 65ms); }
 .lh-loader-studio .lh-loader-letter-float { animation-name: lh-studio-float; animation-delay: calc(3000ms + var(--letter-index) * 65ms); }
-.lh-loader-accent { animation-name: lh-accent-arrive; animation-delay: 600ms; transform-origin: 2960px 455px; }
+.lh-loader-accent { animation-name: lh-accent-arrive; animation-delay: 600ms; transform-origin: 3001px 395px; }
 .lh-loader-accent .lh-loader-letter-float {
-  transform-origin: 2960px 455px;
+  transform-origin: 3001px 395px;
   animation-name: lh-accent-float;
   animation-delay: 1800ms;
 }

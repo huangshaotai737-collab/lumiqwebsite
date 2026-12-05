@@ -5,6 +5,7 @@ import {Link} from "@/i18n/navigation";
 import {ChevronDown} from "lucide-react";
 import NavigationPending from "./NavigationPending";
 import {PRODUCT_CATALOG} from "@/lib/products";
+import {friendsProduct} from "@/lib/friends";
 
 export default function ProductNavigation({label, active, mobile = false, onNavigate, onIntent}: {
   label: string;
@@ -67,7 +68,7 @@ export default function ProductNavigation({label, active, mobile = false, onNavi
       )}
       <div id={id} className="product-navigation-panel" inert={!open} aria-hidden={!open}>
         <ul aria-label={label}>
-          {PRODUCT_CATALOG.map((product) => (
+          {[...PRODUCT_CATALOG, friendsProduct].map((product) => (
             <li key={product.id}>
               <Link href={product.href} prefetch={false}
                 onMouseEnter={() => onIntent(product.href)} onFocus={() => onIntent(product.href)} onTouchStart={() => onIntent(product.href)}

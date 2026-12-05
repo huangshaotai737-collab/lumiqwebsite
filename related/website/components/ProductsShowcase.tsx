@@ -4,7 +4,9 @@ import Heading from "@/components/Heading";
 
 
 import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import {friendsProduct, friendsCopy} from "@/lib/friends";
+import type {Locale} from "@/i18n/routing";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "@/components/content/ContentImage";
 import {
@@ -28,6 +30,7 @@ export default function ProductsShowcase() {
   const t = useTranslations("Products");
   const brand = useTranslations("BrandProducts");
   const isPhone = usePhoneLayout();
+  const friends = friendsCopy[useLocale() as Locale];
   const rootRef = useRef<HTMLElement>(null);
   useProductTextReveal(rootRef, ".prod-hero-text h1, .prod-lead, .prod-feat strong, .prod-feat small, .prod-lineup-head h2, .prod-comparison-heading h2, .prod-comparison-row h3, .prod-comparison-row p, .prod-story-invite h2, .prod-story-invite-copy > p, .prod-promise strong, .prod-promise small");
   const heroMediaRef = useRef<HTMLDivElement>(null);
@@ -40,7 +43,7 @@ export default function ProductsShowcase() {
   const lastLayout = useRef<Map<HTMLElement, DOMRect> | null>(null);
   const slideAnimations = useRef<Animation[]>([]);
   const [stageFullyVisible, setStageFullyVisible] = useState(false);
-  const products = [
+  const hardwareProducts = [
     {
       id: "pal",
       href: cms.snapshot.products.ola.href,
@@ -83,11 +86,17 @@ export default function ProductsShowcase() {
     },
   ].map(({ copyIndex, ...product }) => ({
     ...product,
+    audience: brand(`audiences.${product.id === "pal" ? "ola" : product.id === "book" ? "print" : product.id}`),
     pill: t(`p${copyIndex}Pill`),
     sub: t(`p${copyIndex}Sub`),
     desc: t(`p${copyIndex}Desc`),
     specs: [1, 2, 3, 4].map((n) => t(`p${copyIndex}S${n}`)),
   }));
+  const products = [...hardwareProducts, {
+    id: friendsProduct.id, href: friendsProduct.href, img: friendsProduct.image,
+    name: friendsProduct.name, tag: "06", audience: friends.pill,
+    pill: friends.pill, sub: friends.sub, desc: friends.desc, specs: friends.specs,
+  }];
   const features = [Cpu, Box, GraduationCap, ShieldCheck].map(
     (Icon, index) => ({
       Icon,
@@ -275,13 +284,6 @@ export default function ProductsShowcase() {
 
   return (
     <main ref={rootRef} className="prod-page editorial-page">
-      {/* Announcement bar */}
-      <div className="prod-topbar" role="note">
-        <div className="prod-topbar-inner">
-          <span>{brand('preview')}</span>
-        </div>
-      </div>
-
       {/* Hero */}
       <section className="container prod-hero">
         <div className="prod-hero-text reveal">
@@ -336,7 +338,7 @@ export default function ProductsShowcase() {
       <section id="lineup" className="container prod-lineup">
         <div className="prod-lineup-head reveal">
           <span className="prod-kicker">{t("lineup")}</span>
-          <Heading as="h2" className="serif">{t("lineupTitle")}</Heading>
+          <Heading as="h2" className="serif">{friends.lineup}</Heading>
         </div>
 
         <div
@@ -378,7 +380,7 @@ export default function ProductsShowcase() {
         <div ref={stageRef} className="prod-carousel" style={{touchAction: 'pan-y pinch-zoom'}} onDragStart={event => event.preventDefault()}>
           {products.map((p, i) => {
             const distance = (i - active + products.length) % products.length;
-            const slot = ["center", "next", "far-next", "far-previous", "previous"][distance];
+            const slot = distance === 0 ? "center" : distance === 1 ? "next" : distance === products.length - 1 ? "previous" : distance <= products.length / 2 ? "far-next" : "far-previous";
             const selected = slot === "center";
             const preview = slot === "previous" || slot === "next";
             return (
@@ -405,7 +407,7 @@ export default function ProductsShowcase() {
                 <div className="prod-stage-media">
                   <Image
                     src={p.img}
-                    alt={selected ? `${p.name} · ${brand(`audiences.${p.id === 'pal' ? 'ola' : p.id === 'book' ? 'print' : p.id}`)}` : ""}
+                    alt={selected ? `${p.name} · ${p.audience}` : ""}
                     width={1000}
                     height={1000}
                     unoptimized={isPhone}
@@ -440,7 +442,7 @@ export default function ProductsShowcase() {
         </div>
         <nav className="prod-lineup-controls" aria-label={t('productsAria')}>
           <button type="button" onClick={() => stepProduct(-1)} aria-label={t('previous')}><ArrowLeft size={22} /></button>
-          <span className="prod-counter" aria-live="polite" aria-atomic="true">{String(active + 1).padStart(2, '0')} {isPhone ? cms.text("field_48ba3248da14b636") : cms.text("field_4e137c8eab6ae1ed")}</span>
+          <span className="prod-counter" aria-live="polite" aria-atomic="true">{String(active + 1).padStart(2, '0')} / {String(products.length).padStart(2, "0")}</span>
           <button type="button" onClick={() => stepProduct(1)} aria-label={t('next')}><ArrowRight size={22} /></button>
         </nav>
         </div>
@@ -449,13 +451,13 @@ export default function ProductsShowcase() {
       <section id="all-products" className="container prod-catalog" aria-labelledby="catalog-heading">
         <div className="prod-comparison-heading">
           <Heading as="h2" id="catalog-heading">{brand('comparison')}</Heading>
-          <Image src={cms.url("/assets/brand/lumiq-logo-transparent-dark.png")} alt={cms.value("media.asset_e036cbcfe52d5970.alt")} width={180} height={70} />
+          <Image src={cms.url("/assets/brand/review-20261205/lumiq-logo.svg")} alt={cms.value("media.asset_e036cbcfe52d5970.alt")} width={180} height={70} />
           <p><Link href="/plans" className="prod-ghost-link">{cms.text("field_49f53ec0cc8f512b")}</Link></p>
         </div>
         <div className="prod-comparison-list">
           {products.map(product=><article className="prod-comparison-row" key={product.id}>
             <Image src={product.img} alt="" width={192} height={192} sizes="96px" />
-            <div><Heading as="h3">{product.name}</Heading><p>{brand(`audiences.${product.id==='pal'?'ola':product.id==='book'?'print':product.id}`)}</p></div>
+            <div><Heading as="h3">{product.name}</Heading><p>{product.audience}</p></div>
             <div className="prod-comparison-purpose"><span>{brand('purpose')}</span><p>{product.desc}</p></div>
             <div><span className="prod-comparison-status">{brand('upcoming')}</span><Link href={product.href} prefetch={false}>{brand('explore')} <ArrowRight size={16} aria-hidden /></Link></div>
           </article>)}
@@ -555,7 +557,7 @@ export default function ProductsShowcase() {
         .prod-page > .prod-lineup { padding-top: clamp(4rem, 6vw, 5rem); padding-bottom: clamp(4rem, 6vw, 5rem); scroll-margin-top: 5rem; }
         .prod-lineup-head h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; margin: 0; max-width: 680px; }
 
-        .prod-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; margin: 3rem 0 3.5rem; }
+        .prod-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; margin: 3rem 0 3.5rem; }
         .prod-tab { text-align: left; background: none; border: 0; border-top: 1px solid var(--border); padding: 1.25rem 0 0; cursor: pointer; position: relative; color: var(--ink-4); font-family: inherit; transition: color .3s; }
         .prod-tab::before { content: ""; position: absolute; top: -1px; left: 0; width: 0; height: 2px; background: var(--gold); transition: width .5s cubic-bezier(0.22, 1, 0.36, 1); }
         .prod-tab:hover { color: var(--ink-2); }

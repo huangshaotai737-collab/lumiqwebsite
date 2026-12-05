@@ -130,7 +130,7 @@ test('side captions have breathing room and cards slide into place above centere
   expect(after.width).toBeGreaterThan(before.width * 2);
 });
 
-test('compact cards keep controls centered below them while arrows that cycle all five products', async ({page}, info) => {
+test('compact cards keep controls centered below them while arrows cycle all six products', async ({page}, info) => {
   test.skip(info.project.name !== 'desktop', 'responsive viewport on desktop browser');
   for (const width of [320, 390, 430, 767]) {
     await page.setViewportSize({width, height: 900});
@@ -154,13 +154,13 @@ test('compact cards keep controls centered below them while arrows that cycle al
     expect(Math.abs(right.y - left.y)).toBeLessThan(1);
     expect(left.width).toBeGreaterThanOrEqual(44);
     expect(left.height).toBeGreaterThanOrEqual(44);
-    for (const id of ['ola-go', 'tablet', 'book', 'nest', 'pal']) {
+    for (const id of ['ola-go', 'tablet', 'book', 'nest', 'friends', 'pal']) {
       await next.click();
       await expect(stage).toHaveAttribute('data-product-id', id);
     }
     await previous.click();
-    await expect(stage).toHaveAttribute('data-product-id', 'nest');
-    await expect(controls).toContainText('05 / 05');
+    await expect(stage).toHaveAttribute('data-product-id', 'friends');
+    await expect(controls).toContainText('06 / 06');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
   }
 });

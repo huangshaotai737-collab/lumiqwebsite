@@ -232,13 +232,21 @@
       "file": "components/ProductsShowcase.tsx",
       "sourceLocator": "FunctionDeclaration:12/Block:3/ReturnStatement:20/ParenthesizedExpression:0/JsxElement:0/JsxElement:16/JsxElement:6/JsxElement:2/JsxElement:4/JsxText:2",
       "path": "messages.{locale}.CmsStatic.field_48ba3248da14b636",
-      "expression": "cms.text(\"field_48ba3248da14b636\")"
+      "expression": "cms.text(\"field_48ba3248da14b636\")",
+      "replacement": {
+        "expression": "String(products.length).padStart(2, \"0\")",
+        "reason": "2026-12-05: Friends is added to the existing product lineup. Derive its total from the displayed products instead of the historical fixed five-item suffix; retain the original field and source locator for old releases."
+      }
     },
     {
       "file": "components/ProductsShowcase.tsx",
       "sourceLocator": "FunctionDeclaration:12/Block:3/ReturnStatement:20/ParenthesizedExpression:0/JsxElement:0/JsxElement:16/JsxElement:6/JsxElement:4/JsxExpression:2/CallExpression:0/ArrowFunction:1/Block:3/ReturnStatement:4/ParenthesizedExpression:0/JsxElement:0/JsxElement:8/JsxElement:4/JsxElement:4/JsxText:2",
       "path": "messages.{locale}.CmsStatic.field_4e137c8eab6ae1ed",
-      "expression": "cms.text(\"field_4e137c8eab6ae1ed\")"
+      "expression": "cms.text(\"field_4e137c8eab6ae1ed\")",
+      "replacement": {
+        "expression": "String(products.length).padStart(2, \"0\")",
+        "reason": "2026-12-05: Friends is added to the existing product lineup. Derive its total from the displayed products instead of the historical fixed five-item suffix; retain the original field and source locator for old releases."
+      }
     },
     {
       "file": "components/ProductsShowcase.tsx",
@@ -1788,7 +1796,11 @@
       "altExpression": "\"\"",
       "originalAlt": "",
       "adapterFile": "components/SiteFooter.tsx",
-      "expression": "cms.url(\"/assets/brand/lumiq-logo-white-transparent-v2.png\")"
+      "expression": "cms.url(\"/assets/brand/lumiq-logo-white-transparent-v2.png\")",
+      "replacement": {
+        "expression": "cms.url(\"/assets/brand/review-20261205/lumiq-logo.svg\")",
+        "reason": "2026-12-05: use the approved logo from the supplied original vector PDF, retaining the historical logo slot and per-use alt bindings for old releases."
+      }
     },
     {
       "slot": "asset_8d201377bedb6b6b",
@@ -3141,7 +3153,11 @@
       "altExpression": "\"LumiQ\"",
       "originalAlt": "LumiQ",
       "adapterFile": "components/ProductsShowcase.tsx",
-      "expression": "cms.url(\"/assets/brand/lumiq-logo-transparent-dark.png\")"
+      "expression": "cms.url(\"/assets/brand/lumiq-logo-transparent-dark.png\")",
+      "replacement": {
+        "expression": "cms.url(\"/assets/brand/review-20261205/lumiq-logo.svg\")",
+        "reason": "2026-12-05: use the approved logo from the supplied original vector PDF, retaining the historical logo slot and per-use alt bindings for old releases."
+      }
     },
     {
       "slot": "asset_e036cbcfe52d5970",
@@ -3151,7 +3167,11 @@
       "altExpression": "{isHomepage ? \"LUMIQ Studio\" : \"LumiQ Studio\"}",
       "originalAlt": "",
       "adapterFile": "components/SiteFooter.tsx",
-      "expression": "cms.url(\"/assets/brand/lumiq-logo-transparent-dark.png\")"
+      "expression": "cms.url(\"/assets/brand/lumiq-logo-transparent-dark.png\")",
+      "replacement": {
+        "expression": "cms.url(\"/assets/brand/review-20261205/lumiq-logo.svg\")",
+        "reason": "2026-12-05: use the approved logo from the supplied original vector PDF, retaining the historical logo slot and per-use alt bindings for old releases."
+      }
     },
     {
       "slot": "asset_e036cbcfe52d5970",
@@ -3161,7 +3181,11 @@
       "altExpression": "{isHomepage ? \"LUMIQ Studio\" : \"LumiQ Studio\"}",
       "originalAlt": "",
       "adapterFile": "components/SiteHeader.tsx",
-      "expression": "cms.url(\"/assets/brand/lumiq-logo-transparent-dark.png\")"
+      "expression": "cms.url(\"/assets/brand/lumiq-logo-transparent-dark.png\")",
+      "replacement": {
+        "expression": "cms.url(\"/assets/brand/review-20261205/lumiq-logo.svg\")",
+        "reason": "2026-12-05: use the approved logo from the supplied original vector PDF, retaining the historical logo slot and per-use alt bindings for old releases."
+      }
     },
     {
       "slot": "asset_e589e6544320d14c",

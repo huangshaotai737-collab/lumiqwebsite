@@ -12,6 +12,7 @@ const paths = [
   "/products/tablet",
   "/products/print",
   "/products/nest",
+  "/products/friends",
   "/plans",
   "/faq",
   "/about",

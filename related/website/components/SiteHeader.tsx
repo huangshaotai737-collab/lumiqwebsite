@@ -178,7 +178,7 @@ export default function SiteHeader() {
         <Link prefetch={false} href="/" className="nav-logo" onClick={closeMenu} onNavigate={navigateHome}
           onMouseEnter={() => warmDestination("/")} onFocus={() => warmDestination("/")} onTouchStart={() => warmDestination("/")}>
           <Image
-            src={cms.url("/assets/brand/lumiq-logo-transparent-dark.png")}
+            src={cms.url("/assets/brand/review-20261205/lumiq-logo.svg")}
             alt={isHomepage ? cms.text("field_430041fc9b25a88e") : cms.text("field_b805d448f3a55978")}
             className="nav-logo-img"
             width={360}

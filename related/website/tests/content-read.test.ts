@@ -4,7 +4,8 @@ import { initialSnapshot } from '@/lib/content/initial-snapshot';
 import { createPublishedReader } from '@/lib/content/read';
 import { resolveMediaSlot } from '@/lib/content/media';
 import {parseDisplaySnapshot} from '@/lib/content/parse';
-import {brandContentMessages} from '@/lib/generated/platform/brand-content';
+import {brandContentMessages, withBrandContent} from '@/lib/generated/platform/brand-content';
+import {withPurchaseContent} from '@/lib/generated/platform/purchase-copy';
 const releaseId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 describe('published content request source', () => {
   it('renders historical releases with new namespaces without rewriting saved content or storage', async () => {
@@ -14,7 +15,9 @@ describe('published content request source', () => {
     expect(result.source).toBe('published');
     for(const locale of ['en','zh-hant','ja'] as const) {
       expect(result.snapshot.messages[locale].BrandPrintPresentation).toEqual(brandContentMessages[locale].BrandPrintPresentation);
-      expect(result.snapshot.messages[locale].HomeRefresh).toEqual(snapshot.messages[locale].HomeRefresh);
+      // Historical releases retain custom copy while receiving the approved
+      // waitlist-to-purchase wording migration at display time.
+      expect(result.snapshot.messages[locale].HomeRefresh).toEqual(withPurchaseContent(withBrandContent(snapshot)).messages[locale].HomeRefresh);
     }
     expect(snapshot).toEqual(original);
     const edited=parseDisplaySnapshot(snapshot);
@@ -31,9 +34,10 @@ describe('published content request source', () => {
     const snapshot = structuredClone(initialSnapshot);
     (snapshot.messages.en.HomeRefresh as Record<string,string>).hero1 = 'Published example';
     value = { releaseId, snapshot };
-    expect(await read()).toMatchObject({source:'published',releaseId,snapshot});
+    const displaySnapshot = withPurchaseContent(withBrandContent(snapshot));
+    expect(await read()).toMatchObject({source:'published',releaseId,snapshot:displaySnapshot});
     value = { releaseId, snapshot: {...snapshot,schemaVersion:9} };
-    expect(await read()).toMatchObject({source:'last-good',releaseId,snapshot});
+    expect(await read()).toMatchObject({source:'last-good',releaseId,snapshot:displaySnapshot});
     value = null;
     expect((await read()).source).toBe('last-good');
     value = {releaseId:'bad',snapshot};

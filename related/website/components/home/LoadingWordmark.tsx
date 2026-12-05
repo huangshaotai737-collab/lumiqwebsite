@@ -3,14 +3,16 @@
 import { useEffect, useId, useState, type CSSProperties } from "react";
 import { loadingLogo } from "./prepareHome";
 
-// Isolate characters of the original artwork, preserving the exact brand shapes.
+// Isolate the approved vector artwork without redrawing its characters.
+// Map its 1048 × 302 bounds onto the existing animation canvas.
+const artworkScale = 3900 / 1048;
 const letters = [
-  ["L", 130, 450, 700, 730], ["U", 880, 450, 830, 730],
-  ["M", 1800, 450, 950, 730], ["i", 2840, 595, 220, 590],
-  ["Q", 3150, 430, 840, 780], ["accent", 2840, 340, 240, 230],
-  ["S", 800, 1290, 180, 190], ["T", 1240, 1290, 170, 190],
-  ["U", 1660, 1290, 200, 190], ["D", 2110, 1290, 200, 190],
-  ["I", 2570, 1290, 150, 190], ["O", 2930, 1290, 230, 190],
+  ["L", 0, 0, 182, 224], ["U", 212, 0, 213, 224],
+  ["M", 465, 0, 246, 224], ["i", 752, 53, 50, 171],
+  ["Q", 840, 0, 208, 224], ["accent", 752, 0, 50, 53],
+  ["S", 190, 260, 34, 42], ["T", 311, 260, 35, 42],
+  ["U", 433, 260, 34, 42], ["D", 557, 260, 36, 42],
+  ["I", 682, 260, 13, 42], ["O", 785, 260, 41, 42],
 ] as const;
 
 export default function LoadingWordmark({onReady}: {onReady: () => void}) {
@@ -27,9 +29,9 @@ export default function LoadingWordmark({onReady}: {onReady: () => void}) {
   }, [onReady]);
   return <svg className="lh-loader-wordmark" data-ready={ready} viewBox="110 300 3900 1230" aria-hidden="true">
     <defs>
-      <image id={`${id}-art`} href={loadingLogo} width="4096" height="1551" />
+      <image id={`${id}-art`} href={loadingLogo} x="110" y="300" width="3900" height={302 * artworkScale} />
       {letters.map(([, x, y, width, height], index) => <clipPath id={`${id}-${index}`} key={index}>
-        <rect x={x} y={y} width={width} height={height} />
+        <rect x={110 + x * artworkScale} y={300 + y * artworkScale} width={width * artworkScale} height={height * artworkScale} />
       </clipPath>)}
     </defs>
     {letters.map(([letter], index) => <g key={index}

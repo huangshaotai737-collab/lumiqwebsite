@@ -2,6 +2,10 @@
 
 官网位于 `related/website/`，独立控制中台位于 `related/admin/`，两站共用根目录的合约与数据库迁移。生产分支为 `main`。
 
+## 本機品牌修改預覽（2026-12-05）
+
+`codex/brand-review-20261205` 已加入核准商標、LUMIQ Friends 產品入口與原版 Companions 頁面、「關於我們」頂部宣傳片，以及三個方案子表下方的完整方案總表。僅供本機核驗，未推送 GitHub、未部署 Vercel。預覽入口為 `http://127.0.0.1:4315/zh-hant/plans#plans-overview`，素材來源、測試範圍與已知限制見[本次實施記錄](docs/brand-review-2026-12-05.md)。
+
 ## 合并版本｜供双方复核（2026-10-25）
 
 [`codex/merged-review-20261025`](https://github.com/huangshaotai737-collab/lumiqwebsite/tree/codex/merged-review-20261025) 将用户独立分支 `f918842` 与协作者修复分支 `4a81e57` 合在一处，供双方检查。两个来源分支及 `main` 保持原样；此分支没有部署到正式网站。
