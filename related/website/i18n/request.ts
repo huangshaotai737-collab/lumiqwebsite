@@ -1,4 +1,3 @@
-import {withPurchaseContent} from "@/lib/generated/platform/purchase-copy";
 import {readSiteContent} from "@/lib/content/preview";
 import {hasLocale} from "next-intl";
 import {getRequestConfig} from "next-intl/server";
@@ -12,6 +11,6 @@ export default getRequestConfig(async ({requestLocale}) => {
 
   return {
     locale,
-    messages: withPurchaseContent(await readSiteContent()).messages[locale],
+    messages: (await readSiteContent()).messages[locale],
   };
 });

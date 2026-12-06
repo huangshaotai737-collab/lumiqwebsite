@@ -1,13 +1,15 @@
 "use client";
 
 import {useEffect, useRef, useState, type CSSProperties} from "react";
-import Image from "next/image";
+import Image from "@/components/content/ContentImage";
+import {trustedProductImages} from "@/lib/generated/platform/content-legacy-media";
 import {useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, MessageCircle} from "lucide-react";
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {olaCopy} from "./ola-copy";
-import type {Locale} from "@/i18n/routing";
+import {useContentAdapter} from "@/components/content/useContentAdapter";
+import {useCartCopy} from "@/components/content/useCartCopy";
 import styles from "./OlaPreview.module.css";
 import OlaDesignImages from "./OlaDesignImages";
 import {useProductTextReveal} from "@/components/useProductTextReveal";
@@ -16,8 +18,24 @@ import {useOlaCoverLayout} from "./useOlaCoverLayout";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Assets = Record<"ola"|"olaHero"|"olaAngle"|"detailProjection"|"detailProjectionAlt"|"detailVoice"|"detailCharacter"|"detailCharacterAvatar"|"living"|"go"|"background"|"family"|"conversation"|"work"|"reading",string>;
-export default function OlaPreview({assets, locale, price}: {assets:Assets;locale:Locale;price:number}) {
+export default function OlaPreview() {
+  const cms = useContentAdapter();
+  const locale = cms.locale;
+  const product = cms.snapshot.products.ola;
+  const title = useTranslations("Pal");
+  const cart = useCartCopy();
+  const heroId = trustedProductImages.ola.slotId;
+  const heroSlot = cms.slot(heroId);
+  const assets = {
+    olaHero:heroSlot.assetId || heroSlot.hidden ? heroSlot.url : "/assets/ola-detail/generated/ola-hero-b-original-cutout-20261119.png",
+    detailVoice:cms.url("/assets/ola-detail/lighting-20261126/conversation-front-bright.png"),
+    living:cms.url("/assets/ola-scenes-20261126/conversation-neutral.png"),
+    background:cms.url("/assets/subpage-backgrounds-20260915/products.webp"),
+    family:cms.url("/assets/ola-scenes-20261124/family-v2.webp"),
+    conversation:cms.url("/assets/ola-scenes-20261124/conversation-v2.webp"),
+    work:cms.url("/assets/ola-scenes-20261124/work-v2.webp"),
+    reading:cms.url("/assets/ola-scenes-20261124/reading-v2.webp"),
+  };
   const c = olaCopy[locale];
   const prices = useTranslations("BrandPlans.hardware");
   const root = useRef<HTMLElement>(null);
@@ -187,10 +205,14 @@ export default function OlaPreview({assets, locale, price}: {assets:Assets;local
     <section id="overview" className={styles.hero} aria-labelledby="ola-title">
       <a className={styles.back} href={`/${locale}/products`}><ArrowLeft size={20}/>{c.all}</a>
       <div className={styles.heroStage}>
-        <figure className={styles.heroPortrait} data-hero-portrait=""><Image src={assets.olaHero} width={1728} height={2304} alt={c.heroAlt} priority sizes="(max-width:900px) 80vw, 42vw"/></figure>
+        <figure className={styles.heroPortrait} data-hero-portrait="" data-cms-path={`media.${heroId}.assetId`}><Image src={assets.olaHero} width={1728} height={2304} alt={c.heroAlt} priority sizes="(max-width:900px) 80vw, 42vw"/></figure>
         <div className={styles.heroCopyGroup}>
-        <div className={styles.heroHeading} data-hero-heading=""><p className={styles.productName}>LumiqOla</p><h1 id="ola-title">{c.heroLine1}<br/>{c.heroLine2}</h1></div>
-        <div className={styles.heroPurchase} data-hero-purchase=""><div className={styles.price}><span>{prices("msrp")}</span><strong>USD {price}</strong></div><AddToCartButton productId="ola" variant="buy-now" className={styles.primary}/></div>
+        <div className={styles.heroHeading} data-hero-heading=""><p className={styles.productName} data-cms-path="products.ola.name">{product.name}</p>
+          <h1 id="ola-title" data-cms-path={`messages.${locale}.Pal.titleBefore messages.${locale}.Pal.titleEm`}>
+            <span data-cms-path={`messages.${locale}.Pal.titleBefore`}>{title("titleBefore")}</span><br/>
+            <span data-cms-path={`messages.${locale}.Pal.titleEm`}>{title("titleEm")}</span>
+          </h1></div>
+        <div className={styles.heroPurchase} data-hero-purchase=""><div className={styles.price}><span data-cms-path={`messages.${locale}.BrandPlans.hardware.msrp`}>{prices("msrp")}</span><strong data-cms-path="products.ola.price.kind">{product.price.kind === "usd" ? `USD ${product.price.amount}` : cart.pending}</strong></div><AddToCartButton productId="ola" variant="buy-now" className={styles.primary}/></div>
         </div>
       </div>
       <a href="#design" className={styles.scrollCue} aria-label={c.explore}><ArrowDown size={17}/></a>

@@ -4,7 +4,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
-for(const [file,name] of [['app/page.tsx','Home'],['app/story/page.tsx','Story'],['app/contact/page.tsx','Contact'],['components/PrintProductPage.tsx','Print']]){
+for(const [file,name] of [['app/page.tsx','Home'],['app/story/page.tsx','Story'],['app/contact/page.tsx','Contact']]){
  const source=await readFile(path.join(root,file),'utf8');
  let code=source.replace(/import \{readContentAdapter\} from "@\/lib\/content\/server-adapter";/,'import {useContentAdapter} from "@/components/content/useContentAdapter";')
   .replaceAll('"next-intl/server"','"next-intl"').replaceAll('readContentAdapter','useContentAdapter').replaceAll('getTranslations','useTranslations').replaceAll('getLocale','useLocale')

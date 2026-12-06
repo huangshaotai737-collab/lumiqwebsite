@@ -1,20 +1,20 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import type {ContentSnapshot} from '@/lib/generated/platform/content';
-import {acceptsCanvasMessage,visualPages} from '@/lib/generated/platform/visual-editor';
+import {acceptsCanvasMessage,isVisualPage,readCanvasSelection,visualPages} from '@/lib/generated/platform/visual-editor';
 import {pageLabel} from './editor-labels';
 type Props={draftId:string;snapshot:ContentSnapshot;websiteOrigin:string|null|undefined;page:string;locale:string;hash:string;busy:boolean;device:'desktop'|'tablet'|'mobile';mode:'edit'|'browse';onDevice:(device:'desktop'|'tablet'|'mobile')=>void;onMode:(mode:'edit'|'browse')=>void;onPage:(page:string,hash?:string)=>void;onLocale:(locale:string)=>void;onSelect:(paths:string[])=>void};
 const devices={desktop:{width:1440,height:900,label:'電腦'},tablet:{width:820,height:1040,label:'平板'},mobile:{width:390,height:844,label:'手機'}};
 type AppliedPreview={snapshot:ContentSnapshot;mode:string;hash:string;channel:string;revision:number};
 export default function VisualPreview({draftId,snapshot,websiteOrigin,page,locale,hash,busy,device,mode,onDevice,onMode,onPage,onLocale,onSelect}:Props){
- const [channel,setChannel]=useState(draftId),[ready,setReady]=useState(false),[applied,setApplied]=useState<AppliedPreview|null>(null),[timedOut,setTimedOut]=useState(false);
+ const [channel,setChannel]=useState(draftId),[connection,setConnection]=useState(0),[applied,setApplied]=useState<AppliedPreview|null>(null),[timedOut,setTimedOut]=useState(false);
  const [note,setNote]=useState('正在連接員工預覽…'),[available,setAvailable]=useState(900);
  const frame=useRef<HTMLIFrameElement>(null),stage=useRef<HTMLDivElement>(null),revision=useRef(0);
  const sent=useRef<AppliedPreview|null>(null);
  const effectiveMode=busy?'edit':mode;
  const connected=applied?.snapshot===snapshot&&applied.mode===effectiveMode&&applied.hash===hash&&applied.channel===channel;
  const selection=useRef(onSelect),navigation=useRef(onPage),language=useRef(onLocale);
- const reload=()=>{setChannel(crypto.randomUUID());setReady(false);setApplied(null);setTimedOut(false);setNote('正在連接員工預覽…');};
+ const reload=()=>{onSelect([]);sent.current=null;setChannel(crypto.randomUUID());setConnection(0);setApplied(null);setTimedOut(false);setNote('正在連接員工預覽…');};
  useEffect(()=>{selection.current=onSelect;navigation.current=onPage;language.current=onLocale;},[onSelect,onPage,onLocale]);
  useEffect(()=>{
   const element=stage.current;if(!element)return;
@@ -25,21 +25,30 @@ export default function VisualPreview({draftId,snapshot,websiteOrigin,page,local
   const receive=(event:MessageEvent)=>{
    if(!acceptsCanvasMessage(event,websiteOrigin,frame.current?.contentWindow,channel))return;
    const message=event.data;
-   if(message.type==='lumiq.visual.ready'){setReady(true);setTimedOut(false);setNote('正在同步預覽和操作模式…');}
+   if(message.type==='lumiq.visual.ready'){selection.current([]);sent.current=null;setApplied(null);setConnection(value=>value+1);setTimedOut(false);setNote('正在同步預覽和操作模式…');}
    if(message.type==='lumiq.visual.applied'&&sent.current&&message.revision===sent.current.revision){setApplied(sent.current);setTimedOut(false);setNote('已連接 · 修改只在預覽中展示');}
-   if(message.type==='lumiq.visual.select'&&Array.isArray(message.paths))selection.current(message.paths.filter((p:unknown)=>typeof p==='string').slice(0,40));
-   if(message.type==='lumiq.visual.navigate'&&visualPages.some(p=>p===message.page)){if(['en','zh-hant','ja'].includes(message.locale))language.current(message.locale);navigation.current(message.page,typeof message.hash==='string'?message.hash:'');}
+   const paths=readCanvasSelection(message,page,locale,sent.current);
+   if(message.type==='lumiq.visual.select'){
+    selection.current(paths ?? []);
+    setNote(paths === null ? '預覽內容已更新，請重新選取。' : paths.length ? '已連接 · 修改只在預覽中展示' : '此處無可選欄位，可在下方「全部內容與更多設置」中查看。');
+   }
+   if(message.type==='lumiq.visual.navigate'&&isVisualPage(message.page)){if(['en','zh-hant','ja'].includes(message.locale))language.current(message.locale);navigation.current(message.page,typeof message.hash==='string'?message.hash:'');}
    if(message.type==='lumiq.visual.status'&&typeof message.message==='string')setNote(message.message.slice(0,200));
   };
-  window.addEventListener('message',receive);const timeout=setTimeout(()=>setTimedOut(true),8000);
-  return()=>{window.removeEventListener('message',receive);clearTimeout(timeout);};
- },[channel,websiteOrigin]);
+  window.addEventListener('message',receive);
+  return()=>window.removeEventListener('message',receive);
+ },[channel,websiteOrigin,page,locale]);
  useEffect(()=>{
-  if(!ready||!websiteOrigin||!channel)return;
+  if(connected||!websiteOrigin||!channel)return;
+  const timeout=setTimeout(()=>setTimedOut(true),8000);
+  return()=>clearTimeout(timeout);
+ },[channel,websiteOrigin,connected]);
+ useEffect(()=>{
+  if(!connection||!websiteOrigin||!channel)return;
   const pending={channel,revision:++revision.current,snapshot,mode:busy?'edit':mode,hash};sent.current=pending;
   const timeout=setTimeout(()=>frame.current?.contentWindow?.postMessage({type:'lumiq.visual.update',...pending},websiteOrigin),80);
   return()=>clearTimeout(timeout);
- },[snapshot,mode,ready,websiteOrigin,channel,busy,hash]);
+ },[snapshot,mode,connection,websiteOrigin,channel,busy,hash]);
  const size=devices[device],scale=Math.min(1,available/size.width);
  const url=websiteOrigin&&channel?`${websiteOrigin}/${locale}/preview/${draftId}?page=${encodeURIComponent(page)}&editor=${channel}`:'';
  const loginUrl=websiteOrigin?`${websiteOrigin}/${locale}/login?next=${encodeURIComponent(`/${locale}/preview/${draftId}?page=${encodeURIComponent(page)}`)}`:'';

@@ -7,7 +7,7 @@ export const brandTabletMessages: Record<BrandTabletLocale, BrandTabletTree> = {
     privacy: {title:'Personalization and your family’s data',body:'Photo and voice personalization may involve personal information. Consent, data retention and deletion options will be explained before launch.',link:'Read the Privacy Policy'},
     hero: {
       eyebrow: 'LumiqTablet',
-      title: 'Read the story. Shape what happens next.',
+      title: 'Make screen time\nstory time.',
       body: 'LumiqTablet brings reading to life through interactive stories and AI-powered creative features. Children can make choices, explore different endings, and see themselves as the hero of selected stories.',
     },
     stories: {
@@ -81,7 +81,7 @@ export const brandTabletMessages: Record<BrandTabletLocale, BrandTabletTree> = {
     privacy: {title:'個人化體驗與家人的資料',body:'照片與聲音個人化可能涉及個人資料。我們會在上市前說明同意方式、資料保存與刪除選項。',link:'閱讀隱私權政策'},
     hero: {
       eyebrow: 'LumiqTablet',
-      title: '讀進故事，決定接下來的發展。',
+      title: '讓螢幕時間，\n變成故事時間。',
       body: 'LumiqTablet 透過互動故事與 AI 創作功能，讓閱讀更生動。孩子可以做出選擇、探索不同結局，還能在指定故事中成為主角。',
     },
     stories: {
@@ -155,7 +155,7 @@ export const brandTabletMessages: Record<BrandTabletLocale, BrandTabletTree> = {
     privacy: {title:'パーソナライズと家族のデータ',body:'写真や音声のパーソナライズには個人情報が関わる場合があります。同意、データの保存と削除の選択肢は発売前にご案内します。',link:'プライバシーポリシーを読む'},
     hero: {
       eyebrow: 'LumiqTablet',
-      title: '物語を読もう。その先を選ぼう。',
+      title: 'スクリーンの時間を、\n物語の時間に。',
       body: 'LumiqTablet は、インタラクティブな物語と AI を活用した創作機能で、読書に新しい体験を届けます。子どもは選択肢を選び、異なる結末を探り、対象の物語では自分が主人公になれます。',
     },
     stories: {

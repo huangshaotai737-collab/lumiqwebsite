@@ -1,7 +1,7 @@
 "use client";
 
 import {Fragment, useRef, type CSSProperties} from "react";
-import Image from "next/image";
+import Image from "@/components/content/ContentImage";
 import {useLocale, useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft} from "lucide-react";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
@@ -16,7 +16,7 @@ import PrintDetailStoryVideo from "./PrintDetailStoryVideo";
 
 const copy = {
   "zh-hant": {
-    title: ["你的孩子，", "故事主角。"], price: "建議售價", explore: "探索 Lumiq Print",
+    price: "建議售價", explore: "探索 Lumiq Print",
     detailLabel: "01 / 專屬故事書", detailTitle: "把自己的故事，\n捧在手心。",
     labels: ["ImagiMe 專屬故事", "高品質精裝", "配送到家"],
     descriptions: ["以孩子為故事主角，將 LumiqTablet 上的 ImagiMe 故事印成實體書。熟悉的身影，也出現在喜歡的跨頁裡。", "彩色插畫從封面延續到內頁，以精裝裝幀保存孩子的故事。", "將專屬故事製作成精裝書，配送到家。"],
@@ -27,14 +27,14 @@ const copy = {
     heroAlt: "Lumiq Print 精裝故事書，封面是孩子與冰雪城堡", alts: ["攤開的個人化故事書與彩色跨頁插畫", "精裝書封面、書脊與內頁細節", "孩子收到以自己為主角的 Lumiq Print 故事書", "家長和孩子一起閱讀 Lumiq Print 故事書"],
   },
   en: {
-    title: ["Your child,", "the story’s star."], price: "Suggested price", explore: "Explore Lumiq Print",
+    price: "Suggested price", explore: "Explore Lumiq Print",
     detailLabel: "01 / A PERSONAL STORY", detailTitle: "Their own story.\nIn their hands.", labels: ["An ImagiMe story", "Quality hardcover", "Delivered to your door"], descriptions: ["Make your child the main character in a printed ImagiMe story from LumiqTablet, with a familiar face on every spread.", "Keep their story in hardcover, with colorful illustrations from the cover through the pages.", "Your personalized story is made into a hardcover book and delivered to your door."],
     galleryLabel: "02 / READING TOGETHER", galleryTitle: "Keep a story.\nSave a memory.", galleryIntro: "Read together, revisit a favorite page, and give the story a place on the bookshelf.", scenes: ["Read together", "A gift for the story’s star", "Return to a favorite spread"], galleryAria: "Reading scenes, swipe or use left and right arrow keys", previous: "Previous reading scene", next: "Next reading scene",
     galleryAlts: ["A girl reading her winter storybook alone by a window", "The winter storybook displayed beside other books on a wooden shelf", "A storybook open on a wooden table, showing a girl and an ice castle across the pages", "A square hardcover storybook and an orange-edged LumiqTablet lying side by side on a wooden table"],
     specsLabel: "03 / CRAFT & SPECIFICATIONS", specsTitle: "A hardcover for\ntheir imagination.", specs: ["Binding", "Story source", "Personalization", "Delivery", "Book size", "Pages"], values: ["Quality hardcover", "ImagiMe on LumiqTablet", "Your child as the main character", "Home delivery", "19.5 × 19.5 cm*", "20 pages*"], note: "* Preliminary specifications. Final book size and page count may change before production.", heroAlt: "Lumiq Print hardcover featuring a child and an ice castle", alts: ["An open personalized book with full-color illustrated pages", "Hardcover, spine and page details", "A child receiving a personalized Lumiq Print book", "A parent and child reading Lumiq Print together"],
   },
   ja: {
-    title: ["お子さまが、", "物語の主人公に。"], price: "参考価格", explore: "Lumiq Print を見る",
+    price: "参考価格", explore: "Lumiq Print を見る",
     detailLabel: "01 / 自分だけの物語", detailTitle: "自分の物語を、\n手のひらに。", labels: ["ImagiMe の物語", "上質なハードカバー", "ご自宅へお届け"], descriptions: ["LumiqTablet の ImagiMe の物語を、お子さまが主人公の本に。お気に入りの見開きにも、見慣れた顔が登場します。", "表紙から本文まで続くカラーイラストを、ハードカバーの一冊に仕立てます。", "お子さまだけの物語をハードカバーに仕立て、ご自宅へお届けします。"],
     galleryLabel: "02 / 一緒に読む時間", galleryTitle: "物語を残し、\n思い出をしまう。", galleryIntro: "家族でページをめくり、お気に入りの物語を本棚に。", scenes: ["一緒に読む", "主人公への贈りもの", "好きなページをもう一度"], galleryAria: "読書シーン。横スワイプまたは左右の矢印キーで移動", previous: "前の読書シーン", next: "次の読書シーン",
     galleryAlts: ["窓辺で一人、雪の物語の絵本を読む女の子", "木の本棚にほかの本と並べられた雪の物語の絵本", "木のテーブルに開かれ、女の子と氷の城が見開きに描かれた絵本", "木のテーブルに並べて置かれた正方形の絵本とオレンジ色の縁の LumiqTablet"],
@@ -82,11 +82,14 @@ export default function PrintDetail() {
     <section className={styles.hero} aria-labelledby="print-title">
       <a className={styles.back} href={`/${locale}/products`}><ArrowLeft size={20}/>{t("all").replace(/^←\s*/, "")}</a>
       <div className={styles.heroStage}>
-        <figure className={styles.heroPortrait}><Image src={cms.url("/assets/products/lumiq-print.png")} alt={c.heroAlt} width={1254} height={1254} preload unoptimized sizes="(max-width:900px) 88vw, 38vw"/></figure>
+        <figure className={styles.heroPortrait} data-cms-path="media.asset_a13cd8b7515ae501.assetId"><Image src={cms.url("/assets/products/lumiq-print.png")} alt={c.heroAlt} width={1254} height={1254} preload unoptimized sizes="(max-width:900px) 88vw, 38vw"/></figure>
         <div className={styles.heroCopy}>
-          <div className={styles.heroHeading}><p className={styles.productName}>{product.name}</p>
-          <h1 id="print-title">{c.title[0]}<br/>{c.title[1]}</h1></div>
-          <div className={styles.purchase}><div className={styles.price}><span>{c.price}</span><strong>{product.price.kind === "usd" ? `USD ${product.price.amount}` : cartCopy.pending}</strong></div><AddToCartButton productId="print" variant="buy-now" className={styles.primary}/></div>
+          <div className={styles.heroHeading}><p className={styles.productName} data-cms-path="products.print.name">{product.name}</p>
+          <h1 id="print-title" data-cms-path={`messages.${locale}.Book.titleBefore messages.${locale}.Book.titleEm`}>
+            <span data-cms-path={`messages.${locale}.Book.titleBefore`}>{t("titleBefore")}</span><br/>
+            <span data-cms-path={`messages.${locale}.Book.titleEm`}>{t("titleEm")}</span>
+          </h1></div>
+          <div className={styles.purchase}><div className={styles.price}><span>{c.price}</span><strong data-cms-path="products.print.price.kind">{product.price.kind === "usd" ? `USD ${product.price.amount}` : cartCopy.pending}</strong></div><AddToCartButton productId="print" variant="buy-now" className={styles.primary}/></div>
         </div>
       </div>
       <a className={styles.scrollCue} href="#print-details" aria-label={c.explore}><ArrowDown size={17}/></a>

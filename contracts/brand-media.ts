@@ -1,3 +1,4 @@
+import {reviewMediaDefaults, reviewMediaFields} from './brand-review-media';
 import type {MediaSlot,ContentField} from './content';
 /** Exact historical URLs remain valid for editing and rolling back existing releases. */
 export const brandMediaLegacyUrls: Readonly<Record<string, readonly string[]>> = {
@@ -5,6 +6,7 @@ export const brandMediaLegacyUrls: Readonly<Record<string, readonly string[]>> =
 };
 /** Additive slots: old releases remain valid; replacements still require controlled assets. */
 export const brandMediaDefaults: Record<string,MediaSlot> = {
+  ...reviewMediaDefaults,
   "asset_dc26b27fe3117728": {
     "assetId": null,
     "url": "/assets/orb-ui-20261102/cook.webp",
@@ -133,6 +135,7 @@ export const brandMediaDefaults: Record<string,MediaSlot> = {
   }
 };
 export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[] = [
+  ...reviewMediaFields,
   {
     "path": "media.asset_dc26b27fe3117728",
     "pages": [

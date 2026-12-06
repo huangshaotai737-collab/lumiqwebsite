@@ -166,8 +166,8 @@ describe('content import', () => {
         ['components/PrintDetail.tsx', 'alt={c.heroAlt}', ''],
         ['components/PrintDetail.tsx', 'src: asset("reading"), alt: c.alts[3]', 'src: asset("reading")'],
         ['components/ProductSceneCarousel.tsx', 'alt={slide.alt}', ''],
-        ['components/TabletDetail.tsx', 'alt={c.deviceAlt}', ''],
-        ['components/OlaGoDetail.tsx', 'alt={c.alts[3]}', ''],
+        ['components/TabletDetail.tsx', 'alt={detail("deviceAlt")}', ''],
+        ['components/OlaGoDetail.tsx', 'alt={detail("deviceAlt")}', ''],
         ['components/OrbDetail.tsx', 'alt={t("finishes.alt", {name:t(`finishes.${finish}`), productName:product.name})}', ''],
       ]) {
         const target = path.join(app, file);

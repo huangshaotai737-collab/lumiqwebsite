@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {canvasCandidates, canvasFields, acceptsCanvasMessage, normalizeCanvasText, previewOrigin} from '@/lib/generated/platform/visual-editor';
+import {canvasCandidates, canvasFields, acceptsCanvasMessage, normalizeCanvasText, previewOrigin, readCanvasSelection, canvasSelectionPaths} from '@/lib/generated/platform/visual-editor';
 import seed from './initial-snapshot.json';
 describe('visual editor selection and trust boundary',()=>{
  const fields=[
@@ -33,6 +33,33 @@ describe('visual editor selection and trust boundary',()=>{
   const url=seed.media[id as keyof typeof seed.media].url;
   expect(canvasCandidates(media,seed,'en','/',{src:`http://localhost/_next/image?url=${encodeURIComponent(url)}&w=640&q=75`})).toEqual([`media.${id}.assetId`]);
   expect(canvasCandidates(media,seed,'en','/',{src:seed.media[bg as keyof typeof seed.media].url})).toEqual([]);
+ });
+ it('uses the marked current-page paths before image or text guesses, including intentional empty markers',()=>{
+  const allowed=[...fields, {path:'messages.en.Missing.title',pages:['/'],type:'string'}, {path:'messages.en.Contact.title',pages:['/contact'],type:'string'}];
+  const target={text:'Hello world', src:'/same-image.jpg'};
+  expect(canvasCandidates(allowed,snapshot,'en','/',{...target,marker:'messages.en.Other.title messages.en.Home.title messages.en.Other.title'})).toEqual(['messages.en.Other.title','messages.en.Home.title']);
+  for(const marker of ['', 'messages.ja.Home.title', 'messages.en.Contact.title', 'messages.en.Missing.title', 'messages.en.Unknown']) {
+   expect(canvasCandidates(allowed,snapshot,'en','/',{...target,marker})).toEqual([]);
+  }
+ });
+ it('binds explicit video and poster slots independently and maps a formatted price to the compound field',()=>{
+  const paths=['media.film.assetId','media.poster.assetId','media.bg.assetId','products.nest.price.kind'];
+  const allowed=paths.map(path=>({path,pages:['/plans'],type:path.startsWith('media.')?'assetId':'string'}));
+  const value={media:{film:{assetId:null,kind:'video',profile:'public-content'},poster:{assetId:null,kind:'image',profile:'public-content'},bg:{assetId:null,kind:'image',profile:'background'}},products:{nest:{price:{kind:'usd',amount:289}}}};
+  expect(canvasCandidates(allowed,value,'en','/plans',{marker:'media.film.assetId media.poster.assetId',src:'/same-image.jpg'})).toEqual(paths.slice(0,2));
+  expect(canvasCandidates(allowed,value,'en','/plans',{marker:'media.film.assetId',src:'/poster.jpg'})).toEqual([paths[0]]);
+  expect(canvasSelectionPaths(allowed,value,'en','/plans',['media.film.url'])).toEqual([paths[0]]);
+  expect(canvasSelectionPaths(allowed,value,'en','/plans',['products.nest.price.amount','media.bg.assetId','products.nest.price.kind'])).toEqual([paths[3]]);
+  expect(canvasSelectionPaths(allowed,value,'en','/about',paths)).toEqual([]);
+ });
+ it('delivers an empty selection to clear the panel and rejects events from other page, locale, mode or revision',()=>{
+  const sent={revision:3,mode:'edit'};
+  const click={type:'lumiq.visual.select',page:'/plans',locale:'en',revision:3,paths:['products.nest.price.kind']};
+  expect(readCanvasSelection(click,'/plans','en',sent)).toEqual(click.paths);
+  expect(readCanvasSelection({...click,paths:[]},'/plans','en',sent)).toEqual([]);
+  for(const other of [{page:'/'},{locale:'ja'},{revision:2},{type:'lumiq.visual.status'},{paths:null}])expect(readCanvasSelection({...click,...other},'/plans','en',sent)).toBeNull();
+  expect(readCanvasSelection(click,'/plans','en',{...sent,mode:'browse'})).toBeNull();
+  expect(readCanvasSelection(click,'/plans','en',null)).toBeNull();
  });
  it('requires exact origin, frame source, UUID channel and known message',()=>{
   const source={},channel='12345678-1234-4234-8234-123456789abc';

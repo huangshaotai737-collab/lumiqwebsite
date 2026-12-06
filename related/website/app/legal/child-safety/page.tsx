@@ -1,12 +1,13 @@
 import Heading from "@/components/Heading";
 import SubPage from "@/components/SubPage";
 import DraftNotice from "@/components/DraftNotice";
-import {useTranslations} from "next-intl";
+import {useLocale, useTranslations} from "next-intl";
 
 export default function ChildSafetyPage() {
+  const locale = useLocale();
   const t = useTranslations("Legal");
   return (
-    <SubPage className="child-safety-page" eyebrow={t("eyebrow")} title={t("childSafety.title")} intro={t("childSafety.intro")}>
+    <SubPage className="child-safety-page" eyebrow={t("eyebrow")} title={t("childSafety.title")} titlePath={`messages.${locale}.Legal.childSafety.title`} intro={t("childSafety.intro")}>
       <DraftNotice>{t("draft")}</DraftNotice>
       <p>{t("childSafety.p1")}</p>
       <Heading as="h2">{t("childSafety.h1")}</Heading>

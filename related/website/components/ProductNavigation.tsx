@@ -2,6 +2,7 @@
 
 import {useEffect, useId, useRef, useState} from "react";
 import {Link} from "@/i18n/navigation";
+import {useLocale, useTranslations} from "next-intl";
 import {ChevronDown} from "lucide-react";
 import NavigationPending from "./NavigationPending";
 import {PRODUCT_CATALOG} from "@/lib/products";
@@ -14,6 +15,8 @@ export default function ProductNavigation({label, active, mobile = false, onNavi
   onNavigate: () => void;
   onIntent: (href: string) => void;
 }) {
+  const locale = useLocale();
+  const friends = useTranslations("BrandFriendsCard");
   const [open, setOpen] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -68,9 +71,9 @@ export default function ProductNavigation({label, active, mobile = false, onNavi
       )}
       <div id={id} className="product-navigation-panel" inert={!open} aria-hidden={!open}>
         <ul aria-label={label}>
-          {[...PRODUCT_CATALOG, friendsProduct].map((product) => (
+          {[...PRODUCT_CATALOG, {...friendsProduct, name: friends("name")}].map((product) => (
             <li key={product.id}>
-              <Link href={product.href} prefetch={false}
+              <Link href={product.href} prefetch={false} data-cms-path={product.id === friendsProduct.id ? `messages.${locale}.BrandFriendsCard.name` : undefined}
                 onMouseEnter={() => onIntent(product.href)} onFocus={() => onIntent(product.href)} onTouchStart={() => onIntent(product.href)}
                 onClick={() => {setOpen(false); onNavigate();}}>
                 {product.name}<NavigationPending />

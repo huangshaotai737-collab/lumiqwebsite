@@ -1,6 +1,7 @@
 "use client";
 
 import {useLayoutEffect, type RefObject} from "react";
+import {useVisualPreview} from "@/components/content/SiteContentProvider";
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {SplitText} from "gsap/SplitText";
@@ -12,7 +13,9 @@ const wordBoundary = /(?<=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\
 
 /** Keep copy grouped, with only a slight reading-order offset on large headings. */
 export function useProductTextReveal(root:RefObject<HTMLElement | null>, selector:string) {
+  const visual = useVisualPreview();
   useLayoutEffect(() => {
+    if (visual) return;
     const host = root.current!;
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -45,5 +48,5 @@ export function useProductTextReveal(root:RefObject<HTMLElement | null>, selecto
       return () => splits.forEach(split => split.revert());
     }, host);
     return () => media.revert();
-  }, [root, selector]);
+  }, [root, selector, visual]);
 }

@@ -5,8 +5,8 @@ import Heading from "@/components/Heading";
 
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import {friendsProduct, friendsCopy} from "@/lib/friends";
-import type {Locale} from "@/i18n/routing";
+import {friendsProduct} from "@/lib/friends";
+import {friendsCardImage} from "@/lib/generated/platform/brand-friends-media";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "@/components/content/ContentImage";
 import {
@@ -26,7 +26,18 @@ export default function ProductsShowcase() {
   const t = useTranslations("Products");
   const brand = useTranslations("BrandProducts");
   const isPhone = usePhoneLayout();
-  const friends = friendsCopy[useLocale() as Locale];
+  const locale = useLocale();
+  const friends = useTranslations("BrandFriends");
+  const card = useTranslations("BrandFriendsCard");
+  const friendPath = (key:string) => `messages.${locale}.BrandFriends.${key}`;
+  const cardPath = (key:string) => `messages.${locale}.BrandFriendsCard.${key}`;
+  const friendsImagePath = `media.${friendsCardImage.id}.assetId`;
+  const friendsSlot = cms.slot(friendsCardImage.id);
+  const friendsPaths = {
+    name: cardPath("name"), tag: cardPath("tag"), pill: cardPath("pill"), sub: friendPath("hero.title"),
+    desc: friendPath("hero.body"),
+    specs: [friendPath("friends.title"), cardPath("islands"), friendPath("features.care.title"), friendPath("features.play.title")],
+  };
   const rootRef = useRef<HTMLElement>(null);
   useProductTextReveal(rootRef, ".prod-hero-text h1, .prod-lead, .prod-feat strong, .prod-feat small, .prod-lineup-head h2, .prod-comparison-heading h2, .prod-comparison-row h3, .prod-comparison-row p, .prod-story-invite h2, .prod-story-invite-copy > p");
   const heroMediaRef = useRef<HTMLDivElement>(null);
@@ -88,10 +99,11 @@ export default function ProductsShowcase() {
     desc: t(`p${copyIndex}Desc`),
     specs: [1, 2, 3, 4].map((n) => t(`p${copyIndex}S${n}`)),
   }));
-  const products = [...hardwareProducts, {
-    id: friendsProduct.id, href: friendsProduct.href, img: friendsProduct.image,
-    name: friendsProduct.name, tag: "06", audience: friends.pill,
-    pill: friends.pill, sub: friends.sub, desc: friends.desc, specs: friends.specs,
+  const products: (typeof hardwareProducts[number] & {fields?:typeof friendsPaths})[] = [...hardwareProducts, {
+    ...friendsProduct, img: friendsCardImage.url, fields: friendsPaths,
+    name: card("name"), tag: card("tag"), audience: card("pill"), pill: card("pill"),
+    sub: friends("hero.title").split("\n").join(locale === "en" ? " " : ""), desc: friends("hero.body"),
+    specs: [friends("friends.title"), card("islands"), friends("features.care.title"), friends("features.play.title")],
   }];
   const features = [Cpu, Box, GraduationCap, ShieldCheck].map(
     (Icon, index) => ({
@@ -278,10 +290,10 @@ export default function ProductsShowcase() {
       <section className="container prod-hero">
         <div className="prod-hero-text reveal">
           <span className="prod-kicker">{t("kicker")}</span>
-          <Heading as="h1" className="serif" preservePunctuation>
-            {t("title1")}
+          <Heading as="h1" className="serif" preservePunctuation data-cms-path={`messages.${cms.locale}.Products.title1 messages.${cms.locale}.Products.title2`}>
+            <span data-cms-path={`messages.${cms.locale}.Products.title1`}>{t("title1")}</span>
             <br />
-            <em>{t("title2")}</em>
+            <em data-cms-path={`messages.${cms.locale}.Products.title2`}>{t("title2")}</em>
           </Heading>
           <p className="prod-lead">{t("lead")}</p>
           <div className="prod-cta-row">
@@ -328,7 +340,7 @@ export default function ProductsShowcase() {
       <section id="lineup" className="container prod-lineup">
         <div className="prod-lineup-head reveal">
           <span className="prod-kicker">{t("lineup")}</span>
-          <Heading as="h2" className="serif">{friends.lineup}</Heading>
+          <Heading as="h2" className="serif" data-cms-path={cardPath("lineupTitle")}>{card("lineupTitle")}</Heading>
         </div>
 
         <div
@@ -359,9 +371,9 @@ export default function ProductsShowcase() {
                 target?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
               }}
             >
-              <span className="prod-tab-num serif">{p.tag}</span>
-              <span className="prod-tab-name">{p.name}</span>
-              <span className="prod-tab-sub">{p.sub}</span>
+              <span className="prod-tab-num serif" data-cms-path={p.fields?.tag}>{p.tag}</span>
+              <span className="prod-tab-name" data-cms-path={p.fields?.name}>{p.name}</span>
+              <span className="prod-tab-sub" data-cms-path={p.fields?.sub}>{p.sub}</span>
             </button>
           ))}
         </div>
@@ -394,10 +406,10 @@ export default function ProductsShowcase() {
                   }
                 } : undefined}
               >
-                <div className="prod-stage-media">
+                <div className="prod-stage-media" data-cms-path={p.id === friendsProduct.id ? friendsImagePath : undefined}>
                   <Image
                     src={p.img}
-                    alt={selected ? `${p.name} · ${p.audience}` : ""}
+                    alt={selected ? (p.id === friendsProduct.id && friendsSlot.alt !== friendsCardImage.alt ? friendsSlot.alt : `${p.name} · ${p.audience}`) : ""}
                     width={1000}
                     height={1000}
                     unoptimized={isPhone}
@@ -406,22 +418,22 @@ export default function ProductsShowcase() {
                     loading={i === 0 || i === 1 || i === products.length - 1 ? "eager" : "lazy"}
                   />
                 </div>
-                <span className="prod-peek-caption" aria-hidden={selected}>
-                  <small>{p.tag}</small>{p.name}
+                <span className="prod-peek-caption" data-cms-path={p.fields?.name} aria-hidden={selected}>
+                  <small data-cms-path={p.fields?.tag}>{p.tag}</small>{p.name}
                 </span>
                 <div className="prod-stage-panel" aria-hidden={!selected}>
                   <div className="prod-panel-body">
-                    <span className="prod-index serif" aria-hidden>{p.tag}</span>
-                    <span className="prod-pill">{p.pill}</span>
-                    <Heading as="h3" className="serif">{p.name}</Heading>
-                    <div className="prod-sub">{p.sub}</div>
-                    <p>{p.desc}</p>
+                    <span className="prod-index serif" aria-hidden data-cms-path={p.fields?.tag}>{p.tag}</span>
+                    <span className="prod-pill" data-cms-path={p.fields?.pill}>{p.pill}</span>
+                    <Heading as="h3" className="serif" data-cms-path={p.fields?.name}>{p.name}</Heading>
+                    <div className="prod-sub" data-cms-path={p.fields?.sub}>{p.sub}</div>
+                    <p data-cms-path={p.fields?.desc}>{p.desc}</p>
                     <ul className="prod-specs">
-                      {p.specs.map((spec) => (
-                        <li key={spec}><span className="prod-tick" aria-hidden />{spec}</li>
+                      {p.specs.map((spec, index) => (
+                        <li key={index} data-cms-path={p.fields?.specs[index]}><span className="prod-tick" aria-hidden />{spec}</li>
                       ))}
                     </ul>
-                    <Link href={p.href} className="prod-product-link" tabIndex={selected ? 0 : -1}>
+                    <Link href={p.href} className="prod-product-link" data-cms-path={`messages.${locale}.Products.discover`} tabIndex={selected ? 0 : -1}>
                       {t("discover", { name: p.name })}
                     </Link>
                   </div>
@@ -446,10 +458,10 @@ export default function ProductsShowcase() {
         </div>
         <div className="prod-comparison-list">
           {products.map(product=><article className="prod-comparison-row" key={product.id}>
-            <Image src={product.img} alt="" width={192} height={192} sizes="96px" />
-            <div><Heading as="h3">{product.name}</Heading><p>{product.audience}</p></div>
-            <div className="prod-comparison-purpose"><span>{brand('purpose')}</span><p>{product.desc}</p></div>
-            <div><Link href={product.href} prefetch={false}>{brand('explore')} <ArrowRight size={16} aria-hidden /></Link></div>
+            <Image data-cms-path={product.id === friendsProduct.id ? friendsImagePath : undefined} src={product.img} alt="" width={192} height={192} sizes="96px" />
+            <div><Heading as="h3" data-cms-path={product.fields?.name}>{product.name}</Heading><p data-cms-path={product.fields?.pill}>{product.audience}</p></div>
+            <div className="prod-comparison-purpose"><span>{brand('purpose')}</span><p data-cms-path={product.fields?.desc}>{product.desc}</p></div>
+            <div><Link href={product.href} prefetch={false} data-cms-path={`messages.${locale}.BrandProducts.explore`}>{brand('explore')} <ArrowRight size={16} aria-hidden /></Link></div>
           </article>)}
         </div>
       </section>

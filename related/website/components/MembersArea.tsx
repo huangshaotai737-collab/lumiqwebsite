@@ -1,4 +1,6 @@
 'use client';
+import {useTranslations} from 'next-intl';
+import {useContentPreview} from '@/components/content/SiteContentProvider';
 import {useContentAdapter} from '@/components/content/useContentAdapter';
 import Heading from '@/components/Heading';
 import Image from '@/components/content/ContentImage';
@@ -8,15 +10,17 @@ import {Link} from '@/i18n/navigation';
 import {Tablet, UserRound, ShieldCheck, ChevronRight, ArrowUpRight} from 'lucide-react';
 import {AccountPanel} from '@/features/account/AccountPanel';
 import {accountCopy} from '@/features/account/copy';
-import type {ApiResult, Locale, Profile} from '@/lib/generated/platform/core';
+import type {ApiResult, Profile} from '@/lib/generated/platform/core';
 
-export default function MembersArea({locale, profile}: {locale:Locale; profile:ApiResult<Profile>}) {
+export default function MembersArea() {
   const cms = useContentAdapter();
+  const locale = cms.locale;
+  const preview = useContentPreview();
   const t = accountCopy[locale];
+  const members = useTranslations("BrandMembers");
   const [section, setSection] = useState<'profile' | 'devices'>('profile');
-  const identity = useAccountIdentity();
-  const savedProfile:ApiResult<Profile> = identity.profile ? {ok:true,data:identity.profile} : {ok:false,error:'UNAUTHENTICATED',requestId:'identity-check'};
-  void profile;
+  const identity = useAccountIdentity(undefined, !preview);
+  const savedProfile:ApiResult<Profile> = !preview && identity.profile ? {ok:true,data:identity.profile} : {ok:false,error:'UNAUTHENTICATED',requestId:'identity-check'};
   const devices = [
     {id:'ola', name:cms.text("field_8bec1f33f31dd9ab"), image:cms.url("/assets/web/ola-hero-front.webp")},
     {id:'tablet', name:cms.text("field_f714cbe4c6f70453"), image:cms.url("/assets/web/lumiq-tablet.webp")},
@@ -28,7 +32,7 @@ export default function MembersArea({locale, profile}: {locale:Locale; profile:A
         <header className="members-heading">
           <div>
             <p className="members-eyebrow">LUMIQ · {t.members}</p>
-            <Heading as="h1">{t.title}</Heading><p>{t.intro}</p>
+            <Heading as="h1" data-cms-path={`messages.${locale}.BrandMembers.title`}>{members("title")}</Heading><p>{t.intro}</p>
           </div>
           <span className="members-preview-badge"><ShieldCheck size={16} aria-hidden/>{t.profile}</span>
         </header>
@@ -45,7 +49,7 @@ export default function MembersArea({locale, profile}: {locale:Locale; profile:A
             ))}
             <Link href="/faq" className="members-help">{t.help}<ArrowUpRight size={16} aria-hidden/></Link>
           </nav>
-          <section className="members-content" aria-labelledby="members-section-title">
+          <section className="members-content" data-cms-path={section === "profile" ? "" : undefined} aria-labelledby="members-section-title">
             <div className="members-section-head"><Heading as="h2" id="members-section-title">{t[section]}</Heading></div>
             {section === 'profile' ? (
               <AccountPanel key={`${identity.generation}:${identity.profile?.userId || 'unknown'}`} locale={locale} initial={savedProfile} generation={identity.generation} isCurrent={identity.current} onInvalidIdentity={identity.invalidate} onProfileSaved={data => identity.save(data,identity.generation)}/>

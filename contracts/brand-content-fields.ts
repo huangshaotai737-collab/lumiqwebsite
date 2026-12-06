@@ -6474,7 +6474,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.en.BrandTablet",
-    "initialValue": "Read the story. Shape what happens next."
+    "initialValue": "Make screen time\nstory time."
   },
   {
     "path": "messages.en.BrandTablet.hero.body",
@@ -7548,7 +7548,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.zh-hant.BrandTablet",
-    "initialValue": "讀進故事，決定接下來的發展。"
+    "initialValue": "讓螢幕時間，\n變成故事時間。"
   },
   {
     "path": "messages.zh-hant.BrandTablet.hero.body",
@@ -8622,7 +8622,7 @@ const fields2: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.ja.BrandTablet",
-    "initialValue": "物語を読もう。その先を選ぼう。"
+    "initialValue": "スクリーンの時間を、\n物語の時間に。"
   },
   {
     "path": "messages.ja.BrandTablet.hero.body",
@@ -13770,7 +13770,9 @@ const fields4: readonly (ContentField & {optionalGroup:string})[] = [
   {
     "path": "messages.en.BrandPlans.hardware.msrp",
     "pages": [
-      "/plans"
+      "/plans",
+      "/products/tablet",
+      "/products/ola-go"
     ],
     "type": "string",
     "maxLength": 2000,
@@ -14526,7 +14528,9 @@ const fields4: readonly (ContentField & {optionalGroup:string})[] = [
   {
     "path": "messages.zh-hant.BrandPlans.hardware.msrp",
     "pages": [
-      "/plans"
+      "/plans",
+      "/products/tablet",
+      "/products/ola-go"
     ],
     "type": "string",
     "maxLength": 2000,
@@ -15284,7 +15288,9 @@ const fields5: readonly (ContentField & {optionalGroup:string})[] = [
   {
     "path": "messages.ja.BrandPlans.hardware.msrp",
     "pages": [
-      "/plans"
+      "/plans",
+      "/products/tablet",
+      "/products/ola-go"
     ],
     "type": "string",
     "maxLength": 2000,
@@ -21244,6 +21250,10898 @@ const fields7: readonly (ContentField & {optionalGroup:string})[] = [
     "initialValue": "LUMIQ は、家族のあらゆるライフステージに寄り添う AI 体験をつくり、情報、日々の用事、意思決定、心のつながりを通じて家族の距離を近づけます。"
   },
   {
+    "path": "messages.en.BrandAboutFilm",
+    "pages": [
+      "/about"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAboutFilm"
+  },
+  {
+    "path": "messages.en.BrandAboutFilm.quote",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandAboutFilm",
+    "initialValue": "YOU MATTER. ALWAYS."
+  },
+  {
+    "path": "messages.zh-hant.BrandAboutFilm",
+    "pages": [
+      "/about"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAboutFilm"
+  },
+  {
+    "path": "messages.zh-hant.BrandAboutFilm.quote",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandAboutFilm",
+    "initialValue": "YOU MATTER. ALWAYS."
+  },
+  {
+    "path": "messages.ja.BrandAboutFilm",
+    "pages": [
+      "/about"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAboutFilm"
+  },
+  {
+    "path": "messages.ja.BrandAboutFilm.quote",
+    "pages": [
+      "/about"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandAboutFilm",
+    "initialValue": "YOU MATTER. ALWAYS."
+  },
+  {
+    "path": "messages.en.BrandPlansOverview",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.eyebrow",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "LUMIQ · AT A GLANCE"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.title",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "All your options, together"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.horizontalHint",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Swipe horizontally to compare plans"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.verticalHint",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Scroll vertically to view all details"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.caption",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Device prices, subscriptions and included features"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.compare",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Compare"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.columns",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.columns.one",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Tablet Pro + Ola Pro"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.columns.orb",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Family display"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.columns.print",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Personalized book"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.groups",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.groups.devices",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Devices & prices"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.groups.subscriptions",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Subscriptions & trial"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.groups.tablet",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Tablet stories & creativity"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.groups.ola",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Ola companionship"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.groups.one",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Included in LumiqOne"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.groups.details",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Trial & payment details"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.rows",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.rows.device",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Device"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.rows.audience",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Experience"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.rows.hardwarePrice",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Device suggested price"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.rows.vipPrice",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Device VIP price from"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.rows.monthly",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Suggested monthly price"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.rows.yearly",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Suggested annual total"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.rows.plan",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Plan"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.oneDevices",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Tablet + Ola"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.trialLabel",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Trial & payment"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.readingLabel",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Reading this table"
+  },
+  {
+    "path": "messages.en.BrandPlansOverview.readingBody",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandPlansOverview",
+    "initialValue": "Device prices and subscription fees are listed separately. LumiqOne includes Tablet Pro and Ola Pro. A dash means not applicable or not specified."
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.eyebrow",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "LUMIQ · 方案總覽"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.title",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "裝置與訂閱方案總表"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.horizontalHint",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "左右滑動比較所有方案"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.verticalHint",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "上下滾動查看完整內容"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.caption",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "裝置價格、訂閱費用與完整權益"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.compare",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "比較項目"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.columns",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.columns.one",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "Tablet Pro + Ola Pro"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.columns.orb",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "家庭共享螢幕"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.columns.print",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "個人化故事書"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.groups",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.groups.devices",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "裝置與價格"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.groups.subscriptions",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "訂閱費用與試用"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.groups.tablet",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "Tablet 故事與創作權益"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.groups.ola",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "Ola 陪伴權益"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.groups.one",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "LumiqOne 整合內容"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.groups.details",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "試用與付款說明"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.rows",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.rows.device",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "對應裝置"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.rows.audience",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "產品內容"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.rows.hardwarePrice",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "裝置建議售價"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.rows.vipPrice",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "裝置 VIP 起價"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.rows.monthly",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "建議月費"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.rows.yearly",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "建議年費（全年）"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.rows.plan",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "方案內容"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.oneDevices",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "Tablet + Ola"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.trialLabel",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "試用與付款規則"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.readingLabel",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "表格說明"
+  },
+  {
+    "path": "messages.zh-hant.BrandPlansOverview.readingBody",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandPlansOverview",
+    "initialValue": "裝置售價與訂閱費用分列。LumiqOne 包含 Tablet Pro 與 Ola Pro。「—」表示不適用或未提供該項資料。"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.eyebrow",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "LUMIQ · プラン一覧"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.title",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "デバイスとプランをまとめて比較"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.horizontalHint",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "左右にスクロールしてプランを比較"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.verticalHint",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "上下にスクロールして詳細を確認"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.caption",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "デバイス価格、利用料金と機能の比較"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.compare",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "比較項目"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.columns",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.columns.one",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "Tablet Pro + Ola Pro"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.columns.orb",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "家族用ディスプレイ"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.columns.print",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "パーソナライズ絵本"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.groups",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.groups.devices",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "デバイスと価格"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.groups.subscriptions",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "料金と無料体験"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.groups.tablet",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "Tablet の物語と創作"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.groups.ola",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "Ola のコンパニオン機能"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.groups.one",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "LumiqOne に含まれるプラン"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.groups.details",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "無料体験とお支払い"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.rows",
+    "pages": [
+      "/plans"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.rows.device",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "対応デバイス"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.rows.audience",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "体験"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.rows.hardwarePrice",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "デバイス希望小売価格"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.rows.vipPrice",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "デバイス VIP 最低価格"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.rows.monthly",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "月額参考価格"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.rows.yearly",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "年間参考価格（総額）"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.rows.plan",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "プラン内容"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.oneDevices",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "Tablet + Ola"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.trialLabel",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "無料体験とお支払い"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.readingLabel",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "表の見方"
+  },
+  {
+    "path": "messages.ja.BrandPlansOverview.readingBody",
+    "pages": [
+      "/plans"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandPlansOverview",
+    "initialValue": "デバイス価格と利用料金は別々に表示しています。LumiqOne は Tablet Pro と Ola Pro を含みます。「—」は対象外または情報未提供を示します。"
+  },
+  {
+    "path": "messages.en.BrandFriends",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.hero",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.hero.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "MY COMPANIONS"
+  },
+  {
+    "path": "messages.en.BrandFriends.hero.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "A little friend.\nA world of love."
+  },
+  {
+    "path": "messages.en.BrandFriends.hero.body",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Six little friends for the ordinary, extraordinary moments of your life."
+  },
+  {
+    "path": "messages.en.BrandFriends.signature",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "YOU MATTER. ALWAYS."
+  },
+  {
+    "path": "messages.en.BrandFriends.friends",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.friends.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "MEET YOUR FRIENDS"
+  },
+  {
+    "path": "messages.en.BrandFriends.friends.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Six friends. Six ways to grow."
+  },
+  {
+    "path": "messages.en.BrandFriends.friends.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Each has a personality, feelings and a world to discover."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.lumi",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.lumi.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "LUMI"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.lumi.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Feel · Emotional awareness"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.lumi.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Even the little things matter to me."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.lumi.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Tender and thoughtful, sometimes hurt or jealous; learning to understand and care for herself."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.lumi.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Heart Garden"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.lumi.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Heart Tree・Joy Garden・Teardrop Pond・Mood Glasshouse"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nini",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nini.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "NINI"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nini.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Pause · Self-regulation"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nini.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Slow on the outside, busy on the inside."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nini.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Calm outside but sometimes impatient; learning to pause and find her own pace."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nini.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Dream Cloud"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nini.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Moonlight Bedroom・Star Playground・Cloud Retreat・Stargazing Deck"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nana",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nana.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "NaNa"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nana.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Focus · Planning and attention"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nana.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "So much to do. Let's choose one thing first."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nana.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Curious and lively, easily distracted; learning to choose one idea and follow through."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nana.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Wonder Lab"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.nana.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Planetarium・Creative Workshop・Goal Garden・Focus Library"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.kabi",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.kabi.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Kabi"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.kabi.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Remember · Working memory"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.kabi.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "I want to remember the little things you tell me."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.kabi.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Sentimental and caring, sometimes forgetful; treasures memories and uses gentle reminders."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.kabi.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Memory Haven"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.kabi.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Memory Tree・Memory Treasure Park・Winglight Library・Time Garden"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.brave",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.brave.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Brave"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.brave.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Switch · Cognitive flexibility"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.brave.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "I'm a little scared, but I'll give it a try."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.brave.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Adventurous yet afraid of failing; real courage includes asking for help and trying another way."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.brave.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Adventure Forest"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.brave.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Adventure Trail・Starlight Camp・Waterfall Retreat・Choice Maze"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.bobo",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.bobo.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "BOBO"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.bobo.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Connect · Social connection"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.bobo.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "I'd love to join you, but I'm a little shy."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.bobo.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Shy and slow to warm up; learning to reach out while respecting boundaries."
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.bobo.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Hug Café"
+  },
+  {
+    "path": "messages.en.BrandFriends.characters.bobo.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Hug Café・Picnic Plaza・Quiet Cabin・Fireplace Garden"
+  },
+  {
+    "path": "messages.en.BrandFriends.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.world.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "THE LUMIQ UNIVERSE"
+  },
+  {
+    "path": "messages.en.BrandFriends.world.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Every feeling has a place to belong."
+  },
+  {
+    "path": "messages.en.BrandFriends.world.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Six islands and twenty-four special places. From gardens and forests to cafés, every world holds a story of companionship."
+  },
+  {
+    "path": "messages.en.BrandFriends.world.alt",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "LUMIQ six-island concept artwork"
+  },
+  {
+    "path": "messages.en.BrandFriends.app",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.app.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "LUMIQ APP EXPERIENCE"
+  },
+  {
+    "path": "messages.en.BrandFriends.app.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "More than company. A life shared."
+  },
+  {
+    "path": "messages.en.BrandFriends.app.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "The LUMIQ App opens a personal digital world for your companion."
+  },
+  {
+    "path": "messages.en.BrandFriends.app.concept",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Planned app features · Concept screens"
+  },
+  {
+    "path": "messages.en.BrandFriends.features",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.features.care",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.features.care.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "CARE & GROW"
+  },
+  {
+    "path": "messages.en.BrandFriends.features.care.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Care a little. Grow together."
+  },
+  {
+    "path": "messages.en.BrandFriends.features.care.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Offer favourite treats and take a little rest together. Celebrate the small moments of your shared journey."
+  },
+  {
+    "path": "messages.en.BrandFriends.features.play",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.features.play.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "PLAY TOGETHER"
+  },
+  {
+    "path": "messages.en.BrandFriends.features.play.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Make room for little joys."
+  },
+  {
+    "path": "messages.en.BrandFriends.features.play.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Play ball, pop bubbles or find your hiding friend. Make time for laughter and little surprises."
+  },
+  {
+    "path": "messages.en.BrandFriends.features.home",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.features.home.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "MAKE IT YOURS"
+  },
+  {
+    "path": "messages.en.BrandFriends.features.home.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "A little home, all your own."
+  },
+  {
+    "path": "messages.en.BrandFriends.features.home.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Choose curtains, furniture, lighting and décor to create a cosy world that feels like yours."
+  },
+  {
+    "path": "messages.en.BrandFriends.screens",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.screens.feed",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Choose a treat"
+  },
+  {
+    "path": "messages.en.BrandFriends.screens.home",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Daily care"
+  }
+];
+const fields8: readonly (ContentField & {optionalGroup:string})[] = [
+  {
+    "path": "messages.en.BrandFriends.screens.ball",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Play Ball"
+  },
+  {
+    "path": "messages.en.BrandFriends.screens.bubble",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Bubble Pop"
+  },
+  {
+    "path": "messages.en.BrandFriends.screens.hide-found",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Hide & Seek"
+  },
+  {
+    "path": "messages.en.BrandFriends.screens.decorate",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Room decoration"
+  },
+  {
+    "path": "messages.en.BrandFriends.screens.hide",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "A world of your own"
+  },
+  {
+    "path": "messages.en.BrandFriends.memory",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "REMEMBER. CARE. CONNECT."
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Real companionship remembers the little things."
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Planned long-term memory helps companions remember preferences, everyday moments and milestones you choose to share. You decide what stays."
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.preferences",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.preferences.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Your preferences"
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.preferences.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Remember favourite things and routines."
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.moments",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.moments.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Shared moments"
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.moments.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Cherish everyday stories and milestones."
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.privacy",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.privacy.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Privacy by design"
+  },
+  {
+    "path": "messages.en.BrandFriends.memory.privacy.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "Planned consent, review, disable and deletion controls, plus parental management."
+  },
+  {
+    "path": "messages.en.BrandFriends.closing",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends"
+  },
+  {
+    "path": "messages.en.BrandFriends.closing.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "LUMIQ STUDIO"
+  },
+  {
+    "path": "messages.en.BrandFriends.closing.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "A little friend for a lifetime of moments."
+  },
+  {
+    "path": "messages.en.BrandFriends.disclaimer",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriends",
+    "initialValue": "© LUMIQ STUDIO | App screens are conceptual. Features and availability are subject to official announcements."
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.hero",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.hero.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "MY COMPANIONS"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.hero.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "每一種心情，\n都有陪伴。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.hero.body",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "六位小小的朋友，陪你走過每個平凡而珍貴的日常。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.signature",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "YOU MATTER. ALWAYS."
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.friends",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.friends.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "MEET YOUR FRIENDS"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.friends.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "六位朋友，六種溫柔的力量。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.friends.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "每一位都有獨特的個性、情感與值得探索的世界。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.lumi",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.lumi.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "露米 LUMI"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.lumi.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "Feel · 情緒力"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.lumi.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "小小的事，我也會放在心上。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.lumi.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "溫柔細膩，也會委屈與吃醋；學著理解自己的感受，照顧自己。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.lumi.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "心光花園"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.lumi.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "心光樹・繽紛花園・淚光池・心情玻璃屋"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nini",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nini.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "慢慢 NINI"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nini.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "Pause · 自制力"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nini.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "外面慢慢的，心裡忙忙的。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nini.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "外表淡定，心裡也會著急；練習停一下，按照自己的節奏行動。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nini.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "夢夢雲島"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nini.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "月光臥室・星星遊樂場・雲朵休憩站・星空觀景台"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nana",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nana.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "娜娜 NaNa"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nana.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "Focus · 專注計畫力"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nana.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "好多事想做，我們先選一個。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nana.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "好奇活潑，容易分心；從眾多點子中選擇一個，慢慢完成。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nana.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "奇想研究所"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.nana.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "奇想天文館・創意工作坊・目標任務花園・專注圖書屋"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.kabi",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.kabi.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "卡比 Kabi"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.kabi.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "Remember · 記憶力"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.kabi.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "你說過的小事，我想好好記得。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.kabi.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "念舊、貼心，偶爾迷糊；珍惜回憶，也用小提醒記住重要的事。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.kabi.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "永恆記憶島"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.kabi.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "永恆記憶樹・記憶尋寶樂園・翼光圖書館・時光花園"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.brave",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.brave.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "勇勇 Brave"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.brave.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "Switch · 彈性力"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.brave.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "其實有點怕，但我願意試試看。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.brave.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "愛嘗試，又怕失敗；真正的勇敢也包括求助與換一個方法。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.brave.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "勇氣森林"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.brave.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "勇氣探險步道・星空露營地・療癒瀑布小屋・選擇迷宮"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.bobo",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.bobo.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "抱抱 BOBO"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.bobo.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "Connect · 社交力"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.bobo.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "想跟你一起，又有一點不好意思。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.bobo.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "慢熱、害羞、重視信任；練習主動靠近，也尊重彼此界線。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.bobo.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "抱抱咖啡屋"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.characters.bobo.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "抱抱咖啡屋・歡樂野餐廣場・暖心獨處小屋・溫暖壁爐花園"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.world.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "THE LUMIQ UNIVERSE"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.world.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "每一份感受，都有安放的地方。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.world.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "六座心光島嶼，二十四個專屬場景。從花園、森林到咖啡屋，每個世界都藏著一段陪伴的故事。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.world.alt",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "LUMIQ six-island concept artwork"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.app",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.app.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "LUMIQ APP EXPERIENCE"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.app.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "不只陪在身邊，還能一起生活。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.app.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "透過 LUMIQ App，為你的角色朋友開啟一個專屬的數位世界。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.app.concept",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "App 功能規劃 · 介面示意"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.care",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.care.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "CARE & GROW"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.care.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "用愛餵養，陪伴成長。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.care.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "為朋友準備喜歡的點心、陪牠休息，讓每一次日常互動成為溫暖的成長足跡。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.play",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.play.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "PLAY TOGETHER"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.play.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "把快樂，留在每一天。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.play.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "玩球、戳泡泡、躲貓貓，讓每一刻相處都充滿驚喜與笑聲。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.home",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.home.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "MAKE IT YOURS"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.home.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "一起佈置，屬於你們的小屋。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.features.home.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "從窗簾、家具到燈光與擺飾，打造最喜歡的居住空間，讓朋友的小世界充滿你的風格。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.screens",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.screens.feed",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "選擇喜愛的點心"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.screens.home",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "日常餵養與陪伴"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.screens.ball",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "玩球"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.screens.bubble",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "戳泡泡"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.screens.hide-found",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "躲貓貓"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.screens.decorate",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "小屋佈置"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.screens.hide",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "專屬生活空間"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "REMEMBER. CARE. CONNECT."
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "真正的陪伴，是記得你的日常。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "規劃中的長期記憶，讓角色記住你願意分享的喜好、生活片段與重要時刻。每一段記憶，由你決定是否保留。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.preferences",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.preferences.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "懂你的喜好"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.preferences.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "記住喜愛的事物與日常習慣。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.moments",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.moments.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "收藏生活時刻"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.moments.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "收藏值得珍惜的日常與故事。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.privacy",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.privacy.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "尊重你的隱私"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.memory.privacy.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "規劃同意、查看、關閉與刪除記憶，以及兒童家長管理。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.closing",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.closing.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "LUMIQ STUDIO"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.closing.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "世界再大，總有朋友陪伴你。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriends.disclaimer",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriends",
+    "initialValue": "© LUMIQ STUDIO｜App 畫面為設計示意，實際功能及提供時間以正式公告為準。"
+  },
+  {
+    "path": "messages.ja.BrandFriends",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.hero",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.hero.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "MY COMPANIONS"
+  },
+  {
+    "path": "messages.ja.BrandFriends.hero.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "どんな気持ちにも、\n寄り添う仲間。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.hero.body",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "6人の小さな仲間が、何気ない大切な毎日に寄り添います。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.signature",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "YOU MATTER. ALWAYS."
+  },
+  {
+    "path": "messages.ja.BrandFriends.friends",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.friends.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "MEET YOUR FRIENDS"
+  },
+  {
+    "path": "messages.ja.BrandFriends.friends.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "6人の仲間、6つの優しい力。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.friends.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "それぞれに個性と気持ち、探検したくなる世界があります。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.lumi",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.lumi.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ルミ LUMI"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.lumi.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "Feel · 感情理解"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.lumi.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "小さなことも、大切に思うよ。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.lumi.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "優しく繊細。寂しさや嫉妬も感じながら、自分の気持ちを大切にする。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.lumi.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ハートガーデン"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.lumi.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "心の光の木・彩りの庭・涙の池・心の温室"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nini",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nini.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ニニ NINI"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nini.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "Pause · 自己調整"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nini.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "のんびり見えて、心は大忙し。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nini.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "穏やかに見えても焦ることがある。ひと息ついて自分のペースを見つける。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nini.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ドリームクラウド"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nini.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "月明かりの寝室・星の遊び場・雲の休憩所・星空展望台"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nana",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nana.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ナナ NaNa"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nana.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "Focus · 集中と計画"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nana.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "やりたいことがいっぱい。まず一つ選ぼう。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nana.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "好奇心いっぱいで気が散ることも。一つ選んで少しずつ完成させる。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nana.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ワンダーラボ"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.nana.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "プラネタリウム・創作工房・目標の庭・集中図書室"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.kabi",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.kabi.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "カビ Kabi"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.kabi.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "Remember · ワーキングメモリ"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.kabi.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "君が話した小さなことも覚えていたい。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.kabi.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "思い出を大切にする優しい子。忘れることもあるので工夫して覚える。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.kabi.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "メモリーヘイブン"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.kabi.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "永遠の記憶の木・記憶の宝探し・翼の図書館・時の庭"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.brave",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.brave.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ブレイブ Brave"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.brave.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "Switch · 認知の柔軟性"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.brave.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "少し怖いけれど、やってみたい。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.brave.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "挑戦が好きでも失敗は怖い。助けを求め、別の方法を試すことも勇気。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.brave.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "冒険の森"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.brave.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "勇気の小道・星空キャンプ・滝の小屋・選択の迷路"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.bobo",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.bobo.name",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ボボ BOBO"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.bobo.core",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "Connect · 人とのつながり"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.bobo.quote",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "一緒にいたいけど、ちょっと恥ずかしい。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.bobo.person",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "人見知りで信頼を大切にする。少しずつ近づき、互いの境界を尊重する。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.bobo.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ハグカフェ"
+  },
+  {
+    "path": "messages.ja.BrandFriends.characters.bobo.places",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ハグカフェ・ピクニック広場・ひとりの小屋・暖炉の庭"
+  },
+  {
+    "path": "messages.ja.BrandFriends.world",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.world.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "THE LUMIQ UNIVERSE"
+  },
+  {
+    "path": "messages.ja.BrandFriends.world.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "どんな気持ちにも、居場所がある。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.world.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "6つの島と24の場所。庭、森、カフェなど、それぞれに寄り添いの物語があります。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.world.alt",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "LUMIQ six-island concept artwork"
+  },
+  {
+    "path": "messages.ja.BrandFriends.app",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.app.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "LUMIQ APP EXPERIENCE"
+  },
+  {
+    "path": "messages.ja.BrandFriends.app.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "そばにいるだけでなく、一緒に暮らす。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.app.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "LUMIQ Appで、仲間だけのデジタル世界へ。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.app.concept",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "アプリ機能構想・画面イメージ"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.care",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.care.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "CARE & GROW"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.care.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "お世話をして、一緒に成長。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.care.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "好きなおやつをあげたり、一緒に休んだり。毎日の小さな交流が成長の思い出になります。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.play",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.play.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "PLAY TOGETHER"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.play.title",
+    "pages": [
+      "/products/friends",
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "毎日に、小さな喜びを。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.play.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ボール遊び、泡遊び、かくれんぼ。笑顔と小さな驚きを楽しもう。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.home",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.home.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "MAKE IT YOURS"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.home.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ふたりだけの、小さなお部屋。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.features.home.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "カーテン、家具、照明や飾りを選んで、あなたらしい居心地のよい空間をつくろう。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.screens",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  }
+];
+const fields9: readonly (ContentField & {optionalGroup:string})[] = [
+  {
+    "path": "messages.ja.BrandFriends.screens.feed",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "おやつを選ぶ"
+  },
+  {
+    "path": "messages.ja.BrandFriends.screens.home",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "毎日のお世話"
+  },
+  {
+    "path": "messages.ja.BrandFriends.screens.ball",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "ボール遊び"
+  },
+  {
+    "path": "messages.ja.BrandFriends.screens.bubble",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "泡遊び"
+  },
+  {
+    "path": "messages.ja.BrandFriends.screens.hide-found",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "かくれんぼ"
+  },
+  {
+    "path": "messages.ja.BrandFriends.screens.decorate",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "お部屋の模様替え"
+  },
+  {
+    "path": "messages.ja.BrandFriends.screens.hide",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "自分だけの生活空間"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "REMEMBER. CARE. CONNECT."
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "本当の寄り添いは、小さな日々を覚えていること。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "計画中の長期記憶は、あなたが共有した好みや日々の出来事、大切な瞬間を覚えるためのもの。残す内容はあなたが決めます。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.preferences",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.preferences.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "あなたの好み"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.preferences.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "好きなことや日々の習慣。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.moments",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.moments.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "大切な瞬間"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.moments.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "日々の物語と思い出。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.privacy",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.privacy.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "プライバシーを尊重"
+  },
+  {
+    "path": "messages.ja.BrandFriends.memory.privacy.body",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "同意・閲覧・停止・削除、保護者管理を計画。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.closing",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends"
+  },
+  {
+    "path": "messages.ja.BrandFriends.closing.eyebrow",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "LUMIQ STUDIO"
+  },
+  {
+    "path": "messages.ja.BrandFriends.closing.title",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "世界が広くても、そばにいる仲間。"
+  },
+  {
+    "path": "messages.ja.BrandFriends.disclaimer",
+    "pages": [
+      "/products/friends"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriends",
+    "initialValue": "© LUMIQ STUDIO｜画面は開発イメージです。機能と提供時期は正式発表をご確認ください。"
+  },
+  {
+    "path": "messages.en.BrandFriendsCard",
+    "pages": [
+      "/products"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriendsCard"
+  },
+  {
+    "path": "messages.en.BrandFriendsCard.name",
+    "pages": [
+      "/products",
+      "global/navigation",
+      "global/footer"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriendsCard",
+    "initialValue": "LUMIQ Friends"
+  },
+  {
+    "path": "messages.en.BrandFriendsCard.tag",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriendsCard",
+    "initialValue": "06"
+  },
+  {
+    "path": "messages.en.BrandFriendsCard.pill",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriendsCard",
+    "initialValue": "My companions"
+  },
+  {
+    "path": "messages.en.BrandFriendsCard.islands",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriendsCard",
+    "initialValue": "Six islands and twenty-four special places."
+  },
+  {
+    "path": "messages.en.BrandFriendsCard.lineupTitle",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandFriendsCard",
+    "initialValue": "Six products. One connected world."
+  },
+  {
+    "path": "messages.zh-hant.BrandFriendsCard",
+    "pages": [
+      "/products"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriendsCard"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriendsCard.name",
+    "pages": [
+      "/products",
+      "global/navigation",
+      "global/footer"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriendsCard",
+    "initialValue": "LUMIQ Friends"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriendsCard.tag",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriendsCard",
+    "initialValue": "06"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriendsCard.pill",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriendsCard",
+    "initialValue": "我的陪伴角色"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriendsCard.islands",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriendsCard",
+    "initialValue": "六座心光島嶼，二十四個專屬場景。"
+  },
+  {
+    "path": "messages.zh-hant.BrandFriendsCard.lineupTitle",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandFriendsCard",
+    "initialValue": "六款產品，一個相連的世界。"
+  },
+  {
+    "path": "messages.ja.BrandFriendsCard",
+    "pages": [
+      "/products"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriendsCard"
+  },
+  {
+    "path": "messages.ja.BrandFriendsCard.name",
+    "pages": [
+      "/products",
+      "global/navigation",
+      "global/footer"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriendsCard",
+    "initialValue": "LUMIQ Friends"
+  },
+  {
+    "path": "messages.ja.BrandFriendsCard.tag",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriendsCard",
+    "initialValue": "06"
+  },
+  {
+    "path": "messages.ja.BrandFriendsCard.pill",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriendsCard",
+    "initialValue": "私の仲間"
+  },
+  {
+    "path": "messages.ja.BrandFriendsCard.islands",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriendsCard",
+    "initialValue": "6つの島と24の場所。"
+  },
+  {
+    "path": "messages.ja.BrandFriendsCard.lineupTitle",
+    "pages": [
+      "/products"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandFriendsCard",
+    "initialValue": "6つの製品、ひとつにつながる世界。"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.explore",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Explore the stories"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.features",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.features.title",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Stories, choices, and a little imagination."
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.features.label",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Choose a story experience"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.scenes",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.scenes.title",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Read together. Explore on their own."
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.scenes.label",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Story scenes"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.scenes.previous",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Previous scene"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.scenes.next",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Next scene"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.scenes.readingAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "A child reading with an orange LumiqTablet at home"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.scenes.familyAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "A mother and daughter choosing a story path on LumiqTablet"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.scenes.choicesAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "A father and child sharing a story"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.scenes.generationAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "A grandmother and grandson reading a fairy tale on LumiqTablet"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.print",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.print.eyebrow",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "LumiqTablet × Lumiq Print"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.print.title",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Their own story,\nbound to keep."
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.print.body",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Lumiq Print turns ImagiMe stories from Tablet into hardcover books, with your child’s name and likeness as the hero."
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.print.link",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Discover Lumiq Print"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.readingTitle",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Room to read and explore."
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.privacyLabel",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Family data"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.faq",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Frequently asked questions"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.deviceAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Front and back of the orange LumiqTablet"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.angleAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "LumiqTablet display and orange frame"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.imagimeAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "A child showing an ImagiMe story with herself as the hero"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.parentAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "A parent and child reviewing reading controls on Tablet"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.adFreeAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "A child seen from the side and behind, reading a fairy tale on an orange tablet"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.buyNow",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Buy now"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.branching",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.branching.label",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Three paths through a fairy tale forest"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.branching.alt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Orange tablet leaning gently back, displaying three forest paths"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.branching.bridge",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Cross the little bridge"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.branching.trail",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Follow the sunlit trail"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.branching.house",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "Visit the mushroom house"
+  },
+  {
+    "path": "messages.en.BrandTabletDetail.adFreeBadge",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandTabletDetail",
+    "initialValue": "ad free"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.explore",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "探索故事世界"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.features",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.features.title",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "故事、互動與想像。"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.features.label",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "選擇故事體驗"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.scenes",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.scenes.title",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "和家人探索經典故事"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.scenes.label",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "故事場景"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.scenes.previous",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "上一個場景"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.scenes.next",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "下一個場景"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.scenes.readingAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "孩子在家中使用橙色 LumiqTablet 閱讀"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.scenes.familyAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "母親陪女兒在 LumiqTablet 上選擇故事走向"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.scenes.choicesAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "父親和孩子一起讀故事"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.scenes.generationAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "祖母和孫子一起使用 LumiqTablet 讀童話"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.print",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.print.eyebrow",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "LumiqTablet × Lumiq Print"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.print.title",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "把自己的故事，\n留在書頁裡。"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.print.body",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "Lumiq Print 將 Tablet 上的 ImagiMe 故事製成精裝書。孩子的名字與樣貌，成為書中熟悉的主角。"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.print.link",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "認識 Lumiq Print"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.readingTitle",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "專心讀，也自在探索。"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.privacyLabel",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "家人的資料"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.faq",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "常見問題"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.deviceAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "LumiqTablet 橙色機身正面與背面"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.angleAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "LumiqTablet 螢幕與橙色邊框"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.imagimeAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "孩子展示以自己為主角的 ImagiMe 故事"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.parentAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "家長與孩子一起查看 Tablet 閱讀管理畫面"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.adFreeAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "孩子側背對鏡頭，閱讀橙色平板上的童話故事"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.buyNow",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "立即購買"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.branching",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.branching.label",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "三條路，三種故事走向"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.branching.alt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "稍微後傾的橙色平板，螢幕呈現森林三岔路"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.branching.bridge",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "走過小木橋"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.branching.trail",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "穿過森林光徑"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.branching.house",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "探訪蘑菇小屋"
+  },
+  {
+    "path": "messages.zh-hant.BrandTabletDetail.adFreeBadge",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandTabletDetail",
+    "initialValue": "ad free"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.explore",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "物語の世界へ"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.features",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.features.title",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "物語と選択、そして想像する楽しさ。"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.features.label",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "物語の体験を選ぶ"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.scenes",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.scenes.title",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "一緒に読んで、自分でも探検。"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.scenes.label",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "読書のシーン"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.scenes.previous",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "前のシーン"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.scenes.next",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "次のシーン"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.scenes.readingAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "自宅でオレンジ色の LumiqTablet を読む子ども"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.scenes.familyAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "LumiqTablet で物語の展開を選ぶ母と娘"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.scenes.choicesAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "物語を読む父親と子ども"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.scenes.generationAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "LumiqTablet で童話を読む祖母と孫の男の子"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.print",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.print.eyebrow",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "LumiqTablet × Lumiq Print"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.print.title",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "自分だけの物語を、\n一冊の本に。"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.print.body",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "Lumiq Print は、Tablet の ImagiMe ストーリーをハードカバーの本に仕上げます。お子さまの名前と姿が、物語の主人公になります。"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.print.link",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "Lumiq Print を見る"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.readingTitle",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "読むこと、探ることに集中。"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.privacyLabel",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "家族のデータ"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.faq",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "よくある質問"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.deviceAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "オレンジ色の LumiqTablet の前面と背面"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.angleAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "LumiqTablet の画面とオレンジ色のフレーム"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.imagimeAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "自分が主人公の ImagiMe ストーリーを見せる子ども"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.parentAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "Tablet の読書管理画面を見る親子"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.adFreeAlt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "横後ろから見た、オレンジ色のタブレットで童話を読む子ども"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.buyNow",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "今すぐ購入"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.branching",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.branching.label",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "3つの道から選ぶ、童話の森の物語"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.branching.alt",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "少し後ろに傾いたオレンジ色のタブレット。画面には森の3つの道"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.branching.bridge",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "木の橋を渡る"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.branching.trail",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "木漏れ日の道へ"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.branching.house",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "きのこの家へ"
+  },
+  {
+    "path": "messages.ja.BrandTabletDetail.adFreeBadge",
+    "pages": [
+      "/products/tablet"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandTabletDetail",
+    "initialValue": "ad free"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.explore",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Explore product details"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "A small disc. An everyday companion."
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.label",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Explore OlaGo features"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.today",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.today.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Today at a glance"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.today.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "See the time, weather, steps and reminders on the round display, with your familiar character along for the day."
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.voice",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.voice.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "One-touch voice"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.voice.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Record a thought with one touch, and interact with friends and your character."
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.charging",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.charging.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Charge and sync"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.charging.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Place OlaGo back on Ola’s magnetic dock to charge and sync automatically."
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.sos",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.sos.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "SOS alarm"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.features.sos.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Use the loud SOS alarm when you need to draw attention nearby."
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.scenes",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.scenes.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Along for your everyday."
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.scenes.label",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Everyday scenes"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.scenes.previous",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Previous scene"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.scenes.next",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Next scene"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.scenes.weatherAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Woman checking OlaGo by the doorway"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.scenes.outdoorAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Woman holding OlaGo outdoors"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.scenes.journalAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Man holding OlaGo beside a sofa"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.scenes.homeAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Woman bringing OlaGo back to Ola at home"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.pair",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.pair.eyebrow",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "03 / LumiqOla + OlaGo"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.pair.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Ola’s companionship goes with you."
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.pair.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Take OlaGo when you head out. Place it back on the magnetic dock when you return, keeping your character and daily interactions connected."
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.pair.link",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Meet LumiqOla"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.pair.alt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Detached OlaGo disc alongside the LumiqOla device"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.deviceAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "OlaGo disc and side buttons"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.included",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Included with LumiqOla"
+  },
+  {
+    "path": "messages.en.BrandOlaGoDetail.buyNow",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandOlaGoDetail",
+    "initialValue": "Buy now"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.explore",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "探索產品細節"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "小小圓盤，日常都在。"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.label",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "探索 OlaGo 功能"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.today",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.today.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "今日資訊"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.today.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "時間、天氣、步數與提醒，在圓形螢幕上一眼查看。熟悉的角色也跟著你出門。"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.voice",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.voice.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "一鍵語音"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.voice.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "按一下錄下聲音，記下沿途的想法，也能與朋友及角色互動。"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.charging",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.charging.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "磁吸充電與同步"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.charging.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "回家後放回 Ola 磁吸底座，OlaGo 便會自動充電與同步。"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.sos",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.sos.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "SOS 警報"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.features.sos.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "需要引起周圍注意時，使用高響度 SOS 警報。"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.scenes",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail"
+  }
+];
+const fields10: readonly (ContentField & {optionalGroup:string})[] = [
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.scenes.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "陪你走進日常。"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.scenes.label",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "使用場景"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.scenes.previous",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "上一個生活場景"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.scenes.next",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "下一個生活場景"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.scenes.weatherAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "在玄關查看 OlaGo 的女性"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.scenes.outdoorAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "戶外手持 OlaGo 查看資訊的女性"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.scenes.journalAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "在沙發旁手持 OlaGo 的男性"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.scenes.homeAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "在家中將 OlaGo 帶回 Ola 主機旁的女性"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.pair",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.pair.eyebrow",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "03 / LumiqOla + OlaGo"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.pair.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "Ola 的陪伴，隨你同行。"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.pair.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "出門時帶走 OlaGo，回家後放回磁吸底座。角色、資訊與日常互動，延續在兩部裝置之間。"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.pair.link",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "認識 LumiqOla"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.pair.alt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "獨立的 OlaGo 圓盤與 LumiqOla 主機"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.deviceAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "OlaGo 圓盤機身及側邊按鍵"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.included",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "隨 LumiqOla 提供"
+  },
+  {
+    "path": "messages.zh-hant.BrandOlaGoDetail.buyNow",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
+    "initialValue": "立即購買"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.explore",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "製品の詳細を見る"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "小さな円盤に、毎日を。"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.label",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "OlaGo の機能"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.today",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.today.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "今日の情報"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.today.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "時刻、天気、歩数、リマインダーを円形画面で確認。おなじみのキャラクターも一緒です。"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.voice",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.voice.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "ワンタッチ音声録音"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.voice.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "ワンタッチで思いついたことを録音。友人やキャラクターとの交流にも。"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.charging",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.charging.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "充電と同期"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.charging.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "Ola のマグネット式ドックに戻すと、自動で充電と同期を行います。"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.sos",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.sos.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "SOS アラーム"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.features.sos.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "周囲に注意を促したいときに、大音量の SOS アラームを使えます。"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.scenes",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.scenes.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "日々のお出かけに。"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.scenes.label",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "利用シーン"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.scenes.previous",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "前のシーン"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.scenes.next",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "次のシーン"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.scenes.weatherAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "玄関で OlaGo を確認する女性"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.scenes.outdoorAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "屋外で OlaGo を持つ女性"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.scenes.journalAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "ソファのそばで OlaGo を持つ男性"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.scenes.homeAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "Ola のそばに OlaGo を持ち帰る女性"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.pair",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.pair.eyebrow",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "03 / LumiqOla + OlaGo"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.pair.title",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "Ola の仲間を、外へ。"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.pair.body",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "外出時には OlaGo を持って。帰宅したらマグネット式ドックに戻して、キャラクターや日々のやり取りをつなぎます。"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.pair.link",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "LumiqOla を見る"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.pair.alt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "LumiqOla と取り外した OlaGo"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.deviceAlt",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "OlaGo の円形本体と側面ボタン"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.included",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "LumiqOla に付属"
+  },
+  {
+    "path": "messages.ja.BrandOlaGoDetail.buyNow",
+    "pages": [
+      "/products/ola-go"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandOlaGoDetail",
+    "initialValue": "今すぐ購入"
+  },
+  {
+    "path": "messages.en.BrandMembers",
+    "pages": [
+      "/members"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandMembers"
+  },
+  {
+    "path": "messages.en.BrandMembers.title",
+    "pages": [
+      "/members"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.en.BrandMembers",
+    "initialValue": "Your account"
+  },
+  {
+    "path": "messages.zh-hant.BrandMembers",
+    "pages": [
+      "/members"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandMembers"
+  },
+  {
+    "path": "messages.zh-hant.BrandMembers.title",
+    "pages": [
+      "/members"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.zh-hant.BrandMembers",
+    "initialValue": "您的帳號"
+  },
+  {
+    "path": "messages.ja.BrandMembers",
+    "pages": [
+      "/members"
+    ],
+    "type": "object",
+    "maxLength": null,
+    "icuSignature": null,
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": false,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandMembers"
+  },
+  {
+    "path": "messages.ja.BrandMembers.title",
+    "pages": [
+      "/members"
+    ],
+    "type": "string",
+    "maxLength": 2000,
+    "icuSignature": "",
+    "mediaPurpose": null,
+    "adminOnly": false,
+    "editable": true,
+    "owner": "snapshot",
+    "optionalGroup": "messages.ja.BrandMembers",
+    "initialValue": "アカウント"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_7f3006d2b59646e4",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_7f3006d2b59646e4",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_7f3006d2b59646e4",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_7f3006d2b59646e4.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_7f3006d2b59646e4",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_7f3006d2b59646e4.url",
+    "type": "string",
+    "initialValue": "/assets/story/review-20261205/brand-film.mp4"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_7f3006d2b59646e4",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_7f3006d2b59646e4.alt",
+    "type": "string",
+    "initialValue": "LUMIQ brand film"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_7f3006d2b59646e4",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_7f3006d2b59646e4.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_7f3006d2b59646e4",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_7f3006d2b59646e4.profile",
+    "type": "string",
+    "fixedValue": "film"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_20b2ef3c8c8e8f76",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_20b2ef3c8c8e8f76",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_20b2ef3c8c8e8f76",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_20b2ef3c8c8e8f76.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_20b2ef3c8c8e8f76",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_20b2ef3c8c8e8f76.url",
+    "type": "string",
+    "initialValue": "/assets/story/review-20261205/brand-film-poster.jpg"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_20b2ef3c8c8e8f76",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_20b2ef3c8c8e8f76.alt",
+    "type": "string",
+    "initialValue": "LUMIQ brand film poster"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_20b2ef3c8c8e8f76",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_20b2ef3c8c8e8f76.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/about"
+    ],
+    "optionalGroup": "media.asset_20b2ef3c8c8e8f76",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_20b2ef3c8c8e8f76.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products"
+    ],
+    "optionalGroup": "media.asset_52be106302fc9ab4",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_52be106302fc9ab4",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products"
+    ],
+    "optionalGroup": "media.asset_52be106302fc9ab4",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_52be106302fc9ab4.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products"
+    ],
+    "optionalGroup": "media.asset_52be106302fc9ab4",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_52be106302fc9ab4.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/friends-product.webp"
+  },
+  {
+    "pages": [
+      "/products"
+    ],
+    "optionalGroup": "media.asset_52be106302fc9ab4",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_52be106302fc9ab4.alt",
+    "type": "string",
+    "initialValue": "LUMIQ Friends"
+  },
+  {
+    "pages": [
+      "/products"
+    ],
+    "optionalGroup": "media.asset_52be106302fc9ab4",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_52be106302fc9ab4.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products"
+    ],
+    "optionalGroup": "media.asset_52be106302fc9ab4",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_52be106302fc9ab4.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4e4f560cd6d688c9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4e4f560cd6d688c9",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4e4f560cd6d688c9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4e4f560cd6d688c9.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4e4f560cd6d688c9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_4e4f560cd6d688c9.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/lumi.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4e4f560cd6d688c9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_4e4f560cd6d688c9.alt",
+    "type": "string",
+    "initialValue": "LUMI"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4e4f560cd6d688c9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4e4f560cd6d688c9.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4e4f560cd6d688c9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4e4f560cd6d688c9.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_39f25a5448ddf332",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_39f25a5448ddf332",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_39f25a5448ddf332",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_39f25a5448ddf332.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_39f25a5448ddf332",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_39f25a5448ddf332.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/nini.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_39f25a5448ddf332",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_39f25a5448ddf332.alt",
+    "type": "string",
+    "initialValue": "NINI"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_39f25a5448ddf332",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_39f25a5448ddf332.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_39f25a5448ddf332",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_39f25a5448ddf332.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4d61fd09bdddf461",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4d61fd09bdddf461",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4d61fd09bdddf461",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4d61fd09bdddf461.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4d61fd09bdddf461",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_4d61fd09bdddf461.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/nana.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4d61fd09bdddf461",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_4d61fd09bdddf461.alt",
+    "type": "string",
+    "initialValue": "NaNa"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4d61fd09bdddf461",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4d61fd09bdddf461.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4d61fd09bdddf461",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4d61fd09bdddf461.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_56d0c629dda0ca58",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_56d0c629dda0ca58",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_56d0c629dda0ca58",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_56d0c629dda0ca58.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_56d0c629dda0ca58",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_56d0c629dda0ca58.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/kabi.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_56d0c629dda0ca58",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_56d0c629dda0ca58.alt",
+    "type": "string",
+    "initialValue": "Kabi"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_56d0c629dda0ca58",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_56d0c629dda0ca58.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_56d0c629dda0ca58",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_56d0c629dda0ca58.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_fddc63767cb96f05",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_fddc63767cb96f05",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_fddc63767cb96f05",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_fddc63767cb96f05.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_fddc63767cb96f05",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_fddc63767cb96f05.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/brave.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_fddc63767cb96f05",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_fddc63767cb96f05.alt",
+    "type": "string",
+    "initialValue": "Brave"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_fddc63767cb96f05",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_fddc63767cb96f05.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_fddc63767cb96f05",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_fddc63767cb96f05.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_72ac882089c17930",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_72ac882089c17930",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_72ac882089c17930",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_72ac882089c17930.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_72ac882089c17930",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_72ac882089c17930.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/bobo.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_72ac882089c17930",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_72ac882089c17930.alt",
+    "type": "string",
+    "initialValue": "BOBO"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_72ac882089c17930",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_72ac882089c17930.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_72ac882089c17930",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_72ac882089c17930.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_a77327ac26c53644",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_a77327ac26c53644",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_a77327ac26c53644",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_a77327ac26c53644.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_a77327ac26c53644",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_a77327ac26c53644.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/world.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_a77327ac26c53644",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_a77327ac26c53644.alt",
+    "type": "string",
+    "initialValue": "LUMIQ six-island concept artwork"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_a77327ac26c53644",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_a77327ac26c53644.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_a77327ac26c53644",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_a77327ac26c53644.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_764fa06a2b8a0b61",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_764fa06a2b8a0b61",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_764fa06a2b8a0b61",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_764fa06a2b8a0b61.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_764fa06a2b8a0b61",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_764fa06a2b8a0b61.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/feed.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_764fa06a2b8a0b61",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_764fa06a2b8a0b61.alt",
+    "type": "string",
+    "initialValue": "Choose a treat"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_764fa06a2b8a0b61",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_764fa06a2b8a0b61.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_764fa06a2b8a0b61",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_764fa06a2b8a0b61.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_9c8bf962b5820dd6",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9c8bf962b5820dd6",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_9c8bf962b5820dd6",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9c8bf962b5820dd6.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_9c8bf962b5820dd6",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_9c8bf962b5820dd6.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/home.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_9c8bf962b5820dd6",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_9c8bf962b5820dd6.alt",
+    "type": "string",
+    "initialValue": "Daily care"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_9c8bf962b5820dd6",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9c8bf962b5820dd6.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_9c8bf962b5820dd6",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9c8bf962b5820dd6.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_dc74de51f93e7c9c",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_dc74de51f93e7c9c",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_dc74de51f93e7c9c",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_dc74de51f93e7c9c.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_dc74de51f93e7c9c",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_dc74de51f93e7c9c.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/ball.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_dc74de51f93e7c9c",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_dc74de51f93e7c9c.alt",
+    "type": "string",
+    "initialValue": "Play Ball"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_dc74de51f93e7c9c",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_dc74de51f93e7c9c.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_dc74de51f93e7c9c",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_dc74de51f93e7c9c.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_c5a9722885a0dab1",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_c5a9722885a0dab1",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_c5a9722885a0dab1",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_c5a9722885a0dab1.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_c5a9722885a0dab1",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_c5a9722885a0dab1.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/bubble.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_c5a9722885a0dab1",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_c5a9722885a0dab1.alt",
+    "type": "string",
+    "initialValue": "Bubble Pop"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_c5a9722885a0dab1",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_c5a9722885a0dab1.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_c5a9722885a0dab1",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_c5a9722885a0dab1.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_37cb8adaa666e61b",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_37cb8adaa666e61b",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_37cb8adaa666e61b",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_37cb8adaa666e61b.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_37cb8adaa666e61b",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_37cb8adaa666e61b.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/hide-found.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_37cb8adaa666e61b",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_37cb8adaa666e61b.alt",
+    "type": "string",
+    "initialValue": "Hide & Seek"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_37cb8adaa666e61b",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_37cb8adaa666e61b.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_37cb8adaa666e61b",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_37cb8adaa666e61b.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_925ea39d1e6b85eb",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_925ea39d1e6b85eb",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_925ea39d1e6b85eb",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_925ea39d1e6b85eb.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_925ea39d1e6b85eb",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_925ea39d1e6b85eb.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/decorate.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_925ea39d1e6b85eb",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_925ea39d1e6b85eb.alt",
+    "type": "string",
+    "initialValue": "Room decoration"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_925ea39d1e6b85eb",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_925ea39d1e6b85eb.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_925ea39d1e6b85eb",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_925ea39d1e6b85eb.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4f2c1ba182903796",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4f2c1ba182903796",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4f2c1ba182903796",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4f2c1ba182903796.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4f2c1ba182903796",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_4f2c1ba182903796.url",
+    "type": "string",
+    "initialValue": "/assets/companions-20261205/hide.webp"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4f2c1ba182903796",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_4f2c1ba182903796.alt",
+    "type": "string",
+    "initialValue": "A world of your own"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4f2c1ba182903796",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4f2c1ba182903796.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/friends"
+    ],
+    "optionalGroup": "media.asset_4f2c1ba182903796",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4f2c1ba182903796.profile",
+    "type": "string",
+    "fixedValue": "public-content"
+  },
+  {
     "path": "media.asset_dc26b27fe3117728",
     "pages": [
       "/products/nest"
@@ -21828,7 +32726,9 @@ const fields7: readonly (ContentField & {optionalGroup:string})[] = [
     ],
     "optionalGroup": "media.asset_1cda2c90e6c65f98",
     "initialValue": "成人与长辈一起使用 LumiqOla"
-  },
+  }
+];
+const fields11: readonly (ContentField & {optionalGroup:string})[] = [
   {
     "type": "string",
     "maxLength": 2000,
@@ -22828,5 +33728,5 @@ const fields7: readonly (ContentField & {optionalGroup:string})[] = [
     "fixedValue": "asset_60e4bc7ccaae7717"
   }
 ];
-export const brandContentFields: readonly (ContentField & {optionalGroup:string})[] = [...fields0,...fields1,...fields2,...fields3,...fields4,...fields5,...fields6,...fields7];
+export const brandContentFields: readonly (ContentField & {optionalGroup:string})[] = [...fields0,...fields1,...fields2,...fields3,...fields4,...fields5,...fields6,...fields7,...fields8,...fields9,...fields10,...fields11];
 export const brandContentPolicy: readonly ContentRule[] = brandContentFields;

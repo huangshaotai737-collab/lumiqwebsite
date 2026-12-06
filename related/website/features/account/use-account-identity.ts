@@ -5,7 +5,7 @@ import {accountRevisionKey} from './session-event';
 
 /** Only current verified server reads may reveal member data. Each uncertainty
  * invalidates every earlier read/save, including completions after unmount. */
-export function useAccountIdentity(expectedUserId?: string | null) {
+export function useAccountIdentity(expectedUserId?: string | null, enabled = true) {
   const [profile,setProfile]=useState<Profile|null>(null);
   const [status,setStatus]=useState<'checking'|'verified'|'invalid'|'unavailable'>('checking');
   const [generation,setGeneration]=useState(0);
@@ -28,6 +28,7 @@ export function useAccountIdentity(expectedUserId?: string | null) {
     }catch{if(active.current && epoch.current===token)setStatus('unavailable');}
   },[expectedUserId,invalidate]);
   useEffect(()=>{
+    if (!enabled) return;
     const identityEpoch=epoch;
     active.current=true;
     const check=()=>{void revalidate();};
@@ -40,7 +41,7 @@ export function useAccountIdentity(expectedUserId?: string | null) {
     window.addEventListener('pagehide',hide);
     check();
     return ()=>{active.current=false;++identityEpoch.current;window.removeEventListener('storage',storage);window.removeEventListener(accountRevisionKey,check);window.removeEventListener('focus',check);window.removeEventListener('pageshow',check);window.removeEventListener('pagehide',hide);};
-  },[invalidate,revalidate]);
+  },[enabled,invalidate,revalidate]);
   const current=useCallback((token:number)=>active.current && epoch.current===token,[]);
   const save=useCallback((value:Profile,token:number)=>{if(current(token))setProfile(value);},[current]);
   return {profile,status,generation,current,save,invalidate,revalidate};

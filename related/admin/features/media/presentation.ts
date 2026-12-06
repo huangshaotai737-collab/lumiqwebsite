@@ -42,6 +42,11 @@ const titles: Record<string, string> = {
   'print': '互動體驗・Print', 'ola-go-ui': '首頁 Ola 與 Go 介面',
   'hero-unified': '首頁開場背景', 'products': '產品區背景', 'family': '家庭生活區背景',
   'experiences': '互動體驗區背景', 'safety': '安心陪伴區背景', 'films': '影片區背景', 'join': '加入候補區背景',
+  'brand-film': '關於我們宣傳片', 'brand-film-poster': '關於我們宣傳片封面',
+  'friends-product': 'Friends 橙色絨毛掛件', 'lumi': 'LUMI 角色圖', 'nini': 'NINI 角色圖', 'nana': 'NaNa 角色圖', 'kabi': 'Kabi 角色圖',
+  'brave': 'Brave 角色圖', 'bobo': 'BOBO 角色圖', 'world': '六座心光島嶼',
+  'feed': '選擇點心', 'home': '日常照顧', 'ball': '玩球', 'bubble': '戳泡泡',
+  'hide-found': '找到朋友', 'decorate': '房間佈置', 'hide': '自己的小天地',
   'about': '關於我們背景', 'story': '品牌故事背景', 'media': '媒體區背景', 'plans': '方案介紹背景',
   'prelaunch': '候補報名背景', 'faq': '常見問題背景', 'contact': '聯繫我們背景',
   'terms': '服務條款背景', 'cookies': 'Cookie 政策背景', 'child-safety': '兒童安全背景',
@@ -72,6 +77,8 @@ export function mediaPresentation(key: string) {
     : /tablet-detail|product-scenes[^/]*\/tablet-|western-scenes[^/]*\/tablet-/.test(path) ? 'Tablet'
     : /ola-detail|western-scenes[^/]*\/ola-/.test(path) ? 'Ola'
     : /print-detail/.test(path) ? 'Print'
+    : path.startsWith('/assets/story/review-20261205/') ? '關於我們'
+    : path.startsWith('/assets/companions-20261205/') ? 'LUMIQ Friends'
     : /\/story\/|lumiq-story-family/.test(path) ? '品牌故事'
     : /\/brand\//.test(path) ? '品牌標誌' : /\/web\/|\/products\//.test(path) ? '產品共用' : '首頁';
   const format = 'readOnlyReason' in profile ? '透明人物・唯讀' : profile.kind === 'video' ? '影片' : profile.companions.length ? '影片封面' : background ? '背景圖片' : '圖片';

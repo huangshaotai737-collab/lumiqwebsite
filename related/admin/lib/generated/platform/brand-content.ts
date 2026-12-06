@@ -12,25 +12,55 @@ import {brandContentReplacements} from './brand-replacements';
 import {brandUpdateMessages} from './brand-update';
 import {brandMediaDefaults} from './brand-media';
 import {brandFooterMessages} from './brand-footer';
-import {brandAboutMessages} from './brand-about';
+import {brandAboutMessages, brandAboutFilmMessages} from './brand-about';
 
-/** Additive copy only. Historical releases and their signed snapshots stay intact. */
-export const brandContentMessages = {
-  en: {BrandAbout:brandAboutMessages.en, BrandSceneDetails:brandSceneDetailsMessages["en"], BrandPrintPresentation:brandPrintPresentationMessages.en, BrandPresentation:brandPresentationMessages.en, BrandFaq:brandFaqMessages.en, BrandStoryFaq:brandStoryFaqMessages.en, BrandTablet:brandTabletMessages.en, BrandOrb:brandOrbMessages.en, BrandPlans:brandPlansMessages.en, BrandOlaGo:brandOlaGoMessages.en, BrandProducts:brandProductsMessages.en, BrandUpdate:brandUpdateMessages.en, BrandFooter:brandFooterMessages.en},
-  'zh-hant': {BrandAbout:brandAboutMessages['zh-hant'], BrandSceneDetails:brandSceneDetailsMessages["zh-hant"], BrandPrintPresentation:brandPrintPresentationMessages['zh-hant'], BrandPresentation:brandPresentationMessages['zh-hant'], BrandFaq:brandFaqMessages['zh-hant'], BrandStoryFaq:brandStoryFaqMessages['zh-hant'], BrandTablet:brandTabletMessages['zh-hant'], BrandOrb:brandOrbMessages['zh-hant'], BrandPlans:brandPlansMessages['zh-hant'], BrandOlaGo:brandOlaGoMessages['zh-hant'], BrandProducts:brandProductsMessages['zh-hant'], BrandUpdate:brandUpdateMessages['zh-hant'], BrandFooter:brandFooterMessages['zh-hant']},
-  ja: {BrandAbout:brandAboutMessages.ja, BrandSceneDetails:brandSceneDetailsMessages["ja"], BrandPrintPresentation:brandPrintPresentationMessages.ja, BrandPresentation:brandPresentationMessages.ja, BrandFaq:brandFaqMessages.ja, BrandStoryFaq:brandStoryFaqMessages.ja, BrandTablet:brandTabletMessages.ja, BrandOrb:brandOrbMessages.ja, BrandPlans:brandPlansMessages.ja, BrandOlaGo:brandOlaGoMessages.ja, BrandProducts:brandProductsMessages.ja, BrandUpdate:brandUpdateMessages.ja, BrandFooter:brandFooterMessages.ja},
-};
+import {brandPlansOverviewMessages} from './brand-plans-overview';
+import {brandFriendsCardMessages} from './brand-friends-card';
+import {brandFriendsMessages} from './brand-friends';
+import {brandTabletDetailMessages} from './brand-tablet-detail';
+import {brandOlaGoDetailMessages} from './brand-olago-detail';
+import {brandMembersMessages, withCurrentProductHeadings} from './brand-editor-headings';
+import {withProductHeadings} from './brand-product-headings';
+import type {Locale} from './core';
+
+function brandMessages(locale: Locale) {
+  return {
+    BrandAbout: brandAboutMessages[locale], BrandAboutFilm: brandAboutFilmMessages[locale], BrandSceneDetails: brandSceneDetailsMessages[locale],
+    BrandPrintPresentation: brandPrintPresentationMessages[locale], BrandPresentation: brandPresentationMessages[locale],
+    BrandFaq: brandFaqMessages[locale], BrandStoryFaq: brandStoryFaqMessages[locale], BrandTablet: brandTabletMessages[locale],
+    BrandOrb: brandOrbMessages[locale], BrandPlans: brandPlansMessages[locale], BrandOlaGo: brandOlaGoMessages[locale],
+    BrandProducts: brandProductsMessages[locale], BrandUpdate: brandUpdateMessages[locale], BrandFooter: brandFooterMessages[locale],
+    BrandPlansOverview: brandPlansOverviewMessages[locale], BrandFriends: brandFriendsMessages[locale],
+    BrandFriendsCard: brandFriendsCardMessages[locale],
+    BrandTabletDetail: brandTabletDetailMessages[locale], BrandOlaGoDetail: brandOlaGoDetailMessages[locale],
+    BrandMembers: brandMembersMessages[locale],
+  };
+}
+
+export const brandContentMessages = {en: brandMessages('en'), 'zh-hant': brandMessages('zh-hant'), ja: brandMessages('ja')};
+
+// Saved leaves, including empty strings, take precedence. Clone only the default
+// branches we populate so legacy mappings cannot mutate either input.
+function fillDefaults(defaults: MessageTree, saved: MessageTree): MessageTree {
+  const result = {...saved};
+  for (const [key, fallback] of Object.entries(defaults)) {
+    const value = saved[key];
+    if (typeof fallback === 'object') result[key] = fillDefaults(fallback, typeof value === 'object' ? value : {});
+    else if (!Object.hasOwn(saved, key)) result[key] = fallback;
+  }
+  return result;
+}
 
 /** Renderer/editor defaults plus exact migrations of superseded pricing copy.
  * Never mutates the input or a historical release in storage. */
 export function withBrandContent(snapshot:ContentSnapshot):ContentSnapshot {
   const messages={...snapshot.messages};
   for(const locale of ['en','zh-hant','ja'] as const) {
-    messages[locale]={...structuredClone(brandContentMessages[locale]) as Record<string,MessageTree>,...snapshot.messages[locale]};
+    messages[locale] = fillDefaults(brandContentMessages[locale], snapshot.messages[locale]);
   }
   // The brand confirmed Orb's suggested price on 2026-12-06. Upgrade only the
   // former pending value; retain separately edited prices and stored releases.
-  const products = snapshot.products.nest.price.kind === 'pending'
+  const products = snapshot.products.nest.price.kind === 'pending' && !Object.values(snapshot.messages).some(language => language.BrandPlansOverview)
     ? {...snapshot.products, nest: {...snapshot.products.nest, price: {kind: 'usd' as const, amount: 289}}}
     : snapshot.products;
   const result={...snapshot,products,messages,media:{...structuredClone(brandMediaDefaults),...snapshot.media}};
@@ -44,6 +74,10 @@ export function withBrandContent(snapshot:ContentSnapshot):ContentSnapshot {
     const leaf=keys.pop()!;
     const parent=keys.reduce<unknown>((node,key)=>(node as Record<string,unknown>)[key],messages[language][namespace]);
     (parent as Record<string,unknown>)[leaf]=value;
+    if (namespace === 'BrandAbout' && leaf === 'title1') {
+      // A pre-redesign title occupied the entire heading.
+      Object.assign(parent as MessageTree, {title2: '', title3: ''});
+    }
   }
   // Published snapshots may still carry the previous pricing defaults.
   const oldPricing = {
@@ -52,6 +86,12 @@ export function withBrandContent(snapshot:ContentSnapshot):ContentSnapshot {
     ja: {faq: 'LumiqTablet：希望小売価格 USD599、VIP は USD359 から。LumiqOla：希望小売価格 USD899、VIP は USD539 から。', annual: '年間の支払総額 {amount}'},
   };
   for (const locale of ['en', 'zh-hant', 'ja'] as const) {
+    const saved = snapshot.messages[locale];
+    const productCopy = withProductHeadings(locale, messages[locale], saved);
+    // The overview and revised product headings shipped in the same editor version.
+    // Once saved in that version, even an intentional return to a former title is an edit.
+    messages[locale] = Object.hasOwn(saved, 'BrandPlansOverview')
+      ? productCopy : withCurrentProductHeadings(productCopy, locale);
     const faq = messages[locale].BrandFaq as MessageTree;
     if (faq.a8 === oldPricing[locale].faq) messages[locale].BrandFaq = {...faq, a8: brandFaqMessages[locale].a8};
     const plans = messages[locale].BrandPlans as MessageTree;

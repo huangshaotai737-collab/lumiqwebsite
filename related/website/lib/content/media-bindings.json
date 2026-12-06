@@ -225,7 +225,7 @@
         "kind": "Image",
         "property": "src",
         "source": "{cms.url(\"/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png\")}",
-        "alt": "{c.alts[3]}"
+        "alt": "{detail(\"deviceAlt\")}"
       },
       {
         "kind": "ProductFeatureVideo",
@@ -242,14 +242,14 @@
       {
         "kind": "object",
         "property": "src",
-        "source": "resolved===item.src?(item.id===\"home\"?\"/assets/ola-go-detail/scenes-20261202/home-close-16x9.png\":`/assets/ola-go-detail/scenes-wide-20261201/${item.id}${item.id===\"journal\"?\"-v2\":\"\"}.png`):resolved",
-        "alt": "c.sceneAlts[index]"
+        "source": "resolved === item.src ? src : resolved",
+        "alt": "detail(`scenes.${item.id}Alt`)"
       },
       {
         "kind": "Image",
         "property": "src",
         "source": "{pairImage===\"/assets/product-scenes-20261103/olago-home.webp\"?\"/assets/ola-go-detail/cutout-20261202/ola-and-go-transparent.png\":pairImage}",
-        "alt": "{c.alts[2]}"
+        "alt": "{detail(\"pair.alt\")}"
       }
     ]
   },
@@ -424,7 +424,7 @@
   "components/ProductSceneCarousel.tsx": {
     "occurrences": {
       "slide.alt": 1,
-      "slide.src": 3
+      "slide.src": 4
     },
     "uses": [
       {
@@ -452,7 +452,7 @@
         "kind": "Image",
         "property": "src",
         "source": "{p.img}",
-        "alt": "{selected ? `${p.name} · ${p.audience}` : \"\"}"
+        "alt": "{selected ? (p.id === friendsProduct.id && friendsSlot.alt !== friendsCardImage.alt ? friendsSlot.alt : `${p.name} · ${p.audience}`) : \"\"}"
       },
       {
         "kind": "Image",
@@ -503,37 +503,37 @@
   "components/TabletDetail.tsx": {
     "occurrences": {
       "\"/assets/tablet-detail/five-ways/imagime-v1.jpg\"": 1,
-      "\"/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png\"": 1,
       "\"/assets/tablet-detail/generated/tablet-family-new-scene-20261026.png\"": 1,
       "\"/assets/tablet-detail/generated/tablet-reading-lifestyle-v2.png\"": 1,
       "\"/assets/tablet-detail/original-20260915/tablet-hero-original-transparent.png\"": 1,
       "\"/assets/tablet-detail/original-20260915/tablet-three-quarter-transparent.png\"": 1,
-      "\"/assets/western-scenes-20260908/tablet-parent-controls-v2.webp\"": 1
+      "\"/assets/western-scenes-20260908/tablet-parent-controls-v2.webp\"": 1,
+      "cms.slot(\"asset_27bcf70b57b916d5\")": 1
     },
     "uses": [
       {
         "kind": "object",
         "property": "poster",
         "source": "\"classic-stories-720p-transparent.png\"",
-        "alt": "c.angleAlt"
+        "alt": "detail(\"angleAlt\")"
       },
       {
         "kind": "object",
         "property": "poster",
         "source": "\"imagime-720p-poster.jpg\"",
-        "alt": "c.imagimeAlt"
+        "alt": "detail(\"imagimeAlt\")"
       },
       {
         "kind": "Image",
         "property": "src",
         "source": "{hero}",
-        "alt": "{c.deviceAlt}"
+        "alt": "{detail(\"deviceAlt\")}"
       },
       {
         "kind": "Image",
         "property": "src",
-        "source": "{cms.url(experience.image) === experience.image ? \"/assets/tablet-detail/adfree-20261201/side-reading.png\" : cms.url(experience.image)}",
-        "alt": "{locale === \"zh-hant\" ? \"孩子側背對鏡頭，閱讀橙色平板上的童話故事\" : locale === \"ja\" ? \"横後ろから見た、オレンジ色のタブレットで童話を読む子ども\" : \"A child seen from the side and behind, reading a fairy tale on an orange tablet\"}"
+        "source": "{adFreeImage.assetId || adFreeImage.hidden ? adFreeImage.url : \"/assets/tablet-detail/adfree-20261201/side-reading.png\"}",
+        "alt": "{detail(\"adFreeAlt\")}"
       },
       {
         "kind": "ProductFeatureVideo",
@@ -557,19 +557,19 @@
         "kind": "object",
         "property": "src",
         "source": "useGalleryImage ? galleryImages[index] : resolved",
-        "alt": "c.alts[index]"
+        "alt": "detail(`scenes.${sceneAlts[index]}`)"
       },
       {
         "kind": "Image",
         "property": "src",
         "source": "{parents}",
-        "alt": "{c.parentAlt}"
+        "alt": "{detail(\"parentAlt\")}"
       },
       {
         "kind": "Image",
         "property": "src",
         "source": "{imagime}",
-        "alt": "{c.imagimeAlt}"
+        "alt": "{detail(\"imagimeAlt\")}"
       },
       {
         "kind": "ProductFeatureVideo",

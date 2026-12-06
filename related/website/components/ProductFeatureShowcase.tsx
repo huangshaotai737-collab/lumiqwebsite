@@ -4,9 +4,19 @@ import {useState, type CSSProperties, type KeyboardEvent, type ReactNode} from "
 import {Plus} from "lucide-react";
 import styles from "./ProductFeatureShowcase.module.css";
 
-export type ProductFeatureSlide = {id:string;label:string;description:ReactNode;media:ReactNode | ((active:boolean)=>ReactNode)};
+export type ProductFeatureSlide = {
+  id: string;
+  label: string;
+  labelPath?: string;
+  description: ReactNode;
+  descriptionPath?: string;
+  mediaPath?: string;
+  media: ReactNode | ((active:boolean) => ReactNode);
+};
 
-export default function ProductFeatureShowcase({id,title,label,slides}:{id:string;title:ReactNode;label:string;slides:ProductFeatureSlide[]}) {
+type ShowcaseProps = {id:string; title:ReactNode; titlePath?:string; label:string; slides:ProductFeatureSlide[]};
+
+export default function ProductFeatureShowcase({id, title, titlePath, label, slides}:ShowcaseProps) {
   const [selected,setSelected] = useState(0);
   const [expanded,setExpanded] = useState<number|null>(null);
   const [motion,setMotion] = useState(false);
@@ -30,17 +40,17 @@ export default function ProductFeatureShowcase({id,title,label,slides}:{id:strin
   }
 
   return <section id={id} className={styles.chapter} aria-labelledby={`${id}-title`} data-product-showcase="">
-    <h2 id={`${id}-title`} className={styles.heading}>{title}</h2>
+    <h2 id={`${id}-title`} className={styles.heading} data-cms-path={titlePath}>{title}</h2>
     <div className={styles.stage} data-showcase-stage="" data-motion={motion}>
       <div className={styles.visual}>
-        {slides.map((slide,index)=><div key={slide.id} className={styles.media} data-showcase-media={slide.id} data-active={selected===index} aria-hidden={selected!==index} inert={selected!==index}>{typeof slide.media === "function" ? slide.media(selected===index) : slide.media}</div>)}
+        {slides.map((slide,index)=><div key={slide.id} className={styles.media} data-showcase-media={slide.id} data-cms-path={slide.mediaPath} data-active={selected===index} aria-hidden={selected!==index} inert={selected!==index}>{typeof slide.media === "function" ? slide.media(selected===index) : slide.media}</div>)}
       </div>
       <div className={styles.controls} data-showcase-controls="" aria-label={label}>
         {slides.map((slide,index)=><div key={slide.id} className={styles.item} style={{"--pill-letters":slide.label.length} as CSSProperties} data-showcase-item={slide.id} data-open={expanded===index}>
-          <button type="button" id={`${id}-control-${slide.id}`} aria-label={slide.label} aria-expanded={expanded===index} aria-controls={`${id}-description-${slide.id}`} onClick={event=>select(index,event.detail>0)} onKeyDown={event=>move(event,index)}>
+          <button type="button" id={`${id}-control-${slide.id}`} data-cms-path={slide.labelPath} aria-label={slide.label} aria-expanded={expanded===index} aria-controls={`${id}-description-${slide.id}`} onClick={event=>select(index,event.detail>0)} onKeyDown={event=>move(event,index)}>
             <span className={styles.pillLabel}><span className={styles.icon} aria-hidden="true"><Plus size={14.4} strokeWidth={1.5} absoluteStrokeWidth/></span>{slide.label}</span>
           </button>
-          <div id={`${id}-description-${slide.id}`} className={styles.description} role="region" aria-labelledby={`${id}-control-${slide.id}`} aria-hidden={expanded!==index} inert={expanded!==index}><div><div className={styles.descriptionCopy}>{slide.description}</div></div></div>
+          <div id={`${id}-description-${slide.id}`} className={styles.description} role="region" aria-labelledby={`${id}-control-${slide.id}`} aria-hidden={expanded!==index} inert={expanded!==index}><div><div className={styles.descriptionCopy} data-cms-path={slide.descriptionPath}>{slide.description}</div></div></div>
         </div>)}
       </div>
     </div>

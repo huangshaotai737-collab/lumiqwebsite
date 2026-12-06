@@ -11,6 +11,7 @@ import { validateDraft } from './schema';
 import { attestSnapshot } from './validation-attestation';
 import { prepareReleaseAssets } from '@/features/media/service';
 import {currentSnapshot} from './current-snapshot';
+import {withBrandContent} from '@/lib/generated/platform/brand-content';
 import type { DraftDetails } from './draft-details';
 import mediaProfiles from '@/features/media/profiles.json';
 import { mediaPresentation } from '@/features/media/presentation';
@@ -85,16 +86,18 @@ export async function saveDraft(input: { id: UUID; expectedVersion: number; snap
   });
 }
 export async function createDraft(details?: { name?: string; summary?: string }): Promise<ContentResult<{ id: UUID; version: number; updatedAt: string }>> {
- return result(async () => {
-  const actor = await requireStaff(['admin', 'editor']);
-  const client = await createClient();
-  const published = await client.rpc('get_published_content'); sqlError(published.error);
-  const current = published.data as unknown as { snapshot: ContentSnapshot } | null;
-  if (!current && actor.role !== 'admin') throw new HttpError('FORBIDDEN', 403);
-  const saved = await saveDraft({ id: randomUUID(), expectedVersion: 0, snapshot: (current?.snapshot || currentSnapshot) as ContentSnapshot, ...details });
-  if (!saved.ok) throw new HttpError(saved.error, saved.error === 'FORBIDDEN' ? 403 : 503);
-  return saved.data;
- });
+  const source = await result(async () => {
+    const actor = await requireStaff(['admin', 'editor']);
+    const client = await createClient();
+    const published = await client.rpc('get_published_content'); sqlError(published.error);
+    const current = published.data as unknown as { snapshot: unknown } | null;
+    if (!current && actor.role !== 'admin') throw new HttpError('FORBIDDEN', 403);
+    // New drafts start with today's editable fields. The stored release and
+    // older drafts keep their original shape for verification and rollback.
+    return current ? withBrandContent(checked(current.snapshot)) : currentSnapshot;
+  });
+  if (!source.ok) return source;
+  return saveDraft({id: randomUUID(), expectedVersion: 0, snapshot: source.data, ...details});
 }
 async function readDraft(id: UUID) {
   const client = await createClient();

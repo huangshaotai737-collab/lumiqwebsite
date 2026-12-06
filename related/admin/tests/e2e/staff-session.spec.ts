@@ -134,7 +134,10 @@ test('website_locales_login_and_current_profile_denial',async({context,page})=> 
   const refreshedCookies = (await context.cookies()).filter(cookie=>cookie.name.startsWith('lumiq-website-auth')).sort((a,b)=>a.name.localeCompare(b.name)).map(cookie=>cookie.value).join('');
   const refreshedSession = JSON.parse(Buffer.from(refreshedCookies.slice(7),'base64url').toString('utf8'));
   expect(refreshedSession.refresh_token).not.toBe(previousRefresh);
+  const signedOut = page.waitForResponse(response => response.request().method() === 'POST' && response.url().endsWith('/api/auth/signout'));
   await page.getByRole('button',{name:'Sign out',exact:true}).click();
+  expect((await signedOut).status()).toBe(200);
+  await page.waitForURL('**/en/login?status=signed-out');
   await expect(page.getByText('You have signed out.',{exact:true})).toBeVisible();
   expect((await context.cookies()).filter(cookie=>cookie.name.startsWith('lumiq-website-auth'))).toHaveLength(0);
   await backend.from('profiles').update({access_state:'suspended'}).eq('user_id',memberId);

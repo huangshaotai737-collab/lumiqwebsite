@@ -2,7 +2,7 @@ import locations from './locations.json';
 export const mediaPages = [
   ['/', '首頁'], ['/products', '產品總覽'], ['/products/tablet', 'Tablet 詳情頁'],
   ['/products/ola', 'Ola 詳情頁'], ['/products/ola-go', 'Go 詳情頁'],
-  ['/products/nest', 'Orb 詳情頁'], ['/products/print', 'Print 詳情頁'],
+  ['/products/nest', 'Orb 詳情頁'], ['/products/print', 'Print 詳情頁'], ['/products/friends', 'LUMIQ Friends 詳情頁'],
   ['/story', '品牌故事'], ['/plans', '方案頁'], ['/members', '會員頁'],
   ['/about', '關於我們'], ['/contact', '聯絡我們'], ['/faq', '常見問題'],
   ['/prelaunch', '候補名單頁'], ['/legal/child-safety', '兒童安全'],

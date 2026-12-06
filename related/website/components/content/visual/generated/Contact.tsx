@@ -20,8 +20,8 @@ export default function ContactPage() {
     <SubPage
       className="contact-page"
       eyebrow={t("eyebrow")}
-      title={t("title")}
-      intro={t("intro")}
+      title={t("title")} titlePath={`messages.${cms.locale}.Contact.title`}
+      intro={t("intro")} introPath={`settings.contactText.${cms.locale}`}
     >
       {channels.map((c) => (
         <div key={c.email} className="contact-card">

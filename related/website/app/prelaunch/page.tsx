@@ -67,7 +67,7 @@ export default function PrelaunchPage() {
       </div>
       <section className="container" style={{ padding: "4rem 2rem", maxWidth: 760, textAlign: "center" }}>
         <span className="kicker" style={{ justifyContent: "center" }}>{t("eyebrow")}</span>
-        <Heading as="h1" className="lq-h1 serif" style={{ margin: "1rem 0 1.25rem", color: "var(--ink)" }}>
+        <Heading as="h1" data-cms-path={`messages.${cms.locale}.Prelaunch.title`} className="lq-h1 serif" style={{ margin: "1rem 0 1.25rem", color: "var(--ink)" }}>
           {t("title")}
         </Heading>
         <p className="lq-body" style={{ color: "var(--ink-3)", maxWidth: 520, margin: "0 auto 2.5rem" }}>

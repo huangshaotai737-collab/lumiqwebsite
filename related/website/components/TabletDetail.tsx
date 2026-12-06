@@ -4,52 +4,18 @@ import {useRef, type CSSProperties} from "react";
 import {useLocale, useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft, ArrowUpRight, Check} from "lucide-react";
 import Image from "@/components/content/ContentImage";
+import ContentLines from "@/components/content/ContentLines";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {useCartCopy} from "@/components/content/useCartCopy";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import {useProductTextReveal} from "@/components/useProductTextReveal";
 import {Link} from "@/i18n/navigation";
-import type {Locale} from "@/i18n/routing";
 import ProductFeatureShowcase from "./ProductFeatureShowcase";
 import ProductFeatureVideo from "./ProductFeatureVideo";
 import ProductSceneCarousel from "./ProductSceneCarousel";
 import TabletDetailBranching from "./TabletDetailBranching";
 import TabletDetailAdFree from "./TabletDetailAdFree";
 import styles from "./TabletDetail.module.css";
-
-const copy = {
-  "zh-hant": {
-    title: ["讓螢幕時間，", "變成故事時間。"],
-    intro: "故事、互動與想像。",
-    everyday: "和家人探索經典故事", everydayBody: "一個人的冒險，或全家人的故事時光。",
-    explore: "探索故事世界", previous: "上一個場景", next: "下一個場景", scene: "故事場景", choices: "選擇故事體驗",
-    printTitle: "把自己的故事，\n留在書頁裡。", printBody: "Lumiq Print 將 Tablet 上的 ImagiMe 故事製成精裝書。孩子的名字與樣貌，成為書中熟悉的主角。", printLink: "認識 Lumiq Print",
-    specs: "為閱讀而設計", specsTitle: "專心讀，也自在探索。", privacy: "家人的資料", faq: "常見問題",
-    scenes: ["自己讀，跟著好奇心探索。", "靠在一起，讀一段故事。", "和爸爸一起，聊聊故事裡的選擇。", "一個故事，連起不同世代。"],
-    alts: ["孩子在家中使用橙色 LumiqTablet 閱讀", "母親陪女兒在 LumiqTablet 上選擇故事走向", "父親和孩子一起讀故事", "祖母和孫子一起使用 LumiqTablet 讀童話"],
-    deviceAlt: "LumiqTablet 橙色機身正面與背面", angleAlt: "LumiqTablet 螢幕與橙色邊框", imagimeAlt: "孩子展示以自己為主角的 ImagiMe 故事", parentAlt: "家長與孩子一起查看 Tablet 閱讀管理畫面",
-  },
-  en: {
-    title: ["Make screen time", "story time."], intro: "Stories, choices, and a little imagination.",
-    everyday: "Read together. Explore on their own.", everydayBody: "An adventure for one, or story time for the whole family.",
-    explore: "Explore the stories", previous: "Previous scene", next: "Next scene", scene: "Story scenes", choices: "Choose a story experience",
-    printTitle: "Their own story,\nbound to keep.", printBody: "Lumiq Print turns ImagiMe stories from Tablet into hardcover books, with your child’s name and likeness as the hero.", printLink: "Discover Lumiq Print",
-    specs: "Designed for reading", specsTitle: "Room to read and explore.", privacy: "Family data", faq: "Frequently asked questions",
-    scenes: ["Follow their curiosity, one page at a time.", "Settle in for a story together.", "Talk through the story’s choices with Dad.", "Share a story across generations."],
-    alts: ["A child reading with an orange LumiqTablet at home", "A mother and daughter choosing a story path on LumiqTablet", "A father and child sharing a story", "A grandmother and grandson reading a fairy tale on LumiqTablet"],
-    deviceAlt: "Front and back of the orange LumiqTablet", angleAlt: "LumiqTablet display and orange frame", imagimeAlt: "A child showing an ImagiMe story with herself as the hero", parentAlt: "A parent and child reviewing reading controls on Tablet",
-  },
-  ja: {
-    title: ["スクリーンの時間を、", "物語の時間に。"], intro: "物語と選択、そして想像する楽しさ。",
-    everyday: "一緒に読んで、自分でも探検。", everydayBody: "ひとりの冒険にも、家族の読み聞かせにも。",
-    explore: "物語の世界へ", previous: "前のシーン", next: "次のシーン", scene: "読書のシーン", choices: "物語の体験を選ぶ",
-    printTitle: "自分だけの物語を、\n一冊の本に。", printBody: "Lumiq Print は、Tablet の ImagiMe ストーリーをハードカバーの本に仕上げます。お子さまの名前と姿が、物語の主人公になります。", printLink: "Lumiq Print を見る",
-    specs: "読書のためのデザイン", specsTitle: "読むこと、探ることに集中。", privacy: "家族のデータ", faq: "よくある質問",
-    scenes: ["好奇心のままに、ページをめくる。", "寄り添って、一緒に物語を読む。", "パパと物語の選択について話す。", "世代を超えて、一緒に楽しむ物語。"],
-    alts: ["自宅でオレンジ色の LumiqTablet を読む子ども", "LumiqTablet で物語の展開を選ぶ母と娘", "物語を読む父親と子ども", "LumiqTablet で童話を読む祖母と孫の男の子"],
-    deviceAlt: "オレンジ色の LumiqTablet の前面と背面", angleAlt: "LumiqTablet の画面とオレンジ色のフレーム", imagimeAlt: "自分が主人公の ImagiMe ストーリーを見せる子ども", parentAlt: "Tablet の読書管理画面を見る親子",
-  },
-};
 
 const hero = "/assets/tablet-detail/original-20260915/tablet-hero-original-transparent.png";
 const angle = "/assets/tablet-detail/original-20260915/tablet-three-quarter-transparent.png";
@@ -59,8 +25,10 @@ const imagime = "/assets/tablet-detail/five-ways/imagime-v1.jpg";
 const parents = "/assets/western-scenes-20260908/tablet-parent-controls-v2.webp";
 
 export default function TabletDetail() {
-  const locale = useLocale() as Locale;
-  const c = copy[locale];
+  const locale = useLocale();
+  const detail = useTranslations("BrandTabletDetail");
+  const path = (key:string) => `messages.${locale}.BrandTabletDetail.${key}`;
+  const brandPath = (key:string) => `messages.${locale}.BrandTablet.${key}`;
   const t = useTranslations("Tablet");
   const brand = useTranslations("BrandTablet");
   const prices = useTranslations("BrandPlans.hardware");
@@ -70,69 +38,80 @@ export default function TabletDetail() {
   const root = useRef<HTMLElement>(null);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
 
+  const adFreeImage = cms.slot("asset_27bcf70b57b916d5");
   const experiences = [
-    {image: angle, alt: c.angleAlt, video:"classic-stories-720p-transparent.webm", poster:"classic-stories-720p-transparent.png"},
-    {image: imagime, alt: c.imagimeAlt, video:"imagime-720p.mp4", poster:"imagime-720p-poster.jpg"},
-    {image: reading, alt: c.alts[0]},
-    {image: "/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png", alt: locale === "zh-hant" ? "母親與孩子一起使用 LumiqTablet 閱讀" : locale === "ja" ? "LumiqTablet で一緒に読む母と子" : "A mother and child reading together on LumiqTablet"},
+    {image: angle, slot: "asset_20f8d29a9929cb10", alt: detail("angleAlt"), video:"classic-stories-720p-transparent.webm", poster:"classic-stories-720p-transparent.png"},
+    {image: imagime, slot: "asset_8d201377bedb6b6b", alt: detail("imagimeAlt"), video:"imagime-720p.mp4", poster:"imagime-720p-poster.jpg"},
+    {image: reading, alt: detail("scenes.readingAlt")},
+    {image: adFreeImage.url, slot: "asset_27bcf70b57b916d5", alt: detail("adFreeAlt")},
   ];
   const scenes = [reading, family, "/assets/product-scenes-20261103/tablet-growth.webp", "/assets/product-scenes-20261103/tablet-stages.webp"];
+  const sceneAlts = ["readingAlt", "familyAlt", "choicesAlt", "generationAlt"];
+  const sceneSlots = ["asset_27170c74f4cc762f", "asset_4f5fb66ba7dc95fe", "asset_036ff7d78dd5ef35", "asset_60e4bc7ccaae7717"];
   const galleryReading = "/assets/tablet-detail/scenes-16x9-20261201/tablet-reading.png";
   const galleryGrowth = "/assets/tablet-detail/scenes-16x9-20261201/tablet-growth.png";
   const galleryImages = [galleryReading, "/assets/tablet-detail/scenes-16x9-20261201/tablet-retale-family.png", galleryGrowth, "/assets/tablet-detail/scenes-16x9-20261201/tablet-adfree-grandparent.png"];
 
   return <main ref={root} className={styles.page} style={{"--tablet-background": `url("${cms.url("/assets/subpage-backgrounds-20260915/products.webp")}")`} as CSSProperties}>
     <section className={styles.hero} aria-labelledby="tablet-title">
-      <Link href="/products" className={styles.back}><ArrowLeft size={19}/>{t("all").replace(/^←\s*/, "")}</Link>
+      <Link href="/products" className={styles.back} data-cms-path={`messages.${locale}.Tablet.all`}><ArrowLeft size={19}/>{t("all").replace(/^←\s*/, "")}</Link>
       <div className={styles.heroStage}>
-        <figure className={styles.heroProduct}><Image src={hero} alt={c.deviceAlt} width={2400} height={1376} priority sizes="(max-width: 900px) 88vw, 45vw"/></figure>
+        <figure className={styles.heroProduct} data-cms-path="media.asset_137d79f5442fc11a.assetId"><Image src={hero} alt={detail("deviceAlt")} width={2400} height={1376} priority sizes="(max-width: 900px) 88vw, 45vw"/></figure>
         <div className={styles.heroCopy}>
-          <div className={styles.heroHeading}><p className={styles.productName}>{product.name}</p>
-          <h1 id="tablet-title">{c.title[0]}<br/>{c.title[1]}</h1></div>
+          <div className={styles.heroHeading}><p className={styles.productName} data-cms-path="products.tablet.name">{product.name}</p>
+          <h1 id="tablet-title" data-cms-path={brandPath("hero.title")}><ContentLines text={brand("hero.title")}/></h1></div>
           <div className={styles.purchase}>
-            <div className={styles.price}><span>{prices("msrp")}</span><strong>{product.price.kind === "usd" ? `USD ${product.price.amount}` : cart.pending}</strong></div>
-            <AddToCartButton productId="tablet" variant="buy-now" className={styles.primary}/>
+            <div className={styles.price}><span data-cms-path={`messages.${locale}.BrandPlans.hardware.msrp`}>{prices("msrp")}</span><strong data-cms-path="products.tablet.price.kind">{product.price.kind === "usd" ? `USD ${product.price.amount}` : cart.pending}</strong></div>
+            <AddToCartButton productId="tablet" variant="buy-now" className={styles.primary} label={detail("buyNow")} labelPath={path("buyNow")}/>
           </div>
         </div>
       </div>
-      <a href="#tablet-stories" className={styles.scrollCue} aria-label={c.explore}><ArrowDown size={17}/></a>
+      <a href="#tablet-stories" className={styles.scrollCue} aria-label={detail("explore")} data-cms-path={path("explore")}><ArrowDown size={17}/></a>
     </section>
 
-    <ProductFeatureShowcase id="tablet-stories" title={c.intro} label={c.choices}
+    <ProductFeatureShowcase id="tablet-stories" title={detail("features.title")} titlePath={path("features.title")} label={detail("features.label")}
       slides={experiences.map((experience, index) => ({
         id: `tablet-story-${index + 1}`,
         label: brand(`stories.story${index + 1}Title`),
+        labelPath: brandPath(`stories.story${index + 1}Title`),
         description: brand(`stories.story${index + 1}Body`),
+        descriptionPath: brandPath(`stories.story${index + 1}Body`),
+        mediaPath: experience.slot && `media.${experience.slot}.assetId`,
         media: index === 2 ? (active:boolean)=><TabletDetailBranching active={active}/> : index === 3
-          ? (active:boolean)=><TabletDetailAdFree active={active} label={brand("stories.story4Title")}><Image src={cms.url(experience.image) === experience.image ? "/assets/tablet-detail/adfree-20261201/side-reading.png" : cms.url(experience.image)} alt={locale === "zh-hant" ? "孩子側背對鏡頭，閱讀橙色平板上的童話故事" : locale === "ja" ? "横後ろから見た、オレンジ色のタブレットで童話を読む子ども" : "A child seen from the side and behind, reading a fairy tale on an orange tablet"} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit:"contain"}}/></TabletDetailAdFree>
-          : experience.video
+          ? (active:boolean)=><TabletDetailAdFree active={active} label={brand("stories.story4Title")}><Image src={adFreeImage.assetId || adFreeImage.hidden ? adFreeImage.url : "/assets/tablet-detail/adfree-20261201/side-reading.png"} alt={detail("adFreeAlt")} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit:"contain"}}/></TabletDetailAdFree>
+          : experience.video && cms.url(experience.image) === experience.image
           ? (active:boolean)=><ProductFeatureVideo src={`/assets/tablet-detail/videos-20261201/${experience.video}`} poster={`/assets/tablet-detail/videos-20261201/${experience.poster}`} label={brand(`stories.story${index + 1}Title`)} active={active} fit={index === 0 ? "contain" : "cover"}/>
           : <Image src={experience.image} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit: "contain"}}/>,
       }))}/>
 
-    <ProductSceneCarousel id="tablet-everyday" eyebrow={t("activeTag")} title={c.everyday} label={c.scene}
-      previousLabel={c.previous} nextLabel={c.next}
+    <ProductSceneCarousel id="tablet-everyday" eyebrow={t("activeTag")} eyebrowPath={`messages.${locale}.Tablet.activeTag`} title={detail("scenes.title")} titlePath={path("scenes.title")} label={detail("scenes.label")}
+      previousLabel={detail("scenes.previous")} nextLabel={detail("scenes.next")}
       slides={scenes.map((src, index) => {
         const resolved = cms.url(src);
         const useGalleryImage = resolved === src;
         return {id: `tablet-scene-${index + 1}`, src: useGalleryImage ? galleryImages[index] : resolved,
-          alt: c.alts[index]};
+          alt: detail(`scenes.${sceneAlts[index]}`), hidden: cms.hidden(src), mediaPath: `media.${sceneSlots[index]}.assetId`};
       })}/>
 
     <section className={styles.parents} aria-labelledby="tablet-parents-title">
-      <header className={styles.sectionHeading}><p className={styles.eyebrow}>{brand("parents.eyebrow")}</p><h2 id="tablet-parents-title">{brand("parents.title")}</h2></header>
+      <header className={styles.sectionHeading}><p className={styles.eyebrow} data-cms-path={brandPath("parents.eyebrow")}>{brand("parents.eyebrow")}</p><h2 id="tablet-parents-title" data-cms-path={brandPath("parents.title")}>{brand("parents.title")}</h2></header>
       <div className={styles.parentLayout}>
-        <figure><Image src={parents} alt={c.parentAlt} width={3264} height={2448} sizes="(max-width: 900px) 88vw, 53vw"/></figure>
-        <div className={styles.parentCopy}><ul>{[1, 2, 3, 4, 5].map(number => <li key={number}><Check size={16} aria-hidden="true"/><div><h3>{brand(`parents.item${number}Title`)}</h3><p>{brand(`parents.item${number}Body`)}</p></div></li>)}</ul></div>
+        <figure data-cms-path="media.asset_b6773280778a1b03.assetId"><Image src={parents} alt={detail("parentAlt")} width={3264} height={2448} sizes="(max-width: 900px) 88vw, 53vw"/></figure>
+        <div className={styles.parentCopy}><ul>{[1, 2, 3, 4, 5].map(number => <li key={number}><Check size={16} aria-hidden="true"/><div><h3 data-cms-path={brandPath(`parents.item${number}Title`)}>{brand(`parents.item${number}Title`)}</h3><p data-cms-path={brandPath(`parents.item${number}Body`)}>{brand(`parents.item${number}Body`)}</p></div></li>)}</ul></div>
       </div>
     </section>
 
     <section className={styles.print} aria-labelledby="tablet-print-title">
-      <figure><Image src={imagime} alt={c.imagimeAlt} width={1448} height={1086} sizes="(max-width: 760px) 88vw, 45vw"/></figure>
-      <div><p className={styles.eyebrow}>LumiqTablet × Lumiq Print</p><h2 id="tablet-print-title">{c.printTitle.split("\n").map((line, index) => <span key={line}>{index > 0 && <br/>}{line}</span>)}</h2><p className={styles.body} data-scroll-copy="">{c.printBody}</p><Link href="/products/print" className={styles.textLink}>{c.printLink}<ArrowUpRight size={17}/></Link></div>
+      <figure data-cms-path="media.asset_8d201377bedb6b6b.assetId"><Image src={imagime} alt={detail("imagimeAlt")} width={1448} height={1086} sizes="(max-width: 760px) 88vw, 45vw"/></figure>
+      <div>
+        <p className={styles.eyebrow} data-cms-path={path("print.eyebrow")}>{detail("print.eyebrow")}</p>
+        <h2 id="tablet-print-title" data-cms-path={path("print.title")}><ContentLines text={detail("print.title")}/></h2>
+        <p className={styles.body} data-scroll-copy="" data-cms-path={path("print.body")}>{detail("print.body")}</p>
+        <Link href="/products/print" className={styles.textLink} data-cms-path={path("print.link")}>{detail("print.link")}<ArrowUpRight size={17}/></Link>
+      </div>
     </section>
 
-    <section id="tablet-reading-design" className={styles.specs} aria-labelledby="tablet-reading-title"><div className={styles.specsVideo}><ProductFeatureVideo src="/assets/tablet-detail/reading-design-20261202/tablet-turn-transparent.webm" poster="/assets/tablet-detail/reading-design-20261202/poster-transparent.png" label={c.deviceAlt} active fit="contain"/></div><h2 id="tablet-reading-title">{c.specsTitle}</h2></section>
-    <aside className={styles.privacy}><div><h2>{brand("privacy.title")}</h2><p>{brand("privacy.body")}</p></div><nav aria-label={c.privacy}><Link href="/legal/privacy">{brand("privacy.link")}<ArrowUpRight size={15}/></Link><Link href="/faq#faq-question-9">{c.faq}<ArrowUpRight size={15}/></Link></nav></aside>
+    <section id="tablet-reading-design" className={styles.specs} aria-labelledby="tablet-reading-title"><div className={styles.specsVideo}><ProductFeatureVideo src="/assets/tablet-detail/reading-design-20261202/tablet-turn-transparent.webm" poster="/assets/tablet-detail/reading-design-20261202/poster-transparent.png" label={detail("deviceAlt")} active fit="contain"/></div><h2 id="tablet-reading-title" data-cms-path={path("readingTitle")}>{detail("readingTitle")}</h2></section>
+    <aside className={styles.privacy}><div><h2 data-cms-path={brandPath("privacy.title")}>{brand("privacy.title")}</h2><p data-cms-path={brandPath("privacy.body")}>{brand("privacy.body")}</p></div><nav aria-label={detail("privacyLabel")}><Link href="/legal/privacy" data-cms-path={brandPath("privacy.link")}>{brand("privacy.link")}<ArrowUpRight size={15}/></Link><Link href="/faq#faq-question-9" data-cms-path={path("faq")}>{detail("faq")}<ArrowUpRight size={15}/></Link></nav></aside>
   </main>;
 }

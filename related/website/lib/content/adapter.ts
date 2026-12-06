@@ -6,6 +6,10 @@ import {brandMediaDefaults} from '@/lib/generated/platform/brand-media';
 import cssSlots from './css-slots.json';
 import {resolveMediaSlot} from './media';
 const byUrl:Record<string,string>={...slots,...Object.fromEntries(Object.entries(brandMediaDefaults).map(([id,slot])=>[slot.url,id]))};
+export function mediaFieldFor(original: string) {
+  const id = byUrl[original];
+  return id ? `media.${id}.assetId` : undefined;
+}
 export const emptyImageUrl = '/assets/content/empty-image.svg';
 export function previewMediaUrl(url:string,preview:boolean) {
   return preview ? url.replace(/^\/api\/media\//,'/api/content/preview-media/') : url;

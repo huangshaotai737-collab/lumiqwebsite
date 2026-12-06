@@ -35,8 +35,8 @@ export default async function StoryPage() {
       <section className="container story-hero">
         <div className="story-hero-copy reveal">
           <span className="kicker">{t("eyebrow")}</span>
-          <Heading as="h1" className="serif">
-            {t("titleBefore")} <em>{t("titleEm")}</em>
+          <Heading as="h1" className="serif" data-cms-path={`messages.${cms.locale}.Story.titleBefore messages.${cms.locale}.Story.titleEm`}>
+            <span data-cms-path={`messages.${cms.locale}.Story.titleBefore`}>{t("titleBefore")}</span> <em data-cms-path={`messages.${cms.locale}.Story.titleEm`}>{t("titleEm")}</em>
           </Heading>
           <p>{t("origin1")}</p>
         </div>

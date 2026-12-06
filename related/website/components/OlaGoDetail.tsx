@@ -3,7 +3,8 @@
 import OlaGoVoice from "./OlaGoVoice";
 
 import {useRef, type CSSProperties} from "react";
-import Image from "next/image";
+import Image from "@/components/content/ContentImage";
+import ContentLines from "@/components/content/ContentLines";
 import {useLocale, useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft, ArrowUpRight} from "lucide-react";
 import {Link} from "@/i18n/navigation";
@@ -16,73 +17,71 @@ import ProductFeatureVideo from "./ProductFeatureVideo";
 import OlaGoDetailSos from "./OlaGoDetailSos";
 import ProductSceneCarousel from "./ProductSceneCarousel";
 
-const copy = {
-  "zh-hant": {
-    all:"所有產品", title:<>把陪伴，<br/>帶在身邊。</>, included:"隨 LumiqOla 提供", explore:"探索產品細節",
-    design:"小小圓盤，日常都在。", detailLabel:"探索 OlaGo 功能", sceneTitle:"陪你走進日常。", sceneLabel:"使用場景", previous:"上一個生活場景", next:"下一個生活場景",
-    tabs:["今日資訊", "一鍵語音", "磁吸充電與同步", "SOS 警報"],
-    details:["時間、天氣、步數與提醒，在圓形螢幕上一眼查看。熟悉的角色也跟著你出門。", "按一下錄下聲音，記下沿途的想法，也能與朋友及角色互動。", "回家後放回 Ola 磁吸底座，OlaGo 便會自動充電與同步。", "需要引起周圍注意時，使用高響度 SOS 警報。"],
-    alts:["OlaGo 圓形螢幕顯示時間、天氣與步數", "在家中手持 OlaGo 記錄語音", "獨立的 OlaGo 圓盤與 LumiqOla 主機", "OlaGo 圓盤機身及側邊按鍵"],
-    scenes:["出門前，看看今日資訊。", "散步時，熟悉的陪伴隨行。", "想起什麼，就用聲音記下。", "回到家，和 Ola 再次相連。"],
-    sceneAlts:["在玄關查看 OlaGo 的女性", "戶外手持 OlaGo 查看資訊的女性", "在沙發旁手持 OlaGo 的男性", "在家中將 OlaGo 帶回 Ola 主機旁的女性"],
-    pair:"Ola 的陪伴，隨你同行。", pairBody:"出門時帶走 OlaGo，回家後放回磁吸底座。角色、資訊與日常互動，延續在兩部裝置之間。", meet:"認識 LumiqOla", specs:["可拆卸圓形螢幕", "一鍵錄音", "磁吸充電與自動同步", "高響度 SOS 警報"],
-  },
-  en: {
-    all:"All products", title:<>Your companion,<br/>on the go.</>, included:"Included with LumiqOla", explore:"Explore product details",
-    design:"A small disc. An everyday companion.", detailLabel:"Explore OlaGo features", sceneTitle:"Along for your everyday.", sceneLabel:"Everyday scenes", previous:"Previous scene", next:"Next scene",
-    tabs:["Today at a glance", "One-touch voice", "Charge and sync", "SOS alarm"], details:["See the time, weather, steps and reminders on the round display, with your familiar character along for the day.", "Record a thought with one touch, and interact with friends and your character.", "Place OlaGo back on Ola’s magnetic dock to charge and sync automatically.", "Use the loud SOS alarm when you need to draw attention nearby."],
-    alts:["OlaGo round screen showing time, weather and steps", "Holding OlaGo at home to record a voice note", "Detached OlaGo disc alongside the LumiqOla device", "OlaGo disc and side buttons"], scenes:["Check your day before heading out.", "Bring a familiar companion on your walk.", "Capture a thought with your voice.", "Back home, reconnect with Ola."], sceneAlts:["Woman checking OlaGo by the doorway", "Woman holding OlaGo outdoors", "Man holding OlaGo beside a sofa", "Woman bringing OlaGo back to Ola at home"],
-    pair:"Ola’s companionship goes with you.", pairBody:"Take OlaGo when you head out. Place it back on the magnetic dock when you return, keeping your character and daily interactions connected.", meet:"Meet LumiqOla", specs:["Detachable round display", "One-touch voice recording", "Magnetic charging and auto sync", "Loud SOS alarm"],
-  },
-  ja: {
-    all:"すべての製品", title:<>いつもの仲間を、<br/>そばに。</>, included:"LumiqOla に付属", explore:"製品の詳細を見る",
-    design:"小さな円盤に、毎日を。", detailLabel:"OlaGo の機能", sceneTitle:"日々のお出かけに。", sceneLabel:"利用シーン", previous:"前のシーン", next:"次のシーン",
-    tabs:["今日の情報", "ワンタッチ音声録音", "充電と同期", "SOS アラーム"], details:["時刻、天気、歩数、リマインダーを円形画面で確認。おなじみのキャラクターも一緒です。", "ワンタッチで思いついたことを録音。友人やキャラクターとの交流にも。", "Ola のマグネット式ドックに戻すと、自動で充電と同期を行います。", "周囲に注意を促したいときに、大音量の SOS アラームを使えます。"],
-    alts:["時刻、天気、歩数を表示する OlaGo", "自宅で OlaGo を手に持つ様子", "LumiqOla と取り外した OlaGo", "OlaGo の円形本体と側面ボタン"], scenes:["出かける前に、今日の情報を。", "散歩にも、いつもの仲間と。", "思いついたら、声で記録。", "帰宅したら、Ola とつながる。"], sceneAlts:["玄関で OlaGo を確認する女性", "屋外で OlaGo を持つ女性", "ソファのそばで OlaGo を持つ男性", "Ola のそばに OlaGo を持ち帰る女性"],
-    pair:"Ola の仲間を、外へ。", pairBody:"外出時には OlaGo を持って。帰宅したらマグネット式ドックに戻して、キャラクターや日々のやり取りをつなぎます。", meet:"LumiqOla を見る", specs:["取り外せる円形画面", "ワンタッチ録音", "マグネット充電と自動同期", "大音量 SOS アラーム"],
-  },
-};
-
 export default function OlaGoDetail() {
   const cms = useContentAdapter();
   const prices = useTranslations("BrandPlans.hardware");
-  const locale = useLocale() as keyof typeof copy;
-  const c = copy[locale];
+  const locale = useLocale();
+  const t = useTranslations("OlaGo");
+  const detail = useTranslations("BrandOlaGoDetail");
+  const path = (key:string) => `messages.${locale}.BrandOlaGoDetail.${key}`;
   const root = useRef<HTMLElement>(null);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
   const product = cms.snapshot.products["ola-go"];
-  const featureVideos = ["weather", "voice", "dock-front-flash", "sos"];
+  const features = [
+    {id: "today", video: "weather"}, {id: "voice", video: "voice"},
+    {id: "charging", video: "dock-front-flash"}, {id: "sos", video: "sos"},
+  ];
   const pairImage = cms.url("/assets/product-scenes-20261103/olago-home.webp");
   const sceneImages = [
-    {id:"weather",src:"/assets/product-scenes-20261103/olago-weather.webp"},
-    {id:"outdoor",src:"/assets/product-scenes-20261103/olago-outdoor.webp"},
-    {id:"journal",src:"/assets/product-scenes-20261103/olago-journal.webp"},
-    {id:"home",src:"/assets/product-scenes-20261103/olago-home.webp"},
+    {id:"weather",slot:"asset_94e4cb094cba33cf",src:"/assets/product-scenes-20261103/olago-weather.webp"},
+    {id:"outdoor",slot:"asset_92fd3c30968cbc37",src:"/assets/product-scenes-20261103/olago-outdoor.webp"},
+    {id:"journal",slot:"asset_5f21bf6c2f500259",src:"/assets/product-scenes-20261103/olago-journal.webp"},
+    {id:"home",slot:"asset_017e7987ef331c24",src:"/assets/product-scenes-20261103/olago-home.webp"},
   ];
 
   return <main ref={root} className={styles.page} style={{"--pearl-image":`url("${cms.url("/assets/subpage-backgrounds-20260915/products.webp")}")`} as CSSProperties}>
     <section className={styles.hero} aria-labelledby="olago-title">
-      <Link href="/products" className={styles.back}><ArrowLeft size={20}/>{c.all}</Link>
+      <Link href="/products" className={styles.back} data-cms-path={`messages.${locale}.OlaGo.all`}><ArrowLeft size={20}/>{t("all").replace(/^←\s*/, "")}</Link>
       <div className={styles.heroStage}>
-        <figure className={styles.heroVisual}><Image src={cms.url("/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png")} alt={c.alts[3]} fill preload sizes="(max-width:900px) 80vw, 36vw"/></figure>
-        <div className={styles.heroCopy}><div className={styles.heroHeading}><p className={styles.productName}>{product.name}</p><h1 id="olago-title">{c.title}</h1></div><div className={styles.purchase}><span>{product.price.kind === "usd" ? `${prices("msrp")} USD ${product.price.amount}` : c.included}</span><AddToCartButton productId="ola-go" variant="buy-now" className={styles.primary}/></div></div>
+        <figure className={styles.heroVisual} data-cms-path="media.asset_d4055fda93896dd6.assetId"><Image src={cms.url("/assets/ola-go-detail/original-20260915/ola-go-three-quarter.png")} alt={detail("deviceAlt")} fill preload sizes="(max-width:900px) 80vw, 36vw"/></figure>
+        <div className={styles.heroCopy}><div className={styles.heroHeading}><p className={styles.productName} data-cms-path="products.ola-go.name">{product.name}</p><h1 id="olago-title" data-cms-path={`messages.${locale}.OlaGo.title`}><ContentLines text={t("title")}/></h1></div>
+          <div className={styles.purchase}>
+            {product.price.kind === "usd"
+              ? <span><span data-cms-path={`messages.${locale}.BrandPlans.hardware.msrp`}>{prices("msrp")}</span> <span data-cms-path="products.ola-go.price.kind">USD {product.price.amount}</span></span>
+              : <span data-cms-path={path("included")}>{detail("included")}</span>}
+            <AddToCartButton productId="ola-go" variant="buy-now" className={styles.primary} label={detail("buyNow")} labelPath={path("buyNow")}/>
+          </div></div>
       </div>
-      <a href="#olago-design" className={styles.scrollCue} aria-label={c.explore}><ArrowDown size={17}/></a>
+      <a href="#olago-design" className={styles.scrollCue} aria-label={detail("explore")} data-cms-path={path("explore")}><ArrowDown size={17}/></a>
     </section>
 
-    <ProductFeatureShowcase id="olago-design" title={c.design} label={c.detailLabel} slides={featureVideos.map((video,index)=>({
-      id:["today","voice","charging","sos"][index], label:c.tabs[index], description:<p>{c.details[index]}</p>,
-      media:(active:boolean)=><div className={index===3 ? styles.sosVideo : styles.featureVideo}>{index===3 ? <OlaGoDetailSos active={active} label={c.tabs[index]}/> : index===1 ? <OlaGoVoice active={active} label={c.tabs[index]}/> : <ProductFeatureVideo
-        src={`/assets/ola-go-detail/videos-720p-20261201/${video}-transparent.webm`}
-        poster={`/assets/ola-go-detail/videos-720p-20261201/${video}-transparent.png`}
-        label={c.tabs[index]} active={active} fit="contain"/>}</div>,
-    }))}/>
+    <ProductFeatureShowcase id="olago-design" title={detail("features.title")} titlePath={path("features.title")} label={detail("features.label")}
+      slides={features.map(({id, video}) => {
+        const titleKey = `features.${id}.title`;
+        const bodyKey = `features.${id}.body`;
+        const label = detail(titleKey);
+        return {id, label, labelPath: path(titleKey), description: <p>{detail(bodyKey)}</p>, descriptionPath: path(bodyKey),
+          media: (active:boolean) => <div className={id === "sos" ? styles.sosVideo : styles.featureVideo}>
+            {id === "sos" ? <OlaGoDetailSos active={active} label={label}/> : id === "voice" ? <OlaGoVoice active={active} label={label}/> :
+              <ProductFeatureVideo src={`/assets/ola-go-detail/videos-720p-20261201/${video}-transparent.webm`}
+                poster={`/assets/ola-go-detail/videos-720p-20261201/${video}-transparent.png`} label={label} active={active} fit="contain"/>}
+          </div>,
+        };
+      })}/>
 
-    <ProductSceneCarousel id="olago-scenes" eyebrow={`02 / ${c.sceneLabel}`} title={c.sceneTitle} label={c.sceneLabel} previousLabel={c.previous} nextLabel={c.next} slides={sceneImages.map((item,index)=>{const resolved=cms.url(item.src);return {id:item.id,src:resolved===item.src?(item.id==="home"?"/assets/ola-go-detail/scenes-20261202/home-close-16x9.png":`/assets/ola-go-detail/scenes-wide-20261201/${item.id}${item.id==="journal"?"-v2":""}.png`):resolved,alt:c.sceneAlts[index]};})}/>
+    <ProductSceneCarousel id="olago-scenes" eyebrow={`02 / ${detail("scenes.label")}`} eyebrowPath={path("scenes.label")}
+      title={detail("scenes.title")} titlePath={path("scenes.title")} label={detail("scenes.label")}
+      previousLabel={detail("scenes.previous")} nextLabel={detail("scenes.next")}
+      slides={sceneImages.map(item => {
+        const resolved = cms.url(item.src);
+        const src = item.id === "home" ? "/assets/ola-go-detail/scenes-20261202/home-close-16x9.png"
+          : `/assets/ola-go-detail/scenes-wide-20261201/${item.id}${item.id === "journal" ? "-v2" : ""}.png`;
+        return {id: item.id, src: resolved === item.src ? src : resolved, alt: detail(`scenes.${item.id}Alt`), hidden: cms.hidden(item.src), mediaPath: `media.${item.slot}.assetId`};
+      })}/>
 
     <section className={styles.pair} aria-labelledby="olago-pair-title">
-      <div className={styles.pairVisual}><Image src={pairImage==="/assets/product-scenes-20261103/olago-home.webp"?"/assets/ola-go-detail/cutout-20261202/ola-and-go-transparent.png":pairImage} alt={c.alts[2]} width={1090} height={1034} sizes="(max-width:900px) 92vw, 45vw"/></div>
-      <div className={styles.pairCopy}><p className={styles.eyebrow} data-scroll-copy="">03 / LumiqOla + OlaGo</p><h2 id="olago-pair-title">{c.pair}</h2><p data-scroll-copy="">{c.pairBody}</p><Link href="/products/ola" className={styles.textLink}>{c.meet}<ArrowUpRight size={17}/></Link></div>
+      <div className={styles.pairVisual} data-cms-path="media.asset_017e7987ef331c24.assetId"><Image src={pairImage==="/assets/product-scenes-20261103/olago-home.webp"?"/assets/ola-go-detail/cutout-20261202/ola-and-go-transparent.png":pairImage} alt={detail("pair.alt")} width={1090} height={1034} sizes="(max-width:900px) 92vw, 45vw"/></div>
+      <div className={styles.pairCopy}><p className={styles.eyebrow} data-scroll-copy="" data-cms-path={path("pair.eyebrow")}>{detail("pair.eyebrow")}</p><h2 id="olago-pair-title" data-cms-path={path("pair.title")}>{detail("pair.title")}</h2><p data-scroll-copy="" data-cms-path={path("pair.body")}>{detail("pair.body")}</p><Link href="/products/ola" className={styles.textLink} data-cms-path={path("pair.link")}>{detail("pair.link")}<ArrowUpRight size={17}/></Link></div>
     </section>
   </main>;
 }

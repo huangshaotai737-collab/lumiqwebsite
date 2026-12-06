@@ -160,3 +160,9 @@ export const brandAboutMessages = {
     }
   }
 } as const;
+
+export const brandAboutFilmMessages = {
+  en: {quote: 'YOU MATTER. ALWAYS.'},
+  'zh-hant': {quote: 'YOU MATTER. ALWAYS.'},
+  ja: {quote: 'YOU MATTER. ALWAYS.'},
+};

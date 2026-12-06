@@ -98,10 +98,10 @@ export default async function Home() {
               <div className="lh-hero-copy">
                 <p className="lh-eyebrow">
                   <span className="lh-dot" /> {cms.text("field_595c7b9755eb3c39")}</p>
-                <Heading as="h1" id="hero-title">
-                  <span className="lh-hero-line">{t("hero1")}</span>
-                  <span className="lh-hero-line">{t("hero2")}</span>
-                  <span className="lh-hero-line lh-hero-accent">{t("hero3")}</span>
+                <Heading as="h1" id="hero-title" data-cms-path={`messages.${locale}.HomeRefresh.hero1 messages.${locale}.HomeRefresh.hero2 messages.${locale}.HomeRefresh.hero3`}>
+                  <span className="lh-hero-line" data-cms-path={`messages.${locale}.HomeRefresh.hero1`}>{t("hero1")}</span>
+                  <span className="lh-hero-line" data-cms-path={`messages.${locale}.HomeRefresh.hero2`}>{t("hero2")}</span>
+                  <span className="lh-hero-line lh-hero-accent" data-cms-path={`messages.${locale}.HomeRefresh.hero3`}>{t("hero3")}</span>
                 </Heading>
                 <p className="lh-lead">{t("heroBody")}</p>
                 <div className="lh-actions">

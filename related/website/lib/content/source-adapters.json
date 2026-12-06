@@ -956,10 +956,16 @@
       "adapterFile": "components/TabletDetail.tsx",
       "expression": "cms.url(\"/assets/tablet-detail/generated/tablet-passive-new-scene-20261026.png\")",
       "replacement": {
-        "expression": "\"/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png\"",
-        "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The actual URL constant feeds ContentImage, which resolves the CMS media slot and visibility. The previous passive scene is replaced by the active story experience."
+        "expression": "cms.slot(\"asset_27bcf70b57b916d5\")",
+        "reason": "The retired passive-reading image is the existing Tablet story image slot. The current ad-free slide shows its approved side-reading illustration, and uses this slot for CMS replacements and removal."
       },
-      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer."
+      "adapterNote": "2026-12-01: retain the historical source file/locator; adapterFile now identifies the current renderer.",
+      "previousReplacements": [
+        {
+          "expression": "\"/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png\"",
+          "reason": "2026-12-01: product detail markup moved into an independent client renderer; preserve the historical field/slot and source locator while checking the current rendered content. The actual URL constant feeds ContentImage, which resolves the CMS media slot and visibility. The previous passive scene is replaced by the active story experience."
+        }
+      ]
     },
     {
       "slot": "asset_28eedc556a91dfad",

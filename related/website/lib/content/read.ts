@@ -2,11 +2,13 @@ import 'server-only';
 import { cache } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import { currentSnapshot } from './current-snapshot';
+import {displayContent} from '@/lib/generated/platform/display-content';
 import { parseDisplaySnapshot } from './parse';
 import type { ContentSnapshot } from '@/lib/generated/platform/content';
 import type { UUID } from '@/lib/generated/platform/core';
 import type { Database } from '@/lib/generated/database';
 export type PublishedContent = { releaseId: UUID | null; snapshot: ContentSnapshot; source: 'published' | 'last-good' | 'bundled' };
+const bundledDisplay = displayContent(currentSnapshot);
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 /** One validated complete release per process; never cache failures or draft data. */
 export function createPublishedReader(load: () => Promise<unknown>, configured: () => boolean = () => true) {
@@ -29,7 +31,7 @@ export function createPublishedReader(load: () => Promise<unknown>, configured: 
         lastWarning = Date.now();
         console.warn('[lumiq-content-fallback]', {reason, source:lastGood ? 'last-good' : 'bundled', releaseId:attemptedReleaseId, lastGoodReleaseId:lastGood?.releaseId || null});
       }
-      return lastGood ? {...lastGood, source: 'last-good'} : {releaseId:null,snapshot:currentSnapshot,source:'bundled'};
+      return lastGood ? {...lastGood, source: 'last-good'} : {releaseId:null,snapshot:bundledDisplay,source:'bundled'};
     }
   };
 }

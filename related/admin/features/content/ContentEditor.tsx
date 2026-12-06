@@ -9,11 +9,12 @@ import { FieldControl, replaceField } from './EditorFields';
 import { fieldIssueTarget, matchesField, pageLabel, type EditorField } from './editor-labels';
 import type { ContentDraft, ContentResult, FieldIssue } from './service';
 import type { ContentSnapshot } from '@/lib/generated/platform/content';
-import {canvasValue,visualPages} from '@/lib/generated/platform/visual-editor';
+import {canvasSelectionPaths,canvasValue,isVisualPage} from '@/lib/generated/platform/visual-editor';
 import {editHistory,newHistory,redoHistory,undoHistory} from './editor-history';
 import {fieldLabel,fieldContext} from './editor-labels';
 import VisualPreview from './VisualPreview';
 import {withBrandContent} from '@/lib/generated/platform/brand-content';
+import {withPurchaseContent} from '@/lib/generated/platform/purchase-copy';
 const groups = { messages: '三語文案', products: '產品', plans: '方案', media: '素材引用', settings: '系統設置' };
 const errors = { CONFLICT: '草稿版本衝突。當前輸入已保留，請下載衝突副本，再載入最新草稿後合併。', FORBIDDEN: '當前賬號無操作權限。', UNAUTHENTICATED: '登錄已過期，請重新登錄。', INVALID_INPUT: '內容校驗未通過，請修正下列字段。', UNAVAILABLE: '服務暫不可用，當前輸入已保留。', RATE_LIMITED: '操作過於頻繁，請稍後重試。', NOT_FOUND: '草稿不存在。' };
 export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrigin }: { initial: ContentDraft; fields: EditorField[]; admin: boolean; legacyMedia: Record<string, string>; websiteOrigin?: string | null }) {
@@ -23,8 +24,9 @@ export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrig
   const [updatedAt, setUpdatedAt] = useState(initial.updatedAt);
   const [savedName, setSavedName] = useState(() => draftName(initial));
   const [snapshot, setSnapshot] = useState(()=>withBrandContent(initial.snapshot));
+  const displayed = useMemo(() => withPurchaseContent(snapshot), [snapshot]);
   // Freeze text-search matches while editing so an active field does not disappear mid-sentence.
-  const [searchSnapshot, setSearchSnapshot] = useState(()=>withBrandContent(initial.snapshot));
+  const [searchSnapshot, setSearchSnapshot] = useState(displayed);
   const [version, setVersion] = useState(initial.version);
   const [status, setStatus] = useState(initial.status);
   const [group, setGroup] = useState('messages');
@@ -46,9 +48,10 @@ export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrig
   const [previewHash,setPreviewHash]=useState('');
   const [previewDevice,setPreviewDevice]=useState<'desktop'|'tablet'|'mobile'>('desktop');
   const [previewMode,setPreviewMode]=useState<'edit'|'browse'>('edit');
-  const saved=useRef(withBrandContent(initial.snapshot));
+  const saved=useRef(snapshot);
   const busyRef = useRef(false);
   const selectionPanel=useRef<HTMLElement>(null);
+  const previewPage = isVisualPage(selectedPage) ? selectedPage : '/';
   const availablePages = useMemo(() => [...new Set(fields.flatMap(field => field.pages))].sort(), [fields]);
   const filtered = useMemo(() => fields.filter(field => field.path.startsWith(`${group}.`) &&
     (group !== 'messages' || field.path.startsWith(`messages.${locale}.`)) &&
@@ -62,7 +65,11 @@ export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrig
   useEffect(()=>{
     if(!selection.length)return;
     selectionPanel.current?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-    if(selection.length===1)document.getElementById(`field-${selection[0]}`)?.focus({preventScroll:true});
+    if(selection.length===1){
+      const price=selection[0].match(/^(products\.[^.]+\.price)\.kind$/);
+      const amount=price && document.getElementById(`field-${price[1]}.amount`);
+      (amount || document.getElementById(`field-${selection[0]}`))?.focus({preventScroll:true});
+    }
   },[selection]);
   useEffect(()=>{
     if(!hasChanges)return;
@@ -98,7 +105,10 @@ export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrig
     setHistory(result.history);setSnapshot(next);setDirty(JSON.stringify(next)!==JSON.stringify(saved.current));setEpoch(value=>value+1);setMessage('');
     if(conflict?.acceptEdits)setConflict({...conflict,snapshot:next});
   }
-  function selectPaths(paths:string[]){setSelection(paths.filter(path=>fields.some(field=>field.path===path)));}
+  function selectPaths(paths:string[]){
+    if (busyRef.current || previewMode !== 'edit') {setSelection([]);return;}
+    setSelection(canvasSelectionPaths(fields,displayed,locale,previewPage,paths));
+  }
   async function operate(action: 'save' | 'submit' | 'publish') {
     if (action === 'save' && (!name.trim() || !summary.trim())) { setError('請填寫草稿名稱與本次修改摘要，再保存草稿。'); return; }
     if (busyRef.current) return; busyRef.current = true; setBusy(true); setMessage(''); setError(''); setIssues([]);
@@ -133,7 +143,7 @@ export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrig
       setConflict(previous => previous ? { ...previous, acceptEdits: false } : null);
       const loaded=withBrandContent(result.data.snapshot);
       const loadedName = draftName(result.data); setName(loadedName); setSavedName(loadedName); setSummary(''); setChanges(result.data.changes); setUpdatedAt(result.data.updatedAt);
-      setSnapshot(loaded); setSearchSnapshot(loaded); setVersion(result.data.version); setStatus(result.data.status); setDirty(false); setError(''); setIssues([]); setMessage('已載入最新草稿。衝突副本仍可下載。');
+      setSnapshot(loaded); setSearchSnapshot(withPurchaseContent(loaded)); setSelection([]); setVersion(result.data.version); setStatus(result.data.status); setDirty(false); setError(''); setIssues([]); setMessage('已載入最新草稿。衝突副本仍可下載。');
       saved.current=loaded;setHistory(newHistory());setEpoch(value=>value+1);
     } catch { setError(errors.UNAVAILABLE); }
     finally { busyRef.current = false; setBusy(false); }
@@ -154,7 +164,7 @@ export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrig
     <div className="content-toolbar"><button className="primary-button" disabled={busy} onClick={() => operate('save')}>保存草稿</button>
       <button disabled={busy||!history.past.length} onClick={()=>travel('undo')}>撤銷</button><button disabled={busy||!history.future.length} onClick={()=>travel('redo')}>重做</button>
       <button disabled={busy || hasChanges} onClick={() => operate('submit')}>提交審覈</button>
-      {websiteOrigin ? <a href={`${websiteOrigin}/${locale}/preview/${initial.id}?page=${encodeURIComponent(selectedPage.startsWith('/') ? selectedPage : '/')}`} target="_blank" rel="noopener noreferrer">預覽已保存草稿</a> : <span>官網預覽地址尚未配置</span>}
+      {websiteOrigin ? <a href={`${websiteOrigin}/${locale}/preview/${initial.id}?page=${encodeURIComponent(previewPage)}`} target="_blank" rel="noopener noreferrer">預覽已保存草稿</a> : <span>官網預覽地址尚未配置</span>}
       {admin && <button disabled={busy || hasChanges} onClick={() => operate('publish')}>發佈當前版本</button>}
     </div>
     <p className="visual-save-explainer">內容編輯流程：保存草稿 → 提交審核 → 管理員發佈。管理員也可直接發佈已保存的草稿。「預覽已保存草稿」會在新視窗開啟，僅顯示已保存的內容。</p>
@@ -162,26 +172,26 @@ export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrig
     {error && <section role="alert" className="notice"><p>{error}</p>{issues.length > 0 && <ul>{issues.map((issue, index) => <li key={`${issue.path}-${index}`}><button disabled={busy} onClick={() => locate(issue.path)} aria-label={`定位 ${issue.path}`}>{issue.path}</button>：{issue.message}</li>)}</ul>}</section>}
     {conflict && <div className="content-toolbar"><button onClick={download}>下載衝突副本</button><button disabled={busy} onClick={loadLatest}>載入最新草稿</button></div>}
     <DraftChanges changes={changes} />
-    <VisualPreview key={`${selectedPage}:${locale}`} draftId={initial.id} snapshot={snapshot} websiteOrigin={websiteOrigin} page={(visualPages as readonly string[]).includes(selectedPage)?selectedPage:'/'} locale={locale} hash={previewHash} busy={busy} device={previewDevice} mode={previewMode} onDevice={setPreviewDevice} onMode={setPreviewMode}
-      onPage={(value,hash='')=>{setSelectedPage(value);setPreviewHash(hash);setPage(0);setSelection([]);setQuery('');setSearchSnapshot(snapshot);}}
-      onLocale={value=>{setLocale(value);setSelection([]);setSearchSnapshot(snapshot);}}
+    <VisualPreview key={`${selectedPage}:${locale}`} draftId={initial.id} snapshot={snapshot} websiteOrigin={websiteOrigin} page={previewPage} locale={locale} hash={previewHash} busy={busy} device={previewDevice} mode={previewMode} onDevice={value=>{setSelection([]);setPreviewDevice(value);}} onMode={value=>{setSelection([]);setPreviewMode(value);}}
+      onPage={(value,hash='')=>{setSelectedPage(value);setPreviewHash(hash);setPage(0);setSelection([]);setQuery('');setSearchSnapshot(displayed);}}
+      onLocale={value=>{setLocale(value);setSelection([]);setSearchSnapshot(displayed);}}
       onSelect={selectPaths}/>
     <section ref={selectionPanel} className="visual-selection panel" aria-label="選中內容" aria-busy={busy}>
       <div className="visual-section-heading"><div><small>當前編輯</small><h2>{selection.length?'選中內容':'從網頁中選擇內容'}</h2></div>{selection.length>0&&<button type="button" onClick={()=>setSelection([])}>取消選擇</button>}</div>
       {selection.length===0?<p>在上方預覽中選取標題、段落或圖片，此處會顯示對應的編輯項目。其他內容可在下方「全部內容與更多設置」中查看。</p>:
-        selection.length>1?<><p>此處有相同或共用文案，請選擇要修改的項目。</p><div className="visual-candidates">{selection.map(path=>{const field=fields.find(f=>f.path===path)!;return <button key={path} disabled={busy} onClick={()=>setSelection([path])}><strong>{fieldLabel(field,snapshot)}</strong><span>{fieldContext(field,snapshot,selectedPage)}</span><small>{path}</small></button>;})}</div></>:
-        (()=>{const field=fields.find(f=>f.path===selection[0])!;return <fieldset disabled={busy} className="content-fieldset"><FieldControl key={`${field.path}:${version}:${epoch}`} field={field} snapshot={snapshot} selectedPage={selectedPage} legacyMedia={legacyMedia} websiteOrigin={websiteOrigin} change={change} invalidControlPaths={invalidControlPaths}/>
+        selection.length>1?<><p>此處對應多個欄位，請選擇要修改的項目。</p><div className="visual-candidates">{selection.map(path=>{const field=fields.find(f=>f.path===path)!;return <button key={path} disabled={busy} onClick={()=>setSelection([path])}><strong>{fieldLabel(field,displayed)}</strong><span>{fieldContext(field,displayed,selectedPage)}</span><small>{path}</small></button>;})}</div></>:
+        (()=>{const field=fields.find(f=>f.path===selection[0])!;return <fieldset disabled={busy} className="content-fieldset"><FieldControl key={`${field.path}:${version}:${epoch}`} field={field} snapshot={displayed} selectedPage={selectedPage} legacyMedia={legacyMedia} websiteOrigin={websiteOrigin} change={change} invalidControlPaths={invalidControlPaths}/>
           {field.pages.length>1&&<p className="visual-shared-note">共用內容：修改會同步用於 {field.pages.map(pageLabel).join('、')}。</p>}
-          <button type="button" onClick={()=>{const path=field.type==='assetId'?field.path.split('.').slice(0,2).join('.'):field.path;change(path,canvasValue(saved.current,path));setEpoch(value=>value+1);}}>恢復已保存值</button></fieldset>;})()}
+          <button type="button" onClick={()=>{const path=field.type==='assetId'?field.path.split('.').slice(0,2).join('.'):field.path.replace(/^(products\.[^.]+\.price)\.kind$/, '$1');change(path,canvasValue(saved.current,path));setEpoch(value=>value+1);}}>恢復已保存值</button></fieldset>;})()}
     </section>
     <details open={allOpen} onToggle={event=>setAllOpen(event.currentTarget.open)} className="visual-all-fields panel"><summary><span>全部內容與更多設置</span><small>查看全部可編輯內容，依頁面或分組篩選</small></summary>
     {allOpen&&<section className="panel" aria-label="內容字段" aria-busy={busy}>
       <fieldset className="content-fieldset" aria-label="內容編輯控件" disabled={busy}>
-      <div className="content-filters"><label>頁面範圍<select aria-label="頁面範圍" value={selectedPage} onChange={event => { setSearchSnapshot(snapshot); setSelectedPage(event.target.value); setPage(0); }}><option value="all">全部頁面</option>{availablePages.map(value => <option key={value} value={value}>{pageLabel(value)}</option>)}</select></label><label>字段分組<select aria-label="字段分組" value={group} onChange={event => { setSearchSnapshot(snapshot); setGroup(event.target.value); setPage(0); }}>{Object.entries(groups).filter(([key]) => admin || key !== 'settings').map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
-      {group === 'messages' && <label>文案語言<select aria-label="文案語言" value={locale} onChange={event => { setSearchSnapshot(snapshot); setLocale(event.target.value); setPage(0); }}><option value="en">英文</option><option value="zh-hant">繁體中文</option><option value="ja">日文</option></select></label>}
-      <label>搜索字段<input aria-label="搜索字段" placeholder="搜索當前文案、中文名稱或字段路徑" value={query} onChange={event => { setSearchSnapshot(snapshot); setQuery(event.target.value); setPage(0); }} /></label></div>
+      <div className="content-filters"><label>頁面範圍<select aria-label="頁面範圍" value={selectedPage} onChange={event => { setSelection([]); setPreviewHash(''); setSearchSnapshot(displayed); setSelectedPage(event.target.value); setPage(0); }}><option value="all">全部頁面</option>{availablePages.map(value => <option key={value} value={value}>{pageLabel(value)}</option>)}</select></label><label>字段分組<select aria-label="字段分組" value={group} onChange={event => { setSelection([]); setSearchSnapshot(displayed); setGroup(event.target.value); setPage(0); }}>{Object.entries(groups).filter(([key]) => admin || key !== 'settings').map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
+      {group === 'messages' && <label>文案語言<select aria-label="文案語言" value={locale} onChange={event => { setSelection([]); setPreviewHash(''); setSearchSnapshot(displayed); setLocale(event.target.value); setPage(0); }}><option value="en">英文</option><option value="zh-hant">繁體中文</option><option value="ja">日文</option></select></label>}
+      <label>搜索字段<input aria-label="搜索字段" placeholder="搜索當前文案、中文名稱或字段路徑" value={query} onChange={event => { setSearchSnapshot(displayed); setQuery(event.target.value); setPage(0); }} /></label></div>
       <p>共 {filtered.length} 個字段，每頁最多顯示 40 項。</p>
-      {visible.filter(field=>selection.length!==1||field.path!==selection[0]).map(field => <FieldControl key={`${field.path}:${version}:${epoch}`} field={field} snapshot={snapshot} selectedPage={selectedPage} legacyMedia={legacyMedia} websiteOrigin={websiteOrigin} change={change} invalidControlPaths={invalidControlPaths} />)}
+      {visible.filter(field=>selection.length!==1||field.path!==selection[0]).map(field => <FieldControl key={`${field.path}:${version}:${epoch}`} field={field} snapshot={displayed} selectedPage={selectedPage} legacyMedia={legacyMedia} websiteOrigin={websiteOrigin} change={change} invalidControlPaths={invalidControlPaths} />)}
       <div className="content-toolbar"><button disabled={page === 0} onClick={() => setPage(value => value - 1)}>上一頁字段</button><span>第 {page + 1} 頁</span><button disabled={(page + 1) * 40 >= filtered.length} onClick={() => setPage(value => value + 1)}>下一頁字段</button></div>
       </fieldset>
     </section>}

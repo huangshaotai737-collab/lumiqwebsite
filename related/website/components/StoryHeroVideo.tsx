@@ -7,7 +7,9 @@ type StoryHeroVideoProps = {
   eyebrow: string;
   label: string;
   playLabel: string;
-  poster: string;
+  poster?: string;
+  captionFields?: {eyebrow: string; quote: string};
+  mediaSlots?: {video: string; poster: string};
   quote: string;
   src: string;
 };
@@ -19,6 +21,8 @@ export default function StoryHeroVideo({
   poster,
   quote,
   src,
+  mediaSlots,
+  captionFields,
 }: StoryHeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isReady, setIsReady] = useState(false);
@@ -69,9 +73,11 @@ export default function StoryHeroVideo({
     <figure
       id="brand-film"
       className="story-hero-media reveal"
+      data-cms-path={mediaSlots && `media.${mediaSlots.poster}.assetId media.${mediaSlots.video}.assetId`}
       data-playing={hasStarted ? "" : undefined}
     >
       <video
+        data-cms-path={mediaSlots && `media.${hasStarted ? mediaSlots.video : mediaSlots.poster}.assetId`}
         ref={videoRef}
         aria-label={label}
         controls={hasStarted}
@@ -89,6 +95,7 @@ export default function StoryHeroVideo({
           <button
             type="button"
             className="story-video-play"
+            data-cms-path={mediaSlots && `media.${mediaSlots.video}.assetId`}
             aria-label={playLabel}
             disabled={!isReady}
             onClick={playVideo}
@@ -96,8 +103,8 @@ export default function StoryHeroVideo({
             <Play size={24} strokeWidth={1.8} fill="currentColor" aria-hidden />
           </button>
           <figcaption>
-            <span>{eyebrow}</span>
-            <strong>{quote}</strong>
+            <span data-cms-path={captionFields?.eyebrow}>{eyebrow}</span>
+            <strong data-cms-path={captionFields?.quote}>{quote}</strong>
           </figcaption>
         </>
       )}

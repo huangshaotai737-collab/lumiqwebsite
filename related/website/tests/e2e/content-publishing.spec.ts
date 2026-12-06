@@ -116,14 +116,10 @@ test('draft_media_requires_current_staff_and_never_enters_public_optimizer',asyn
   const media=await context.request.get(privateUrl);expect(media.status()).toBe(200);expect(await media.body()).toEqual(bytes);expect(media.headers()['cache-control']).toContain('no-store');
   for(const encoded of [privateUrl,encodeURIComponent(privateUrl)]){const optimizer=await context.request.get(`/_next/image?url=${encodeURIComponent(encoded)}&w=640&q=75`);expect(optimizer.status()).toBe(400);expect(optimizer.headers()['cache-control']).toContain('no-store');}
   await page.goto(`/en/preview/${saved.id}?page=%2Fproducts%2Ftablet`);
-  const image=page.locator('.pd-hero-visual img');await expect.poll(()=>image.evaluate((element:HTMLImageElement)=>element.src)).toBe(new URL(privateUrl,siteOrigin).href);await expect(image).toHaveJSProperty('naturalWidth',64);
+  const image=page.locator('[data-cms-path="media.asset_137d79f5442fc11a.assetId"] img');await expect.poll(()=>image.evaluate((element:HTMLImageElement)=>element.src)).toBe(new URL(privateUrl,siteOrigin).href);await expect(image).toHaveJSProperty('naturalWidth',64);
   await page.setViewportSize({width:page.viewportSize()!.width<500?390:1440,height:900});await capturePreview(page,'tablet-private-media');
-  await expect(page.locator('.pd-product-name')).toHaveText('B4 tablet reference');
-  // The approved layout also shows MSRP/VIP labels. Verify the edited price
-  // itself exactly, independently of those additional labels.
-  await expect.poll(()=>page.locator('.pd-price').first().evaluate(element=>
-    [...element.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>node.textContent).join('').trim()
-  )).toBe('USD 432.25');
+  await expect(page.locator('[data-cms-path="products.tablet.name"]')).toHaveText('B4 tablet reference');
+  await expect(page.locator('[data-cms-path="products.tablet.price.kind"]')).toHaveText('USD 432.25');
   await page.locator('[data-cart-add="tablet"]:visible').first().click();await expect(page.locator('.cart-product-name')).toHaveText('B4 tablet reference');await expect(page.locator('.cart-total')).toContainText('432.25');
   await backend.from('staff_memberships').update({role:'operations'}).eq('user_id',userId);expect((await context.request.get(privateUrl)).status()).toBe(403);
   const denied=await context.request.get(`/en/preview/${saved.id}?page=%2Fproducts%2Ftablet`);expect(await denied.text()).not.toContain('B4 tablet reference');
@@ -135,14 +131,14 @@ test('draft_media_requires_current_staff_and_never_enters_public_optimizer',asyn
   try {const failed=await context.request.post(`${adminOrigin}/api/content/publish`,{headers:{origin:adminOrigin},data:{id:saved.id,expectedVersion:saved.version}});expect(failed.status()).toBe(503);expect((await anon.request.get(`/api/media/${upload.assetId}`)).status()).toBe(404);expect(await publishedReleaseId()).toBe(before);} finally {await backend.storage.updateBucket('media-releases',{public:false,fileSizeLimit:52428800});}
   await post(context,'/api/content/publish',{id:saved.id,expectedVersion:saved.version});
   const published=await anon.request.get(`/api/media/${upload.assetId}`);expect(published.status()).toBe(200);expect(await published.body()).toEqual(bytes);expect(published.headers()['cache-control']).toContain('immutable');
-  await page.goto('/en/products/tablet');await expect.poll(()=>page.locator('.pd-hero-visual img').evaluate((element:HTMLImageElement)=>element.src)).toBe(new URL(`/api/media/${upload.assetId}`,siteOrigin).href);
+  await page.goto('/en/products/tablet');await expect.poll(()=>page.locator('[data-cms-path="media.asset_137d79f5442fc11a.assetId"] img').evaluate((element:HTMLImageElement)=>element.src)).toBe(new URL(`/api/media/${upload.assetId}`,siteOrigin).href);
   await anon.close();
 });
 
 function navigationSnapshot(label:string):ContentSnapshot {
   const snapshot=structuredClone(seed) as ContentSnapshot;
   snapshot.products.tablet.name=label;snapshot.products.tablet.price={kind:'usd',amount:123.45};
-  (snapshot.messages.en.Tablet as Record<string,string>).lede=label;
+  (snapshot.messages.en.Tablet as Record<string,string>).way1Title=`${label} story`;
   (snapshot.messages.en.HomeRefresh as Record<string,string>).hero1=label;
   for(const key of ['field_430041fc9b25a88e','field_b805d448f3a55978','field_f9f5468863713928','field_a291c2c8ec1af322'])(snapshot.messages.en.CmsStatic as Record<string,string>)[key]=label;
   return snapshot;
@@ -155,11 +151,12 @@ async function followTabletFooter(page:import('@playwright/test').Page){
   await Promise.all([page.waitForURL('**/en/products/tablet'),page.locator('.footer a[href="/en/products/tablet"]:visible').click()]);
 }
 async function expectNavigationTablet(page:import('@playwright/test').Page,snapshot:ContentSnapshot){
-  await expect(page.locator('.pd-product-name')).toHaveText(snapshot.products.tablet.name);
-  await expect(page.locator('.pd-hero-lede')).toHaveText(snapshot.products.tablet.name);
+  await expect(page.locator('[data-cms-path="products.tablet.name"]')).toHaveText(snapshot.products.tablet.name);
+  await expect(page.locator('#tablet-stories-control-tablet-story-1')).toHaveAccessibleName((snapshot.messages.en.Tablet as Record<string,string>).way1Title);
+  await expect(page.locator('[data-cms-path="products.tablet.price.kind"]')).toHaveText('USD 123.45');
   await expect(page.locator('.nav-logo-img')).toHaveAttribute('alt',snapshot.products.tablet.name);
   await expect(page.locator('.foot-logo-img:not(.foot-logo-light)')).toHaveAttribute('alt',snapshot.products.tablet.name);
-  await expect.poll(()=>page.locator('.pd-hero-visual img').evaluate((element:HTMLImageElement)=>element.src)).toBe(new URL(snapshot.media.asset_137d79f5442fc11a.url,siteOrigin).href);
+  await expect.poll(()=>page.locator('[data-cms-path="media.asset_137d79f5442fc11a.assetId"] img').evaluate((element:HTMLImageElement)=>element.src)).toBe(new URL(snapshot.media.asset_137d79f5442fc11a.url,siteOrigin).href);
   expect(await page.locator('.lumiq-root').evaluate(e=>e.style.getPropertyValue('--cms-asset_51f05a7e73f89c59'))).toContain(snapshot.media.asset_51f05a7e73f89c59.url);
   await expect(page.locator('.site-nav')).not.toHaveClass(/home-nav/);
   expect(await page.evaluate(()=>(window as unknown as Record<string,string>).__b4Navigation)).toBe('present');
@@ -181,10 +178,10 @@ test('client_navigation_exits_preview_through_header_and_footer',async({context,
   await page.emulateMedia({reducedMotion:'reduce'});
   await login(context);await login(context,siteOrigin);const published=navigationSnapshot('Navigation published'),draft=navigationSnapshot('Navigation draft');
   await navigationMedia(context,published);await navigationDraft(context,published,true);await navigationMedia(context,draft);const saved=await navigationDraft(context,draft);
-  await page.goto(`/en/preview/${saved.id}?page=%2Fproducts%2Ftablet`);await expect(page.locator('.pd-product-name')).toHaveText(draft.products.tablet.name);
+  await page.goto(`/en/preview/${saved.id}?page=%2Fproducts%2Ftablet`);await expect(page.locator('[data-cms-path="products.tablet.name"]')).toHaveText(draft.products.tablet.name);
   await page.evaluate(()=>(window as unknown as Record<string,string>).__b4Navigation='present');
   await page.locator('.nav-logo').click();await expect(page).toHaveURL(/\/en$/);await expect(page.locator('#hero-title')).toContainText(published.products.tablet.name);await expect(page.locator('.nav-logo-img')).toHaveAttribute('alt',published.products.tablet.name);expect(await page.evaluate(()=>(window as unknown as Record<string,string>).__b4Navigation)).toBe('present');
-  await page.goto(`/en/preview/${saved.id}?page=%2Fproducts%2Ftablet`);await expect(page.locator('.pd-product-name')).toHaveText(draft.products.tablet.name);
+  await page.goto(`/en/preview/${saved.id}?page=%2Fproducts%2Ftablet`);await expect(page.locator('[data-cms-path="products.tablet.name"]')).toHaveText(draft.products.tablet.name);
   await page.locator('[data-cart-add="tablet"]:visible').first().click();await page.keyboard.press('Escape');
   await page.evaluate(()=>(window as unknown as Record<string,string>).__b4Navigation='present');
   await followTabletFooter(page);await expectNavigationTablet(page,published);

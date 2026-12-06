@@ -1,5 +1,6 @@
 "use client";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
+import {useVisualPreview} from "@/components/content/SiteContentProvider";
 import {homeMotionQuery} from "./responsiveLayout";
 
 import { useEffect, useRef, useState, useCallback, type CSSProperties, type ReactNode } from "react";
@@ -21,15 +22,16 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 /** Desktop opening anchors and native mobile scrolling share the same content. */
 export default function HomeMotion({ children }: { children: ReactNode }) {
   const cms = useContentAdapter();
+  const visual = useVisualPreview();
   const motionDependency = [cms.slot('asset_a4b2063e90484449').url,cms.slot('asset_76a5de3f207ca5bb').url,cms.slot('asset_d11e4e878cf13138').url].join('|');
   const root = useRef<HTMLElement>(null);
-  const [media, setMedia] = useState<HomeMedia>({prepared: false, movies: {}});
+  const [media, setMedia] = useState<HomeMedia>({prepared: visual, movies: {}});
   const [percent, setPercent] = useState(0);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [introComplete, setIntroComplete] = useState(false);
   const finishIntro = useCallback(() => setIntroComplete(true), []);
-  const opened = media.prepared && introComplete;
+  const opened = visual || (media.prepared && introComplete);
   const startPoster = useStagedArtwork(cms.slot("asset_76a5de3f207ca5bb").url, media.prepared);
   const endPoster = useStagedArtwork(cms.slot("asset_d11e4e878cf13138").url, media.prepared);
   const desktopBackground = useStagedArtwork("/assets/site-backgrounds-20261108/pearl-flow-desktop.webp", media.prepared);
@@ -42,6 +44,8 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
     artwork: homeImageSources.filter(source => /films-20260908|character-20261012|site-backgrounds-20261108/.test(source)).map(source => cms.url(source)),
   }));
   useEffect(() => {
+    // An editor must be able to select text even when a draft movie is still loading.
+    if (visual) return;
     const startedAt = performance.now();
     const controller = new AbortController();
     const movies: Record<string, string> = {};
@@ -87,7 +91,7 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
       extraArtwork.forEach(image => {image.src = "";});
       Object.values(movies).forEach(url => URL.revokeObjectURL(url));
     };
-  }, [assets, attempt]);
+  }, [assets, attempt, visual]);
   useEffect(() => {
     const main = root.current;
     if (!main) return;
@@ -206,10 +210,10 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
   );
   return (
     <HomeMediaContext.Provider value={media}>
-      <HomeLoading key={attempt} percent={percent} error={error} prepared={opened} onIntroComplete={finishIntro} retry={() => {
+      {!visual && <HomeLoading key={attempt} percent={percent} error={error} prepared={opened} onIntroComplete={finishIntro} retry={() => {
         setIntroComplete(false);
         setAttempt(value => value + 1);
-      }} />
+      }} />}
       <main ref={root} id="main-content" className="lh-home" style={{
         visibility: opened ? undefined : "hidden",
         "--home-opening-start": `url(${JSON.stringify(startPoster)})`,

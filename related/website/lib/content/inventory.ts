@@ -1,6 +1,11 @@
 import manifest from './field-manifest.json';
+import retired from './retired-account-fields.json';
 import type { ContentField } from '@/lib/generated/platform/content';
+import {visualPages} from '@/lib/generated/platform/visual-editor';
 import {brandContentFields} from '@/lib/generated/platform/brand-content-fields';
 import {isActiveBrandContentField} from '@/lib/generated/platform/brand-replacements';
-export const fieldManifest = {...manifest,fields:[...manifest.fields as ContentField[],...brandContentFields]};
-export const activeContentFields=fieldManifest.fields.filter(field=>isActiveBrandContentField(field.path));
+const fields = [...manifest.fields as ContentField[], ...brandContentFields];
+const globalPages = new Set([...manifest.pages, ...fields.flatMap(field => field.pages)].filter(page => page.startsWith('global/')));
+export const fieldManifest = {...manifest, pages: [...visualPages, ...globalPages], fields};
+const retiredPaths = new Set(retired.fields.map(field => field.path));
+export const activeContentFields=fieldManifest.fields.filter(field=>!retiredPaths.has(field.path)&&isActiveBrandContentField(field.path));

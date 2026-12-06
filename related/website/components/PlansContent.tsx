@@ -2,49 +2,40 @@
 
 import Heading from "@/components/Heading";
 import { Link } from "@/i18n/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "@/components/content/ContentImage";
 import RevealObserver from "@/components/RevealObserver";
-import AddToCartButton, {buyNowLabels} from "@/components/cart/AddToCartButton";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 import { useContentAdapter } from "@/components/content/useContentAdapter";
-import { parsePlanPrice, type PlanPrice } from "@/lib/plan-price";
+import { comparisonTables, planValueForPeriod, planValueText, type Billing, type PlanCell, type PlanField, type PlanTable as TableData } from "@/lib/plan-comparison";
 import PlansOverview from "@/components/PlansOverview";
 
-type Billing = "yearly" | "monthly";
 type ProductTab = "one" | "tablet" | "ola";
-type Price = PlanPrice;
-type PlanValue = string | boolean | Price;
-type Row = { id: string; label: string; values: PlanValue[] };
-type Column = { id: string; name: string; description: string; free: boolean };
 type Labels = Record<string, string>;
 const PRODUCT_TABS: ProductTab[] = ["one", "tablet", "ola"];
 
-function cell(value: PlanValue, billing: Billing, labels: Labels) {
+function cell(source: PlanCell, billing: Billing, labels: Labels) {
+  const {value, path, fee} = planValueForPeriod(source, billing);
   if (typeof value === "boolean") {
     return (
-      <span className={value ? "plan-included" : "plan-unavailable"}>
+      <span data-cms-path={path} className={value ? "plan-included" : "plan-unavailable"}>
         <span aria-hidden="true">{value ? "✓" : "—"}</span>
         <span className="plan-sr-only">{value ? labels.included : labels.notIncluded}</span>
       </span>
     );
   }
-  const price = typeof value === "object" ? value : parsePlanPrice(value);
-  if (price) {
-    const amount = `$${price[billing]}`;
+  if (fee) {
     return (
       <span className="fee-cell">
         <span className="hw-price-label">{labels.suggestedPrice}</span>
-        <span className="plan-fee-amount"><strong className="serif">{amount}</strong> {billing === "yearly" ? labels.perYear : labels.perMonth}</span>
+        <span className="plan-fee-amount"><strong data-cms-path={path} className="serif">${value}</strong> {billing === "yearly" ? labels.perYear : labels.perMonth}</span>
         {billing === "monthly" && <em>{labels.billedMonthly}</em>}
       </span>
     );
   }
-  if (typeof value === "string" && /^\$\d+(?:\.\d{1,2})?$/.test(value)) return <span><span className="hw-price-label">{labels.suggestedPrice}</span>{value}</span>;
-  if (value === "Unlimited") return <span>{labels.unlimited}</span>;
-  const days = typeof value === "string" ? value.match(/^(\d+) days$/) : null;
-  const minutes = typeof value === "string" ? value.match(/^(\d+) min \/ month$/) : null;
-  return <span>{days ? labels.days.replace("__COUNT__", days[1]) : minutes ? labels.minutesPerMonth.replace("__COUNT__", minutes[1]) : typeof value === "string" ? value : ""}</span>;
+  if (/^\$\d+(?:\.\d{1,2})?$/.test(value)) return <span><span className="hw-price-label">{labels.suggestedPrice}</span><span data-cms-path={path}>{value}</span></span>;
+  return <span data-cms-path={path}>{planValueText(value, labels)}</span>;
 }
 
 function BillingToggle({ billing, setBilling, labels }: { billing: Billing; setBilling: (value: Billing) => void; labels: Labels }) {
@@ -60,7 +51,7 @@ function BillingToggle({ billing, setBilling, labels }: { billing: Billing; setB
   );
 }
 
-function PlanTable({ id, columns, rows, billing, labels, caption, featured = "Pro" }: { id: string; columns: Column[]; rows: Row[]; billing: Billing; labels: Labels; caption: string; featured?: string }) {
+function PlanTable({ id, columns, rows, billing, labels, choose, caption, featured = "Pro" }: TableData & { id: string; billing: Billing; labels: Labels; choose: PlanField; caption: string; featured?: string }) {
   const priceRow = rows.find(row => row.id === "monthlyFee");
   const featureRows = rows.filter(row => row.id !== "monthlyFee");
   return (
@@ -74,8 +65,8 @@ function PlanTable({ id, columns, rows, billing, labels, caption, featured = "Pr
               {columns.map(column => (
                 <th scope="col" key={column.id} className={column.id === featured ? "is-featured" : ""}>
                   {column.id === featured && <span className="pop-tag">{labels.popular}</span>}
-                  {column.name}
-                  <span className="plan-tier-description">{column.description}</span>
+                  <span data-cms-path={column.name.path}>{column.name.value}</span>
+                  <span className="plan-tier-description" data-cms-path={column.description.path}>{column.description.value}</span>
                 </th>
               ))}
             </tr>
@@ -83,17 +74,17 @@ function PlanTable({ id, columns, rows, billing, labels, caption, featured = "Pr
           <tbody>
             {rows.map(row => (
               <tr key={row.id}>
-                <th scope="row">{row.label}</th>
+                <th scope="row" data-cms-path={row.label.path}>{row.label.value}</th>
                 {row.values.map((value, index) => (
                   <td key={columns[index].id} className={columns[index].id === featured ? "is-featured" : ""}>{cell(value, billing, labels)}</td>
                 ))}
               </tr>
             ))}
             <tr className="cta-row">
-              <th scope="row"><span className="plan-sr-only">{labels.choose}</span></th>
+              <th scope="row" data-cms-path={choose.path}><span className="plan-sr-only">{choose.value}</span></th>
               {columns.map(column => (
                 <td key={column.id} className={column.id === featured ? "is-featured" : ""}>
-                  {!column.free && <button type="button" className={`btn plan-choose${column.id === featured ? " is-dark" : ""}`}>{labels.choose}</button>}
+                  {!column.free && <button type="button" data-cms-path={choose.path} className={`btn plan-choose${column.id === featured ? " is-dark" : ""}`}>{choose.value}</button>}
                 </td>
               ))}
             </tr>
@@ -103,13 +94,13 @@ function PlanTable({ id, columns, rows, billing, labels, caption, featured = "Pr
       <div className="pal-cards">
         {columns.map((column, index) => (
           <article key={column.id} className={`tier-card${column.id === featured ? " featured" : ""}`} aria-labelledby={`${id}-${column.id}-title`}>
-            <Heading as="h3" id={`${id}-${column.id}-title`} className="kicker plan-tier-title">{column.name}</Heading>
-            <p className="plan-tier-description">{column.description}</p>
+            <Heading as="h3" id={`${id}-${column.id}-title`} className="kicker plan-tier-title" data-cms-path={column.name.path}>{column.name.value}</Heading>
+            <p className="plan-tier-description" data-cms-path={column.description.path}>{column.description.value}</p>
             {priceRow && <div className="plan-card-price serif">{cell(priceRow.values[index], billing, labels)}</div>}
             <ul className="plan-list">
-              {featureRows.map(row => <li key={row.id}><span>{row.label}</span><span>{cell(row.values[index], billing, labels)}</span></li>)}
+              {featureRows.map(row => <li key={row.id}><span data-cms-path={row.label.path}>{row.label.value}</span><span>{cell(row.values[index], billing, labels)}</span></li>)}
             </ul>
-            {!column.free && <button type="button" className="btn plan-choose is-dark">{labels.choose}</button>}
+            {!column.free && <button type="button" data-cms-path={choose.path} className="btn plan-choose is-dark">{choose.value}</button>}
           </article>
         ))}
       </div>
@@ -119,18 +110,18 @@ function PlanTable({ id, columns, rows, billing, labels, caption, featured = "Pr
 
 export default function PlansContent() {
   const cms = useContentAdapter();
-  const locale = useLocale() as keyof typeof buyNowLabels;
+  const {locale} = cms;
   const t = useTranslations("Plans");
   const brand = useTranslations("BrandPlans");
   const all = useTranslations();
   const [billing, setBilling] = useState<Billing>("yearly");
   const [activeTab, setActiveTab] = useState<ProductTab>("one");
   const tabRefs = useRef<Partial<Record<ProductTab, HTMLButtonElement | null>>>({});
-  const tablet = cms.snapshot.plans.find(plan => plan.group === "tablet")!;
-  const ola = cms.snapshot.plans.find(plan => plan.group === "ola")!;
+  const message = (key: string) => ({value: all(key), path: `messages.${locale}.${key}`});
+  const tables = comparisonTables(cms.snapshot.plans, message);
+  const choose = message("Plans.choose");
   const labels: Labels = {
     ...Object.fromEntries(["billing", "yearly", "monthly", "save", "perMonth", "billedYearly", "billedMonthly", "subscription", "popular", "unlimited"].map(key => [key, t(key)])),
-    choose: buyNowLabels[locale],
     days: t("days", { count: "__COUNT__" }),
     suggestedPrice: brand("hardware.msrp"),
     perYear: brand("perYear"),
@@ -138,21 +129,6 @@ export default function PlansContent() {
     included: brand("included"),
     notIncluded: brand("notIncluded"),
   };
-  const tabletColumns = tablet.tiers.map((name, index) => ({ id: ["Free", "Lite", "Pro"][index], name, description: brand(`tierDescriptions.${["tabletFree", "tabletLite", "tabletPro"][index]}`), free: index === 0 }));
-  // Stable source indexes retain existing editable CMS values and plan identities.
-  const olaIndexes = [0, 2];
-  const olaColumns = olaIndexes.map((index, displayIndex) => ({ id: displayIndex === 0 ? "Free" : "Pro", name: ola.tiers[index], description: brand(`tierDescriptions.${displayIndex === 0 ? "olaFree" : "olaPro"}`), free: displayIndex === 0 }));
-  const tabletRows: Row[] = tablet.rows.filter(row => !["reimagined", "storyQuest"].includes(row.id)).map(row => ({ id: row.id, label: all(row.labelKey), values: row.values }));
-  tabletRows.push({ id: "connectOla", label: brand("tablet.connect"), values: tabletColumns.map(() => brand("tablet.connection")) });
-  const olaRows: Row[] = ola.rows.filter(row => ["monthlyFee", "freeTrial", "character", "dayLimit"].includes(row.id)).map(row => ({ id: row.id, label: all(row.labelKey), values: olaIndexes.map(index => row.values[index]) }));
-  olaRows.push({ id: "activeDetection", label: brand("ola.activeDetection"), values: [brand("ola.freeDetection"), brand("ola.proDetection")] });
-  const oneColumns: Column[] = [{ id: "one", name: brand("one.name"), description: brand("tierDescriptions.one"), free: false }];
-  const oneRows: Row[] = [
-    { id: "monthlyFee", label: t("monthlyFee"), values: [{ monthly: brand("prices.one.monthly"), yearly: brand("prices.one.yearly") }] },
-    { id: "freeTrial", label: t("freeTrial"), values: [brand("one.trial")] },
-    { id: "tablet", label: brand("one.tablet"), values: [brand("one.tabletIncluded")] },
-    { id: "ola", label: brand("one.ola"), values: [brand("one.olaIncluded")] },
-  ];
   const hardware = (["tablet", "ola", "print", "nest"] as const).map((id, index) => {
     const product = cms.snapshot.products[id];
     return { id, name: product.name, price: product.price.kind === "usd" ? String(product.price.amount) : null, img: cms.url(product.image), href: product.href, imageFit: ["cover", "contain-ola", "contain-print", "cover"][index], blurbKey: ["tabletBlurb", "palBlurb", "printBlurb", "nestBlurb"][index] };
@@ -166,9 +142,9 @@ export default function PlansContent() {
     tabRefs.current[next]?.focus();
   }
   const panels = [
-    { id: "one" as const, kicker: brand("one.kicker"), title: brand("one.title"), audience: brand("one.intro"), columns: oneColumns, rows: oneRows, featured: "one" },
-    { id: "tablet" as const, kicker: t("tabletKicker"), title: t("tabletTitle"), audience: brand("tablet.audience"), columns: tabletColumns, rows: tabletRows, featured: "Pro" },
-    { id: "ola" as const, kicker: t("palKicker"), title: t("palTitle"), audience: brand("ola.audience"), columns: olaColumns, rows: olaRows, featured: "Pro" },
+    { id: "one" as const, kicker: brand("one.kicker"), title: brand("one.title"), audience: brand("one.intro"), ...tables.one, featured: "one" },
+    { id: "tablet" as const, kicker: t("tabletKicker"), title: t("tabletTitle"), audience: brand("tablet.audience"), ...tables.tablet, featured: "Pro" },
+    { id: "ola" as const, kicker: t("palKicker"), title: t("palTitle"), audience: brand("ola.audience"), ...tables.ola, featured: "Pro" },
   ];
 
   return (
@@ -176,7 +152,7 @@ export default function PlansContent() {
       <RevealObserver />
       <section className="container plans-intro">
         <span className="kicker">{t("eyebrow")}</span>
-        <Heading as="h1" className="lq-h1 serif">{t("title")}</Heading>
+        <Heading as="h1" data-cms-path={`messages.${cms.locale}.Plans.title`} className="lq-h1 serif">{t("title")}</Heading>
         <p className="lq-body">{t("intro")}</p>
       </section>
       <section className="container reveal plans-hardware" aria-label={t("title")}>
@@ -184,10 +160,10 @@ export default function PlansContent() {
           {hardware.map(item => (
             <article key={item.id} className="hw-card" data-product={item.id}>
               <div className={`hw-img${item.imageFit !== "cover" ? ` hw-img-${item.imageFit}` : ""}`}><Image src={item.img} alt={item.name} width={900} height={900} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" /></div>
-              <Heading as="h2" className="serif hw-name">{item.name}</Heading>
+              <Heading as="h2" className="serif hw-name" data-cms-path={`products.${item.id}.name`}>{item.name}</Heading>
               <p className="hw-copy">{t(item.blurbKey)}</p>
-              <div className={`hw-price serif${item.price === null ? " hw-price-pending" : ""}`}>
-                {item.price === null ? t("pricePending") : <><span className="hw-price-label">{brand("hardware.msrp")}</span><span className="hw-currency">USD</span> {item.price}</>}
+              <div className={`hw-price serif${item.price === null ? " hw-price-pending" : ""}`} data-cms-path={`products.${item.id}.price.kind`}>
+                {item.price === null ? t("pricePending") : <><span className="hw-price-label" data-cms-path={`messages.${locale}.BrandPlans.hardware.msrp`}>{brand("hardware.msrp")}</span><span className="hw-currency">USD</span> {item.price}</>}
               </div>
               <div className="hw-actions"><AddToCartButton productId={item.id} className="btn btn-navy hw-reserve"/><Link href={item.href} className="hw-more">{t("learn")}</Link></div>
             </article>
@@ -202,13 +178,12 @@ export default function PlansContent() {
         {panels.map(panel => (
           <div key={panel.id} id={`plans-panel-${panel.id}`} role="tabpanel" aria-labelledby={`plans-tab-${panel.id}`} hidden={activeTab !== panel.id} tabIndex={0} className="plans-product-panel">
             <div className="plans-panel-heading"><span className="kicker">{panel.kicker}</span><Heading as="h2" className="lq-h2 serif">{panel.title}</Heading><p>{panel.audience}</p></div>
-            <PlanTable id={panel.id} columns={panel.columns} rows={panel.rows} billing={billing} labels={labels} caption={`${panel.title} — ${billing === "yearly" ? labels.billedYearly : labels.billedMonthly}`} featured={panel.featured} />
+            <PlanTable id={panel.id} columns={panel.columns} rows={panel.rows} billing={billing} labels={labels} choose={choose} caption={`${panel.title} — ${billing === "yearly" ? labels.billedYearly : labels.billedMonthly}`} featured={panel.featured} />
           </div>
         ))}
         <p className="plans-trial-notice">{brand("trialNotice")}</p>
       </section>
-      <PlansOverview tabletRows={tabletRows} olaRows={olaRows} oneRows={oneRows}
-        tabletColumns={tabletColumns} olaColumns={olaColumns} />
+      <PlansOverview tables={tables} labels={labels} />
     </main>
   );
 }

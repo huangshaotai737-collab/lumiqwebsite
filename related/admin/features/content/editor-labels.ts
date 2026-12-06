@@ -2,8 +2,8 @@ import type { ContentField, ContentSnapshot } from '@/lib/generated/platform/con
 export type EditorField = Pick<ContentField, 'path' | 'pages' | 'type' | 'maxLength' | 'icuSignature' | 'mediaPurpose'>;
 const locales: Record<string, string> = { en: '英文', 'zh-hant': '繁體中文', ja: '日文' };
 const pageNames: Record<string, string> = {
-  '/': '首頁', '/about': '關於我們', '/story': '品牌故事', '/contact': '聯繫我們', '/faq': '常見問題', '/plans': '方案介紹', '/prelaunch': '候補報名', '/members': '會員頁面',
-  '/products': '產品總覽', '/products/ola': 'Ola 產品頁', '/products/ola-go': 'Ola Go 產品頁', '/products/tablet': 'Tablet 產品頁', '/products/print': 'Print 產品頁', '/products/nest': 'Orb 產品頁',
+  '/': '首頁', '/about': '關於我們', '/story': '品牌故事', '/contact': '聯繫我們', '/faq': '常見問題', '/plans': '方案介紹', '/prelaunch': '訂閱產品消息', '/members': '會員頁面',
+  '/products': '產品總覽', '/products/friends': 'LUMIQ Friends', '/products/ola': 'Ola 產品頁', '/products/ola-go': 'Ola Go 產品頁', '/products/tablet': 'Tablet 產品頁', '/products/print': 'Print 產品頁', '/products/nest': 'Orb 產品頁',
   '/legal/privacy': '隱私政策', '/legal/terms': '服務條款', '/legal/cookies': 'Cookie 政策', '/legal/child-safety': '兒童安全', 'global/navigation': '全站導航', 'global/footer': '全站頁腳', 'global/metadata': '搜索與分享信息',
 };
 const productLabels: Record<string, string> = { name: '產品名稱', shortName: '產品簡稱', category: '產品分類', contentStatus: '內容確認狀態', summary: '產品簡介', image: '產品圖片' };

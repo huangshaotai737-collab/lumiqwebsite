@@ -5,14 +5,18 @@ import Image from "next/image";
 import {ArrowLeft, ArrowRight} from "lucide-react";
 import styles from "./ProductSceneCarousel.module.css";
 
-export type ProductSceneSlide = {id:string;src:string;alt:string};
+export type ProductSceneSlide = {id:string; src:string; alt:string; mediaPath?:string; hidden?:boolean};
+type CarouselProps = {
+  id:string; eyebrow:string; eyebrowPath?:string; title:ReactNode; titlePath?:string;
+  label:string; previousLabel:string; nextLabel:string; slides:ProductSceneSlide[];
+};
 
-export default function ProductSceneCarousel({id,eyebrow,title,label,previousLabel,nextLabel,slides}:{id:string;eyebrow:string;title:ReactNode;label:string;previousLabel:string;nextLabel:string;slides:ProductSceneSlide[]}) {
+export default function ProductSceneCarousel({id, eyebrow, eyebrowPath, title, titlePath, label, previousLabel, nextLabel, slides}:CarouselProps) {
   const root = useRef<HTMLElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const seen = new Set<string>();
   const uniqueSlides = slides.filter(slide=>{
-    if(seen.has(slide.src)) return false;
+    if(slide.hidden || seen.has(slide.src)) return false;
     seen.add(slide.src);
     return true;
   });
@@ -23,6 +27,7 @@ export default function ProductSceneCarousel({id,eyebrow,title,label,previousLab
   const currentScene = Math.min(scene,count-1);
 
   useEffect(()=>{
+    if (count === 0) return;
     const gallery = rail.current!;
     sceneIndex.current = Math.min(sceneIndex.current,count-1);
     const cardStep = () => gallery.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(gallery).columnGap);
@@ -58,10 +63,31 @@ export default function ProductSceneCarousel({id,eyebrow,title,label,previousLab
   }
 
   return <section ref={root} id={id} className={styles.chapter} aria-labelledby={`${id}-title`} data-product-carousel="">
-    <div className={styles.heading}><div><p className={styles.eyebrow} data-scroll-copy="">{eyebrow}</p><h2 id={`${id}-title`}>{title}</h2></div></div>
-    <div ref={rail} className={`${styles.rail}${loop?"":` ${styles.finiteRail}`}`} tabIndex={0} role="region" aria-label={label} data-carousel-rail="" onKeyDown={event=>{if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();moveScene(event.key==="ArrowLeft"?-1:1,false);}}}>
-      {(loop?[uniqueSlides,uniqueSlides,uniqueSlides].flat():uniqueSlides).map((slide,index)=><article key={`${index}-${slide.id}`} className={styles.card} data-carousel-card={slide.id} aria-hidden={loop&&(index<count||index>=count*2)}><figure><Image src={slide.src} alt={slide.alt} width={1920} height={1080} sizes="(max-width:900px) 86vw, (max-width:1739px) 72vw, 1248px"/></figure></article>)}
-    </div>
-    <div className={styles.controls}><button type="button" aria-label={previousLabel} disabled={!loop&&currentScene===0} onClick={event=>moveScene(-1,event.detail>0)}><ArrowLeft size={20}/></button><div className={styles.status}><div className={styles.progress} aria-hidden="true"><span style={{width:`${100/count}%`,transform:`translateX(${currentScene*100}%)`}}/></div><span className={styles.counter} aria-live="polite" data-carousel-counter="">{String(currentScene+1).padStart(2,"0")}<span>/ {String(count).padStart(2,"0")}</span></span></div><button type="button" aria-label={nextLabel} disabled={!loop&&currentScene===count-1} onClick={event=>moveScene(1,event.detail>0)}><ArrowRight size={20}/></button></div>
+    <div className={styles.heading}><div><p className={styles.eyebrow} data-scroll-copy="" data-cms-path={eyebrowPath}>{eyebrow}</p><h2 id={`${id}-title`} data-cms-path={titlePath}>{title}</h2></div></div>
+    {count > 0 && <>
+      <div ref={rail} className={`${styles.rail}${loop ? "" : ` ${styles.finiteRail}`}`} tabIndex={0}
+        role="region" aria-label={label} data-carousel-rail="" onKeyDown={event => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            moveScene(event.key === "ArrowLeft" ? -1 : 1, false);
+          }
+        }}>
+        {(loop ? [uniqueSlides, uniqueSlides, uniqueSlides].flat() : uniqueSlides).map((slide, index) =>
+          <article key={`${index}-${slide.id}`} className={styles.card} data-carousel-card={slide.id} aria-hidden={loop && (index < count || index >= count * 2)}>
+            <figure><Image data-cms-path={slide.mediaPath} src={slide.src} alt={slide.alt} width={1920} height={1080}
+              unoptimized={slide.src.startsWith("/api/content/preview-media/") || undefined}
+              sizes="(max-width:900px) 86vw, (max-width:1739px) 72vw, 1248px"/></figure>
+          </article>
+        )}
+      </div>
+      <div className={styles.controls}>
+        <button type="button" aria-label={previousLabel} disabled={!loop && currentScene === 0} onClick={event => moveScene(-1, event.detail > 0)}><ArrowLeft size={20}/></button>
+        <div className={styles.status}>
+          <div className={styles.progress} aria-hidden="true"><span style={{width:`${100/count}%`, transform:`translateX(${currentScene*100}%)`}}/></div>
+          <span className={styles.counter} aria-live="polite" data-carousel-counter="">{String(currentScene + 1).padStart(2, "0")}<span>/ {String(count).padStart(2, "0")}</span></span>
+        </div>
+        <button type="button" aria-label={nextLabel} disabled={!loop && currentScene === count - 1} onClick={event => moveScene(1, event.detail > 0)}><ArrowRight size={20}/></button>
+      </div>
+    </>}
   </section>;
 }

@@ -150,3 +150,31 @@ describe('administrator record deletion', () => {
     }
   });
 });
+
+describe('drafts created before the website redesign', () => {
+  it('creates an editable current draft and retains the old release and custom values', async () => {
+    const old = snapshot();
+    (old.messages.en.About as Record<string, string>).title = 'My previous heading';
+    (old.messages.en.About as Record<string, string>).intro = 'My previous introduction';
+    old.products.print.price = {kind: 'usd', amount: 71.25};
+    const original = structuredClone(old);
+    dependencies.rpc.mockResolvedValueOnce({data: {snapshot: old}, error: null})
+      .mockResolvedValueOnce({data: {id, version: 1}, error: null});
+    expect((await createDraft({name: '沿用既有草稿', summary: '保留原有介紹'})).ok).toBe(true);
+    const saved = dependencies.rpc.mock.calls[1][1].snapshot;
+    expect(saved.messages.en.BrandAbout).toMatchObject({title1: 'My previous heading', title2: '', title3: '', subtitle: 'My previous introduction'});
+    expect(saved.messages.ja.BrandFriends).toBeDefined();
+    expect(saved.products.print.price).toEqual(old.products.print.price);
+    expect(saved.settings).toEqual(old.settings);
+    expect(old).toEqual(original);
+  });
+  it('returns field validation errors when a saved source cannot be used to create a draft', async () => {
+    const old = snapshot();
+    (old.messages.en as Record<string, unknown>).UnknownPage = {};
+    dependencies.rpc.mockResolvedValueOnce({data: {snapshot: old}, error: null});
+    expect(await createDraft({name: '核驗', summary: '複製已發佈版本'})).toMatchObject({
+      ok: false, error: 'INVALID_INPUT', issues: expect.arrayContaining([expect.objectContaining({path: 'messages.en.UnknownPage'})]),
+    });
+    expect(dependencies.rpc).toHaveBeenCalledTimes(1);
+  });
+});

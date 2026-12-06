@@ -14,6 +14,7 @@ import {safeContentUrl} from '@/lib/generated/platform/content-validation';
 export default function SiteFooter() {
   const cms = useContentAdapter();
   const t = useTranslations("Footer");
+  const friends = useTranslations("BrandFriendsCard");
   const brand = useTranslations('BrandFooter');
   const socialUrl=(key:string)=>{const url=brand(key);return url.startsWith('https://')&&safeContentUrl(url,false)?url:undefined;};
   const isHomepage = useSitePathname() === "/";
@@ -22,7 +23,7 @@ export default function SiteFooter() {
   const groups = [
     {id: "products", title: t("products"), content: <ul>
       {productCatalogue(cms.snapshot).map(product => <li key={product.id}><Link prefetch={false} href={product.href}>{product.name}</Link></li>)}
-      <li><Link prefetch={false} href={friendsProduct.href}>{friendsProduct.name}</Link></li>
+      <li><Link prefetch={false} href={friendsProduct.href} data-cms-path={`messages.${cms.locale}.BrandFriendsCard.name`}>{friends("name")}</Link></li>
       <li><Link prefetch={false} href="/plans">{t("plansPricing")}</Link></li>
     </ul>},
     {id: "company", title: t("company"), content: <ul>

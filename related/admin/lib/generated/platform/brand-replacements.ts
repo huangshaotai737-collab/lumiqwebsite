@@ -66,6 +66,28 @@ export const brandContentReplacements: readonly BrandContentReplacement[] = [
     "original": "You can cancel any monthly plan at any time while annual plans will last 12 months from the day of registration."
   },
   {
+    "pathFrom": "messages.en.About.title",
+    "pathTo": "messages.en.BrandAbout.title1",
+    "original": "LumiqStudio by Arpha",
+    "approvedLegacy": "LUMIQ Studio by Arpha"
+  },
+  {
+    "pathFrom": "messages.en.About.eyebrow",
+    "pathTo": "messages.en.BrandAbout.eyebrow",
+    "original": "About"
+  },
+  {
+    "pathFrom": "messages.en.About.intro",
+    "pathTo": "messages.en.BrandAbout.subtitle",
+    "original": "Smart storytelling from a smart home brand with 15+ years of building technology that brings families closer."
+  },
+  {
+    "pathFrom": "messages.en.Products.lineupTitle",
+    "pathTo": "messages.en.BrandFriendsCard.lineupTitle",
+    "original": "Five objects. One quiet universe.",
+    "approvedLegacy": "5 Products"
+  },
+  {
     "pathFrom": "messages.en.Tablet.lede",
     "pathTo": "messages.en.BrandTablet.hero.body",
     "original": "A fully immersive reading experience designed without app stores, ads, or distractions."
@@ -322,6 +344,28 @@ export const brandContentReplacements: readonly BrandContentReplacement[] = [
     "pathFrom": "messages.zh-hant.Faq.a6",
     "pathTo": "messages.zh-hant.BrandFaq.a6",
     "original": "月費方案可隨時取消；年費方案則自註冊日起持續 12 個月。"
+  },
+  {
+    "pathFrom": "messages.zh-hant.About.title",
+    "pathTo": "messages.zh-hant.BrandAbout.title1",
+    "original": "Arpha 旗下的 LumiqStudio",
+    "approvedLegacy": "Arpha 旗下的 LUMIQ Studio"
+  },
+  {
+    "pathFrom": "messages.zh-hant.About.eyebrow",
+    "pathTo": "messages.zh-hant.BrandAbout.eyebrow",
+    "original": "關於我們"
+  },
+  {
+    "pathFrom": "messages.zh-hant.About.intro",
+    "pathTo": "messages.zh-hant.BrandAbout.subtitle",
+    "original": "來自智慧家庭品牌的智慧故事體驗；十五多年來，我們持續以科技讓家人更靠近。"
+  },
+  {
+    "pathFrom": "messages.zh-hant.Products.lineupTitle",
+    "pathTo": "messages.zh-hant.BrandFriendsCard.lineupTitle",
+    "original": "五件作品，一個寧靜宇宙。",
+    "approvedLegacy": "5 款產品"
   },
   {
     "pathFrom": "messages.zh-hant.Tablet.lede",
@@ -581,6 +625,28 @@ export const brandContentReplacements: readonly BrandContentReplacement[] = [
     "original": "月額プランはいつでも解約できます。年間プランは登録日から12か月間継続します。"
   },
   {
+    "pathFrom": "messages.ja.About.title",
+    "pathTo": "messages.ja.BrandAbout.title1",
+    "original": "Arpha の LumiqStudio",
+    "approvedLegacy": "Arpha の LUMIQ Studio"
+  },
+  {
+    "pathFrom": "messages.ja.About.eyebrow",
+    "pathTo": "messages.ja.BrandAbout.eyebrow",
+    "original": "私たちについて"
+  },
+  {
+    "pathFrom": "messages.ja.About.intro",
+    "pathTo": "messages.ja.BrandAbout.subtitle",
+    "original": "家族をもっと近づけるテクノロジーを15年以上作り続けてきたスマートホームブランドから生まれた、スマートな物語体験です。"
+  },
+  {
+    "pathFrom": "messages.ja.Products.lineupTitle",
+    "pathTo": "messages.ja.BrandFriendsCard.lineupTitle",
+    "original": "5つのプロダクト、ひとつの静かな世界。",
+    "approvedLegacy": "5つの製品"
+  },
+  {
     "pathFrom": "messages.ja.Tablet.lede",
     "pathTo": "messages.ja.BrandTablet.hero.body",
     "original": "アプリストアや広告、気を散らすものを排した、没入できる読書体験。"
@@ -809,6 +875,8 @@ const retiredTabletFields = new Set<string>([
 ]);
 /** Editor inventory only. Validation and stored historical snapshots keep every field. */
 export function isActiveBrandContentField(path: string): boolean {
+  if (/^messages\.[^.]+\.Products\.lineupTitle$/.test(path)) return false;
+  if (/^messages\.[^.]+\.About(?:\.|$)/.test(path)) return false;
   if (/^messages\.[^.]+\.Nest(?:\.|$)/.test(path)) return false;
   if (/^messages\.[^.]+\.Faq\.[qa][1-6]$/.test(path)) return false;
   const tablet = /^messages\.[^.]+\.Tablet\.([^.]+)$/.exec(path)?.[1];

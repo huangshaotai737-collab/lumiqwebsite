@@ -4,6 +4,7 @@ import {useRef, useState, type CSSProperties} from "react";
 import {useLocale, useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft} from "lucide-react";
 import Image from "@/components/content/ContentImage";
+import {mediaFieldFor} from "@/lib/content/adapter";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {useVisualPreview} from "@/components/content/SiteContentProvider";
 import {Link} from "@/i18n/navigation";
@@ -70,14 +71,14 @@ export default function OrbDetail() {
     <section className={styles.hero} aria-labelledby="orb-title">
       <Link href="/products" className={styles.back}><ArrowLeft size={20} aria-hidden="true"/>{t("allProducts")}</Link>
       <div className={styles.heroStage}>
-        <figure className={styles.heroImage}>
+        <figure className={styles.heroImage} data-cms-path={mediaFieldFor(`/assets/web/nest15-${finish}-angle.webp`)}>
           <Image src={currentFinish.image} alt={t("finishes.alt", {name:t(`finishes.${finish}`), productName:product.name})} width={1200} height={1200} priority unoptimized sizes="(max-width: 700px) 92vw, 46vw"/>
         </figure>
         <div className={styles.heroCopy}>
-          <div className={styles.heroHeading}><p className={styles.productName}>{product.name}</p>
-          <h1 id="orb-title">{locale === "zh-hant" ? t("hero.title").split("，").map((line,index,lines) => <span className={styles.titleLine} key={line}>{line}{index < lines.length - 1 ? "，" : line.endsWith("。") ? "" : "。"}</span>) : t("hero.title")}</h1></div>
+          <div className={styles.heroHeading}><p className={styles.productName} data-cms-path="products.nest.name">{product.name}</p>
+          <h1 id="orb-title" data-cms-path={`messages.${locale}.BrandOrb.hero.title`}>{locale === "zh-hant" ? t("hero.title").split("，").map((line,index,lines) => <span className={styles.titleLine} key={line}>{line}{index < lines.length - 1 ? "，" : line.endsWith("。") ? "" : "。"}</span>) : t("hero.title")}</h1></div>
           <div className={styles.purchase}>
-            {product.price.kind === "usd" && <div className={styles.price}><span>{copy.price}</span><strong>USD {product.price.amount}</strong></div>}
+            {product.price.kind === "usd" && <div className={styles.price}><span>{copy.price}</span><strong data-cms-path="products.nest.price.kind">USD {product.price.amount}</strong></div>}
             <AddToCartButton productId="nest" variant="buy-now" className={styles.primary}/>
           </div>
         </div>

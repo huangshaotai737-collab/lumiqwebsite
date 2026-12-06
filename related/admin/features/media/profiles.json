@@ -1665,5 +1665,249 @@
     "complex": false,
     "width": 1448,
     "height": 1086
+  },
+  "asset_7f3006d2b59646e4": {
+    "kind": "video",
+    "profile": "film",
+    "legacyUrl": "/assets/story/review-20261205/brand-film.mp4",
+    "mimes": [
+      "video/mp4"
+    ],
+    "companions": [
+      "asset_20b2ef3c8c8e8f76"
+    ],
+    "complex": false,
+    "width": 1280,
+    "height": 720,
+    "codec": "h264",
+    "duration": null,
+    "alpha": false,
+    "frameRate": 25
+  },
+  "asset_20b2ef3c8c8e8f76": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/story/review-20261205/brand-film-poster.jpg",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [
+      "asset_7f3006d2b59646e4"
+    ],
+    "complex": false,
+    "width": 1280,
+    "height": 720
+  },
+  "asset_4e4f560cd6d688c9": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/lumi.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 425,
+    "height": 313
+  },
+  "asset_39f25a5448ddf332": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/nini.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 441,
+    "height": 318
+  },
+  "asset_4d61fd09bdddf461": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/nana.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 425,
+    "height": 275
+  },
+  "asset_56d0c629dda0ca58": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/kabi.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 441,
+    "height": 275
+  },
+  "asset_fddc63767cb96f05": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/brave.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 425,
+    "height": 250
+  },
+  "asset_72ac882089c17930": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/bobo.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 441,
+    "height": 250
+  },
+  "asset_a77327ac26c53644": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/world.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 1672,
+    "height": 941
+  },
+  "asset_764fa06a2b8a0b61": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/feed.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 784,
+    "height": 1536
+  },
+  "asset_9c8bf962b5820dd6": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/home.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 784,
+    "height": 1536
+  },
+  "asset_dc74de51f93e7c9c": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/ball.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 784,
+    "height": 1536
+  },
+  "asset_c5a9722885a0dab1": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/bubble.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 784,
+    "height": 1536
+  },
+  "asset_37cb8adaa666e61b": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/hide-found.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 784,
+    "height": 1536
+  },
+  "asset_925ea39d1e6b85eb": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/decorate.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 784,
+    "height": 1536
+  },
+  "asset_4f2c1ba182903796": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/hide.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 784,
+    "height": 1536
+  },
+  "asset_52be106302fc9ab4": {
+    "kind": "image",
+    "profile": "public-content",
+    "legacyUrl": "/assets/companions-20261205/friends-product.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "companions": [],
+    "complex": false,
+    "width": 1056,
+    "height": 1101
   }
 }

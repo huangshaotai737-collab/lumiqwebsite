@@ -1,9 +1,12 @@
 "use client";
 
+import {useLocale, useTranslations} from "next-intl";
 import type {ReactNode} from "react";
 import styles from "./TabletDetailAdFree.module.css";
 
 export default function TabletDetailAdFree({active, children, label}: {active:boolean; children:ReactNode; label:string}) {
+  const t = useTranslations("BrandTabletDetail");
+  const locale = useLocale();
   return <div className={styles.scene} data-active={active}>
     <div className={styles.picture}>{children}
     <div className={styles.badge} role="img" aria-label={label}>
@@ -13,7 +16,7 @@ export default function TabletDetailAdFree({active, children, label}: {active:bo
         <path d="M13 51 51 13" stroke="white" strokeWidth="5"/>
         <path d="M13 51 51 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
       </svg>
-      <span>ad free</span>
+      <span data-cms-path={`messages.${locale}.BrandTabletDetail.adFreeBadge`}>{t("adFreeBadge")}</span>
     </div></div>
   </div>;
 }

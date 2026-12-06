@@ -16,6 +16,8 @@ const seed = JSON.parse(await readFile(path.join(root, 'related/website/lib/cont
 const {brandRevisionPatch} = run(await readFile(path.join(root, 'contracts/brand-revision-patch.ts'), 'utf8'));
 const approved = new Map(brandRevisionPatch.map(entry => [entry.path, entry]));
 const definitions = [
+  ['friends-card', 'brandFriendsCardMessages', 'BrandFriendsCard'],
+  ['about', 'brandAboutMessages', 'BrandAbout'],
   ['faq', 'brandFaqMessages', 'BrandFaq'],
   ['tablet', 'brandTabletMessages', 'BrandTablet'],
   ['orb', 'brandOrbMessages', 'BrandOrb'],
@@ -30,6 +32,10 @@ const alias = (from, to) => aliases.push([from, to]);
 for (let number = 1; number <= 6; number++) {
   for (const kind of ['q', 'a']) alias(`Faq.${kind}${number}`, `BrandFaq.${kind}${number}`);
 }
+alias('About.title', 'BrandAbout.title1');
+alias('About.eyebrow', 'BrandAbout.eyebrow');
+alias('About.intro', 'BrandAbout.subtitle');
+alias('Products.lineupTitle', 'BrandFriendsCard.lineupTitle');
 alias('Tablet.lede', 'BrandTablet.hero.body');
 for (const [from, to] of [['waysTitle', 'title'], ['spotlights', 'eyebrow'], ['spotlightsBody', 'body']]) {
   alias(`Tablet.${from}`, `BrandTablet.stories.${to}`);
@@ -75,6 +81,8 @@ export const brandContentReplacements: readonly BrandContentReplacement[] = ${JS
 const retiredTabletFields = new Set<string>(${JSON.stringify(retiredTabletFields, null, 2)});
 /** Editor inventory only. Validation and stored historical snapshots keep every field. */
 export function isActiveBrandContentField(path: string): boolean {
+  if (/^messages\\.[^.]+\\.Products\\.lineupTitle$/.test(path)) return false;
+  if (/^messages\\.[^.]+\\.About(?:\\.|$)/.test(path)) return false;
   if (/^messages\\.[^.]+\\.Nest(?:\\.|$)/.test(path)) return false;
   if (/^messages\\.[^.]+\\.Faq\\.[qa][1-6]$/.test(path)) return false;
   const tablet = /^messages\\.[^.]+\\.Tablet\\.([^.]+)$/.exec(path)?.[1];

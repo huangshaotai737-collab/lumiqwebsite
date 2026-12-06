@@ -45,7 +45,7 @@ export default function FaqPage() {
 
       <section className="container" style={{ padding: "2rem 2rem 3rem" }}>
         <span className="kicker">{t("eyebrow")}</span>
-        <Heading as="h1" className="serif" style={{ margin: "1rem 0 1.5rem", maxWidth: 700 }}>
+        <Heading as="h1" data-cms-path={`messages.${cms.locale}.Faq.title`} className="serif" style={{ margin: "1rem 0 1.5rem", maxWidth: 700 }}>
           {t("title")}
         </Heading>
         <p style={{ fontSize: "1.15rem", color: "var(--ink-2)", lineHeight: 1.7, maxWidth: 640 }}>
