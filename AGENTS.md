@@ -5,6 +5,7 @@
 - 網站原始碼位於 related/website/。main 為協作主分支；目前 Vercel 已發布版本以 README 的最新發布記錄為準。
 - 目前可操作的網站 Vercel 專案為 lumiq-parallax-collab-public（prj_zO810xMFZdV1iMq4v3fYFZG9i0Nf），團隊為 team_DC7oN1DCAY8xx5gvn9NwUCLr；發布流程與核驗見 docs/brand-review-2026-12-05.md。不要使用 related/website/.vercel/project.json 的舊展示專案連結。正式自有網域 www.lumiq.studio 由品牌方既有對接方部署。
 - 修改前检查现有代码与素材，保留产品外形、数量、文字层级、导航和人物身份。
+- 每次修改官網，先檢查是否影響管理後臺，尤其是頁面與欄位的快捷編輯、素材替換、既有草稿、預覽、發佈與回滾。發現影響時，當下在對話中提醒使用者，說清楚哪項操作會受影響，以及需要同步修改或部署什麼。交付時回報受影響流程的核驗結果。
 - 在 codex/ 分支工作，验证后提交；不得覆盖其他未提交工作。
 - 不提交账号密钥、真实环境变量、浏览器缓存或构建输出。
 - 不能把历史试验稿当作正式网站。2026-09-29 清理前资料在提交 af6637fb62fa62c9a5082612d3e625d5342112ae 中保留。
