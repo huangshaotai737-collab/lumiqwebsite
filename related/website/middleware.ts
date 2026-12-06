@@ -23,7 +23,11 @@ export default async function middleware(incoming: NextRequest) {
   const account = /^\/(en|zh-hant|ja)\/(members|checkout|login|register|reset-password)(\/|$)/.test(request.nextUrl.pathname);
   const response = preview || account
     ? await refreshSession(request,localize) : localize(request);
-  if(preview) {
+  if (/^\/(en|zh-hant|ja)\/editor-canvas$/.test(request.nextUrl.pathname)) {
+    response.headers.set('Cache-Control', 'private, no-store, max-age=0');
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    response.headers.set('Content-Security-Policy', `frame-ancestors ${previewOrigin(process.env.ADMIN_ORIGIN) || "'none'"}`);
+  } else if(preview) {
     response.headers.set('Cache-Control','private, no-store, max-age=0'); response.headers.set('X-Robots-Tag','noindex, nofollow');
     const embedded = incoming.nextUrl.searchParams.has('editor');
     const parent = embedded ? previewOrigin(process.env.ADMIN_ORIGIN) : null;

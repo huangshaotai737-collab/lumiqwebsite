@@ -330,14 +330,40 @@ test('bad ICU and missing locales saved by raw RPC cannot be published; valid pu
   }
 });
 
-// Simulate an embedded login response when third-party cookies cannot be sent.
+test('one staff login opens the live editor and the independently saved draft', async ({page, context}) => {
+  test.setTimeout(120_000);
+  await login(context, 'editor');
+  const created = await post(context, '/api/content/drafts', {action:'create'});
+  expect(created.status()).toBe(200);
+  const id = (await created.json()).data.id;
+  await page.goto(`/content/${id}`);
+  await page.getByLabel('預覽頁面').selectOption('/about');
+  const frame = page.frameLocator('iframe[title="官網內容實時預覽"]');
+  const title = frame.locator('#about-title span').first();
+  await expect(title).toBeVisible({timeout:60000});
+  const storedTitle = await title.innerText();
+  await title.click();
+  const field = page.locator('.visual-selection textarea').first();
+  await field.fill('An unsaved editor preview');
+  await expect(title).toHaveText('An unsaved editor preview');
+  const [saved] = await Promise.all([
+    context.waitForEvent('page'),
+    page.getByRole('link',{name:'預覽已保存草稿',exact:true}).click(),
+  ]);
+  await expect(saved.getByRole('heading',{name:'已保存的草稿預覽'})).toBeVisible();
+  await expect(saved.frameLocator('iframe').locator('#about-title span').first()).toHaveText(storedTitle);
+  expect(new URL(saved.url()).origin).toBe(origin);
+  expect((await context.cookies()).some(cookie=>cookie.name.startsWith('lumiq-website-auth'))).toBe(false);
+});
+
+// A temporarily unavailable website must not discard the authenticated editor's changes.
 test('blocked embedded preview keeps edits and offers a saved standalone preview', async ({page, context}) => {
   await login(context, 'admin');
   const created = await post(context, '/api/content/drafts', {action:'create'});
   expect(created.status()).toBe(200);
   const id = (await created.json()).data.id;
-  await page.route('**/preview/**', async route => {
-    if (route.request().frame().parentFrame()) return route.fulfill({status:200,contentType:'text/html',body:'<main>Employee sign in required</main>'});
+  await page.route('**/editor-canvas?**', async route => {
+    if (route.request().frame().parentFrame()) return route.fulfill({status:503,contentType:'text/html',body:'<main>Temporarily unavailable</main>'});
     return route.continue();
   });
   await page.goto(`/content/${id}`);
@@ -348,9 +374,10 @@ test('blocked embedded preview keeps edits and offers a saved standalone preview
   await input.fill('Unsaved edit retained');
   const fallback = page.getByRole('link',{name:'獨立窗口預覽已保存草稿',exact:true});
   await expect(fallback).toBeVisible({timeout:12000});
-  const target = new URL((await fallback.getAttribute('href'))!);
-  expect(target.pathname).toBe(`/en/preview/${id}`);
-  expect(target.searchParams.has('editor')).toBe(false);
+  const target = new URL((await fallback.getAttribute('href'))!, page.url());
+  expect(target.origin).toBe(origin);
+  expect(target.pathname).toBe(`/content/${id}`);
+  expect(target.searchParams.get('view')).toBe('saved');
   await expect(fallback).toHaveAttribute('target','_blank');
   await expect(fallback).toHaveAttribute('rel',/noopener/);
   await expect(input).toHaveValue('Unsaved edit retained');

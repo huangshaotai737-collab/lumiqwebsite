@@ -3,8 +3,8 @@ import {useEffect,useRef,useState} from 'react';
 import {NextIntlClientProvider} from 'next-intl';
 import type {ContentSnapshot} from '@/lib/generated/platform/content';
 import type {Locale} from '@/lib/generated/platform/core';
-import {acceptsCanvasMessage,isVisualPage,type CanvasField,type VisualPagePath} from '@/lib/generated/platform/visual-editor';
-import {createContentAdapter} from '@/lib/content/adapter';
+import {acceptsCanvasMessage,canvasMediaType,isVisualPage,type CanvasField,type VisualPagePath} from '@/lib/generated/platform/visual-editor';
+import {createContentAdapter,emptyImageUrl} from '@/lib/content/adapter';
 import SiteContentProvider from '../SiteContentProvider';
 import CartProvider from '@/components/cart/CartProvider';
 import VisualPage from './renderers';
@@ -12,8 +12,10 @@ import SitePageFrame from '../SitePageFrame';
 import {displayContent} from '@/lib/generated/platform/display-content';
 import {findCanvasSelection} from '@/lib/content/canvas-target';
 
-export default function VisualCanvas({initial,locale,page,channel,adminOrigin,fields}:{initial:ContentSnapshot;locale:Locale;page:VisualPagePath;channel:string;adminOrigin:string;fields:CanvasField[]}){
- const [snapshot,setSnapshot]=useState(()=>displayContent(initial)),[mode,setMode]=useState('edit');
+const noFields: CanvasField[] = [];
+export default function VisualCanvas({initial,locale,page,channel,adminOrigin,fields=noFields}:{initial?:ContentSnapshot;locale:Locale;page:VisualPagePath;channel:string;adminOrigin:string;fields?:CanvasField[]}){
+ const [snapshot,setSnapshot]=useState(()=>initial ? displayContent(initial) : null),[mode,setMode]=useState('edit');
+ const adminSuppliesMedia = !initial;
  const [appliedRevision,setAppliedRevision]=useState(-1);
  const [outline,setOutline]=useState<{left:number;top:number;width:number;height:number}|null>(null);
  const [note,setNote]=useState('');const selected=useRef<Element|null>(null);
@@ -24,6 +26,20 @@ export default function VisualCanvas({initial,locale,page,channel,adminOrigin,fi
  useEffect(()=>{
   const send=(type:string,extra:object={})=>window.parent.postMessage({type:`lumiq.visual.${type}`,channel,...extra},adminOrigin);
   if(window.parent===window)return;
+  // The iframe can hydrate before the parent installs its message listener.
+  const handshake = window.setInterval(()=>send('ready'),1500);
+  let allowedFields = fields;
+  let latest: ContentSnapshot | undefined;
+  const mediaUrls = new Map<string, string>();
+  const render = () => {
+   if (!latest) return;
+   if (!adminSuppliesMedia) { setSnapshot(latest); return; }
+   const media = {...latest.media};
+   for (const [key, slot] of Object.entries(media)) {
+    if (slot.assetId) media[key] = {...slot, url: mediaUrls.get(slot.assetId) || emptyImageUrl};
+   }
+   setSnapshot({...latest, media});
+  };
   let revision=-1,lastHash='';let anchorObserver:MutationObserver|undefined,anchorTimeout:ReturnType<typeof setTimeout>|undefined;
   const anchor=(hash:unknown)=>{
    if(typeof hash!=='string'||!/^#[\w-]+$/.test(hash)||hash===lastHash)return;
@@ -34,18 +50,27 @@ export default function VisualCanvas({initial,locale,page,channel,adminOrigin,fi
   const receive=(event:MessageEvent)=>{
    if(!acceptsCanvasMessage(event,adminOrigin,window.parent,channel))return;
    const data=event.data;
+   if (data.type === 'lumiq.visual.asset' && adminSuppliesMedia && typeof data.assetId === 'string' && data.blob instanceof Blob && canvasMediaType(data.blob.type) && !mediaUrls.has(data.assetId)) {
+    mediaUrls.set(data.assetId, URL.createObjectURL(data.blob));
+    render();
+   }
    if(data.type==='lumiq.visual.update'&&Number.isSafeInteger(data.revision)&&data.revision>=revision&&data.snapshot?.schemaVersion===1&&data.snapshot.messages?.[locale]&&data.snapshot.products&&data.snapshot.media&&Array.isArray(data.snapshot.plans)&&data.snapshot.settings){
+    window.clearInterval(handshake);
     revision=data.revision;
     // Canonical contact copy is mirrored exactly as the existing save normalizer does.
     const value=displayContent(data.snapshot as ContentSnapshot);
     for(const language of ['en','zh-hant','ja'] as const) value.messages[language].Contact={...value.messages[language].Contact as Record<string,string>,intro:value.settings.contactText[language]};
     const nextMode=data.mode==='browse'?'browse':'edit';
     if(nextMode!==live.current.mode){selected.current=null;setOutline(null);}
-    setSnapshot(value);setMode(nextMode);setAppliedRevision(data.revision);
+    if (adminSuppliesMedia && Array.isArray(data.fields)) allowedFields = data.fields;
+    latest = value;
+    const referenced = new Set(Object.values(value.media).map(slot => slot.assetId));
+    for (const [id, url] of mediaUrls) if (!referenced.has(id)) { URL.revokeObjectURL(url); mediaUrls.delete(id); }
+    render();setMode(nextMode);setAppliedRevision(data.revision);
     anchor(data.hash);
    }
   };
-  const choose=(target:Element)=>findCanvasSelection(target,fields,live.current.snapshot,locale,page);
+  const choose=(target:Element)=>findCanvasSelection(target,allowedFields,live.current.snapshot,locale,page);
   const box=(element:Element|null)=>{
    selected.current=element;if(!element){setOutline(null);return;}
    const r=element.getBoundingClientRect();setOutline(previous=>previous&&previous.left===r.left&&previous.top===r.top&&previous.width===r.width&&previous.height===r.height?previous:{left:r.left,top:r.top,width:r.width,height:r.height});
@@ -89,8 +114,9 @@ export default function VisualCanvas({initial,locale,page,channel,adminOrigin,fi
   window.fetch=guardedFetch;
   window.addEventListener('message',receive);window.addEventListener('lumiq:visual-language',language);document.addEventListener('click',click,true);document.addEventListener('submit',submit,true);document.addEventListener('mousemove',move,true);window.addEventListener('scroll',scroll,true);window.addEventListener('resize',resize);
   send('ready');
-  return()=>{anchorObserver?.disconnect();clearTimeout(anchorTimeout);window.removeEventListener('lumiq:visual-language',language);window.removeEventListener('message',receive);document.removeEventListener('click',click,true);document.removeEventListener('submit',submit,true);document.removeEventListener('mousemove',move,true);window.removeEventListener('scroll',scroll,true);window.removeEventListener('resize',resize);if(window.fetch===guardedFetch)window.fetch=fetchOriginal;};
- },[channel,adminOrigin,fields,locale,page]);
+  return()=>{window.clearInterval(handshake);for(const url of mediaUrls.values()) URL.revokeObjectURL(url);anchorObserver?.disconnect();clearTimeout(anchorTimeout);window.removeEventListener('lumiq:visual-language',language);window.removeEventListener('message',receive);document.removeEventListener('click',click,true);document.removeEventListener('submit',submit,true);document.removeEventListener('mousemove',move,true);window.removeEventListener('scroll',scroll,true);window.removeEventListener('resize',resize);if(window.fetch===guardedFetch)window.fetch=fetchOriginal;};
+ },[channel,adminOrigin,fields,locale,page,adminSuppliesMedia]);
+ if (!snapshot) return <p data-visual-ui>請從管理後臺開啟草稿預覽。</p>;
  return <NextIntlClientProvider locale={locale} messages={snapshot.messages[locale]} timeZone="UTC" onError={()=>{}} getMessageFallback={({key})=>`〔${key}：請檢查文案格式〕`}>
   <SiteContentProvider snapshot={snapshot} preview visual><CartProvider>
    <SitePageFrame page={page} locale={locale} style={createContentAdapter(snapshot,locale,true).css()}>

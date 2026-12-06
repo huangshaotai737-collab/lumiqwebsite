@@ -20,7 +20,7 @@
 - 两站：`NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`、服务端 `SUPABASE_SERVICE_ROLE_KEY`（或已支持的服务端 secret）、各自精确 `APP_ORIGIN`。服务端密钥只限服务端；绝不能放入 NEXT_PUBLIC 变量或前端 bundle。
 - 官网候补报名存储还必须设置服务端 `SUPABASE_URL`，与该部署的 `NEXT_PUBLIC_SUPABASE_URL` 指向同一受控项目；此适配器要求 `SUPABASE_SERVICE_ROLE_KEY`。不能依赖启动 shell 恰好提供端点。
 - 限流：两站共同的高熵 `REQUEST_LIMIT_SALT`；生产可信代理覆盖/清除客户端提交的身份头。Vercel 使用其覆盖的 `x-vercel-forwarded-for`，设置 `REQUEST_IP_HEADER=x-vercel-forwarded-for`；自建代理仅在验证覆盖规则后使用 `x-real-ip`。需要独立验证代理拓扑，不能把本地请求头测试当作生产信任链验证。部署时验证 pg_cron/限流过期清理。
-- 后台草稿入口：`WEBSITE_ORIGIN` 指向受控官网。官网和后台分别登录，没有跨站共享 session 的假设。Auth 域名与 `/auth/callback` 白名单精确配置；正式 HTTPS 下 cookies 必须 secure。两个独立 vercel.app 站点启用内嵌预览时，官网设置精确 `ADMIN_ORIGIN` 与 `NEXT_PUBLIC_EMBEDDED_STAFF_PREVIEW=1`，使官网 Cookie 使用 Secure/SameSite=None；后台会话保持 Lax。预览仅允许指定后台嵌入，账号页仅允许同源嵌入，所有写操作仍校验 Origin。浏览器彻底禁用第三方 Cookie 时，独立新窗口的已保存草稿预览仍可用；Safari/真实手机此项尚未验收。生产注册确认和重置邮件由 Supabase Auth SMTP 设置承担。
+- 员工登录后台后即可编辑和预览草稿。两个站点须部署兼容版本。后台的 `WEBSITE_ORIGIN` 填官网的 HTTPS 来源，官网的 `ADMIN_ORIGIN` 填后台的 HTTPS 来源。后台核对员工权限并读取草稿和私有素材，官网预览框只接受该后台窗口发来的内容。另开预览时，后台从数据库读取最近保存的版本。原有的官网直达预览链接继续验证官网员工身份。两个站点的 Auth 回调地址均须在 Supabase 登记。官网注册确认和重设密码邮件由 Supabase Auth SMTP 发送。
 - 员工邀请 SMTP：`SMTP_HOST`、`SMTP_PORT`、可选认证 `SMTP_USER` / `SMTP_PASSWORD` 与发件人 `STAFF_INVITE_FROM`。正式 SMTP、发件域 DNS、可投递性、限额均未验证。本地邮件仅由 Mailpit 接收，见 [auth-email-setup.md](auth-email-setup.md)。
 - 媒体：服务器可执行的 `MEDIA_FFPROBE_PATH`；运营方确认准确的 `MEDIA_STORAGE_MAX_BYTES`。图片默认20 MB、视频50 MB，实际取应用与存储上限较小者。两个固定桶均为 private；碰撞失败关闭。部署机内存、带宽、超时需按实际配置验收：公开 Range 响应当前会先读取完整对象，最大50 MiB，并非无限流式能力。透明 WebM、Safari MOV、海报配对与 settled 组仍只读，详见 [media.md](media.md)。
 - 首管理员：按 [bootstrap.md](bootstrap.md) 的只允许当前已验证邮箱的人工 CLI 流程创建；没有默认生产账号。员工可用性及角色由数据库当前状态决定。
@@ -65,4 +65,4 @@
 - 所有服务密钥只写入 Vercel 服务端环境；不在仓库或报告记录。
 - 合成账号、测试草稿、媒体对象和候补记录已按本轮精确 ID 清理；不可变操作审计保留。真实用户注册不在清理范围。
 
-首管理员开通复核：指定用户的邮箱已确认、资料 active、员工角色 admin 且 active，`team.bootstrap` 审计存在。未使用或保存用户提供的密码，未绕过邮箱确认。官网与后台分别登录；用户可以用自己设置的凭据登录后台。
+首管理员开通复核：指定用户的邮箱已确认、资料 active、员工角色 admin 且 active，`team.bootstrap` 审计存在。未使用或保存用户提供的密码，未绕过邮箱确认。员工可以用自己设置的密码直接登录后台。

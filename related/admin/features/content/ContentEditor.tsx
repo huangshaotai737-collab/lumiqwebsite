@@ -13,11 +13,12 @@ import {canvasSelectionPaths,canvasValue,isVisualPage} from '@/lib/generated/pla
 import {editHistory,newHistory,redoHistory,undoHistory} from './editor-history';
 import {fieldLabel,fieldContext} from './editor-labels';
 import VisualPreview from './VisualPreview';
+import {savedPreviewHref} from './saved-preview';
 import {withBrandContent} from '@/lib/generated/platform/brand-content';
 import {withPurchaseContent} from '@/lib/generated/platform/purchase-copy';
 const groups = { messages: '三語文案', products: '產品', plans: '方案', media: '素材引用', settings: '系統設置' };
 const errors = { CONFLICT: '草稿版本衝突。當前輸入已保留，請下載衝突副本，再載入最新草稿後合併。', FORBIDDEN: '當前賬號無操作權限。', UNAUTHENTICATED: '登錄已過期，請重新登錄。', INVALID_INPUT: '內容校驗未通過，請修正下列字段。', UNAVAILABLE: '服務暫不可用，當前輸入已保留。', RATE_LIMITED: '操作過於頻繁，請稍後重試。', NOT_FOUND: '草稿不存在。' };
-export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrigin }: { initial: ContentDraft; fields: EditorField[]; admin: boolean; legacyMedia: Record<string, string>; websiteOrigin?: string | null }) {
+export function ContentEditor({ initial, initialChannel, fields, admin, legacyMedia, websiteOrigin }: { initial: ContentDraft; initialChannel:string; fields: EditorField[]; admin: boolean; legacyMedia: Record<string, string>; websiteOrigin?: string | null }) {
   const [name, setName] = useState(() => draftName(initial));
   const [summary, setSummary] = useState('');
   const [changes, setChanges] = useState<DraftChange[]>(initial.changes || []);
@@ -177,7 +178,7 @@ export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrig
     <div className="content-toolbar"><button className="primary-button" disabled={busy} onClick={() => operate('save')}>保存草稿</button>
       <button disabled={busy||!history.past.length} onClick={()=>travel('undo')}>撤銷</button><button disabled={busy||!history.future.length} onClick={()=>travel('redo')}>重做</button>
       <button disabled={busy || hasChanges} onClick={() => operate('submit')}>提交審覈</button>
-      {websiteOrigin ? <a href={`${websiteOrigin}/${locale}/preview/${initial.id}?page=${encodeURIComponent(previewPage)}`} target="_blank" rel="noopener noreferrer">預覽已保存草稿</a> : <span>官網預覽地址尚未配置</span>}
+      {websiteOrigin ? <a href={savedPreviewHref(initial.id,locale,previewPage,previewHash)} target="_blank" rel="noopener noreferrer">預覽已保存草稿</a> : <span>官網預覽地址尚未配置</span>}
       {admin && <button disabled={busy || hasChanges} onClick={() => operate('publish')}>發佈當前版本</button>}
     </div>
     <p className="visual-save-explainer">內容編輯流程：保存草稿 → 提交審核 → 管理員發佈。管理員也可直接發佈已保存的草稿。「預覽已保存草稿」會在新視窗開啟，僅顯示已保存的內容。</p>
@@ -185,7 +186,7 @@ export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrig
     {error && <section role="alert" className="notice"><p>{error}</p>{issues.length > 0 && <ul>{issues.map((issue, index) => <li key={`${issue.path}-${index}`}><button disabled={busy} onClick={() => locate(issue.path)} aria-label={`定位 ${issue.path}`}>{issue.path}</button>：{issue.message}</li>)}</ul>}</section>}
     {conflict && <div className="content-toolbar"><button onClick={download}>下載衝突副本</button><button disabled={busy} onClick={loadLatest}>載入最新草稿</button></div>}
     <DraftChanges changes={changes} />
-    <VisualPreview key={`${selectedPage}:${locale}`} draftId={initial.id} snapshot={snapshot} websiteOrigin={websiteOrigin} page={previewPage} locale={locale} hash={previewHash} busy={busy} device={previewDevice} mode={previewMode} onDevice={value=>{setSelection([]);setPreviewDevice(value);}} onMode={value=>{setSelection([]);setPreviewMode(value);}}
+    <VisualPreview key={`${selectedPage}:${locale}`} draftId={initial.id} initialChannel={initialChannel} fields={fields} snapshot={snapshot} websiteOrigin={websiteOrigin} page={previewPage} locale={locale} hash={previewHash} busy={busy} device={previewDevice} mode={previewMode} onDevice={value=>{setSelection([]);setPreviewDevice(value);}} onMode={value=>{setSelection([]);setPreviewMode(value);}}
       onPage={(value,hash='')=>{setSelectedPage(value);setPreviewHash(hash);setPage(0);setSelection([]);setQuery('');setSearchSnapshot(displayed);}}
       onLocale={value=>{setLocale(value);setSelection([]);setSearchSnapshot(displayed);}}
       onSelect={selectPaths}/>
