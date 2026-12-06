@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { authConfigured } from "@/lib/auth/server";
 import { HttpError } from "@/lib/http/result";
 import { requireStaff } from "@/lib/auth/require-staff";
-import { SignOutButton } from "@/features/auth/SignOutButton";
 export default async function Dashboard() {
   if (!authConfigured()) return null;
   let staff;
@@ -30,7 +29,6 @@ export default async function Dashboard() {
       ) : (
         <p role="alert">統計暫時不可用，請稍後刷新重試。</p>
       )}
-      <SignOutButton />
     </>
   );
 }

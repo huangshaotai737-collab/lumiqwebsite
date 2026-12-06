@@ -44,6 +44,70 @@ async function holdDraftResponse(page: Page) {
   return { arrived, release, dispose: async () => { release(); await page.unrouteAll({ behavior: 'wait' }); } };
 }
 async function draft(context: BrowserContext) { return (await (await context.request.get(`${origin}/api/content/drafts?id=${draftId}`)).json()).data; }
+test('sidebar account panel shows the current staff and protects unsaved drafts on sign-out', async ({page, context}) => {
+  await login(context, 'admin');
+  const created = await post(context, '/api/content/drafts', {action: 'create'});
+  expect(created.status()).toBe(200);
+  const draftPath = '/content/' + (await created.json()).data.id;
+  await page.goto(draftPath);
+  const account = page.getByRole('button', {name: '帳號選單', exact: true});
+  const panel = page.getByRole('region', {name: '帳號資訊'});
+  const signOut = panel.getByRole('button', {name: '退出登錄', exact: true});
+  await page.setViewportSize({width: 1440, height: 820});
+  await expect(panel).toBeHidden();
+  await account.focus();
+  await page.keyboard.press('Enter');
+  await expect(panel.getByText(users.admin.email, {exact: true})).toBeVisible();
+  await expect(panel.getByText('管理員', {exact: true})).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(signOut).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(account).toBeFocused();
+  await page.getByRole('button', {name: '摺疊導航'}).click();
+  await page.setViewportSize({width: 1024, height: 560});
+  await account.click();
+  await expect(signOut).toBeInViewport({ratio: 1});
+  const panelBox = await panel.boundingBox();
+  const triggerBox = await account.boundingBox();
+  expect(panelBox!.y + panelBox!.height).toBeLessThanOrEqual(triggerBox!.y);
+  await page.getByRole('banner').click();
+  await expect(panel).toBeHidden();
+  await page.setViewportSize({width: 390, height: 820});
+  await expect(account).toBeHidden();
+  await page.getByRole('button', {name: '展開導航'}).click();
+  for (const width of [390, 320]) {
+    await page.setViewportSize({width, height: 740});
+    await account.click();
+    await expect(signOut).toBeInViewport({ratio: 1});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await account.click();
+    await expect(panel).toBeHidden();
+  }
+  const name = page.getByLabel('草稿名稱', {exact: true});
+  await name.fill('Unsaved draft name');
+  await account.click();
+  page.once('dialog', dialog => dialog.dismiss());
+  await signOut.click();
+  await expect(name).toHaveValue('Unsaved draft name');
+  expect((await context.request.get('/api/session')).status()).toBe(200);
+  page.once('dialog', dialog => dialog.accept());
+  await signOut.click();
+  await expect(page).toHaveURL(/\/login\?status=signed-out$/);
+  await expect(page.getByRole('status')).toHaveText('已安全退出登錄。');
+  expect((await context.request.get('/api/session')).status()).toBe(401);
+  await page.getByLabel('工作郵箱').fill(users.editor.email);
+  await page.getByLabel('密碼', {exact: true}).fill(password);
+  await page.getByRole('button', {name: '登錄', exact: true}).click();
+  await expect(page.getByRole('heading', {name: '管理總覽'})).toBeVisible();
+  const session = await context.request.get('/api/session');
+  expect((await session.json()).data).toMatchObject({userId: users.editor.id, role: 'editor'});
+  await page.getByRole('button', {name: '展開導航'}).click();
+  await account.click();
+  await expect(panel.getByText(users.editor.email, {exact: true})).toBeVisible();
+  await expect(panel.getByText('內容編輯', {exact: true})).toBeVisible();
+  await expect(page.getByRole('link', {name: '團隊與權限'})).toHaveCount(0);
+});
 test('admin initializes workspace; field errors keep input and expose exact field location', async ({ page, context, browser }) => {
   const editor = await browser.newContext(); await login(editor, 'editor');
   const published = await createClient(local.API_URL!, local.ANON_KEY!, { auth: { persistSession: false } }).rpc('get_published_content');
@@ -128,6 +192,9 @@ for (const action of ['save', 'submit'] as const) {
       await page.getByRole('button', { name: action === 'save' ? '保存草稿' : '提交審覈', exact: true }).click();
       await held.arrived;
       await expect(name).toBeDisabled();
+      await page.getByRole('button', {name: '帳號選單'}).click();
+      await page.getByRole('button', {name: '退出登錄'}).click();
+      await expect(page.getByRole('status')).toContainText('草稿正在處理中，請稍後再退出登錄');
       await expect(name).toHaveValue(requestText);
       await expect(page.getByLabel('字段分組')).toBeDisabled();
       await expect(page.getByRole('button', { name: '發佈當前版本', exact: true })).toBeDisabled();

@@ -17,5 +17,5 @@ export default async function ProtectedLayout({children}: {children: React.React
     }
   }
   if (unavailable) return <AdminShell><section className="empty-state"><h1>管理後臺暫不可用</h1><p>{authConfigured() ? '認證服務暫時不可用，請稍後重試。' : '認證服務尚未配置，管理訪問已關閉。'}</p><Link href="/login">前往員工登錄</Link></section></AdminShell>;
-  return <AdminShell status="員工身份已驗證" role={staff?.role}>{children}</AdminShell>;
+  return <AdminShell status="員工身份已驗證" role={staff?.role} email={staff?.email}>{children}</AdminShell>;
 }

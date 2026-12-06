@@ -92,6 +92,7 @@ test('cross_origin_writes_are_403_and_signout_clears_session',async({context,pag
   const missing = await context.request.post('/api/auth/signout');
   expect(missing.status()).toBe(403);
   await page.goto('/');
+  await page.getByRole('button',{name:'帳號選單',exact:true}).click();
   await page.getByRole('button',{name:'退出登錄'}).click();
   await expect(page.getByRole('status')).toContainText('已安全退出登錄');
   expect((await context.request.get('/api/session')).status()).toBe(401);

@@ -12,6 +12,7 @@ const shapes: Record<string, ReactNode> = {
   设: <><path d="m9 3-.6 2.4-2 .9-2.2-.6-2 3.5 1.6 1.8v2l-1.6 1.8 2 3.5 2.3-.6 2 .9L9 21h6l.6-2.4 2-.9 2.2.6 2-3.5-1.6-1.8v-2l1.6-1.8-2-3.5-2.2.6-2-.9L15 3H9Z"/><circle cx="12" cy="12" r="3"/></>,
   记: <><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7M12 7v5l3 2"/></>,
   menu: <path d="M4 6h16M4 12h16M4 18h16"/>,
+  signout: <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m4-12 4 4-4 4m-6-4h10"/>,
   chevron: <path d="m14 6-6 6 6 6"/>,
   arrow: <path d="M5 12h14m-5-5 5 5-5 5"/>,
   shield: <><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></>,

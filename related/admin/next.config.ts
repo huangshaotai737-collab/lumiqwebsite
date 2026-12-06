@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  devIndicators: { position: 'bottom-right' },
   turbopack: { root: path.resolve(import.meta.dirname) },
   outputFileTracingIncludes: {
     '/api/media/complete': ['./vendor/ffprobe', './vendor/ffprobe.LICENSE'],

@@ -72,17 +72,30 @@ export function ContentEditor({ initial, fields, admin, legacyMedia, websiteOrig
     }
   },[selection]);
   useEffect(()=>{
-    if(!hasChanges)return;
+    if(!hasChanges && !busy)return;
     const leave=(event:BeforeUnloadEvent)=>{event.preventDefault();};
     const navigate=(event:MouseEvent)=>{
-      const anchor=event.target instanceof Element?event.target.closest('a'):null;
-      if(!anchor||anchor.target==='_blank'||event.defaultPrevented||event.metaKey||event.ctrlKey)return;
-      const url=new URL(anchor.href,location.href);
-      if(url.origin===location.origin&&url.pathname!==location.pathname&&!window.confirm('有尚未保存的修改，確定離開嗎？')){event.preventDefault();event.stopImmediatePropagation();}
+      if(event.defaultPrevented || !(event.target instanceof Element))return;
+      const signingOut = Boolean(event.target.closest('[data-staff-signout]'));
+      if(signingOut){
+        if(busyRef.current){
+          event.preventDefault();event.stopImmediatePropagation();
+          setMessage('草稿正在處理中，請稍後再退出登錄。');
+          return;
+        }
+      }else{
+        const anchor=event.target.closest('a');
+        if(!anchor||anchor.target==='_blank'||event.metaKey||event.ctrlKey)return;
+        const url=new URL(anchor.href,location.href);
+        if(url.origin!==location.origin||url.pathname===location.pathname)return;
+      }
+      const question = signingOut ? '有尚未保存的草稿修改，確定退出登錄嗎？' : '有尚未保存的修改，確定離開嗎？';
+      if(hasChanges && !window.confirm(question)){event.preventDefault();event.stopImmediatePropagation();}
     };
-    window.addEventListener('beforeunload',leave);document.addEventListener('click',navigate,true);
+    if(hasChanges)window.addEventListener('beforeunload',leave);
+    document.addEventListener('click',navigate,true);
     return()=>{window.removeEventListener('beforeunload',leave);document.removeEventListener('click',navigate,true);};
-  },[hasChanges]);
+  },[hasChanges,busy]);
   function change(path: string, value: unknown) {
     if (busyRef.current) return;
     setHistory(previous=>editHistory(previous,path,canvasValue(snapshot,path),value));

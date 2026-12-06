@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import type { StaffRole } from '@/lib/generated/platform/core';
+import { useHydrated } from '@/lib/use-hydrated';
+import { AccountMenu } from './AccountMenu';
 import { AdminIcon } from './AdminIcon';
 
 const modules = [
@@ -18,8 +20,9 @@ const groups = [
 ];
 const roleLabels = { admin: '管理員', editor: '內容編輯', operations: '運營' };
 
-export function AdminShell({ children, status = '管理訪問已關閉', role }: Readonly<{ children: React.ReactNode; status?: string; role?: StaffRole }>) {
+export function AdminShell({ children, status = '管理訪問已關閉', role, email }: Readonly<{ children: React.ReactNode; status?: string; role?: StaffRole; email?: string }>) {
   const pathname = usePathname();
+  const ready = useHydrated();
   const links = role ? [
     ...(role === 'admin' || role === 'editor' ? [['官網內容', '文', '/content'], ['素材庫', '图', '/media']] : []),
     ...(role === 'admin' || role === 'operations' ? [['產品與方案', '品', '/catalog'], ['會員', '人', '/customers'], ['候補名單', '单', '/waitlist'], ['訂單', '订', '/orders']] : []),
@@ -37,8 +40,8 @@ export function AdminShell({ children, status = '管理訪問已關閉', role }:
     <aside className="sidebar" aria-label="管理導航">
       <div className="sidebar-heading">
         <span className="brand brand-official"><Image src="/brand/lumiq-logo-white-transparent-v2.png" alt="LUMIQ Studio" width={4096} height={1551} sizes="144px" priority className="brand-logo"/><small className="brand-caption">官網管理後臺</small></span>
-        <button className="collapse-button desktop-toggle" type="button" aria-label={collapsed ? '展開導航' : '摺疊導航'} aria-expanded={!collapsed} aria-controls="admin-navigation" onClick={() => setCollapsed(value => !value)}><AdminIcon name="chevron"/></button>
-        <button className="collapse-button mobile-toggle" type="button" aria-label={mobileOpen ? '摺疊導航' : '展開導航'} aria-expanded={mobileOpen} aria-controls="admin-navigation" onClick={() => setMobileOpen(value => !value)}><AdminIcon name="menu"/></button>
+        <button className="collapse-button desktop-toggle" type="button" disabled={!ready} aria-label={collapsed ? '展開導航' : '摺疊導航'} aria-expanded={!collapsed} aria-controls="admin-navigation" onClick={() => setCollapsed(value => !value)}><AdminIcon name="chevron"/></button>
+        <button className="collapse-button mobile-toggle" type="button" disabled={!ready} aria-label={mobileOpen ? '摺疊導航' : '展開導航'} aria-expanded={mobileOpen} aria-controls="admin-navigation" onClick={() => setMobileOpen(value => !value)}><AdminIcon name="menu"/></button>
       </div>
       <nav id="admin-navigation" aria-label="後臺模塊">
         <Link className="nav-item" href="/" aria-current={pathname === '/' ? 'page' : undefined} aria-label="工作臺" title="工作臺" onClick={() => setMobileOpen(false)}><span className="nav-icon"><AdminIcon name="台"/></span><span className="nav-label">工作臺</span></Link>
@@ -51,7 +54,9 @@ export function AdminShell({ children, status = '管理訪問已關閉', role }:
           })}
         </div>)}
       </nav>
-      <div className="sidebar-account"><span className="account-avatar">L</span><span className="account-copy"><strong>{role ? roleLabels[role] : '管理訪問已關閉'}</strong><small>LumiQ 管理工作區</small></span></div>
+      {role ? <AccountMenu key={pathname} email={email} roleLabel={roleLabels[role]}/> : (
+        <div className="sidebar-account"><div className="account-summary"><span className="account-avatar">L</span><span className="account-copy"><strong>管理訪問已關閉</strong><small>LumiQ 管理工作區</small></span></div></div>
+      )}
     </aside>
     <div className="workspace">
       <header className="topbar"><div className="topbar-heading"><span>LumiQ 官網管理</span><span className="breadcrumb-divider">/</span><strong>{current}</strong></div><span className="status-pill" data-verified={Boolean(role)}><AdminIcon name="shield"/>{status}</span></header>
