@@ -706,9 +706,9 @@
   },
   "components/home/HomeMotion.tsx": {
     "occurrences": {
-      "cms.slot(\"asset_76a5de3f207ca5bb\").url": 1,
-      "cms.slot(\"asset_a4b2063e90484449\").url": 3,
-      "cms.slot(\"asset_d11e4e878cf13138\").url": 1
+      "cms.slot(\"asset_76a5de3f207ca5bb\").url": 2,
+      "cms.slot(\"asset_a4b2063e90484449\").url": 4,
+      "cms.slot(\"asset_d11e4e878cf13138\").url": 2
     },
     "uses": []
   },

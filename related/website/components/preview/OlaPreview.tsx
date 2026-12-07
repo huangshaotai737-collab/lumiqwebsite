@@ -224,7 +224,7 @@ export default function OlaPreview() {
     <ProductSectionGuide product="ola"/>
     <section id="design" className={styles.designChapter} aria-labelledby="design-title">
       <OlaDesignImages slides={[
-        {overview:assets.olaHero,image:"/assets/ola-detail/projection-video-20261126/projection-final-1080-poster.png",video:"/assets/ola-detail/projection-video-20261126/projection-final-1080-transparent.webm",projection:true,label:c.projection,alt:c.projectionAlt},
+        {overview:heroSlot.assetId || heroSlot.hidden ? assets.olaHero : cms.url("/assets/web/ola-hero-front.webp"),image:"/assets/ola-detail/projection-video-20261126/projection-final-1080-poster.png",video:"/assets/ola-detail/projection-video-20261126/projection-final-1080-transparent.webm",projection:true,label:c.projection,alt:c.projectionAlt},
         {image:assets.detailVoice,label:c.voice,alt:c.voiceAlt,transparent:true},
         {image:"/assets/ola-detail/character-composite-20261202/character-poster.png",video:"/assets/ola-detail/character-composite-20261202/character-rotation.webm",label:c.character,alt:c.characterAlt,transparent:true},
       ]}/>

@@ -91,13 +91,13 @@ test('desktop fallback gives all six products room before and without WebGL', as
   }
 });
 
-test('the sixth card remains readable and links to Friends in each language', async ({page}) => {
+test('the Friends card remains readable and links to Friends in each language', async ({page}) => {
   await page.setViewportSize({width: 1440, height: 900});
   for (const locale of ['zh-hant', 'en', 'ja']) {
     await page.goto(`/${locale}#products`);
     const products = page.locator('#products');
     await expect(products).toHaveAttribute('data-enhanced','true');
-    await products.locator('[data-products-previous]').click();
+    await products.locator('[data-products-next]').click();
     const card = products.locator('.lh-product-slot-friends[data-active=true] > a');
     await expect(card).toHaveAttribute('href', `/${locale}/products/friends`);
     await expect(card.locator('img')).toHaveAttribute('data-home-source', /six-friends/);

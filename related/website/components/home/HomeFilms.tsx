@@ -14,7 +14,7 @@ import { mountHorizontalCarousel } from "./readingNavigation";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, ArrowRight, Play, Pause } from "lucide-react";
 
-const films = ["everyday-companion", "worlds-together", "welcome-home"] as const;
+const films = ["welcome-home", "worlds-together", "everyday-companion"] as const;
 
 export default function HomeFilms() {
   const cms = useContentAdapter();
@@ -32,6 +32,7 @@ export default function HomeFilms() {
   const character = useRef<HTMLVideoElement>(null);
   const characterHost = useRef<HTMLDivElement>(null);
   const [characterFormat, setCharacterFormat] = useState<"webm" | "hevc" | null>(null);
+  const [characterEnded, setCharacterEnded] = useState(false);
   const [characterFailed, setCharacterFailed] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -97,7 +98,12 @@ export default function HomeFilms() {
     // VP9 support is not proof of VP9 alpha support. WebKit gets the same cleaned
     // animation encoded with HEVC alpha; Chromium/Firefox retain transparent VP9.
     const ua = navigator.userAgent;
-    setCharacterFormat(/iPad|iPhone|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua)) ? "hevc" : "webm");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const format = /iPad|iPhone|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua)) ? "hevc" : "webm";
+    const sync = () => setCharacterFormat(reduced.matches ? null : format);
+    sync();
+    reduced.addEventListener("change", sync);
+    return () => reduced.removeEventListener("change", sync);
   }, []);
   useEffect(() => {
     const element = video.current;
@@ -163,7 +169,7 @@ export default function HomeFilms() {
       // Pause below the reading threshold, but rewind only on full departure.
       // A small back-scroll must not repeatedly restart her entrance.
       visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
-      if (!entry.isIntersecting && clip) { clip.pause(); if (clip.currentTime) clip.currentTime = 0; }
+      if (!entry.isIntersecting && clip) { clip.pause(); if (clip.currentTime) clip.currentTime = 0; setCharacterEnded(false); }
       sync();
     }, { threshold: [0, 0.2] });
     observer.observe(target);
@@ -179,6 +185,10 @@ export default function HomeFilms() {
       clip?.removeEventListener("loadeddata", sync);
     };
   }, [characterFormat, characterFailed, isPhone]);
+  const restArtwork = "/assets/character-20261012/settled-clean.png";
+  const animation = `/assets/character-20261012/ola-girl-clean-alpha${characterFormat === "hevc" ? "-safari.mov" : ".webm"}`;
+  const brandPose = (!characterFormat || characterFailed || characterEnded)
+    && cms.url(restArtwork) === restArtwork && cms.url(animation) === animation;
   const toggle = async () => {
     const clip = video.current;
     if (!clip) return;
@@ -238,8 +248,8 @@ export default function HomeFilms() {
         <button type="button" onClick={() => select(1)} disabled={travel !== 0} aria-label={t("next")}><ArrowRight size={24} /></button>
       </nav>
       </div>
-      <div ref={characterHost} className="lh-film-character" data-alpha-video={Boolean(characterFormat && !characterFailed)} aria-hidden="true">
-      {characterFormat && !characterFailed ? <video key={characterFormat} ref={character} muted playsInline preload="none" poster={mediaRequested ? characterPoster : undefined} onError={() => setCharacterFailed(true)}>
+      <div ref={characterHost} className="lh-film-character" data-brand-pose={brandPose || undefined} data-alpha-video={Boolean(characterFormat && !characterFailed)} aria-hidden="true">
+      {characterFormat && !characterFailed ? <video key={characterFormat} ref={character} onEnded={() => setCharacterEnded(true)} muted playsInline preload="none" poster={mediaRequested ? characterPoster : undefined} onError={() => setCharacterFailed(true)}>
         <source src={cms.url(`/assets/character-20261012/ola-girl-clean-alpha${characterFormat === "hevc" ? "-safari.mov" : ".webm"}`)} type={characterFormat === "hevc" ? 'video/quicktime; codecs="hvc1"' : "video/webm"} onError={() => setCharacterFailed(true)} />
       </video> : mediaRequested && <Image src={cms.url("/assets/character-20261012/settled-clean.png")} alt="" fill unoptimized sizes="100vw" />}
       </div>

@@ -200,12 +200,12 @@ for (const width of [1440, 390]) {
       await page.goto('/zh-hant#films', {waitUntil:'domcontentloaded'});
       await expect.poll(() => fullRequested).toBe(true);
       await expect(page.locator('.lh-loader')).toHaveAttribute('data-state', 'hidden');
-      await expect(video).toHaveAttribute('poster', /\/home-loading-480\/everyday-companion-.*-480\.webp/);
+      await expect(video).toHaveAttribute('poster', /\/home-loading-480\/welcome-home-.*-480\.webp/);
       expect(await video.evaluate(async (element: HTMLVideoElement) => {
         const image = new Image(); image.src = element.poster; await image.decode(); return image.naturalWidth;
       })).toBe(480);
       gate.release();
-      await expect(video).toHaveAttribute('poster', '/assets/films-20260908/everyday-companion.jpg');
+      await expect(video).toHaveAttribute('poster', '/assets/films-20260908/welcome-home.jpg');
       expect(await video.evaluate(async (element: HTMLVideoElement) => {
         const image = new Image(); image.src = element.poster; await image.decode(); return image.naturalWidth;
       })).toBeGreaterThan(480);

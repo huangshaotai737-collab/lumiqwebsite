@@ -79,7 +79,7 @@ export default function TabletDetail() {
         labelPath: brandPath(`stories.story${index + 1}Title`),
         description: brand(`stories.story${index + 1}Body`),
         descriptionPath: brandPath(`stories.story${index + 1}Body`),
-        preview: index === 0 ? <Image src={angle} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 50vw" style={{objectFit:"contain",padding:"5%"}}/> : undefined,
+        preview: index === 0 ? <Image src={angle} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 50vw" style={{objectFit:"contain",padding:"var(--tablet-preview-inset, 5%)"}}/> : undefined,
         mediaPath: experience.slot && `media.${experience.slot}.assetId`,
         media: index === 2 ? (active:boolean)=><TabletDetailBranching active={active}/> : index === 3
           ? (active:boolean)=><TabletDetailAdFree active={active} label={brand("stories.story4Title")}><Image src={adFreeImage.assetId || adFreeImage.hidden ? adFreeImage.url : "/assets/tablet-detail/adfree-20261201/side-reading.png"} alt={detail("adFreeAlt")} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit:"contain"}}/></TabletDetailAdFree>

@@ -1,0 +1,280 @@
+/* The desktop compositions scale from the supplied landscape boards. Photographs
+   are separate from the headings, links, carousel controls and product labels. */
+.lh-home .lh-board-art { display: none; }
+
+@media (min-width: 1200px) {
+  .lumiq-root main.lh-home {
+    --brand-nav: clamp(78px, 6vw, 112px);
+    --board-unit: min(1vw, calc((100svh - var(--brand-nav)) / 44));
+    --brand-ink: #0a2343;
+  }
+
+  .lh-home[data-brand-opening] #top > .lh-board-art,
+  .lh-home[data-brand-collection] #ola > .lh-board-art {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #eeeafa;
+    background-repeat: no-repeat;
+    background-position: center calc(50% + var(--brand-nav) / 2);
+    background-size: calc(var(--board-unit) * 132) auto;
+  }
+  .lh-home[data-brand-opening] #top > .lh-board-art {
+    background-image: url("/assets/home-reference-20261207/opening.webp");
+    opacity: var(--brand-start-opacity, 1);
+  }
+  .lh-home[data-brand-collection] #ola > .lh-board-art {
+    background-image: var(--brand-collection-art);
+    opacity: var(--brand-end-opacity, 1);
+  }
+  .lh-home[data-brand-opening] #top .lh-mobile-hero-art,
+  .lh-home[data-brand-collection] #ola .lh-mobile-ola-art { display: none; }
+
+  .lumiq-root main.lh-home .lh-opening :is(#top, #ola) {
+    position: relative; isolation: isolate; padding: 0; min-height: 100svh;
+  }
+  .lumiq-root main.lh-home .lh-opening #top .lh-hero-layout,
+  .lumiq-root main.lh-home .lh-opening #ola .lh-ola-layout {
+    position: relative; z-index: 1; inset: auto; box-sizing: border-box;
+    width: calc(var(--board-unit) * 100); max-width: 100%; height: 100svh;
+    min-height: 100svh; margin: 0 auto; padding: var(--brand-nav) 0 0;
+  }
+  .lumiq-root main.lh-home .lh-opening #top .lh-hero-layout {
+    display: flex; align-items: center; justify-content: start;
+  }
+  .lumiq-root main.lh-home #top .lh-hero-copy {
+    position: relative; inset: auto; transform: none; width: 38%; max-width: none;
+    padding: 0; margin: 0 0 0 4.35%; text-align: left; color: var(--brand-ink);
+  }
+  .lumiq-root main.lh-home #top .lh-eyebrow {
+    font-size: calc(1.15 * var(--board-unit)) !important; line-height: 1.2;
+    margin: 0 0 calc(1.65 * var(--board-unit)); letter-spacing: .095em; font-weight: 700;
+  }
+  .lumiq-root main.lh-home #top .lh-dot { background: #ff732d; }
+  .lumiq-root main.lh-home #top #hero-title {
+    width: 100%; max-width: none; margin: 0; font-size: calc(3.82 * var(--board-unit));
+    line-height: 1.17; letter-spacing: -.045em; text-transform: none; color: var(--brand-ink);
+  }
+  .lumiq-root main.lh-home #top #hero-title:lang(en) { font-size: calc(3.80 * var(--board-unit)); line-height: 1.02; }
+  .lumiq-root main.lh-home #top #hero-title:lang(ja) { font-size: calc(3.47 * var(--board-unit)); line-height: 1.08; }
+  .lumiq-root main.lh-home #top #hero-title .lh-hero-line {
+    display: block; max-width: none; white-space: normal; word-break: normal; overflow-wrap: normal;
+    text-wrap: wrap; font-weight: 780;
+  }
+  .lumiq-root main.lh-home #top #hero-title .lh-hero-accent { color: #526c91; }
+  .lumiq-root main.lh-home #top #hero-title:lang(en) .lh-hero-accent { font-size: .92em; margin-top: .08em; }
+  .lumiq-root main.lh-home #top #hero-title:lang(ja) .lh-hero-accent { font-size: .80em; margin-top: .1em; }
+  .lumiq-root main.lh-home #top .lh-hero-copy .lh-lead {
+    margin: calc(2.2 * var(--board-unit)) 0 0; width: 99%; max-width: none;
+    font-size: calc(1.72 * var(--board-unit)) !important; line-height: 1.38;
+    color: #425976; font-weight: 520; text-wrap: wrap; white-space: pre-line;
+  }
+  .lumiq-root main.lh-home #top:lang(en) .lh-lead,
+  .lumiq-root main.lh-home #top:lang(ja) .lh-lead { width: 100%; font-size: calc(1.5 * var(--board-unit)) !important; }
+  .lumiq-root main.lh-home #top .lh-actions { margin: calc(2.15 * var(--board-unit)) 0 0; }
+  .lumiq-root main.lh-home #top .lh-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 1.05em; border: 0;
+    border-radius: 999px; min-height: max(44px, calc(3.85 * var(--board-unit)));
+    color: white; background: #062347; padding: 0 1.25em; font-size: calc(1.62 * var(--board-unit)) !important;
+    box-shadow: none;
+  }
+  .lumiq-root main.lh-home #top .lh-button svg { width: 1.15em; height: 1.15em; }
+
+  .lumiq-root main.lh-home .lh-opening #ola .lh-ola-layout {
+    display: grid; grid-template-columns: 55.5% 40.4%; grid-template-rows: auto auto;
+    align-content: center; align-items: start; gap: calc(1.9 * var(--board-unit)) 0;
+  }
+  .lumiq-root main.lh-home .lh-opening #ola:lang(en) .lh-ola-layout { grid-template-columns: 52.8% 43.6%; }
+  .lumiq-root main.lh-home .lh-opening #ola:lang(ja) .lh-ola-layout { grid-template-columns: 56% 40%; }
+  .lumiq-root main.lh-home #ola .lh-ola-copy,
+  .lumiq-root main.lh-home #ola .lh-rhythm-cards { grid-column: 2; width: 100%; max-width: none; margin: 0; padding: 0; }
+  .lumiq-root main.lh-home #ola .lh-ola-copy { grid-row: 1; }
+  .lumiq-root main.lh-home #ola .lh-eyebrow {
+    margin: 0 0 calc(.95 * var(--board-unit)); font-size: calc(1.2 * var(--board-unit)) !important;
+    line-height: 1.3; letter-spacing: .085em;
+  }
+  .lumiq-root main.lh-home #ola #ola-title {
+    width: 100%; max-width: none; margin: 0; font-size: calc(3.32 * var(--board-unit));
+    line-height: 1.15; letter-spacing: -.045em; font-weight: 720; text-transform: none; color: #102239;
+  }
+  .lumiq-root main.lh-home #ola #ola-title .lh-muted { color: #788496; white-space: normal; }
+  .lumiq-root main.lh-home #ola .lh-ola-copy .lh-lead {
+    width: 100%; max-width: none; margin: calc(.7 * var(--board-unit)) 0 0; padding: 0;
+    font-size: calc(1.45 * var(--board-unit)) !important; line-height: 1.36; color: #485366;
+  }
+  .lumiq-root main.lh-home #ola .lh-text-link {
+    margin: calc(1.15 * var(--board-unit)) 0 0; min-height: 36px; gap: .9em; color: #14253a;
+    font-size: calc(1.5 * var(--board-unit)) !important; font-weight: 650;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em;
+  }
+  .lumiq-root main.lh-home #ola .lh-rhythm-cards { grid-row: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(.9 * var(--board-unit)); }
+  .lumiq-root main.lh-home #ola .lh-rhythm-card {
+    display: flex; flex-direction: column; align-self: stretch; margin: 0; padding: 0; overflow: hidden;
+    border: 1px solid #fffc; border-radius: calc(1.45 * var(--board-unit)); box-shadow: none; background: rgb(248 247 252 / 42%);
+  }
+  .lumiq-root main.lh-home #ola .lh-rhythm-photo { aspect-ratio: 4 / 3; width: 100%; height: auto; min-height: 0; }
+  .lumiq-root main.lh-home #ola .lh-rhythm-copy { min-height: 0; padding: calc(.72 * var(--board-unit)) calc(.82 * var(--board-unit)) calc(1.05 * var(--board-unit)); }
+  .lumiq-root main.lh-home #ola .lh-rhythm-copy h3 { margin: 0 0 .2em; font-size: calc(1.63 * var(--board-unit)); line-height: 1.15; color: #13233b; }
+  .lumiq-root main.lh-home #ola:lang(ja) .lh-rhythm-copy { padding-inline: calc(.7 * var(--board-unit)); }
+  .lumiq-root main.lh-home #ola:lang(ja) .lh-rhythm-copy h3 { font-size: calc(1.52 * var(--board-unit)); letter-spacing: -.035em; }
+  .lumiq-root main.lh-home #ola:lang(en) .lh-rhythm-copy h3 { font-size: calc(1.42 * var(--board-unit)); letter-spacing: -.045em; }
+  .lumiq-root main.lh-home #ola .lh-rhythm-copy p { margin: 0; font-size: calc(1.28 * var(--board-unit)) !important; line-height: 1.38; color: #555e70; }
+
+  .lumiq-root main.lh-home #products {
+    background: linear-gradient(125deg, #f6f2ff55, #eee6fa77), var(--home-flow-desktop) center / cover no-repeat;
+  }
+  .lumiq-root main.lh-home #products .lh-products-stage { padding: 1.4vw 0 1.1vw; gap: .6vw; }
+  .lumiq-root main.lh-home #products .lh-products-heading { padding: 0; margin: 0 auto .5vw; }
+  .lumiq-root main.lh-home #products-title { font-size: 3.75vw; letter-spacing: -.04em; line-height: 1.15; margin: 0; }
+  .lumiq-root main.lh-home #products .lh-products-heading p { font-size: 1.55vw; margin: .3vw auto 0; line-height: 1.4; }
+  .lumiq-root main.lh-home #products .lh-glass-products { display: none; }
+  .lumiq-root main.lh-home #products .lh-products-carousel { position: relative; width: 100%; }
+  .lumiq-root main.lh-home #products .lh-products-viewport { position: relative; inset: auto; height: 32.7vw; overflow: clip; clip-path: none; }
+  .lumiq-root main.lh-home #products .lh-product-slot {
+    --rail-center: 51.6%; --rail-width: 25.7vw; --rail-height: 31vw; --rail-top: .3vw;
+    top: var(--rail-top); left: var(--rail-center); bottom: auto; width: var(--rail-width); height: var(--rail-height);
+    transform: translateX(-50%); opacity: 1;
+  }
+  .lumiq-root main.lh-home #products .lh-product-slot:is([data-offset]:not([data-offset="0"]), :not([data-offset]):not(:first-child)) {
+    --rail-width: 11.1vw; --rail-height: 17.8vw; --rail-top: 9.55vw;
+  }
+  .lumiq-root main.lh-home #products .lh-product-slot:is([data-offset="-3"], :nth-child(4):not([data-offset])) { --rail-center: 9.8%; }
+  .lumiq-root main.lh-home #products .lh-product-slot:is([data-offset="-2"], :nth-child(5):not([data-offset])) { --rail-center: 21.3%; }
+  .lumiq-root main.lh-home #products .lh-product-slot:is([data-offset="-1"], :nth-child(6):not([data-offset])) { --rail-center: 32.7%; }
+  .lumiq-root main.lh-home #products .lh-product-slot:is([data-offset="1"], :nth-child(2):not([data-offset])) { --rail-center: 72.1%; }
+  .lumiq-root main.lh-home #products .lh-product-slot:is([data-offset="2"], :nth-child(3):not([data-offset])) { --rail-center: 86%; }
+  .lumiq-root main.lh-home #products .lh-product-slot:is([data-offset="1"],[data-offset="2"],:nth-child(2):not([data-offset]),:nth-child(3):not([data-offset])) { --rail-width: 13.1vw; }
+  .lumiq-root main.lh-home #products .lh-product-slot .lh-product {
+    padding: max(18px,.95vw) max(14px,.5vw) max(20px,.85vw); border-radius: 1.65vw; border: 1px solid #ffffffe0;
+    background: rgb(249 249 255 / 56%); box-shadow: inset 0 1px 2px #fff, 0 7px 22px #756e8d0b;
+  }
+  .lumiq-root main.lh-home #products .lh-product-slot[data-active=true] > .lh-product,
+  .lumiq-root main.lh-home #products .lh-product-slot:first-child:not([data-offset]) > .lh-product {
+    background: linear-gradient(125deg, #fbf8fce8, #fffaffad 55%, #f5eaf9ba);
+    box-shadow: inset 0 1px 3px #fff, 0 10px 28px #79688d24; padding: max(18px,1vw) max(14px,1.3vw) max(20px,1.25vw);
+  }
+  .lumiq-root main.lh-home #products .lh-product-copy { display: flex; flex-direction: column; align-items: center; }
+  .lumiq-root main.lh-home #products .lh-product-copy :is(h3,.lh-reflection-title) { order: -1; }
+  .lumiq-root main.lh-home #products .lh-product-slot-friends .lh-product-type { display: none; }
+  .lumiq-root main.lh-home #products .lh-product-slot .lh-product-copy h3 { font-size: 1.4vw; line-height: 1.14; }
+  .lumiq-root main.lh-home #products .lh-product-slot[data-active=true] .lh-product-copy h3 { font-size: 2.25vw; }
+  .lumiq-root main.lh-home #products .lh-product-copy p { max-width: 13em; font-size: 1.35vw !important; line-height: 1.4; text-wrap: balance; }
+  .lumiq-root main.lh-home #products .lh-product .lh-product-bottom { margin: .75vw auto 0; font-size: clamp(14px, 1.17vw, 25px) !important; }
+  .lumiq-root main.lh-home #products .lh-product-reflection { opacity: .085; }
+  .lumiq-root main.lh-home #products .lh-products-footer { position: relative; inset: auto; height: auto; margin: .6vw 0 0; }
+  .lumiq-root main.lh-home #products .lh-products-controls { position: relative; inset: auto; width: max-content; margin: 0 auto; transform: none; }
+
+  .lumiq-root main.lh-home #films { padding: 0; }
+  .lumiq-root main.lh-home #films .lh-films { padding: 2.45vw 0 .9vw; }
+  .lumiq-root main.lh-home #films .lh-films-heading { position: relative; inset: auto; margin: 0 0 2.55vw 4.1vw; width: 90%; }
+  .lumiq-root main.lh-home #films-title { font-size: 3.5vw; line-height: 1.05; text-transform: none; }
+  .lumiq-root main.lh-home #films .lh-films-layout {
+    --film-width: 63.5vw; --film-height: 29.2vw;
+    display: flex; flex-direction: column; gap: 1.15vw; width: var(--film-width); padding: 0; margin: 0 0 0 25.8vw;
+  }
+  .lumiq-root main.lh-home #films .lh-films-stage { width: 100%; height: var(--film-height); min-height: 0; mask-image: none; }
+  .lumiq-root main.lh-home #films .lh-film-slot { width: 100%; height: 100%; }
+  .lumiq-root main.lh-home #films .lh-films-stage:not([data-moving=true]) .lh-film-slot:not([data-main=true]) { visibility: hidden; }
+  .lumiq-root main.lh-home #films .lh-film-card { border-radius: 1.75vw; }
+  .lumiq-root main.lh-home #films .lh-film-card video { width: 100%; height: 100%; object-fit: contain; }
+  .lumiq-root main.lh-home #films .lh-film-card-portrait:not([data-playing=true]) video { object-fit: cover; }
+  .lumiq-root main.lh-home #films .lh-film-card:not([data-playing=true]) .lh-film-toggle {
+    width: 7.9vw; height: 7.9vw; color: #10213d; background: #fffffff2;
+  }
+  .lumiq-root main.lh-home #films .lh-film-toggle svg { width: 36%; height: 36%; }
+  .lumiq-root main.lh-home #films .lh-film-open { left: 1.45vw; bottom: 1.4vw; padding: .58em 1.1em; font-size: 1.4vw; color: #182839; }
+  .lumiq-root main.lh-home #films .lh-film-character { left: -5.7vw; bottom: 8%; }
+  .lumiq-root main.lh-home #films .lh-film-character[data-brand-pose] {
+    display: block; inset: 12.85vw auto auto 8.75vw; width: 15.28vw !important; height: auto; aspect-ratio: 297/524;
+    background: url("/assets/home-reference-20261207/film-character.webp") center / contain no-repeat;
+  }
+  .lumiq-root main.lh-home #films .lh-film-character[data-brand-pose] > :is(video,img) { visibility: hidden; }
+  .lumiq-root main.lh-home #films .lh-films-controls { flex-direction: row; width: max-content; height: auto; }
+  .lumiq-root main.lh-home #films .lh-films-controls > span { flex-direction: row; }
+
+  .lumiq-root main.lh-home #experiences .lh-room-layout {
+    width: 100%; max-width: none; min-height: 46.5vw; margin: 0; padding: 0; overflow: clip;
+    background: #e7e2fa; align-content: center;
+  }
+  .lumiq-root main.lh-home #experiences .lh-room-canvas {
+    position: absolute; width: 100%; height: auto; aspect-ratio: 1839 / 855;
+    inset: 50% auto auto 0; translate: 0 -50%; margin: 0;
+  }
+  .lumiq-root main.lh-home #experiences .lh-room-background { mask-image: none; }
+  .lumiq-root main.lh-home #experiences .lh-room-heading { width: 26.5vw; margin: 0 0 0 4.05vw; padding: 0; align-self: center; }
+  .lumiq-root main.lh-home #experiences:lang(ja) .lh-room-heading { width: 29.5vw; }
+  .lumiq-root main.lh-home #experiences-title { max-width: none; font-size: 3.62vw; line-height: 1.13; color: #092247; letter-spacing: -.045em; text-transform: none; }
+  .lumiq-root main.lh-home #experiences-title:lang(en),
+  .lumiq-root main.lh-home #experiences-title:lang(ja) { font-size: 2.75vw; }
+  .lumiq-root main.lh-home #experiences .lh-room-cta { margin-top: 1.55vw; font-size: 1.63vw !important; font-weight: 650; }
+  .lumiq-root main.lh-home #experiences:lang(ja) .lh-room-cta span { max-width: 11em; white-space: normal; }
+  .lumiq-root main.lh-home #experiences .lh-room-product {
+    box-sizing: border-box; width: 13.3%; height: auto; aspect-ratio: 1; border-radius: 50%; border: 2px solid #ffffffe0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; padding: .7% .45%;
+    box-shadow: inset 0 0 12px #fff, 0 0 11px 5px #ffffffaa;
+    background: radial-gradient(circle at 50% 48%, #f8f6ffd9 35%, #f2eeffef 66%, #fff9 100%);
+  }
+  .lumiq-root main.lh-home #experiences .lh-room-product-friends { width: 15.4%; }
+  .lumiq-root main.lh-home #experiences .lh-room-product-art {
+    height: 58%; width: 84%; aspect-ratio: auto; flex: none; margin: 0; background: none;
+  }
+  .lumiq-root main.lh-home #experiences .lh-room-product-art img { object-fit: contain; padding: 0; filter: none; }
+  .lumiq-root main.lh-home #experiences .lh-room-product-friends .lh-room-product-art { width: 98%; height: 64%; }
+  .lumiq-root main.lh-home #experiences .lh-room-label {
+    position: static; width: 94%; margin: 0; transform: none; white-space: normal; text-align: center;
+  }
+  .lumiq-root main.lh-home #experiences .lh-room-label > span { font-size: 1.85vw; font-weight: 740; letter-spacing: -.045em; line-height: 1.1; color: #102242; }
+  .lumiq-root main.lh-home #experiences .lh-room-label small { margin: .18em auto 0; max-width: none; font-size: .99vw; line-height: 1.15; color: #203149; }
+  .lumiq-root main.lh-home #experiences:lang(en) .lh-room-label > span { font-size: 1.49vw; }
+  .lumiq-root main.lh-home #experiences:lang(ja) .lh-room-label > span { font-size: 1.51vw; }
+
+  .lumiq-root main.lh-home #safety .lh-trust-room {
+    display: grid; grid-template-columns: 51.4% minmax(0,1fr); grid-template-rows: auto auto;
+    gap: 2.5vw 3.3vw; width: 100%; max-width: none; min-height: 0; height: auto;
+    margin: 0; padding: 1.6vw 1.35vw 1.8vw; align-content: center; mask-image: none; aspect-ratio: auto; background: #f6f5fc;
+  }
+  .lumiq-root main.lh-home #safety .lh-safety-photo { width: 100%; height: auto; aspect-ratio: 977/718; overflow: hidden; border-radius: 0; margin: 0; }
+  .lumiq-root main.lh-home #safety .lh-safety-photo img { object-fit: cover; transform: none; }
+  .lumiq-root main.lh-home #safety .lh-safety-photo::after { content: none; }
+  .lumiq-root main.lh-home #safety :is(.lh-safety-copy,.lh-trust-notes) { padding: 0; margin: 0; }
+  .lumiq-root main.lh-home #safety .lh-eyebrow { font-size: 1.3vw !important; margin-bottom: .9vw; }
+  .lumiq-root main.lh-home #safety-title { font-size: 3.72vw; line-height: 1.12; letter-spacing: -.05em; text-transform: none; }
+  .lumiq-root main.lh-home #safety-title br { display: initial; }
+  .lumiq-root main.lh-home #safety-title .lh-muted { display: inline; margin: 0; color: #748096; }
+  .lumiq-root main.lh-home #safety { padding: 0; }
+  .lumiq-root main.lh-home #safety .lh-principles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.45vw 2.2vw; }
+  .lumiq-root main.lh-home #safety .lh-principle { grid-template-columns: 3.1vw minmax(0,1fr); gap: .6vw 1.05vw; }
+  .lumiq-root main.lh-home #safety .lh-principle-top,
+  .lumiq-root main.lh-home #safety .lh-principle-top svg { width: 2.9vw; height: 2.9vw; }
+  .lumiq-root main.lh-home #safety .lh-principle h3 { margin: 0; font-size: 2vw; line-height: 1.14; }
+  .lumiq-root main.lh-home #safety .lh-principle p { font-size: 1.35vw !important; line-height: 1.45; }
+}
+
+@media (min-width: 1200px) and (max-height: 680px) {
+  .lumiq-root main.lh-home { --board-unit: min(1vw, calc((100svh - var(--brand-nav)) / 50)); }
+  .lumiq-root main.lh-home .lh-opening[data-opening-anchors] #ola .lh-ola-layout { padding-bottom: 10px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .lh-home[data-brand-opening] #top .lh-mobile-hero-art,
+  .lh-home[data-brand-collection] #ola .lh-mobile-ola-art {
+    background-position: center; background-repeat: no-repeat; background-size: 132% auto;
+  }
+  .lh-home[data-brand-opening] #top .lh-mobile-hero-art { background-image: url("/assets/home-reference-20261207/opening.webp"); }
+  .lh-home[data-brand-collection] #ola .lh-mobile-ola-art { background-image: var(--brand-collection-art); }
+  .lh-home[data-brand-opening] #top .lh-mobile-hero-art img,
+  .lh-home[data-brand-collection] #ola .lh-mobile-ola-art img { opacity: 0; }
+}
+@media (max-width: 1199px) {
+  .lumiq-root main.lh-home #top #hero-title { text-transform: none; }
+  .lumiq-root main.lh-home #top .lh-lead { white-space: pre-line; }
+}
+
+@media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
+  .lumiq-root main.lh-home #films .lh-film-character { display: block; }
+  .lumiq-root main.lh-home #films .lh-film-character img { opacity: 1; animation: none; }
+}
+@media (max-width: 1199px) {
+  .lh-home #experiences .lh-room-product { left: var(--compact-x); top: var(--compact-y); }
+}

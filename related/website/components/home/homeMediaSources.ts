@@ -11,10 +11,17 @@ export const homeImageSources = Object.keys(images);
  * the same-origin optimizer; bundled artwork uses committed 480px files. */
 export function homeLowSource(source: string) {
   if (source === '/assets/content/empty-image.svg' || source.startsWith('/api/content/preview-media/')) return source;
+  if (source.startsWith('/assets/home-reference-20261207/')) return source;
   // These small collection thumbnails are already shipped at their display size.
   if (source.startsWith('/assets/home-collection-20261207/') || source === '/assets/companions-20261205/six-friends.webp') return source;
   return images[source] ?? (source.startsWith("/")
     ? `/_next/image?url=${encodeURIComponent(source)}&w=480&q=75` : source);
+}
+
+/** Keep replacements and cleared media slots from existing CMS drafts intact. */
+export function brandArtwork(cms: {url: (path: string) => string}, original: string, artwork: string) {
+  const selected = cms.url(original);
+  return selected === original ? `/assets/home-reference-20261207/${artwork}.webp` : selected;
 }
 
 export function resolveFlowVideo(source: string) {

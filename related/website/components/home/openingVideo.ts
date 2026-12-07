@@ -124,6 +124,8 @@ export function mountOpeningVideo(root: HTMLElement, source = openingVideoSource
       // Scroll at constant speed; retime only the film's pre-reveal segment.
       progress = elapsed <= revealTime ? elapsed / (transitionDuration * 1.4) : reveal + (elapsed - revealTime) / transitionDuration;
       if (!tween) settled = Math.abs(scrollY - first) < 2 ? 0 : Math.abs(scrollY - second) < 2 ? 1 : null;
+      opening.style.setProperty("--brand-start-opacity", String(Math.max(0, 1 - progress / .18)));
+      opening.style.setProperty("--brand-end-opacity", String(Math.max(0, Math.min(1, (progress - .8) / .2))));
       layer.dataset.poster = progress >= .5 ? 'end' : 'start';
       if (!motion || failed || document.hidden) return;
       video.dataset.scrollProgress = String(progress);
@@ -189,6 +191,8 @@ export function mountOpeningVideo(root: HTMLElement, source = openingVideoSource
       document.removeEventListener('visibilitychange', visibility);
       video.pause(); video.removeAttribute('src'); video.load();
       delete video.dataset.scrollProgress;
+      opening.style.removeProperty("--brand-start-opacity");
+      opening.style.removeProperty("--brand-end-opacity");
       delete opening.dataset.videoMode;
       delete opening.dataset.staticOpening;
       delete opening.dataset.openingAnchors;

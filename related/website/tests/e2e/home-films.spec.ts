@@ -8,7 +8,7 @@ test('one film at a time; switching stops the old film and wraps', async ({ page
   await expect(film).toHaveCount(1);
   await expect(film).not.toHaveAttribute("controls");
   // Use the visible playback control once the responsive player owns its source.
-  await expect(film.locator('source')).toHaveAttribute('src', /everyday-companion/);
+  await expect(film.locator('source')).toHaveAttribute('src', /welcome-home/);
   await section.locator('button.lh-film-open:visible').click();
   await expect.poll(() => film.evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
   const old = await film.elementHandle();
@@ -18,7 +18,7 @@ test('one film at a time; switching stops the old film and wraps', async ({ page
   await expect(film).toHaveCount(1);
   expect(await film.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
   await section.getByRole('button', { name: 'Next film', exact: true }).click();
-  await expect(film.locator('source')).toHaveAttribute('src', /welcome-home/);
-  await section.getByRole('button', { name: 'Next film', exact: true }).click();
   await expect(film.locator('source')).toHaveAttribute('src', /everyday-companion/);
+  await section.getByRole('button', { name: 'Next film', exact: true }).click();
+  await expect(film.locator('source')).toHaveAttribute('src', /welcome-home/);
 });

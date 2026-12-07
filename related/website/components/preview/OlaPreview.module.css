@@ -501,15 +501,24 @@
 
 /* Keep the whole device visible before the visitor opens a feature demonstration. */
 .designChapter {scroll-margin-top:5.5rem;}
-.designChapter .design,.designChapter .designHeading {width:min(90%,72rem);margin-inline:auto;}
+.designChapter .design,.designChapter .designHeading {width:min(86vw,94rem);margin-inline:auto;}
 .designChapter .design {aspect-ratio:auto;min-height:0;height:auto;transform:none;grid-template-columns:minmax(0,57fr) minmax(0,43fr);}
-.designChapter .designVisual {position:relative;inset:auto;grid-column:1;min-width:0;height:clamp(21rem,49svh,32rem);aspect-ratio:auto;}
+.designChapter .designVisual {position:relative;inset:auto;grid-column:1;min-width:0;height:clamp(22rem,min(34vw,66svh),41rem);aspect-ratio:auto;}
 .designChapter .detailImages {position:absolute;inset:0;height:auto;}
 .designChapter .designCopy {grid-column:2;align-self:center;margin:1.5rem 9% 1.5rem 2%;width:auto;}
 .designVisual .detailImage[data-video=true] .detailProduct {left:50%;top:5%;width:94%;height:90%;aspect-ratio:auto;transform:translateX(-50%);}
 .designVisual .detailProduct .completeDevice,.designVisual .characterMovie {object-fit:contain;object-position:center;transform:none;}
 .designVisual .detailImage[data-character=true] .characterMovie {object-fit:contain;transform:none;}
 .everyday {--rail-card-width:min(64vw,58rem,max(32rem,calc((100svh - 12rem) * 16 / 9)));}
+@media (min-width:1200px) {
+ .designChapter .design,.designChapter .designHeading {width:min(58vw,87rem);margin-inline:auto;}
+ .designChapter .designHeading {font-size:clamp(38px,3.4vw,82px);}
+ .designChapter .design {grid-template-columns:64% 36%;border-radius:1.85vw;background:white;}
+ .designChapter .designVisual {height:clamp(22rem,min(29vw,64svh),43rem);}
+ .designChapter .detailList .detailItem {font-size:clamp(16px,1.22vw,29px);}
+ .designChapter .detailList .detailItem button {font-size:inherit;min-height:2.9vw;}
+ .everyday {--rail-card-width:min(53.5vw,85rem,calc((100svh - 10rem)*16/9));}
+}
 @media(max-width:700px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
  .designChapter .design {display:flex;flex-direction:column;}
  .designChapter .designVisual {width:100%;height:clamp(16rem,45svh,26rem);}
