@@ -1,6 +1,5 @@
 "use client";
 
-import OlaGoTryouts from "./tryouts/OlaGoTryouts";
 import OlaGoVoice from "./OlaGoVoice";
 
 import {useRef, type CSSProperties} from "react";
@@ -69,8 +68,6 @@ export default function OlaGoDetail() {
           </div>,
         };
       })}/>
-
-    <OlaGoTryouts/>
 
     <ProductSceneCarousel id="olago-scenes" eyebrow={`02 / ${detail("scenes.label")}`} eyebrowPath={path("scenes.label")}
       title={detail("scenes.title")} titlePath={path("scenes.title")} label={detail("scenes.label")}

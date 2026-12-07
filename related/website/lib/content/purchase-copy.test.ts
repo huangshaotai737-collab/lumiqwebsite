@@ -63,4 +63,14 @@ describe('public purchase copy', () => {
     (source.messages.en.BrandFaq as MessageTree).a5 = 'Custom privacy details';
     expect((withPurchaseContent(source).messages.en.BrandFaq as MessageTree).a5).toBe('Custom privacy details');
   });
+  it('uses the collection tagline on the Ola page and retains later editor choices', () => {
+    const display = displayContent(structuredClone(initialSnapshot));
+    const heading = display.messages['zh-hant'].Pal as MessageTree;
+    expect(heading).toMatchObject({titleBefore: '讓陪伴，', titleEm: '有了真實的模樣'});
+    heading.titleBefore = '全息 AI';
+    heading.titleEm = '陪伴裝置。';
+    expect(displayContent(display).messages['zh-hant'].Pal).toMatchObject(heading);
+    heading.titleEm = '';
+    expect(displayContent(display).messages['zh-hant'].Pal).toMatchObject(heading);
+  });
 });

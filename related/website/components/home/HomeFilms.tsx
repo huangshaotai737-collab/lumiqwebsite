@@ -8,7 +8,7 @@ import {useHomeMedia} from "./HomeMediaContext";
 import {useStagedArtwork} from "./useStagedArtwork";
 
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Image from "./HomeImage";
 import { mountHorizontalCarousel } from "./readingNavigation";
 import { useTranslations } from "next-intl";
@@ -31,8 +31,8 @@ export default function HomeFilms() {
   const video = useRef<HTMLVideoElement>(null);
   const character = useRef<HTMLVideoElement>(null);
   const characterHost = useRef<HTMLDivElement>(null);
+  const characterEdgeFilter = useId();
   const [characterFormat, setCharacterFormat] = useState<"webm" | "hevc" | null>(null);
-  const [characterEnded, setCharacterEnded] = useState(false);
   const [characterFailed, setCharacterFailed] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -156,7 +156,7 @@ export default function HomeFilms() {
       const headingBottom = heading ? heading.offsetTop + heading.offsetHeight : 0;
       // Reserve title clearance on wide, short viewports without moving the film cards.
       const availableHeight = Math.max(0, host.parentElement!.clientHeight * .94 - headingBottom - 24);
-      const width = Math.min(innerWidth * .245, 590, availableHeight) * 16 / 9;
+      const width = Math.min(innerWidth * .34, 760, availableHeight) * 16 / 9;
       host.style.width = `${width}px`;
       sync();
     };
@@ -166,13 +166,13 @@ export default function HomeFilms() {
     window.addEventListener("resize", placeCharacter);
     placeCharacter();
     const observer = new IntersectionObserver(([entry]) => {
-      // Pause below the reading threshold, but rewind only on full departure.
-      // A small back-scroll must not repeatedly restart her entrance.
+      // Keep the current frame until the character itself has left the viewport.
+      // The neighbouring player can leave while her feet are still visible.
       visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
-      if (!entry.isIntersecting && clip) { clip.pause(); if (clip.currentTime) clip.currentTime = 0; setCharacterEnded(false); }
+      if (!entry.isIntersecting && clip) { clip.pause(); if (clip.currentTime) clip.currentTime = 0; }
       sync();
     }, { threshold: [0, 0.2] });
-    observer.observe(target);
+    observer.observe(host);
     document.addEventListener("visibilitychange", sync);
     reduced.addEventListener("change", sync);
     clip?.addEventListener("loadeddata", sync);
@@ -185,10 +185,6 @@ export default function HomeFilms() {
       clip?.removeEventListener("loadeddata", sync);
     };
   }, [characterFormat, characterFailed, isPhone]);
-  const restArtwork = "/assets/character-20261012/settled-clean.png";
-  const animation = `/assets/character-20261012/ola-girl-clean-alpha${characterFormat === "hevc" ? "-safari.mov" : ".webm"}`;
-  const brandPose = (!characterFormat || characterFailed || characterEnded)
-    && cms.url(restArtwork) === restArtwork && cms.url(animation) === animation;
   const toggle = async () => {
     const clip = video.current;
     if (!clip) return;
@@ -248,8 +244,17 @@ export default function HomeFilms() {
         <button type="button" onClick={() => select(1)} disabled={travel !== 0} aria-label={t("next")}><ArrowRight size={24} /></button>
       </nav>
       </div>
-      <div ref={characterHost} className="lh-film-character" data-brand-pose={brandPose || undefined} data-alpha-video={Boolean(characterFormat && !characterFailed)} aria-hidden="true">
-      {characterFormat && !characterFailed ? <video key={characterFormat} ref={character} onEnded={() => setCharacterEnded(true)} muted playsInline preload="none" poster={mediaRequested ? characterPoster : undefined} onError={() => setCharacterFailed(true)}>
+      <div ref={characterHost} className="lh-film-character" data-alpha-video={Boolean(characterFormat && !characterFailed)} aria-hidden="true">
+      <svg width="0" height="0" style={{position: "absolute"}} aria-hidden="true" focusable="false">
+        <defs>
+          <filter id={characterEdgeFilter} colorInterpolationFilters="sRGB">
+            {/* Trim the light matte on the moving silhouette, including its final frame. */}
+            <feMorphology in="SourceAlpha" operator="erode" radius="1" result="innerAlpha" />
+            <feComposite in="SourceGraphic" in2="innerAlpha" operator="in" />
+          </filter>
+        </defs>
+      </svg>
+      {characterFormat && !characterFailed ? <video key={characterFormat} ref={character} style={{filter: `url(#${characterEdgeFilter})`}} muted playsInline preload="none" poster={mediaRequested ? characterPoster : undefined} onError={() => setCharacterFailed(true)}>
         <source src={cms.url(`/assets/character-20261012/ola-girl-clean-alpha${characterFormat === "hevc" ? "-safari.mov" : ".webm"}`)} type={characterFormat === "hevc" ? 'video/quicktime; codecs="hvc1"' : "video/webm"} onError={() => setCharacterFailed(true)} />
       </video> : mediaRequested && <Image src={cms.url("/assets/character-20261012/settled-clean.png")} alt="" fill unoptimized sizes="100vw" />}
       </div>

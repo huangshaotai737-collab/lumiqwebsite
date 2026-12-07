@@ -21,7 +21,7 @@ import {brandFriendsMessages} from './brand-friends';
 import {brandTabletDetailMessages} from './brand-tablet-detail';
 import {brandTryoutMessages} from './brand-tryouts';
 import {brandOlaGoDetailMessages} from './brand-olago-detail';
-import {brandMembersMessages, withCurrentProductHeadings} from './brand-editor-headings';
+import {brandMembersMessages, withCurrentProductHeadings, withOlaTagline} from './brand-editor-headings';
 import {withProductHeadings} from './brand-product-headings';
 import type {Locale} from './core';
 
@@ -98,7 +98,10 @@ export function withBrandContent(snapshot:ContentSnapshot):ContentSnapshot {
     // Once saved in that version, even an intentional return to a former title is an edit.
     messages[locale] = Object.hasOwn(saved, 'BrandPlansOverview')
       ? productCopy : withCurrentProductHeadings(productCopy, locale);
-    if (!Object.hasOwn(saved, 'BrandDiscovery')) messages[locale] = withDiscoveryCopy(messages[locale], locale);
+    if (!Object.hasOwn(saved, 'BrandDiscovery')) {
+      const collectionCopy = withDiscoveryCopy(messages[locale], locale);
+      messages[locale] = withOlaTagline(collectionCopy, locale);
+    }
     const faq = messages[locale].BrandFaq as MessageTree;
     if (faq.a8 === oldPricing[locale].faq) messages[locale].BrandFaq = {...faq, a8: brandFaqMessages[locale].a8};
     const plans = messages[locale].BrandPlans as MessageTree;

@@ -53,6 +53,18 @@ const routes = [
 ];
 
 describe("product detail editing", () => {
+  it("keeps withdrawn demonstration fields out of the editor while preserving saved drafts", () => {
+    const saved = parseDisplaySnapshot(seed);
+    const olaDemo = (saved.messages.en.BrandTryout as MessageTree).ola as MessageTree;
+    olaDemo.title = "Previous demonstration";
+    expect(((parseDisplaySnapshot(saved).messages.en.BrandTryout as MessageTree).ola as MessageTree).title).toBe(olaDemo.title);
+    expect(activeContentFields.filter(field => field.path.includes(".BrandTryout"))).toHaveLength(0);
+    for (const id of ["asset_97a2d64f0d455ec5", "asset_1f66db15b93c020d"]) {
+      expect(saved.media[id]).toBeDefined();
+      expect(activeContentFields.some(field => field.path.startsWith(`media.${id}`))).toBe(false);
+    }
+  });
+
   it("respects saved Tablet media replacements and handles a fully hidden scene gallery", () => {
     locale = "en";
     snapshot = parseDisplaySnapshot(seed);

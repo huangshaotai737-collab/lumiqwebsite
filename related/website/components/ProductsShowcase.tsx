@@ -106,7 +106,6 @@ export default function ProductsShowcase() {
     sub: friends("hero.title").split("\n").join(locale === "en" ? " " : ""), desc: friends("hero.body"),
     specs: [friends("friends.title"), card("islands"), friends("features.care.title"), friends("features.play.title")],
   }];
-  const showAvailability = products.some(product => catalog(`status.${product.id}`).trim());
   const features = [Cpu, Box, GraduationCap, ShieldCheck].map(
     (Icon, index) => ({
       Icon,
@@ -396,7 +395,7 @@ export default function ProductsShowcase() {
         <div className="prod-table-scroll">
           <table className="prod-comparison-table" aria-labelledby="catalog-heading">
             <thead><tr>
-              {(["product", "audience", "purpose", ...(showAvailability ? ["availability"] : [])]).map(key =>
+              {(["product", "audience", "purpose", "availability"]).map(key =>
                 <th key={key} scope="col" data-cms-path={`messages.${locale}.BrandCatalog.${key}`}>{catalog(key)}</th>)}
             </tr></thead>
             <tbody>{products.map(product => <tr key={product.id}>
@@ -406,7 +405,7 @@ export default function ProductsShowcase() {
               </Link></th>
               <td data-cms-path={product.fields?.pill}>{product.audience}</td>
               <td data-cms-path={product.fields?.desc}>{product.desc}</td>
-              {showAvailability && <td data-cms-path={`messages.${locale}.BrandCatalog.status.${product.id}`}>{catalog(`status.${product.id}`) || "—"}</td>}
+              <td data-cms-path={`messages.${locale}.BrandCatalog.status.${product.id}`}>{catalog(`status.${product.id}`)}</td>
             </tr>)}</tbody>
           </table>
         </div>

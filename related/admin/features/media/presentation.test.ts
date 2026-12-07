@@ -17,9 +17,10 @@ describe('visual media catalogue', () => {
     expect(mediaPresentation(key).title).toBe('Ola 成人與長輩陪伴');
     expect(uploadProfiles(currentSnapshot.media, origin, cap, false).some(item => item.key === key)).toBe(false);
   });
-  it('names every allowed slot and keeps its exact identifier and page associations', () => {
+  it('lists every active upload slot and keeps its exact identifier and page associations', () => {
     const catalogue = uploadProfiles(currentSnapshot.media, origin, cap, false);
-    expect(catalogue).toHaveLength(Object.keys(profiles).length);
+    const withdrawn = ['character-gold.webp', 'character-blue.webp'].map(keyFor);
+    expect(catalogue.map(entry => entry.key).sort()).toEqual(Object.keys(profiles).filter(key => !withdrawn.includes(key)).sort());
     expect(new Set(catalogue.map(profile => profile.key)).size).toBe(catalogue.length);
     for (const entry of catalogue) {
       expect(entry.title).toBeTruthy();

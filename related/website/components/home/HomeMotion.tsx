@@ -14,7 +14,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { mountProductRail } from "./productRail";
 import { mountRoomAnchor } from "./roomAnchor";
-import { mountOpeningVideo, openingVideoSource } from "./openingVideo";
+import { mountOpeningVideo } from "./openingVideo";
 import { mountHomePosition } from "./homePosition";
 import HomePageWarmup from "./HomePageWarmup";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -32,9 +32,6 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
   const [introComplete, setIntroComplete] = useState(false);
   const finishIntro = useCallback(() => setIntroComplete(true), []);
   const opened = visual || (media.prepared && introComplete);
-  const defaultMovie = cms.slot("asset_a4b2063e90484449").url === openingVideoSource;
-  const brandOpening = defaultMovie && cms.slot("asset_76a5de3f207ca5bb").url === "/assets/home-video/ola-scroll-v16-start-20260909.webp";
-  const brandCollection = defaultMovie && cms.slot("asset_d11e4e878cf13138").url === "/assets/home-video/ola-scroll-v16-end-20260909.webp";
   const startPoster = useStagedArtwork(cms.slot("asset_76a5de3f207ca5bb").url, media.prepared);
   const endPoster = useStagedArtwork(cms.slot("asset_d11e4e878cf13138").url, media.prepared);
   const desktopBackground = useStagedArtwork("/assets/site-backgrounds-20261108/pearl-flow-desktop.webp", media.prepared);
@@ -217,8 +214,7 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
         setIntroComplete(false);
         setAttempt(value => value + 1);
       }} />}
-      <main ref={root} id="main-content" className="lh-home" data-brand-opening={brandOpening || undefined} data-brand-collection={brandCollection || undefined} style={{
-        "--brand-collection-art": `url("/assets/home-reference-20261207/collection-${cms.locale}.webp")`,
+      <main ref={root} id="main-content" className="lh-home" style={{
         visibility: opened ? undefined : "hidden",
         "--home-opening-start": `url(${JSON.stringify(startPoster)})`,
         "--home-opening-end": `url(${JSON.stringify(endPoster)})`,

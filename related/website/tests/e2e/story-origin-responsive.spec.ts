@@ -1,5 +1,33 @@
 import { expect, test } from "@playwright/test";
 
+for (const viewport of [{width: 1280, height: 650}, {width: 390, height: 844}]) {
+  test(`brand story navigation keeps the playing film inside its frame at ${viewport.width}px`, async ({page}) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/zh-hant");
+    await expect(page.locator(".lh-home")).toHaveAttribute("data-home-state", "open");
+    if (viewport.width < 768) {
+      const menu = page.locator(".site-mobile-trigger");
+      await menu.click();
+      await expect(menu).toHaveAttribute("aria-expanded", "true");
+    }
+    await page.locator('.site-nav a[href$="/story"]:visible').first().click();
+    await expect(page).toHaveURL(/\/zh-hant\/story$/);
+
+    const frame = page.locator("#brand-film");
+    const video = frame.locator("video");
+    await expect(video).toHaveJSProperty("paused", true);
+    const before = await frame.boundingBox();
+    await frame.getByRole("button").click();
+    await expect.poll(() => video.evaluate(v => (v as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
+    const playing = await video.boundingBox();
+    expect(playing!.height).toBeLessThan(viewport.height * .66);
+    expect(Math.abs(before!.height - playing!.height)).toBeLessThanOrEqual(3);
+    expect(Math.abs(before!.width - playing!.width)).toBeLessThanOrEqual(3);
+    await expect(video).toHaveJSProperty("playsInline", true);
+    expect(await page.evaluate(() => Boolean(document.fullscreenElement))).toBe(false);
+  });
+}
+
 test("brand story paragraphs form two undivided columns on wide screens", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop");
 

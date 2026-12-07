@@ -7,6 +7,7 @@ type StoryHeroVideoProps = {
   eyebrow: string;
   label: string;
   playLabel: string;
+  inlineOnly?: boolean;
   poster?: string;
   captionFields?: {eyebrow: string; quote: string};
   mediaSlots?: {video: string; poster: string};
@@ -18,6 +19,7 @@ export default function StoryHeroVideo({
   eyebrow,
   label,
   playLabel,
+  inlineOnly = false,
   poster,
   quote,
   src,
@@ -30,7 +32,7 @@ export default function StoryHeroVideo({
 
   useEffect(() => {
     setIsReady(true);
-    if (window.location.hash !== "#brand-film") return;
+    if (inlineOnly || window.location.hash !== "#brand-film") return;
 
     const video = videoRef.current;
     if (!video) return;
@@ -42,7 +44,7 @@ export default function StoryHeroVideo({
       video.controls = false;
       setHasStarted(false);
     });
-  }, []);
+  }, [inlineOnly]);
 
   const playVideo = async () => {
     const video = videoRef.current;
@@ -82,6 +84,7 @@ export default function StoryHeroVideo({
         aria-label={label}
         controls={hasStarted}
         playsInline
+        {...(inlineOnly ? {"webkit-playsinline": "true", controlsList: "nofullscreen"} : {})}
         poster={poster}
         preload="metadata"
         onEnded={resetVideo}

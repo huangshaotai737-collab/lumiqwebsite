@@ -874,6 +874,9 @@ const retiredTabletFields = new Set<string>([
 ]);
 /** Editor inventory only. Validation and stored historical snapshots keep every field. */
 export function isActiveBrandContentField(path: string): boolean {
+  // The five withdrawn product demonstrations retain their data in older drafts.
+  if (/^messages\.[^.]+\.BrandTryout(?:\.|$)/.test(path)) return false;
+  if (/^media\.(?:asset_97a2d64f0d455ec5|asset_1f66db15b93c020d)(?:\.|$)/.test(path)) return false;
   if (/^messages\.[^.]+\.Products\.lineupTitle$/.test(path)) return false;
   if (/^messages\.[^.]+\.About(?:\.|$)/.test(path)) return false;
   if (/^messages\.[^.]+\.Nest(?:\.|$)/.test(path)) return false;

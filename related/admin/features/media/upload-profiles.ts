@@ -1,4 +1,5 @@
 import type { ContentSnapshot } from '@/lib/generated/platform/content';
+import { isActiveBrandContentField } from '@/lib/generated/platform/brand-replacements';
 import profiles from './profiles.json';
 import { mediaPageKeys } from './page-categories';
 import { mediaPresentation } from './presentation';
@@ -10,7 +11,8 @@ export function uploadProfiles(media: ContentSnapshot['media'], websiteOrigin: s
     const url = slot?.url || profiles[key as keyof typeof profiles].legacyUrl;
     return websiteOrigin ? new URL(url, websiteOrigin).href : null;
   };
-  return Object.entries(profiles).map(([key, value]) => {
+  const active = Object.entries(profiles).filter(([key]) => isActiveBrandContentField(`media.${key}.assetId`));
+  return active.map(([key, value]) => {
     const presentation = mediaPresentation(key);
     return { key, pages: mediaPageKeys(key), ...presentation, kind: value.kind, profile: value.profile,
       label: `${presentation.group} · ${presentation.title}`,

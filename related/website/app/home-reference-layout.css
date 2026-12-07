@@ -1,53 +1,13 @@
-/* The desktop compositions scale from the supplied landscape boards. Photographs
-   are separate from the headings, links, carousel controls and product labels. */
-.lh-home .lh-board-art { display: none; }
-
+/* Layout of the editable homepage copy, product links and cards. */
 @media (min-width: 1200px) {
+  .lh-room-line-compact { display: none; }
   .lumiq-root main.lh-home {
     --brand-nav: clamp(78px, 6vw, 112px);
     --board-unit: min(1vw, calc((100svh - var(--brand-nav)) / 44));
     --brand-ink: #0a2343;
   }
 
-  .lh-home[data-brand-opening] #top > .lh-board-art,
-  .lh-home[data-brand-collection] #ola > .lh-board-art {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-color: #eeeafa;
-    background-repeat: no-repeat;
-    background-position: center calc(50% + var(--brand-nav) / 2);
-    background-size: calc(var(--board-unit) * 132) auto;
-  }
-  .lh-home[data-brand-opening] #top > .lh-board-art {
-    background-image: url("/assets/home-reference-20261207/opening.webp");
-    opacity: var(--brand-start-opacity, 1);
-  }
-  .lh-home[data-brand-collection] #ola > .lh-board-art {
-    background-image: var(--brand-collection-art);
-    opacity: var(--brand-end-opacity, 1);
-  }
-  .lh-home[data-brand-opening] #top .lh-mobile-hero-art,
-  .lh-home[data-brand-collection] #ola .lh-mobile-ola-art { display: none; }
-
-  .lumiq-root main.lh-home .lh-opening :is(#top, #ola) {
-    position: relative; isolation: isolate; padding: 0; min-height: 100svh;
-  }
-  .lumiq-root main.lh-home .lh-opening #top .lh-hero-layout,
-  .lumiq-root main.lh-home .lh-opening #ola .lh-ola-layout {
-    position: relative; z-index: 1; inset: auto; box-sizing: border-box;
-    width: calc(var(--board-unit) * 100); max-width: 100%; height: 100svh;
-    min-height: 100svh; margin: 0 auto; padding: var(--brand-nav) 0 0;
-  }
-  .lumiq-root main.lh-home .lh-opening #top .lh-hero-layout {
-    display: flex; align-items: center; justify-content: start;
-  }
-  .lumiq-root main.lh-home #top .lh-hero-copy {
-    position: relative; inset: auto; transform: none; width: 38%; max-width: none;
-    padding: 0; margin: 0 0 0 4.35%; text-align: left; color: var(--brand-ink);
-  }
+  .lumiq-root main.lh-home #top .lh-hero-copy { color: var(--brand-ink); }
   .lumiq-root main.lh-home #top .lh-eyebrow {
     font-size: calc(1.15 * var(--board-unit)) !important; line-height: 1.2;
     margin: 0 0 calc(1.65 * var(--board-unit)); letter-spacing: .095em; font-weight: 700;
@@ -83,11 +43,11 @@
   .lumiq-root main.lh-home #top .lh-button svg { width: 1.15em; height: 1.15em; }
 
   .lumiq-root main.lh-home .lh-opening #ola .lh-ola-layout {
-    display: grid; grid-template-columns: 55.5% 40.4%; grid-template-rows: auto auto;
+    display: grid; grid-template-columns: 55% minmax(0,45%); grid-template-rows: auto auto;
     align-content: center; align-items: start; gap: calc(1.9 * var(--board-unit)) 0;
   }
-  .lumiq-root main.lh-home .lh-opening #ola:lang(en) .lh-ola-layout { grid-template-columns: 52.8% 43.6%; }
-  .lumiq-root main.lh-home .lh-opening #ola:lang(ja) .lh-ola-layout { grid-template-columns: 56% 40%; }
+  .lumiq-root main.lh-home .lh-opening #ola:lang(en) .lh-ola-layout { grid-template-columns: 53% minmax(0,47%); }
+  .lumiq-root main.lh-home .lh-opening #ola:lang(ja) .lh-ola-layout { grid-template-columns: 55% minmax(0,45%); }
   .lumiq-root main.lh-home #ola .lh-ola-copy,
   .lumiq-root main.lh-home #ola .lh-rhythm-cards { grid-column: 2; width: 100%; max-width: none; margin: 0; padding: 0; }
   .lumiq-root main.lh-home #ola .lh-ola-copy { grid-row: 1; }
@@ -122,9 +82,6 @@
   .lumiq-root main.lh-home #ola:lang(en) .lh-rhythm-copy h3 { font-size: calc(1.42 * var(--board-unit)); letter-spacing: -.045em; }
   .lumiq-root main.lh-home #ola .lh-rhythm-copy p { margin: 0; font-size: calc(1.28 * var(--board-unit)) !important; line-height: 1.38; color: #555e70; }
 
-  .lumiq-root main.lh-home #products {
-    background: linear-gradient(125deg, #f6f2ff55, #eee6fa77), var(--home-flow-desktop) center / cover no-repeat;
-  }
   .lumiq-root main.lh-home #products .lh-products-stage { padding: 1.4vw 0 1.1vw; gap: .6vw; }
   .lumiq-root main.lh-home #products .lh-products-heading { padding: 0; margin: 0 auto .5vw; }
   .lumiq-root main.lh-home #products-title { font-size: 3.75vw; letter-spacing: -.04em; line-height: 1.15; margin: 0; }
@@ -171,8 +128,11 @@
   .lumiq-root main.lh-home #films .lh-films-heading { position: relative; inset: auto; margin: 0 0 2.55vw 4.1vw; width: 90%; }
   .lumiq-root main.lh-home #films-title { font-size: 3.5vw; line-height: 1.05; text-transform: none; }
   .lumiq-root main.lh-home #films .lh-films-layout {
-    --film-width: 63.5vw; --film-height: 29.2vw;
-    display: flex; flex-direction: column; gap: 1.15vw; width: var(--film-width); padding: 0; margin: 0 0 0 25.8vw;
+    /* Leave the full-size final frame of the walk-in clear of the player. */
+    --film-left: min(40.5vw, calc(865px + 2vw));
+    --film-width: min(64vw, calc(97vw - var(--film-left)));
+    --film-height: calc(var(--film-width) * .46);
+    display: flex; flex-direction: column; gap: 1.15vw; width: var(--film-width); padding: 0; margin: 0 0 0 var(--film-left);
   }
   .lumiq-root main.lh-home #films .lh-films-stage { width: 100%; height: var(--film-height); min-height: 0; mask-image: none; }
   .lumiq-root main.lh-home #films .lh-film-slot { width: 100%; height: 100%; }
@@ -185,33 +145,18 @@
   }
   .lumiq-root main.lh-home #films .lh-film-toggle svg { width: 36%; height: 36%; }
   .lumiq-root main.lh-home #films .lh-film-open { left: 1.45vw; bottom: 1.4vw; padding: .58em 1.1em; font-size: 1.4vw; color: #182839; }
-  .lumiq-root main.lh-home #films .lh-film-character { left: -5.7vw; bottom: 8%; }
-  .lumiq-root main.lh-home #films .lh-film-character[data-brand-pose] {
-    display: block; inset: 12.85vw auto auto 8.75vw; width: 15.28vw !important; height: auto; aspect-ratio: 297/524;
-    background: url("/assets/home-reference-20261207/film-character.webp") center / contain no-repeat;
-  }
-  .lumiq-root main.lh-home #films .lh-film-character[data-brand-pose] > :is(video,img) { visibility: hidden; }
   .lumiq-root main.lh-home #films .lh-films-controls { flex-direction: row; width: max-content; height: auto; }
   .lumiq-root main.lh-home #films .lh-films-controls > span { flex-direction: row; }
 
-  .lumiq-root main.lh-home #experiences .lh-room-layout {
-    width: 100%; max-width: none; min-height: 46.5vw; margin: 0; padding: 0; overflow: clip;
-    background: #e7e2fa; align-content: center;
-  }
-  .lumiq-root main.lh-home #experiences .lh-room-canvas {
-    position: absolute; width: 100%; height: auto; aspect-ratio: 1839 / 855;
-    inset: 50% auto auto 0; translate: 0 -50%; margin: 0;
-  }
-  .lumiq-root main.lh-home #experiences .lh-room-background { mask-image: none; }
-  .lumiq-root main.lh-home #experiences .lh-room-heading { width: 26.5vw; margin: 0 0 0 4.05vw; padding: 0; align-self: center; }
-  .lumiq-root main.lh-home #experiences:lang(ja) .lh-room-heading { width: 29.5vw; }
+  .lumiq-root main.lh-home #experiences:lang(ja) .lh-room-heading,
+  .lumiq-root main.lh-home #experiences:lang(en) .lh-room-heading { width: min(31vw, 610px); }
   .lumiq-root main.lh-home #experiences-title { max-width: none; font-size: 3.62vw; line-height: 1.13; color: #092247; letter-spacing: -.045em; text-transform: none; }
   .lumiq-root main.lh-home #experiences-title:lang(en),
   .lumiq-root main.lh-home #experiences-title:lang(ja) { font-size: 2.75vw; }
   .lumiq-root main.lh-home #experiences .lh-room-cta { margin-top: 1.55vw; font-size: 1.63vw !important; font-weight: 650; }
   .lumiq-root main.lh-home #experiences:lang(ja) .lh-room-cta span { max-width: 11em; white-space: normal; }
   .lumiq-root main.lh-home #experiences .lh-room-product {
-    box-sizing: border-box; width: 13.3%; height: auto; aspect-ratio: 1; border-radius: 50%; border: 2px solid #ffffffe0;
+    box-sizing: border-box; container-type: inline-size; width: 13.3%; height: auto; aspect-ratio: 1; border-radius: 50%; border: 2px solid #ffffffe0;
     display: flex; flex-direction: column; justify-content: center; align-items: center; padding: .7% .45%;
     box-shadow: inset 0 0 12px #fff, 0 0 11px 5px #ffffffaa;
     background: radial-gradient(circle at 50% 48%, #f8f6ffd9 35%, #f2eeffef 66%, #fff9 100%);
@@ -225,15 +170,15 @@
   .lumiq-root main.lh-home #experiences .lh-room-label {
     position: static; width: 94%; margin: 0; transform: none; white-space: normal; text-align: center;
   }
-  .lumiq-root main.lh-home #experiences .lh-room-label > span { font-size: 1.85vw; font-weight: 740; letter-spacing: -.045em; line-height: 1.1; color: #102242; }
-  .lumiq-root main.lh-home #experiences .lh-room-label small { margin: .18em auto 0; max-width: none; font-size: .99vw; line-height: 1.15; color: #203149; }
-  .lumiq-root main.lh-home #experiences:lang(en) .lh-room-label > span { font-size: 1.49vw; }
-  .lumiq-root main.lh-home #experiences:lang(ja) .lh-room-label > span { font-size: 1.51vw; }
+  .lumiq-root main.lh-home #experiences .lh-room-label > span { font-size: min(1.7vw, 13cqw); font-weight: 740; letter-spacing: -.045em; line-height: 1.1; color: #102242; }
+  .lumiq-root main.lh-home #experiences .lh-room-label small { margin: .18em auto 0; max-width: none; font-size: min(1.02vw, 8cqw); line-height: 1.15; color: #203149; }
+  .lumiq-root main.lh-home #experiences:lang(en) .lh-room-label > span { font-size: min(1.49vw, 11.5cqw); }
+  .lumiq-root main.lh-home #experiences:lang(ja) .lh-room-label > span { font-size: min(1.51vw, 11.8cqw); }
 
   .lumiq-root main.lh-home #safety .lh-trust-room {
     display: grid; grid-template-columns: 51.4% minmax(0,1fr); grid-template-rows: auto auto;
     gap: 2.5vw 3.3vw; width: 100%; max-width: none; min-height: 0; height: auto;
-    margin: 0; padding: 1.6vw 1.35vw 1.8vw; align-content: center; mask-image: none; aspect-ratio: auto; background: #f6f5fc;
+    margin: 0; padding: 1.6vw 1.35vw 1.8vw; align-content: center; mask-image: none; aspect-ratio: auto;
   }
   .lumiq-root main.lh-home #safety .lh-safety-photo { width: 100%; height: auto; aspect-ratio: 977/718; overflow: hidden; border-radius: 0; margin: 0; }
   .lumiq-root main.lh-home #safety .lh-safety-photo img { object-fit: cover; transform: none; }
@@ -252,29 +197,25 @@
   .lumiq-root main.lh-home #safety .lh-principle p { font-size: 1.35vw !important; line-height: 1.45; }
 }
 
+@media (min-width: 1200px) and (min-aspect-ratio: 23/10) {
+  .lumiq-root main.lh-home .lh-opening #ola .lh-ola-layout {
+    width: min(calc(100% - 2 * var(--opening-gutter, 5vw)), calc((100svh - 88px) * 2.7));
+    margin-inline: auto;
+  }
+  .lumiq-root main.lh-home #films .lh-films-layout {
+    --film-width: min(calc(97vw - var(--film-left)), calc((100svh - 112px) * 1.85));
+  }
+}
 @media (min-width: 1200px) and (max-height: 680px) {
   .lumiq-root main.lh-home { --board-unit: min(1vw, calc((100svh - var(--brand-nav)) / 50)); }
   .lumiq-root main.lh-home .lh-opening[data-opening-anchors] #ola .lh-ola-layout { padding-bottom: 10px; }
-}
-@media (min-width: 768px) and (max-width: 1199px) {
-  .lh-home[data-brand-opening] #top .lh-mobile-hero-art,
-  .lh-home[data-brand-collection] #ola .lh-mobile-ola-art {
-    background-position: center; background-repeat: no-repeat; background-size: 132% auto;
-  }
-  .lh-home[data-brand-opening] #top .lh-mobile-hero-art { background-image: url("/assets/home-reference-20261207/opening.webp"); }
-  .lh-home[data-brand-collection] #ola .lh-mobile-ola-art { background-image: var(--brand-collection-art); }
-  .lh-home[data-brand-opening] #top .lh-mobile-hero-art img,
-  .lh-home[data-brand-collection] #ola .lh-mobile-ola-art img { opacity: 0; }
 }
 @media (max-width: 1199px) {
   .lumiq-root main.lh-home #top #hero-title { text-transform: none; }
   .lumiq-root main.lh-home #top .lh-lead { white-space: pre-line; }
 }
 
-@media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
-  .lumiq-root main.lh-home #films .lh-film-character { display: block; }
-  .lumiq-root main.lh-home #films .lh-film-character img { opacity: 1; animation: none; }
-}
 @media (max-width: 1199px) {
+  .lh-room-line-wide { display: none; }
   .lh-home #experiences .lh-room-product { left: var(--compact-x); top: var(--compact-y); }
 }

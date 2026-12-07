@@ -98,7 +98,13 @@ export function mountHomePosition(root: HTMLElement) {
   };
   const navigate = () => {
     clearTimeout(inputTimer); inputTimer = 0;
-    releaseLayout(); target = hashTarget(); openingAnchor = hasOpeningAnchor(); aligned = false; schedule();
+    const landing = layoutTimer && root.querySelector<HTMLElement>('[data-opening-anchors] :is(#top, #ola):target');
+    releaseLayout();
+    // The delayed pin refresh belongs to the new destination once navigation wins the race.
+    reading = landing ? {element: landing, top: 0} : null;
+    target = hashTarget(); openingAnchor = hasOpeningAnchor(); aligned = false;
+    if (landing) resize();
+    else schedule();
   };
   const waitForInput = () => {
     clearTimeout(inputTimer);

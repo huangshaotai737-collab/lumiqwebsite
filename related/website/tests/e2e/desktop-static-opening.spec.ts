@@ -9,11 +9,8 @@ test('reduced-motion desktop opening keeps its artwork and readable companion ca
       await expect(page.locator('.lh-opening')).toHaveAttribute('data-static-opening', 'true');
       const widths = await page.locator('.lh-rhythm-card').evaluateAll(items => items.map(e => e.getBoundingClientRect().width));
       expect(widths.every(w => w >= 150)).toBe(true);
-      for (const [id, image] of [['top','opening'], ['ola',`collection-${locale}`]]) {
-        const artwork = page.locator(`#${id} > .lh-board-art`);
-        await expect(artwork).toBeVisible();
-        await expect(artwork).toHaveCSS('background-image', new RegExp(`/${image}\\.webp`));
-      }
+      await expect(page.locator('.lh-mobile-hero-art')).toBeVisible();
+      await expect(page.locator('.lh-mobile-ola-art')).toBeVisible();
       for (const selector of ['.lh-hero','.lh-ola']) {
         await expect(page.locator(selector)).toHaveCSS('background-image','none');
       }

@@ -1,6 +1,5 @@
 "use client";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
-import {brandArtwork} from "./homeMediaSources";
 import {mediaFieldFor} from "@/lib/content/adapter";
 import {ArrowRight} from "lucide-react";
 import {friendsProduct} from "@/lib/friends";
@@ -11,7 +10,7 @@ import { useTranslations } from "next-intl";
 import { useState, type CSSProperties } from "react";
 import { Link } from "@/i18n/navigation";
 
-// 产品、预合成光晕与短连接线共用同一背景坐标，缩放时保持比例。
+// Each product link and its light beam share the original room coordinates.
 const products = [
   { id: "tablet", x: 33.2, y: 15.5, compactX: 40, compactY: 18, tx: 47, ty: 45 },
   { id: "ola", x: 56.1, y: 15.1, compactX: 62, compactY: 18, tx: 65, ty: 42 },
@@ -20,6 +19,15 @@ const products = [
   { id: "ola-go", x: 56, y: 81.4, compactX: 62, compactY: 81, tx: 65, ty: 69 },
   { id: "friends", x: 82.3, y: 81.1, compactX: 84, compactY: 81, tx: 80, ty: 66 },
 ] as const;
+
+const artwork = {
+  tablet: "/assets/home-products-refined-20260907/tablet-pair.webp",
+  ola: "/assets/home-products-refined-20260907/ola-original-transparent.webp",
+  nest: "/assets/home-products-20260907/nest15-angle-confirmed.webp",
+  print: "/assets/home-interactive/print.webp",
+  "ola-go": "/assets/home-interactive/go.webp",
+  friends: "/assets/companions-20261205/six-friends.webp",
+};
 
 export default function HomeExperiences() {
   const cms = useContentAdapter();
@@ -30,14 +38,14 @@ export default function HomeExperiences() {
     const {id} = point;
     const isFriends = id === "friends";
     const original = isFriends ? "/assets/companions-20261205/six-friends.webp" : `/assets/home-premium-20260907/${id}-halo.webp`;
-    return {...point, original, boardImage: brandArtwork(cms, original, `room-${id}`),
+    const saved = isFriends ? cms.url("/assets/companions-20261205/six-friends.webp") : cms.url(`/assets/home-premium-20260907/${id}-halo.webp`);
+    return {...point, original, image: saved, wideArt: saved === original ? cms.url(artwork[id]) : saved,
       href: isFriends ? friendsProduct.href : cms.snapshot.products[id].href,
       name: isFriends ? card("name") : t(`products.${id}.name`),
       title: isFriends ? discovery("friendsLabel") : t(`roomLabels.${id}.title`),
       caption: isFriends ? discovery("friendsCaption") : t(`roomLabels.${id}.subtitle`),
       titlePath: `messages.${cms.locale}.${isFriends ? "BrandDiscovery.friendsLabel" : "HomeRefresh.roomLabels." + id + ".title"}`,
       captionPath: `messages.${cms.locale}.${isFriends ? "BrandDiscovery.friendsCaption" : "HomeRefresh.roomLabels." + id + ".subtitle"}`,
-      image: isFriends ? cms.url("/assets/companions-20261205/six-friends.webp") : cms.url(`/assets/home-premium-20260907/${id}-halo.webp`),
     };
   });
   const [active, setActive] = useState<string | null>(null);
@@ -51,7 +59,7 @@ export default function HomeExperiences() {
       <div className="lh-room-map">
         <div className="lh-room-canvas">
           <div className="lh-room-background" data-cms-path={mediaFieldFor("/assets/home-rooms-20260907/room-full-4k.webp")}>
-            <Image wideMinWidth={1200} wideSource={brandArtwork(cms, "/assets/home-rooms-20260907/room-full-4k.webp", "family-room")} src={cms.url("/assets/home-rooms-20260907/room-full-4k.webp")} alt={t("houseAlt")} fill sizes="(max-width: 1199px) 154vw, (min-width: 1920px) 1920px, 100vw" quality={95} />
+            <Image src={cms.url("/assets/home-rooms-20260907/room-full-4k.webp")} alt={t("houseAlt")} fill sizes="(max-width: 1199px) 154vw, (min-width: 1920px) 1920px, 100vw" quality={95} />
           </div>
           <svg className="lh-room-lines" viewBox="0 0 1000 562.5" aria-hidden="true">
             <defs>
@@ -63,21 +71,25 @@ export default function HomeExperiences() {
                 </linearGradient>
               ))}
             </defs>
-            {products.map(({id,x,y,tx,ty}) => (
+            {products.map(({id,x,y,compactX,compactY,tx,ty}) => (
               <g key={id} data-active={active === id}>
-                <path className="lh-room-beam" stroke={`url(#room-light-${id})`} d={`M ${x*10} ${y*5.625} L ${tx*10} ${ty*5.625}`} />
-                <path stroke={`url(#room-light-${id})`} d={`M ${x*10} ${y*5.625} L ${tx*10} ${ty*5.625}`} />
+                {[[x, y], [compactX, compactY]].map(([startX, startY], index) => (
+                  <g key={index} className={index ? "lh-room-line-compact" : "lh-room-line-wide"} stroke={`url(#room-light-${id})`}>
+                    <path className="lh-room-beam" d={`M ${startX*10} ${startY*5.625} L ${tx*10} ${ty*5.625}`} />
+                    <path d={`M ${startX*10} ${startY*5.625} L ${tx*10} ${ty*5.625}`} />
+                  </g>
+                ))}
               </g>
             ))}
           </svg>
           <div className="lh-room-products" role="group" aria-label={t("roomExplore")}>
-            {points.map(({id,x,y,compactX,compactY,href,name,title,caption,titlePath,captionPath,image,original,boardImage}) => (
+            {points.map(({id,x,y,compactX,compactY,href,name,title,caption,titlePath,captionPath,image,wideArt,original}) => (
               <Link prefetch={false} key={id} href={href} className={`lh-room-product lh-room-product-${id}`}
                 style={{"--room-x":`${x}%`,"--room-y":`${y}%`, "--compact-x":`${compactX}%`, "--compact-y":`${compactY}%`} as CSSProperties}
                 aria-label={`${name} · ${title}. ${caption}`}
                 onMouseEnter={()=>setActive(id)} onMouseLeave={()=>setActive(null)} onFocus={()=>setActive(id)} onBlur={()=>setActive(null)}>
                 <span className="lh-room-product-art" data-cms-path={mediaFieldFor(original)}>
-                  <Image src={image} wideSource={boardImage} wideMinWidth={1200} unoptimized={id === "friends"} alt="" fill sizes="(max-width: 767px) 94px, (max-width: 1199px) 130px, 190px" quality={95} />
+                  <Image src={image} wideSource={wideArt} wideMinWidth={1200} unoptimized={id === "friends"} alt="" fill sizes="(max-width: 767px) 94px, (max-width: 1199px) 130px, 190px" quality={95} />
                 </span>
                 <span className="lh-room-label"><span data-cms-path={titlePath}>{title}</span><small data-cms-path={captionPath}>{caption}</small></span>
               </Link>

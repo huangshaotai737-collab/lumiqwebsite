@@ -39,3 +39,22 @@ export function withCurrentProductHeadings(messages: MessageTree, locale: Locale
   }
   return output;
 }
+
+const olaTaglines: Record<Locale, [string, string]> = {
+  'zh-hant': ['讓陪伴，', '有了真實的模樣'],
+  en: ['Companionship', 'you can see'],
+  ja: ['目の前にいる、', 'あなたのパートナー'],
+};
+
+// Only migrate an intact former default. A custom line or an intentional blank
+// belongs to the editor, including in drafts created before the new heading.
+export function withOlaTagline(messages: MessageTree, locale: Locale): MessageTree {
+  const heading = messages.Pal;
+  if (!heading || typeof heading !== 'object') return messages;
+  const previous = productHeadings[locale].Pal;
+  const matches = [0, 1].some(index =>
+    heading.titleBefore === previous.titleBefore[index] && heading.titleEm === previous.titleEm[index]);
+  if (!matches) return messages;
+  const [titleBefore, titleEm] = olaTaglines[locale];
+  return {...messages, Pal: {...heading, titleBefore, titleEm}};
+}

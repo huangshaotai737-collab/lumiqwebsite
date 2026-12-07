@@ -1,6 +1,5 @@
 "use client";
 
-import OlaCharacterTryout from "@/components/tryouts/OlaCharacterTryout";
 import {ProductSectionGuide, ProductSpecifications} from "@/components/ProductSectionGuide";
 
 import {useEffect, useRef, useState, type CSSProperties} from "react";
@@ -228,7 +227,7 @@ export default function OlaPreview() {
         {image:assets.detailVoice,label:c.voice,alt:c.voiceAlt,transparent:true},
         {image:"/assets/ola-detail/character-composite-20261202/character-poster.png",video:"/assets/ola-detail/character-composite-20261202/character-rotation.webm",label:c.character,alt:c.characterAlt,transparent:true},
       ]}/>
-      <OlaCharacterTryout/>
+
     </section>
 
     <section id="conversation" className={styles.conversation} aria-labelledby="conversation-title">

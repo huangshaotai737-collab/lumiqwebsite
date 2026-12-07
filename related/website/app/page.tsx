@@ -104,7 +104,6 @@ export default async function Home() {
             aria-labelledby="hero-title"
             data-home-section
           >
-            <div className="lh-board-art" role="img" aria-label={t("heroAlt")} data-cms-path={mediaFieldFor("/assets/home-video/ola-scroll-v16-start-20260909.webp")} />
             <div className="lh-mobile-hero-art" role="img" aria-label={t("heroAlt")}>
                 <Image
                   wideSource={cms.url("/assets/home-video/ola-scroll-v16-start-20260909.webp")}
@@ -142,7 +141,6 @@ export default async function Home() {
             aria-labelledby="ola-title"
             data-home-section
           >
-            <div className="lh-board-art" role="img" aria-label={cms.value("media.asset_38c045ee1dd24e31.alt")} data-cms-path={mediaFieldFor("/assets/home-video/ola-scroll-v16-end-20260909.webp")} />
             <div className="lh-wrap lh-ola-layout">
               <div className="lh-ola-copy" data-home-reveal>
                 <p className="lh-eyebrow">{t("olaKicker")}</p>

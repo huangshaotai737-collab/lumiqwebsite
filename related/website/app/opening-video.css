@@ -50,7 +50,7 @@
 }
 .lh-opening-film {
   position: absolute;
-  left: 50%;
+  left: calc(50% - var(--device-shift, 0vw));
   top: calc(var(--opening-top) + var(--opening-height) / 2);
   width: var(--opening-media-width);
   max-width: none;
