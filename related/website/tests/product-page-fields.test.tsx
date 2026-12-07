@@ -99,7 +99,8 @@ describe("product detail editing", () => {
         const html = render(ProductsShowcase, preview);
         const paths = [...new Set([...html.matchAll(/data-cms-path="([^"]+)"/g)].flatMap(m => m[1].split(" ")))];
         expect(canvasSelectionPaths(activeContentFields, snapshot, locale, "/products", paths)).toEqual(paths);
-        expect(html.match(/>New shared description<\/p>/g)).toHaveLength(2);
+        expect(html).toContain(">New shared description</p>");
+        expect(html).toContain(">New shared description</td>");
         expect(html).toContain(">Soft companions</span>");
         expect(html).toContain(">New title</div>");
         expect(html).toContain("Explore together</li>");

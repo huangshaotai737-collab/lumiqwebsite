@@ -37,3 +37,27 @@
  .lumiq-root .prod-page :is(.prod-feat small,.prod-specs li,.prod-promise-item small) {font-size:16px!important;line-height:1.6;}
  .lumiq-root .tablet-data-note {margin:0 20px 36px;padding:20px;}
 }
+
+/* Product names also serve as the six direct links into the comparison. */
+.lumiq-root .prod-page .prod-tabs {display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.4rem;}
+.lumiq-root .prod-page .prod-tab {flex:0 0 auto;min-height:44px;padding:.45rem .85rem;border:1px solid #66789155;border-radius:2rem;scroll-snap-align:start;}
+.lumiq-root .prod-page .prod-tab::before {display:none;}
+.lumiq-root .prod-page .prod-tab.on {background:#152a40;color:white;border-color:#152a40;}
+.lumiq-root .prod-page .prod-tab-name {margin:0;font-size:1rem;line-height:1.35;}
+.prod-table-scroll {overflow-x:auto;}
+.prod-comparison-table {width:100%;border-collapse:collapse;text-align:start;}
+.prod-comparison-table th,.prod-comparison-table td {padding:.85rem .75rem;text-align:start;vertical-align:middle;border-bottom:1px solid #52617438;}
+.prod-comparison-table thead th {font-size:.92rem;color:#526174;}
+.prod-comparison-table tbody th {width:24%;}
+.prod-comparison-table tbody th a {display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:inherit;}
+.prod-comparison-table th img {width:3.5rem;height:3.5rem;object-fit:contain;}
+.prod-comparison-table td {line-height:1.55;}
+@media(max-width:700px) {
+ .lumiq-root .prod-page .prod-tabs {flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:5px;}
+ .prod-comparison-table {font-size:.95rem;}
+ .prod-comparison-table th,.prod-comparison-table td {padding:.8rem .35rem;}
+ .prod-comparison-table tbody th {width:29%;}
+ .prod-comparison-table tbody th a {display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;overflow-wrap:anywhere;}
+ .prod-comparison-table th img {width:2.6rem;height:2.6rem;}
+ .prod-comparison-table th svg {display:none;}
+}

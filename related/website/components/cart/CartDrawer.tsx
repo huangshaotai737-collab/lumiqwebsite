@@ -17,7 +17,10 @@ export default function CartDrawer({ dialogRef }: { dialogRef: RefObject<HTMLDia
   const locale = useLocale();
   const prices = useTranslations("BrandPlans.hardware");
   const copy = useCartCopy();
-  const { items, storageAvailable, closeCart, remove, setQuantity } = useCart();
+  const { items, storageAvailable, offerCurrencies, closeCart, remove, setQuantity } = useCart();
+  const currencies = new Set(items.map(item => offerCurrencies?.[item.id]));
+  const canCheckout = currencies.size === 1 && !currencies.has(undefined);
+  const orders = orderCopy[locale as Locale];
   const summary = summarizeCart(items, cms.snapshot.products);
   const formatPrice = (amount: number) => `USD ${new Intl.NumberFormat(locale === "zh-hant" ? "zh-TW" : locale, { maximumFractionDigits: 2 }).format(amount)}`;
 
@@ -82,7 +85,8 @@ export default function CartDrawer({ dialogRef }: { dialogRef: RefObject<HTMLDia
           {items.length ? <>
             <div className="cart-total"><span>{prices("msrp")} · {copy.referenceTotal}</span><strong>{summary.pricedQuantity ? formatPrice(summary.referenceTotal) : copy.noPublishedTotal}</strong></div>
             {summary.unpricedQuantity ? <p className="cart-price-note">{copy.unpriced(summary.unpricedQuantity)}</p> : null}
-            <Link href="/checkout" className="cart-primary" onClick={() => closeCart(false)}>{orderCopy[locale as Locale].checkout}</Link>
+            {canCheckout ? <Link href="/checkout" className="cart-primary" onClick={() => closeCart(false)}>{orders.checkout}</Link>
+              : <p className="cart-price-note" role="status">{!offerCurrencies ? orders.loading : currencies.size > 1 && !currencies.has(undefined) ? orders.mixed : orders.unavailable}</p>}
             <button type="button" className="cart-continue" onClick={(event) => closeCart(event.detail !== 0)}>{copy.continue}</button>
           </> : null}
           {!storageAvailable ? <p id="cart-local-note" className="cart-local-note">{copy.storageUnavailable}</p> : null}

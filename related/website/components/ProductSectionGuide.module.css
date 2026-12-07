@@ -1,0 +1,10 @@
+.guide,.specs {box-sizing:border-box;width:min(88%,72rem);margin-inline:auto;padding-block:clamp(2.2rem,5vw,5rem);scroll-margin-top:6.5rem;}
+.guide h2,.specs h2 {margin:0 0 .6rem;font-size:clamp(1.65rem,3.1vw,2.8rem);line-height:1.18;}
+.guide p {max-width:58ch;margin:0;color:#405369;line-height:1.6;}
+.guide nav {display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1rem;}
+.guide nav a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.3em;}
+.specs dl {margin:1.6rem 0 0;}
+.specs dl > div {display:grid;grid-template-columns:minmax(8rem,26%) 1fr;gap:1.25rem;padding:1rem 0;border-top:1px solid #61758b55;}
+.specs dt {font-weight:650;}
+.specs dd {margin:0;line-height:1.5;}
+@media(max-width:600px) {.specs dl > div {grid-template-columns:minmax(5.3rem,30%) 1fr;gap:.75rem;}}

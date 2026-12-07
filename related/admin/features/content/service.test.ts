@@ -165,7 +165,7 @@ describe('drafts created before the website redesign', () => {
     expect(saved.messages.en.BrandAbout).toMatchObject({title1: 'My previous heading', title2: '', title3: '', subtitle: 'My previous introduction'});
     expect(saved.messages.ja.BrandFriends).toBeDefined();
     expect(saved.products.print.price).toEqual(old.products.print.price);
-    expect(saved.settings).toEqual(old.settings);
+    expect(saved.settings).toEqual({...old.settings, siteUrl: 'https://www.lumiq.studio'});
     expect(old).toEqual(original);
   });
   it('returns field validation errors when a saved source cannot be used to create a draft', async () => {

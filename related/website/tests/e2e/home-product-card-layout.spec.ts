@@ -30,7 +30,7 @@ async function expectCardContentFits(page: Page, desktopFallback = false) {
       padding: parseFloat(getComputedStyle(card).paddingLeft),
     };
   }));
-  expect(cards).toHaveLength(5);
+  expect(cards).toHaveLength(6);
   for (const item of cards) {
     expect(item.padding).toBeGreaterThanOrEqual(desktopFallback ? 14 : 22);
     expect(item.image.top).toBeGreaterThanOrEqual(item.card.top + 17);
@@ -64,7 +64,7 @@ test('phone and tablet cards keep artwork, copy and action centered in three lan
   }
 });
 
-test('desktop fallback gives all five products room before and without WebGL', async ({page}) => {
+test('desktop fallback gives all six products room before and without WebGL', async ({page}) => {
   await withoutWebGL(page);
   for (const width of [1200, 1440, 1832, 1920]) {
     await page.setViewportSize({width, height: 900});
@@ -91,39 +91,18 @@ test('desktop fallback gives all five products room before and without WebGL', a
   }
 });
 
-test('projected desktop text appears at its final size and stays aligned through selection', async ({page, browserName}) => {
-  test.setTimeout(180_000);
-  await page.setViewportSize({width: 1832, height: 830});
-  for (const locale of browserName === 'chromium' ? ['zh-hant', 'en', 'ja'] : ['zh-hant']) {
-    await page.goto(`/${locale}#products`, {waitUntil: 'domcontentloaded'});
-    await page.locator('#products').scrollIntoViewIfNeeded();
-    await expect(page.locator('#products')).toHaveAttribute('data-glass-3d', '', {timeout: 20000});
-    const visible = page.locator('#products .lh-glass-products [data-card-copy]').first();
-    await expect(visible.locator('..')).toHaveAttribute('data-projected', 'true');
-    const read = () => page.evaluate(() => {
-      const canvas = document.querySelector<HTMLElement>('.lh-glass-products canvas')!.getBoundingClientRect();
-      const surface = document.querySelector<HTMLElement>('.lh-glass-products [data-active="true"][data-projected="true"]')!;
-      const title = surface.querySelector<HTMLElement>('[data-card-title]')!.getBoundingClientRect();
-      const action = surface.querySelector<HTMLElement>('[data-card-action]')!.getBoundingClientRect();
-      const body = surface.querySelector<HTMLElement>('p')!.getBoundingClientRect();
-      const box = surface.getBoundingClientRect();
-      return {canvasTop: canvas.top, boxTop: box.top, boxBottom: box.bottom,
-        titleHeight: title.height, titleCenter: title.left + title.width / 2,
-        actionCenter: action.left + action.width / 2, bodyBottom: body.bottom, actionTop: action.top};
-    });
-    const initial = await read();
-    await page.waitForTimeout(500);
-    const settled = await read();
-    expect(initial.titleHeight).toBeGreaterThan(24);
-    expect(Math.abs(initial.titleHeight - settled.titleHeight)).toBeLessThan(2);
-    expect(settled.boxTop).toBeGreaterThanOrEqual(settled.canvasTop + 5);
-    expect(settled.bodyBottom).toBeLessThanOrEqual(settled.actionTop);
-    expect(Math.abs(settled.titleCenter - settled.actionCenter)).toBeLessThan(2);
-    await page.locator('[data-products-next]').click();
-    await expect(page.locator('#products')).toHaveAttribute('data-active-product', '1');
-    await page.waitForTimeout(350);
-    const next = await read();
-    expect(Math.abs(next.titleCenter - next.actionCenter)).toBeLessThan(2);
-    expect(next.bodyBottom).toBeLessThanOrEqual(next.actionTop);
+test('the sixth card remains readable and links to Friends in each language', async ({page}) => {
+  await page.setViewportSize({width: 1440, height: 900});
+  for (const locale of ['zh-hant', 'en', 'ja']) {
+    await page.goto(`/${locale}#products`);
+    const products = page.locator('#products');
+    await expect(products).toHaveAttribute('data-enhanced','true');
+    await products.locator('[data-products-previous]').click();
+    const card = products.locator('.lh-product-slot-friends[data-active=true] > a');
+    await expect(card).toHaveAttribute('href', `/${locale}/products/friends`);
+    await expect(card.locator('img')).toHaveAttribute('data-home-source', /six-friends/);
+    const action = await card.locator('.lh-product-bottom').boundingBox();
+    const copy = await card.locator('.lh-product-copy').boundingBox();
+    expect(copy!.y + copy!.height).toBeLessThanOrEqual(action!.y + 1);
   }
 });

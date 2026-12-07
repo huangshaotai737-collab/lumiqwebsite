@@ -120,3 +120,15 @@
 @media(max-width:600px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
  .stage, .chapter .heading { width:82.8%; }
 }
+
+.chapter:global(#tablet-stories) {scroll-margin-top:5.5rem;}
+.chapter:global(#tablet-stories) .stage,.chapter:global(#tablet-stories) .heading {width:min(90%,72rem);}
+:global(#tablet-stories) .stage {background:transparent;border:0;box-shadow:none;transform:none;aspect-ratio:auto;height:auto;overflow:visible;grid-template-columns:minmax(0,58fr) minmax(0,42fr);}
+:global(#tablet-stories) .stage::after {display:none;}
+:global(#tablet-stories) .visual {position:relative;inset:auto;min-height:0;height:clamp(21rem,50svh,32rem);}
+:global(#tablet-stories) .controls {align-self:center;margin:1.25rem 4% 1.25rem 6%;}
+@media(max-width:700px), (max-width:1180px) and (orientation:portrait) and (pointer:coarse) {
+ :global(#tablet-stories) .stage {display:flex;flex-direction:column;}
+ :global(#tablet-stories) .visual {width:100%;height:clamp(13rem,32svh,20rem);aspect-ratio:auto;}
+ :global(#tablet-stories) .controls {align-self:stretch;margin:1rem 2%;}
+}

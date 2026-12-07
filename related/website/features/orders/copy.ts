@@ -8,6 +8,7 @@ export const orderCopy = {
     mixed:
       "A single order must use one currency. Update your cart to continue.",
     checkout: "Checkout",
+    item: "Item",
     waitlist: "Join the waitlist",
     unavailable:
       "Ordering is unavailable. You can still edit your cart.",
@@ -15,7 +16,7 @@ export const orderCopy = {
     empty: "Your cart is empty.",
     unsupported:
       "This item is not available for standalone ordering. Remove it from the cart to continue.",
-    go: "Ola Go is included with Ola; it has no standalone SKU. Remove Go from the cart and order Ola if available.",
+    go: "OlaGo comes with Ola. Choose Ola to order them together.",
     subtotal: "Items subtotal",
     unknown:
       "Shipping, tax and final payable total: to be confirmed before any payment.",
@@ -50,12 +51,13 @@ export const orderCopy = {
     invalid: "請檢查收件資料，並使用有效的兩碼國家代碼。",
     mixed: "每筆訂單僅可使用一種幣種，請調整購物車。",
     checkout: "結帳",
+    item: "商品",
     waitlist: "加入候補名單",
     unavailable: "目前無法下單，您仍可編輯購物車。",
     signIn: "登入以繼續",
     empty: "購物車目前沒有商品。",
     unsupported: "此商品無法獨立下單，請從購物車移除後繼續。",
-    go: "Ola Go 隨 Ola 配套提供，沒有獨立 SKU。請移除 Go，如可用可選購 Ola。",
+    go: "OlaGo 隨 Ola 附送。購買套組時請選擇 Ola。",
     subtotal: "商品小計",
     unknown: "運費、稅額及最終應付總額：待確認，付款前另行確認。",
     terms: "已核准條款及承諾",
@@ -86,13 +88,14 @@ export const orderCopy = {
     invalid: "配送先を確認し、有効な2文字の国コードを入力してください。",
     mixed: "1 つの注文は単一通貨のみです。カートを変更してください。",
     checkout: "チェックアウト",
+    item: "商品",
     waitlist: "ウェイトリストに登録",
     unavailable:
       "現在注文できません。カートの編集は可能です。",
     signIn: "ログインして続行",
     empty: "カートは空です。",
     unsupported: "この商品は単独で注文できません。カートから削除してください。",
-    go: "Ola Go は Ola に付属し、単独の SKU はありません。Go を削除して、提供中の Ola を選択してください。",
+    go: "OlaGo は Ola に付属しています。セットをご注文の際は Ola をお選びください。",
     subtotal: "商品小計",
     unknown: "送料・税額・最終支払総額：未確定。決済前に改めて確認します。",
     terms: "承認済みの利用規約と約束",

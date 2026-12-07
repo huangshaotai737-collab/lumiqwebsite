@@ -5,22 +5,23 @@ import {useContentAdapter} from '@/components/content/useContentAdapter';
 import Heading from '@/components/Heading';
 import Image from '@/components/content/ContentImage';
 import {useAccountIdentity} from '@/features/account/use-account-identity';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Link} from '@/i18n/navigation';
 import {Tablet, UserRound, ShieldCheck, ChevronRight, ArrowUpRight} from 'lucide-react';
 import {AccountPanel} from '@/features/account/AccountPanel';
 import {accountCopy} from '@/features/account/copy';
-import type {ApiResult, Profile} from '@/lib/generated/platform/core';
 
-export default function MembersArea() {
+export default function MembersArea({authAvailable = true}: {authAvailable?: boolean}) {
   const cms = useContentAdapter();
   const locale = cms.locale;
   const preview = useContentPreview();
   const t = accountCopy[locale];
   const members = useTranslations("BrandMembers");
   const [section, setSection] = useState<'profile' | 'devices'>('profile');
-  const identity = useAccountIdentity(undefined, !preview);
-  const savedProfile:ApiResult<Profile> = !preview && identity.profile ? {ok:true,data:identity.profile} : {ok:false,error:'UNAUTHENTICATED',requestId:'identity-check'};
+  const identity = useAccountIdentity(undefined, !preview && authAvailable);
+  const savedProfile = preview ? null : identity.profile;
+  const [sessionExpired, setSessionExpired] = useState(false);
+  useEffect(() => {if (savedProfile) setSessionExpired(false);}, [savedProfile]);
   const devices = [
     {id:'ola', name:cms.text("field_8bec1f33f31dd9ab"), image:cms.url("/assets/web/ola-hero-front.webp")},
     {id:'tablet', name:cms.text("field_f714cbe4c6f70453"), image:cms.url("/assets/web/lumiq-tablet.webp")},
@@ -40,7 +41,7 @@ export default function MembersArea() {
           <nav className="members-sidebar" aria-label={t.members}>
             <div className="members-avatar">
               <span aria-hidden><UserRound/></span>
-              <div><strong>{savedProfile.ok ? savedProfile.data.displayName || t.title : t.signIn}</strong><small>{t.profile}</small></div>
+              <div><strong>{savedProfile ? savedProfile.displayName || t.title : t.signIn}</strong><small>{t.profile}</small></div>
             </div>
             {([{id:'profile', icon:UserRound}, {id:'devices', icon:Tablet}] as const).map(({id, icon:Icon}) => (
               <button key={id} type="button" aria-pressed={section === id} onClick={() => setSection(id)}>
@@ -52,7 +53,7 @@ export default function MembersArea() {
           <section className="members-content" data-cms-path={section === "profile" ? "" : undefined} aria-labelledby="members-section-title">
             <div className="members-section-head"><Heading as="h2" id="members-section-title">{t[section]}</Heading></div>
             {section === 'profile' ? (
-              <AccountPanel key={`${identity.generation}:${identity.profile?.userId || 'unknown'}`} locale={locale} initial={savedProfile} generation={identity.generation} isCurrent={identity.current} onInvalidIdentity={identity.invalidate} onProfileSaved={data => identity.save(data,identity.generation)}/>
+              <AccountPanel key={`${identity.generation}:${identity.profile?.userId || 'unknown'}`} locale={locale} initial={savedProfile} sessionExpired={sessionExpired} unavailable={identity.status === 'unavailable'} generation={identity.generation} isCurrent={identity.current} onInvalidIdentity={() => {setSessionExpired(true); identity.invalidate();}} onProfileSaved={data => identity.save(data,identity.generation)}/>
             ) : (
               <>
                 <aside className="members-disclosure">{t.notConnected}</aside>

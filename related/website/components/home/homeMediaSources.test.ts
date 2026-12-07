@@ -8,6 +8,11 @@ describe('private preview artwork', () => {
   it('decodes removed artwork without sending transparent SVGs to the optimizer', () => {
     expect(homeLowSource('/assets/content/empty-image.svg')).toBe('/assets/content/empty-image.svg');
   });
+  it('uses the bundled scenario and group thumbnails directly', () => {
+    for (const source of ['/assets/home-collection-20261207/zh-hant-learn.webp', '/assets/companions-20261205/six-friends.webp']) {
+      expect(homeLowSource(source)).toBe(source);
+    }
+  });
   it('retains optimized low resolution for public uploads', () => {
     expect(homeLowSource('/api/media/60000000-0000-4000-8000-000000000001')).toContain('/_next/image?url=');
   });

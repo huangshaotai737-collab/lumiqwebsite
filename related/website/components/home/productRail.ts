@@ -1,7 +1,7 @@
 import {homeWideQuery} from "./responsiveLayout";
 import { mountHorizontalCarousel } from "./readingNavigation";
 
-/** Five real product links, presented as a circular glass carousel on desktop. */
+/** The product links form a circular glass carousel on desktop. */
 export function mountProductRail(root: HTMLElement) {
   const section = root.querySelector<HTMLElement>(".lh-products");
   const viewport = section?.querySelector<HTMLElement>(".lh-products-viewport");
@@ -78,11 +78,9 @@ export function mountProductRail(root: HTMLElement) {
     section.dataset.activeProduct = String(active);
     slots.forEach((slot, i) => {
       let offset = (i - active + slots.length) % slots.length;
-      if (offset > slots.length / 2) offset -= slots.length;
+      if (offset >= Math.ceil(slots.length / 2)) offset -= slots.length;
       slot.dataset.offset = String(offset);
       slot.dataset.active = String(i === active);
-      // The WebGL fallback now displays all five products, including both outer
-      // cards. Keep every visible card reachable by pointer and keyboard.
       slot.inert = false;
     });
     meter.style.transform = `scaleX(${(active + 1) / slots.length})`;

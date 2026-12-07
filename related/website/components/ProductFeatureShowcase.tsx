@@ -11,6 +11,7 @@ export type ProductFeatureSlide = {
   description: ReactNode;
   descriptionPath?: string;
   mediaPath?: string;
+  preview?: ReactNode;
   media: ReactNode | ((active:boolean) => ReactNode);
 };
 
@@ -43,7 +44,7 @@ export default function ProductFeatureShowcase({id, title, titlePath, label, sli
     <h2 id={`${id}-title`} className={styles.heading} data-cms-path={titlePath}>{title}</h2>
     <div className={styles.stage} data-showcase-stage="" data-motion={motion}>
       <div className={styles.visual}>
-        {slides.map((slide,index)=><div key={slide.id} className={styles.media} data-showcase-media={slide.id} data-cms-path={slide.mediaPath} data-active={selected===index} aria-hidden={selected!==index} inert={selected!==index}>{typeof slide.media === "function" ? slide.media(selected===index) : slide.media}</div>)}
+        {slides.map((slide,index)=><div key={slide.id} className={styles.media} data-showcase-media={slide.id} data-cms-path={slide.mediaPath} data-active={selected===index} aria-hidden={selected!==index} inert={selected!==index}>{slide.preview && expanded !== index ? slide.preview : typeof slide.media === "function" ? slide.media(selected===index) : slide.media}</div>)}
       </div>
       <div className={styles.controls} data-showcase-controls="" aria-label={label}>
         {slides.map((slide,index)=><div key={slide.id} className={styles.item} style={{"--pill-letters":slide.label.length} as CSSProperties} data-showcase-item={slide.id} data-open={expanded===index}>

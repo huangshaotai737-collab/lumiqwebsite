@@ -16,6 +16,7 @@ export default function ProductNavigation({label, active, mobile = false, onNavi
   onIntent: (href: string) => void;
 }) {
   const locale = useLocale();
+  const catalog = useTranslations("BrandCatalog");
   const friends = useTranslations("BrandFriendsCard");
   const [open, setOpen] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
@@ -71,6 +72,8 @@ export default function ProductNavigation({label, active, mobile = false, onNavi
       )}
       <div id={id} className="product-navigation-panel" inert={!open} aria-hidden={!open}>
         <ul aria-label={label}>
+          {mobile && <li><Link href="/products" prefetch={false} data-cms-path={`messages.${locale}.BrandCatalog.all`}
+            onClick={() => {setOpen(false); onNavigate();}}>{catalog("all")}<NavigationPending /></Link></li>}
           {[...PRODUCT_CATALOG, {...friendsProduct, name: friends("name")}].map((product) => (
             <li key={product.id}>
               <Link href={product.href} prefetch={false} data-cms-path={product.id === friendsProduct.id ? `messages.${locale}.BrandFriendsCard.name` : undefined}

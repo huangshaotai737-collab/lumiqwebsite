@@ -1,5 +1,7 @@
 "use client";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
+import {ArrowRight} from "lucide-react";
+import {friendsProduct} from "@/lib/friends";
 import Heading from "@/components/Heading";
 
 import Image from "@/components/home/HomeImage";
@@ -9,22 +11,39 @@ import { Link } from "@/i18n/navigation";
 
 // 产品、预合成光晕与短连接线共用同一背景坐标，缩放时保持比例。
 const products = [
-  { id: "tablet", x: 44, y: 21, tx: 47, ty: 42 },
-  { id: "ola", x: 86, y: 21, tx: 83, ty: 41 },
-  { id: "print", x: 44, y: 84, tx: 48, ty: 66 },
-  { id: "ola-go", x: 65, y: 84, tx: 65, ty: 73 },
-  { id: "nest", x: 86, y: 84, tx: 80, ty: 66 },
+  { id: "tablet", x: 40, y: 18, tx: 47, ty: 45 },
+  { id: "ola", x: 62, y: 18, tx: 65, ty: 42 },
+  { id: "nest", x: 84, y: 18, tx: 81, ty: 44 },
+  { id: "print", x: 40, y: 81, tx: 48, ty: 65 },
+  { id: "ola-go", x: 62, y: 81, tx: 65, ty: 69 },
+  { id: "friends", x: 84, y: 81, tx: 80, ty: 66 },
 ] as const;
 
 export default function HomeExperiences() {
   const cms = useContentAdapter();
   const t = useTranslations("HomeRefresh");
+  const discovery = useTranslations("BrandDiscovery");
+  const card = useTranslations("BrandFriendsCard");
+  const points = products.map(point => {
+    const {id} = point;
+    const isFriends = id === "friends";
+    return {...point,
+      href: isFriends ? friendsProduct.href : cms.snapshot.products[id].href,
+      name: isFriends ? card("name") : t(`products.${id}.name`),
+      title: isFriends ? discovery("friendsLabel") : t(`roomLabels.${id}.title`),
+      caption: isFriends ? discovery("friendsCaption") : t(`roomLabels.${id}.subtitle`),
+      titlePath: `messages.${cms.locale}.${isFriends ? "BrandDiscovery.friendsLabel" : "HomeRefresh.roomLabels." + id + ".title"}`,
+      captionPath: `messages.${cms.locale}.${isFriends ? "BrandDiscovery.friendsCaption" : "HomeRefresh.roomLabels." + id + ".subtitle"}`,
+      image: isFriends ? cms.url("/assets/companions-20261205/six-friends.webp") : cms.url(`/assets/home-premium-20260907/${id}-halo.webp`),
+    };
+  });
   const [active, setActive] = useState<string | null>(null);
   return (
     <div className="lh-room-layout">
       <div className="lh-room-heading" data-home-reveal>
-        <Heading as="h2" id="experiences-title">{t("roomHeading.line1")}<br />{t("roomHeading.line2")}<br />{t("roomHeading.line3")}</Heading>
-        <p className="lh-room-intro">{t("experienceBody")}</p>
+        <Heading as="h2" preservePunctuation id="experiences-title">{t("roomHeading.line1")}<br />{t("roomHeading.line2")}<br />{t("roomHeading.line3")}</Heading>
+        {t("experienceBody") && <p className="lh-room-intro" data-cms-path={`messages.${cms.locale}.HomeRefresh.experienceBody`}>{t("experienceBody")}</p>}
+        <Link prefetch={false} className="lh-text-link lh-room-cta" href="/products"><span data-cms-path={`messages.${cms.locale}.BrandDiscovery.roomCta`}>{discovery("roomCta")}</span><ArrowRight size={18} /></Link>
       </div>
       <div className="lh-room-map">
         <div className="lh-room-canvas">
@@ -49,25 +68,25 @@ export default function HomeExperiences() {
             ))}
           </svg>
           <div className="lh-room-products" role="group" aria-label={t("roomExplore")}>
-            {products.map(({id,x,y}) => (
-              <Link prefetch={false} key={id} href={`/products/${id}`} className={`lh-room-product lh-room-product-${id}`}
+            {points.map(({id,x,y,href,name,title,caption,titlePath,captionPath,image}) => (
+              <Link prefetch={false} key={id} href={href} className={`lh-room-product lh-room-product-${id}`}
                 style={{"--room-x":`${x}%`,"--room-y":`${y}%`} as CSSProperties}
-                aria-label={`${t(`products.${id}.name`)} · ${t(`roomLabels.${id}.title`)} ${t(`roomLabels.${id}.subtitle`)}`}
+                aria-label={`${name} · ${title}. ${caption}`}
                 onMouseEnter={()=>setActive(id)} onMouseLeave={()=>setActive(null)} onFocus={()=>setActive(id)} onBlur={()=>setActive(null)}>
                 <span className="lh-room-product-art">
-                  <Image src={cms.url(`/assets/home-premium-20260907/${id}-halo.webp`)} alt="" fill sizes="(max-width: 767px) 94px, (max-width: 1199px) 130px, 190px" quality={95} />
+                  <Image src={image} unoptimized={id === "friends"} alt="" fill sizes="(max-width: 767px) 94px, (max-width: 1199px) 130px, 190px" quality={95} />
                 </span>
-                <span className="lh-room-label"><span>{t(`roomLabels.${id}.title`)}</span><small>{t(`roomLabels.${id}.subtitle`)}</small></span>
+                <span className="lh-room-label"><span data-cms-path={titlePath}>{title}</span><small data-cms-path={captionPath}>{caption}</small></span>
               </Link>
             ))}
           </div>
         </div>
       </div>
       <div className="lh-room-mobile-links" aria-label={t("roomExplore")}>
-        {products.map(({id}) => (
-          <Link prefetch={false} href={`/products/${id}`} key={id}>
-            <strong>{t(`products.${id}.name`)}</strong>
-            <span>{t(`roomLabels.${id}.title`)} {t(`roomLabels.${id}.subtitle`)}</span>
+        {points.map(({id,href,name,title,caption,titlePath,captionPath}) => (
+          <Link prefetch={false} href={href} key={id}>
+            <strong>{name}</strong>
+            <span data-cms-path={titlePath}>{title}</span><span data-cms-path={captionPath}>{caption}</span>
           </Link>
         ))}
       </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import {ProductSectionGuide, ProductSpecifications} from "@/components/ProductSectionGuide";
+
 import {useRef, type CSSProperties} from "react";
 import {useLocale, useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft, ArrowUpRight, Check} from "lucide-react";
@@ -69,6 +71,7 @@ export default function TabletDetail() {
       <a href="#tablet-stories" className={styles.scrollCue} aria-label={detail("explore")} data-cms-path={path("explore")}><ArrowDown size={17}/></a>
     </section>
 
+    <ProductSectionGuide product="tablet"/>
     <ProductFeatureShowcase id="tablet-stories" title={detail("features.title")} titlePath={path("features.title")} label={detail("features.label")}
       slides={experiences.map((experience, index) => ({
         id: `tablet-story-${index + 1}`,
@@ -76,6 +79,7 @@ export default function TabletDetail() {
         labelPath: brandPath(`stories.story${index + 1}Title`),
         description: brand(`stories.story${index + 1}Body`),
         descriptionPath: brandPath(`stories.story${index + 1}Body`),
+        preview: index === 0 ? <Image src={angle} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 50vw" style={{objectFit:"contain",padding:"5%"}}/> : undefined,
         mediaPath: experience.slot && `media.${experience.slot}.assetId`,
         media: index === 2 ? (active:boolean)=><TabletDetailBranching active={active}/> : index === 3
           ? (active:boolean)=><TabletDetailAdFree active={active} label={brand("stories.story4Title")}><Image src={adFreeImage.assetId || adFreeImage.hidden ? adFreeImage.url : "/assets/tablet-detail/adfree-20261201/side-reading.png"} alt={detail("adFreeAlt")} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit:"contain"}}/></TabletDetailAdFree>
@@ -112,6 +116,7 @@ export default function TabletDetail() {
     </section>
 
     <section id="tablet-reading-design" className={styles.specs} aria-labelledby="tablet-reading-title"><div className={styles.specsVideo}><ProductFeatureVideo src="/assets/tablet-detail/reading-design-20261202/tablet-turn-transparent.webm" poster="/assets/tablet-detail/reading-design-20261202/poster-transparent.png" label={detail("deviceAlt")} active fit="contain"/></div><h2 id="tablet-reading-title" data-cms-path={path("readingTitle")}>{detail("readingTitle")}</h2></section>
+    <ProductSpecifications product="tablet"/>
     <aside className={styles.privacy}><div><h2 data-cms-path={brandPath("privacy.title")}>{brand("privacy.title")}</h2><p data-cms-path={brandPath("privacy.body")}>{brand("privacy.body")}</p></div><nav aria-label={detail("privacyLabel")}><Link href="/legal/privacy" data-cms-path={brandPath("privacy.link")}>{brand("privacy.link")}<ArrowUpRight size={15}/></Link><Link href="/faq#faq-question-9" data-cms-path={path("faq")}>{detail("faq")}<ArrowUpRight size={15}/></Link></nav></aside>
   </main>;
 }

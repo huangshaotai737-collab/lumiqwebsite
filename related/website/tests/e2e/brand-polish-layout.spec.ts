@@ -17,9 +17,9 @@ test('phone information stays readable and product cards fit a reading view', as
   await page.goto('/en');
   expect(await page.locator('.lh-consent').evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
   await page.locator('#products').scrollIntoViewIfNeeded();
-  const cards=page.locator('.lh-products-viewport .lh-product');
-  await expect(cards).toHaveCount(5);
-  for (let index=0;index<5;index++) {
+  const cards=page.locator('.lh-products-viewport .lh-product-slot > a');
+  await expect(cards).toHaveCount(6);
+  for (let index=0;index<await cards.count();index++) {
     const card=cards.nth(index);
     await card.scrollIntoViewIfNeeded();
     const box=await card.boundingBox();
@@ -45,7 +45,7 @@ test('desktop product controls sit below the products and can advance them', asy
       if (element.hasAttribute('data-glass-revealing')) return null;
       const glass=element.hasAttribute('data-glass-3d');
       const content=glass ? element.querySelector('.lh-glass-products')
-        : element.querySelectorAll('.lh-products-viewport .lh-product')[Number(element.getAttribute('data-active-product')) || 0];
+        : element.querySelectorAll('.lh-products-viewport .lh-product-slot > a')[Number(element.getAttribute('data-active-product')) || 0];
       const controls=element.querySelector('.lh-products-controls');
       if (!content || !controls) return null;
       const rail=content.getBoundingClientRect(), buttons=controls.getBoundingClientRect();

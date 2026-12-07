@@ -9,6 +9,7 @@ import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {useVisualPreview} from "@/components/content/SiteContentProvider";
 import {Link} from "@/i18n/navigation";
 import AddToCartButton from "@/components/cart/AddToCartButton";
+import OrbTryouts from "./tryouts/OrbTryouts";
 import OrbDeviceScene from "@/components/OrbDeviceScene";
 import OrbDetailFeatureVideo from "./OrbDetailFeatureVideo";
 import ProductFeatureShowcase from "./ProductFeatureShowcase";
@@ -95,8 +96,13 @@ export default function OrbDetail() {
         : <div className={styles.featureMedia}><OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/></div>,
     }))}/>
 
+    <OrbTryouts/>
+
     <ProductSceneCarousel id="orb-gallery" eyebrow={t("overview.eyebrow")} title={copy.gallery} label={copy.scenes} previousLabel={copy.previous} nextLabel={copy.next} slides={[
-      {id:"recipes", src:cms.url("/assets/nest-detail/generated/nest-family-kitchen-v2.png"), alt:t("recipes.label")},
+      {id:"recipes", src:cms.url("/assets/nest-detail/generated/nest-family-kitchen-v2.png"), alt:t("recipes.label"),
+        hidden:cms.hidden("/assets/nest-detail/generated/nest-family-kitchen-v2.png"),
+        media:cms.url("/assets/nest-detail/generated/nest-family-kitchen-v2.png") === "/assets/nest-detail/generated/nest-family-kitchen-v2.png" && !cms.hidden("/assets/orb-ui-20261102/cook.webp")
+          ? <OrbDeviceScene scene="kitchen" screen="/assets/orb-ui-20261102/cook.webp" label={screens("cook")}/> : undefined},
       {id:"calendar", src:cms.url("/assets/product-scenes-20261103/orb-calendar.webp"), alt:t("calendar.label")},
       {id:"chores", src:cms.url("/assets/product-scenes-20261103/orb-chores.webp"), alt:t("chores.label")},
       {id:"photos", src:cms.url("/assets/nest-detail/generated/nest-routine-closeup-v2.png"), alt:copy.photoFrame},

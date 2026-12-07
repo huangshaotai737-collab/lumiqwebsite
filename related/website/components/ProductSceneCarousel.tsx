@@ -5,7 +5,7 @@ import Image from "next/image";
 import {ArrowLeft, ArrowRight} from "lucide-react";
 import styles from "./ProductSceneCarousel.module.css";
 
-export type ProductSceneSlide = {id:string; src:string; alt:string; mediaPath?:string; hidden?:boolean};
+export type ProductSceneSlide = {id:string; src:string; alt:string; media?:ReactNode; mediaPath?:string; hidden?:boolean};
 type CarouselProps = {
   id:string; eyebrow:string; eyebrowPath?:string; title:ReactNode; titlePath?:string;
   label:string; previousLabel:string; nextLabel:string; slides:ProductSceneSlide[];
@@ -74,9 +74,9 @@ export default function ProductSceneCarousel({id, eyebrow, eyebrowPath, title, t
         }}>
         {(loop ? [uniqueSlides, uniqueSlides, uniqueSlides].flat() : uniqueSlides).map((slide, index) =>
           <article key={`${index}-${slide.id}`} className={styles.card} data-carousel-card={slide.id} aria-hidden={loop && (index < count || index >= count * 2)}>
-            <figure><Image data-cms-path={slide.mediaPath} src={slide.src} alt={slide.alt} width={1920} height={1080}
+            <figure data-rendered-scene={slide.media ? true : undefined}>{slide.media ?? <Image data-cms-path={slide.mediaPath} src={slide.src} alt={slide.alt} width={1920} height={1080}
               unoptimized={slide.src.startsWith("/api/content/preview-media/") || undefined}
-              sizes="(max-width:900px) 86vw, (max-width:1739px) 72vw, 1248px"/></figure>
+              sizes="(max-width:900px) 86vw, (max-width:1739px) 72vw, 1248px"/>}</figure>
           </article>
         )}
       </div>

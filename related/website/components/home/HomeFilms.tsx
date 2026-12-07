@@ -102,24 +102,19 @@ export default function HomeFilms() {
   useEffect(() => {
     const element = video.current;
     if (!element) return;
-    if (mediaRequested) element.load();
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) element.pause();
     });
     const onHidden = () => { if (document.hidden) element.pause(); };
-    const source = element.querySelector("source");
-    const onFailure = () => { if (mediaRequested) setPlaybackError(true); };
-    // Source errors can happen before hydration and leave play() pending forever.
-    // Safari/Chrome report NETWORK_NO_SOURCE without populating video.error.
-    if (element.error || element.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) onFailure();
-    element.addEventListener("error", onFailure);
-    source?.addEventListener("error", onFailure);
     observer.observe(element);
     document.addEventListener("visibilitychange", onHidden);
     return () => {
       element.pause(); observer.disconnect(); document.removeEventListener("visibilitychange", onHidden);
-      element.removeEventListener("error", onFailure); source?.removeEventListener("error", onFailure);
     };
+  }, [active, isPhone]);
+  useEffect(() => {
+    const clip = video.current;
+    if (mediaRequested && clip?.paused && !clip.hasAttribute("src")) clip.load();
   }, [active, mediaRequested, isPhone, mediaDependency]);
   useEffect(() => {
     const clip = character.current;
@@ -155,7 +150,7 @@ export default function HomeFilms() {
       const headingBottom = heading ? heading.offsetTop + heading.offsetHeight : 0;
       // Reserve title clearance on wide, short viewports without moving the film cards.
       const availableHeight = Math.max(0, host.parentElement!.clientHeight * .94 - headingBottom - 24);
-      const width = Math.min(innerWidth * .34, 760, availableHeight) * 16 / 9;
+      const width = Math.min(innerWidth * .245, 590, availableHeight) * 16 / 9;
       host.style.width = `${width}px`;
       sync();
     };
@@ -185,13 +180,18 @@ export default function HomeFilms() {
     };
   }, [characterFormat, characterFailed, isPhone]);
   const toggle = async () => {
-    if (!video.current) return;
-    setMediaRequested(true);
-    if (video.current.error || video.current.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
-      setPlaybackError(true); return;
+    const clip = video.current;
+    if (!clip) return;
+    if (!mediaRequested || !clip.currentSrc) {
+      setMediaRequested(true);
+      clip.src = cms.url(`/assets/films-20260908/${films[active]}.mp4`);
     }
-    if (!video.current.paused) video.current.pause();
-    else { try { await video.current.play(); setPlaybackError(false); } catch { setPlaying(false); setPlaybackError(true); } }
+    if (!clip.paused) { clip.pause(); return; }
+    try {
+      await clip.play();
+    } catch (error) {
+      if (clip === video.current && !(error instanceof DOMException && error.name === "AbortError")) setPlaybackError(true);
+    }
   };
   return (
     <div className="lh-films" role="region" aria-roledescription={t("carousel")} aria-labelledby="films-title">
@@ -220,14 +220,14 @@ export default function HomeFilms() {
               loading={mediaRequested ? "eager" : "lazy"} sizes="(max-width: 1199px) 70vw, 46vw" />
           </button> : <article className={`lh-film-card${films[active] === "welcome-home" ? " lh-film-card-portrait" : ""}`} aria-label={`${active + 1} / ${films.length}`} data-playing={playing}>
           <video key={films[active]} ref={video} playsInline preload={mediaRequested ? "metadata" : "none"} poster={mediaRequested ? filmPoster : undefined}
-            aria-label={t(`${films[active]}.title`)} onError={() => setPlaybackError(true)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}>
+            aria-label={t(`${films[active]}.title`)} onError={() => setPlaybackError(true)} onLoadedMetadata={() => setPlaybackError(false)} onPlay={() => {setPlaying(true); setPlaybackError(false);}} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}>
             {mediaRequested && <source src={cms.url(`/assets/films-20260908/${films[active]}.mp4`)} type="video/mp4" onError={() => setPlaybackError(true)} />}
             <a href={cms.url(`/assets/films-20260908/${films[active]}.mp4`)}>{t("open")}</a>
           </video>
           <button className="lh-film-toggle" type="button" onClick={toggle} aria-label={t(playing ? "pause" : "play")}>
             {playing ? <Pause size={26} /> : <Play size={30} fill="currentColor" />}
           </button>
-          {playbackError && <a className="lh-film-open" href={cms.url(`/assets/films-20260908/${films[active]}.mp4`)} target="_blank" rel="noopener noreferrer">{t("open")} {cms.text("field_a75a773c2f6e5622")}</a>}
+          {playbackError ? <a className="lh-film-open" href={cms.url(`/assets/films-20260908/${films[active]}.mp4`)} target="_blank" rel="noopener noreferrer">{t("open")} {cms.text("field_a75a773c2f6e5622")}</a> : !playing && <button type="button" className="lh-film-open" onClick={toggle}>{t("open")} <span aria-hidden="true">↗</span></button>}
         </article>}
         </div>;
         })}

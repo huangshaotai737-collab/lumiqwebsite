@@ -2,8 +2,9 @@ import {readContentAdapter} from "@/lib/content/server-adapter";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { routing } from "@/i18n/routing";
+import { htmlLang, routing } from "@/i18n/routing";
 
+// Original import value for the immutable CMS seed. Public metadata uses settings.siteUrl.
 export const SITE_URL = "https://lumiqstudio.com";
 
 export type PageMetadataKey =
@@ -15,6 +16,7 @@ export type PageMetadataKey =
   | "productTablet"
   | "productPrint"
   | "productNest"
+  | "productFriends"
   | "plans"
   | "faq"
   | "about"
@@ -34,6 +36,7 @@ const paths: Record<PageMetadataKey, string> = {
   productTablet: "/products/tablet",
   productPrint: "/products/print",
   productNest: "/products/nest",
+  productFriends: "/products/friends",
   plans: "/plans",
   faq: "/faq",
   about: "/about",
@@ -51,23 +54,26 @@ export async function pageMetadata(
 ): Promise<Metadata> {
   const cms = await readContentAdapter();
   const activeLocale = locale ?? routing.defaultLocale;
-  const namespace = key === "about" ? "BrandAbout.metadata" : `Metadata.${key}` as const;
+  const namespace = key === "productFriends" ? "BrandFriends.hero" : key === "about" ? "BrandAbout.metadata" : `Metadata.${key}` as const;
   const t = await getTranslations({ locale: activeLocale, namespace });
+  const title = key === "productFriends" ? cms.value(`messages.${activeLocale}.BrandFriendsCard.name`) : t("title");
+  const description = key === "productFriends" ? t("body") : t("description");
   const path = paths[key];
   const canonical = `${cms.snapshot.settings.siteUrl}/${activeLocale}${path}`;
-  const languages = Object.fromEntries(
-    routing.locales.map((item) => [item, `${cms.snapshot.settings.siteUrl}/${item}${path}`]),
-  );
+  const languages = Object.fromEntries([
+    ...routing.locales.map(item => [htmlLang[item], `${cms.snapshot.settings.siteUrl}/${item}${path}`]),
+    ["x-default", `${cms.snapshot.settings.siteUrl}/${routing.defaultLocale}${path}`],
+  ]);
 
   return {
-    title: t("title"),
-    description: t("description"),
+    title,
+    description,
     alternates: { canonical, languages },
     openGraph: {
       type: "website",
       siteName: cms.text("field_ff38d2e683aca082"),
-      title: t("title"),
-      description: t("description"),
+      title,
+      description,
       url: canonical,
       locale:
         activeLocale === "zh-hant"
@@ -78,8 +84,8 @@ export async function pageMetadata(
     },
     twitter: {
       card: "summary",
-      title: t("title"),
-      description: t("description"),
+      title,
+      description,
     },
     ...(new Set<PageMetadataKey>([
       "privacy",

@@ -20,7 +20,7 @@ test('a long wheel burst advances one card, and a fresh gesture advances one mor
   const active = page.locator('.prod-stage');
   await active.scrollIntoViewIfNeeded();
   await expect(active).toHaveAttribute('data-carousel-ready', 'true');
-  await expect(active.locator('canvas')).toBeVisible();
+  await expect(active.locator('.prod-stage-media img')).toBeVisible();
   await active.hover();
   await page.evaluate(async () => {
     const start = performance.now();

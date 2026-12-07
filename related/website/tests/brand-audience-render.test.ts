@@ -52,21 +52,24 @@ const audience = {
   'zh-hant': /成人與長輩/,
   ja: /大人とシニア/,
 };
-const obsoleteLearning = /learning|learn|curiosity|學習|好奇心|学び|学ぶ/i;
+const collectionTitles = {
+  en: ["For your own moments.", "Stories to explore", "Someone to talk to", "Family, connected"],
+  "zh-hant": ["一個人的片刻，", "一起探索", "分享日常", "連結家人"],
+  ja: ["ひとりの時間にも。", "物語を楽しむ", "気軽に話す", "家族でつながる"],
+};
 
 describe('approved audience in the rendered public and editable pages', () => {
   beforeEach(() => { snapshot = structuredClone(currentSnapshot); });
 
   for (const language of ['en', 'zh-hant', 'ja'] as const) {
-    it(`${language}: renders adult Ola copy from the active homepage fields`, async () => {
+    it(`${language}: renders the collection introduction and its three scenarios`, async () => {
       locale = language;
       for (const element of [await Home(), createElement(HomePreview)]) {
         const html = renderToStaticMarkup(element);
         const ola = html.match(/<section id="ola"[\s\S]*?<\/section>/)?.[0];
         expect(ola).toBeDefined();
-        expect(visibleText(ola!)).toMatch(audience[language]);
-        expect(visibleText(ola!)).not.toMatch(obsoleteLearning);
-        expect(ola).toContain('href="/products/ola"');
+        for (const title of collectionTitles[language]) expect(visibleText(ola!)).toContain(title);
+        expect(ola).toContain('href="/products"');
         expect(ola!.match(/class="lh-rhythm-card /g)).toHaveLength(3);
       }
     });

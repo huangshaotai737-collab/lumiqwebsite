@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import {useTranslations} from "next-intl";
 import { useCart } from "@/components/cart/CartProvider";
+import {useContentAdapter} from "@/components/content/useContentAdapter";
 import type {
   ApiResult,
   Locale,
@@ -44,6 +45,7 @@ export function CheckoutForm({
     null,
   );
   const prices = useTranslations("BrandPlans.hardware");
+  const cms = useContentAdapter();
   const t = orderCopy[locale],
     a = accountCopy[locale],
     cart = useCart();
@@ -161,23 +163,19 @@ export function CheckoutForm({
     };
   }, [userId, storageKey, t.failed]);
   const data = savedCatalog || (catalog.ok ? catalog.data : null);
-  const currentItems = saved
-    ? saved.items.map((item) => ({
-        id:
-          data?.offerings.find((o) => o.skuId === item.skuId)?.productId ||
-          "ola-go",
-        quantity: item.quantity,
-      }))
-    : cart.items;
-  const rows = currentItems.map((item) => ({
-    item,
-    offer: data?.offerings.find((o) => o.productId === item.id),
-  }));
+  const rows = saved
+    ? saved.items.map(({skuId, quantity}) => {
+        const offer = data?.offerings.find(entry => entry.skuId === skuId);
+        return {key: skuId, id: offer?.productId, offer, quantity};
+      })
+    : cart.items.map(({id, quantity}) => ({
+        key: id, id, offer: data?.offerings.find(entry => entry.productId === id), quantity,
+      }));
   const currencies = new Set(
     rows.map((r) => r.offer?.currency).filter(Boolean),
   );
   const subtotal = rows.reduce(
-    (n, r) => n + (r.offer?.unitMinor || 0) * r.item.quantity,
+    (n, r) => n + (r.offer?.unitMinor || 0) * r.quantity,
     0,
   );
   const blocked =
@@ -215,7 +213,7 @@ export function CheckoutForm({
             idempotencyKey: crypto.randomUUID(),
             items: rows.map((r) => ({
               skuId: r.offer!.skuId,
-              quantity: r.item.quantity,
+              quantity: r.quantity,
             })),
             shippingAddress: address,
             termsVersion: data.terms.releaseId,
@@ -330,18 +328,18 @@ export function CheckoutForm({
       )}
       <section className="orders-card">
         <ul>
-          {rows.map(({ item, offer }) => (
-            <li key={item.id}>
-              {offer?.name || item.id} × {item.quantity}{" "}
+          {rows.map(({key, id, quantity, offer}) => (
+            <li key={key}>
+              {offer?.name || (id ? cms.snapshot.products[id].name : t.item)} × {quantity}{" "}
               {offer && `${prices("msrp")} ${
                 orderMoney(
-                  offer.unitMinor * item.quantity,
+                  offer.unitMinor * quantity,
                   offer.currency,
                   locale,
                 )}`}
-              {!offer && (
+              {!offer && (data?.orderingEnabled || id === "ola-go") && (
                 <p role="alert">
-                  {item.id === "ola-go" ? t.go : t.unsupported}
+                  {id === "ola-go" ? t.go : t.unsupported}
                 </p>
               )}
             </li>

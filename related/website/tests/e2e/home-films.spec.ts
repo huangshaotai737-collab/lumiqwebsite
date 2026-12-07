@@ -7,7 +7,9 @@ test('one film at a time; switching stops the old film and wraps', async ({ page
   const film = section.locator('.lh-film-card video, .lh-mobile-film-card video');
   await expect(film).toHaveCount(1);
   await expect(film).not.toHaveAttribute("controls");
-  await film.evaluate(async (video: HTMLVideoElement) => { video.muted = true; await video.play(); });
+  // Use the visible playback control once the responsive player owns its source.
+  await expect(film.locator('source')).toHaveAttribute('src', /everyday-companion/);
+  await section.locator('button.lh-film-open:visible').click();
   await expect.poll(() => film.evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
   const old = await film.elementHandle();
   await section.getByRole('button', { name: 'Next film', exact: true }).click();

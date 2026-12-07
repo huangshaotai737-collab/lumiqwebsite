@@ -15,6 +15,7 @@ type CartContextValue = {
   isOpen: boolean;
   ready: boolean;
   storageAvailable: boolean;
+  offerCurrencies: Partial<Record<ProductId, string>> | null;
   openCart: (animate?: boolean, trigger?: HTMLElement) => void;
   closeCart: (animate?: boolean) => void;
   add: (id: ProductId, animate?: boolean, trigger?: HTMLElement) => void;
@@ -37,6 +38,8 @@ export default function CartProvider({ children }: { children: ReactNode }) {
   const [items, dispatch] = useReducer(cartReducer, []);
   const [ready, setReady] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
+  const [offerCurrencies, setOfferCurrencies] = useState<Partial<Record<ProductId, string>> | null>(null);
+  const onProductPage = pathname.startsWith("/products/");
   const [isOpen, setOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -44,6 +47,23 @@ export default function CartProvider({ children }: { children: ReactNode }) {
   const closingRef = useRef(false);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const previousPathRef = useRef(pathname);
+
+  useEffect(() => {
+    if (visual || (!onProductPage && !isOpen)) return;
+    const controller = new AbortController();
+    setOfferCurrencies(null);
+    async function readOffers() {
+      try {
+        const response = await fetch("/api/orders/availability", {cache: "no-store", signal: controller.signal});
+        const offers = response.ok ? await response.json() : {};
+        if (!controller.signal.aborted) setOfferCurrencies(offers);
+      } catch {
+        if (!controller.signal.aborted) setOfferCurrencies({});
+      }
+    }
+    void readOffers();
+    return () => controller.abort();
+  }, [visual, onProductPage, isOpen]);
 
   useEffect(() => {
     if (visual) { setReady(true); return; }
@@ -133,7 +153,7 @@ export default function CartProvider({ children }: { children: ReactNode }) {
   const remove = useCallback((id: ProductId) => dispatch({ type: "remove", id }), []);
   const setQuantity = useCallback((id: ProductId, quantity: number) => dispatch({ type: "quantity", id, quantity }), []);
   const quantity = summarizeCart(items).quantity;
-  const value = useMemo(() => ({ items, quantity, isOpen, ready, storageAvailable, openCart, closeCart, add, remove, setQuantity }), [items, quantity, isOpen, ready, storageAvailable, openCart, closeCart, add, remove, setQuantity]);
+  const value = useMemo(() => ({ items, quantity, isOpen, ready, storageAvailable, offerCurrencies, openCart, closeCart, add, remove, setQuantity }), [items, quantity, isOpen, ready, storageAvailable, offerCurrencies, openCart, closeCart, add, remove, setQuantity]);
 
   return (
     <CartContext.Provider value={value}>

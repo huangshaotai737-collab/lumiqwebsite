@@ -3,6 +3,17 @@ import locations from './locations.json';
 import { pageLabel } from '@/features/content/editor-labels';
 
 const titles: Record<string, string> = {
+  'character-gold': '金髮角色示範', 'character-blue': '藍髮角色示範',
+  'six-friends': '六位角色朋友合照',
+  'zh-hant-learn': '繁中・親子共讀',
+  'zh-hant-connect': '繁中・日常對話',
+  'zh-hant-care': '繁中・家庭生活',
+  'en-learn': '英文・親子共讀',
+  'en-connect': '英文・日常對話',
+  'en-care': '英文・家庭生活',
+  'ja-learn': '日文・親子共讀',
+  'ja-connect': '日文・日常對話',
+  'ja-care': '日文・家庭生活',
   'evening': '晚間陪伴情境', 'morning': '早晨家庭情境', 'afternoon': '午後陪伴情境',
   'tablet-hero-original-transparent': 'Tablet 平板主視覺', 'tablet-three-quarter-transparent': 'Tablet 平板側面展示',
   'tablet-reading-lifestyle-v2': 'Tablet 閱讀使用情境', 'tablet-passive-new-scene-20261026': '傳統螢幕使用對照',

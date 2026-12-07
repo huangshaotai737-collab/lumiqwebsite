@@ -13,11 +13,11 @@
   .lh-home .lh-products .lh-products-controls { position: absolute; top: 0; left: 0; right: 0; height: 44px; padding-inline: clamp(16px, 4vw, 72px); justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
   .lh-home .lh-products .lh-products-controls button { pointer-events: auto; }
 
-  /* Loading or losing WebGL must keep the same five-product composition.
+  /* Loading or losing WebGL must keep the same six visible cards.
      Match the scene's camera units instead of reviving the legacy three-card
      layout. nth-child positions also cover the server render before JS starts. */
   .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-products-viewport {
-    --fallback-unit: min(calc(var(--carousel-height) / 8.8), calc(100vw / 16.8));
+    --fallback-unit: min(calc(var(--carousel-height) / 8.8), calc(100vw / 21.5));
     margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; mask-image: none;
   }
   .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-products-track {
@@ -25,7 +25,7 @@
   }
   .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-product-slot {
     --card-x: 0; --card-width: 4.3; --card-height: 6.2;
-    position: absolute; top: auto; bottom: calc(var(--carousel-height) * .38); left: 50%;
+    position: absolute; top: auto; bottom: calc(var(--carousel-height) * .34); left: calc(50% + var(--fallback-unit) * 1.36);
     width: calc(var(--fallback-unit) * var(--card-width)); height: calc(var(--fallback-unit) * var(--card-height));
     transform: translateX(calc(-50% + var(--fallback-unit) * var(--card-x)));
     /* productRail animates the whole card and mirror as one transform. */
@@ -34,8 +34,9 @@
   }
   .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-product-slot:nth-child(2) { --card-x: 4.15; --card-width: 2.65; --card-height: 3.8; }
   .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-product-slot:nth-child(3) { --card-x: 7; --card-width: 2.45; --card-height: 3.5; }
-  .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-product-slot:nth-child(4) { --card-x: -7; --card-width: 2.45; --card-height: 3.5; }
-  .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-product-slot:nth-child(5) { --card-x: -4.15; --card-width: 2.65; --card-height: 3.8; }
+  .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-product-slot:nth-child(5) { --card-x: -7; --card-width: 2.45; --card-height: 3.5; }
+  .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-product-slot:nth-child(6) { --card-x: -4.15; --card-width: 2.65; --card-height: 3.8; }
+  .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-product-slot:is([data-offset='-3'], :nth-child(4):not([data-offset])) { --card-x:-9.7; --card-width:2.45; --card-height:3.5; opacity:1; pointer-events:auto; }
   .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-product-slot[data-offset='0'] { --card-x: 0; --card-width: 4.3; --card-height: 6.2; z-index: 3; }
   .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-product-slot[data-offset='-1'] { --card-x: -4.15; --card-width: 2.65; --card-height: 3.8; }
   .lumiq-root main.lh-home .lh-products:not([data-glass-3d]) .lh-product-slot[data-offset='1'] { --card-x: 4.15; --card-width: 2.65; --card-height: 3.8; }
@@ -114,7 +115,7 @@
 /* Measure the gap from the tallest card, including its rise above the rail. */
 @media(min-width:1200px) {
   .lumiq-root main.lh-home .lh-products {
-    --fallback-unit:min(calc(var(--carousel-height) / 8.8),calc(100vw / 16.8));
+    --fallback-unit:min(calc(var(--carousel-height) / 8.8),calc(100vw / 21.5));
     --heading-card-gap:2vw;
   }
   .lumiq-root main.lh-home .lh-products .lh-products-stage {

@@ -12,6 +12,7 @@ import Image from "@/components/content/ContentImage";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Box,
   Cpu,
   GraduationCap,
@@ -25,6 +26,7 @@ export default function ProductsShowcase() {
   const cms = useContentAdapter();
   const t = useTranslations("Products");
   const brand = useTranslations("BrandProducts");
+  const catalog = useTranslations("BrandCatalog");
   const isPhone = usePhoneLayout();
   const locale = useLocale();
   const friends = useTranslations("BrandFriends");
@@ -43,13 +45,12 @@ export default function ProductsShowcase() {
   const heroMediaRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [carouselInput] = useState(() => new CarouselInput());
-  const pointerOverCardRef = useRef(false);
   const [active, setActive] = useState(0);
+  const [inputReady, setInputReady] = useState(false);
   const activeRef = useRef(0);
   const lastStep = useRef({direction: 0, time: -Infinity});
   const lastLayout = useRef<Map<HTMLElement, DOMRect> | null>(null);
   const slideAnimations = useRef<Animation[]>([]);
-  const [stageFullyVisible, setStageFullyVisible] = useState(false);
   const hardwareProducts = [
     {
       id: "pal",
@@ -105,6 +106,7 @@ export default function ProductsShowcase() {
     sub: friends("hero.title").split("\n").join(locale === "en" ? " " : ""), desc: friends("hero.body"),
     specs: [friends("friends.title"), card("islands"), friends("features.care.title"), friends("features.play.title")],
   }];
+  const showAvailability = products.some(product => catalog(`status.${product.id}`).trim());
   const features = [Cpu, Box, GraduationCap, ShieldCheck].map(
     (Icon, index) => ({
       Icon,
@@ -148,70 +150,10 @@ export default function ProductsShowcase() {
   useEffect(() => () => { for (const animation of slideAnimations.current) animation.cancel(); }, []);
 
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const nav = document.querySelector<HTMLElement>(".site-nav");
-    let frame = 0;
-    const updateStageVisibility = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        const rect = stage.getBoundingClientRect();
-        const navBottom = nav?.getBoundingClientRect().bottom ?? 0;
-        const tolerance = 2;
-        const availableHeight = window.innerHeight - navBottom;
-        const fitsBelowNav = rect.height <= availableHeight + tolerance;
-        const fullyVisible = fitsBelowNav
-          ? rect.top >= navBottom - tolerance &&
-            rect.bottom <= window.innerHeight + tolerance
-          : rect.top <= navBottom + tolerance &&
-            rect.bottom >= window.innerHeight - tolerance;
-        setStageFullyVisible((current) =>
-          current === fullyVisible ? current : fullyVisible,
-        );
-      });
-    };
-    const resizeObserver = new ResizeObserver(updateStageVisibility);
-    resizeObserver.observe(stage);
-    if (nav) resizeObserver.observe(nav);
-    window.addEventListener("scroll", updateStageVisibility, { passive: true });
-    window.addEventListener("resize", updateStageVisibility);
-    updateStageVisibility();
-    return () => {
-      window.cancelAnimationFrame(frame);
-      resizeObserver.disconnect();
-      window.removeEventListener("scroll", updateStageVisibility);
-      window.removeEventListener("resize", updateStageVisibility);
-    };
-  }, []);
-
-  useEffect(() => {
     const carousel = stageRef.current;
     if (!carousel) return;
-    const nav = document.querySelector<HTMLElement>(".site-nav");
-    const onPointerMove = (event: PointerEvent) => {
-      const card = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>(".prod-slide");
-      pointerOverCardRef.current = Boolean(card && carousel.contains(card) &&
-        (card.dataset.slot === "center" || card.dataset.slot === "previous" || card.dataset.slot === "next"));
-    };
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
-      if (!pointerOverCardRef.current) return;
-      const target = event.target instanceof Element
-        ? event.target.closest<HTMLElement>(".prod-slide")
-        : null;
-      if (!target || !carousel.contains(target)) return;
-      const slot = target.dataset.slot;
-      if (slot !== "center" && slot !== "previous" && slot !== "next") return;
-
-      const rect = carousel.getBoundingClientRect();
-      const navBottom = nav?.getBoundingClientRect().bottom ?? 0;
-      const tolerance = 2;
-      const availableHeight = window.innerHeight - navBottom;
-      const isFullyVisible = rect.height <= availableHeight + tolerance
-        ? rect.top >= navBottom - tolerance && rect.bottom <= window.innerHeight + tolerance
-        : rect.top <= navBottom + tolerance && rect.bottom >= window.innerHeight - tolerance;
-      if (!isFullyVisible) return;
-
       const delta = event.deltaX;
       if (!delta) return;
       event.preventDefault();
@@ -221,13 +163,11 @@ export default function ProductsShowcase() {
       if (!direction) return;
       changeProduct(index => index + direction);
     };
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
     let start: {x: number; y: number; id: number} | null = null;
-    let suppressClickUntil = 0;
+    let suppressClick = false;
     const onDown = (event: PointerEvent) => {
-      if (!event.isPrimary || event.button !== 0) return;
-      const target = event.target as Element;
-      if (!target.closest('.prod-slide') || target.closest('button,a')) return;
+      suppressClick = false;
+      if (!event.isPrimary || event.button !== 0) { start = null; return; }
       start = {x: event.clientX, y: event.clientY, id: event.pointerId};
     };
     const onUp = (event: PointerEvent) => {
@@ -235,21 +175,21 @@ export default function ProductsShowcase() {
       const dx = event.clientX - start.x, dy = event.clientY - start.y;
       start = null;
       if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy) * 1.4) return;
-      suppressClickUntil = performance.now() + 400;
-      if (!carouselInput.navigate(performance.now())) return;
+      suppressClick = true;
       changeProduct(index => index + (dx < 0 ? 1 : -1));
     };
     const onCancel = () => { start = null; };
     const onClick = (event: MouseEvent) => {
-      if (performance.now() < suppressClickUntil) { event.preventDefault(); event.stopPropagation(); }
+      if (suppressClick && event.detail > 0) { event.preventDefault(); event.stopPropagation(); }
+      suppressClick = false;
     };
     carousel.addEventListener('pointerdown', onDown);
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onCancel);
     carousel.addEventListener('click', onClick, true);
     carousel.addEventListener("wheel", onWheel, { passive: false, capture: true });
+    setInputReady(true);
     return () => {
-      window.removeEventListener("pointermove", onPointerMove);
       carousel.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onCancel);
@@ -279,7 +219,7 @@ export default function ProductsShowcase() {
   const selectProduct = (index: number) => changeProduct(index);
   const stepProduct = (direction: 1 | -1) => {
     const now = performance.now();
-    if (matchMedia("(min-width: 961px)").matches && lastStep.current.direction === direction && now - lastStep.current.time < 280) return;
+    if (lastStep.current.direction === direction && now - lastStep.current.time < 280) return;
     lastStep.current = {direction, time: now};
     changeProduct(index => index + direction);
   };
@@ -371,9 +311,7 @@ export default function ProductsShowcase() {
                 target?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
               }}
             >
-              <span className="prod-tab-num serif" data-cms-path={p.fields?.tag}>{p.tag}</span>
               <span className="prod-tab-name" data-cms-path={p.fields?.name}>{p.name}</span>
-              <span className="prod-tab-sub" data-cms-path={p.fields?.sub}>{p.sub}</span>
             </button>
           ))}
         </div>
@@ -396,7 +334,7 @@ export default function ProductsShowcase() {
                 aria-labelledby={selected ? `product-tab-${p.id}` : undefined}
                 aria-label={preview ? `${t(slot === "previous" ? "previous" : "next")}: ${p.name}` : undefined}
                 aria-hidden={!selected && !preview ? true : undefined}
-                data-carousel-ready={selected ? (stageFullyVisible ? "true" : "false") : undefined}
+                data-carousel-ready={selected ? inputReady : undefined}
                 tabIndex={selected || preview ? 0 : -1}
                 onClick={preview ? () => selectProduct(i) : undefined}
                 onKeyDown={preview ? (event) => {
@@ -423,7 +361,6 @@ export default function ProductsShowcase() {
                 </span>
                 <div className="prod-stage-panel" aria-hidden={!selected}>
                   <div className="prod-panel-body">
-                    <span className="prod-index serif" aria-hidden data-cms-path={p.fields?.tag}>{p.tag}</span>
                     <span className="prod-pill" data-cms-path={p.fields?.pill}>{p.pill}</span>
                     <Heading as="h3" className="serif" data-cms-path={p.fields?.name}>{p.name}</Heading>
                     <div className="prod-sub" data-cms-path={p.fields?.sub}>{p.sub}</div>
@@ -456,13 +393,22 @@ export default function ProductsShowcase() {
           <Image src={cms.url("/assets/brand/review-20261205/lumiq-logo.svg")} alt={cms.value("media.asset_e036cbcfe52d5970.alt")} width={180} height={70} />
           <p><Link href="/plans" className="prod-ghost-link">{cms.text("field_49f53ec0cc8f512b")}</Link></p>
         </div>
-        <div className="prod-comparison-list">
-          {products.map(product=><article className="prod-comparison-row" key={product.id}>
-            <Image data-cms-path={product.id === friendsProduct.id ? friendsImagePath : undefined} src={product.img} alt="" width={192} height={192} sizes="96px" />
-            <div><Heading as="h3" data-cms-path={product.fields?.name}>{product.name}</Heading><p data-cms-path={product.fields?.pill}>{product.audience}</p></div>
-            <div className="prod-comparison-purpose"><span>{brand('purpose')}</span><p data-cms-path={product.fields?.desc}>{product.desc}</p></div>
-            <div><Link href={product.href} prefetch={false} data-cms-path={`messages.${locale}.BrandProducts.explore`}>{brand('explore')} <ArrowRight size={16} aria-hidden /></Link></div>
-          </article>)}
+        <div className="prod-table-scroll">
+          <table className="prod-comparison-table" aria-labelledby="catalog-heading">
+            <thead><tr>
+              {(["product", "audience", "purpose", ...(showAvailability ? ["availability"] : [])]).map(key =>
+                <th key={key} scope="col" data-cms-path={`messages.${locale}.BrandCatalog.${key}`}>{catalog(key)}</th>)}
+            </tr></thead>
+            <tbody>{products.map(product => <tr key={product.id}>
+              <th scope="row"><Link href={product.href} prefetch={false}>
+                <Image data-cms-path={product.id === friendsProduct.id ? friendsImagePath : undefined} src={product.img} alt="" width={76} height={76} sizes="56px"/>
+                <span data-cms-path={product.fields?.name}>{product.name}</span><ArrowUpRight size={16} aria-hidden />
+              </Link></th>
+              <td data-cms-path={product.fields?.pill}>{product.audience}</td>
+              <td data-cms-path={product.fields?.desc}>{product.desc}</td>
+              {showAvailability && <td data-cms-path={`messages.${locale}.BrandCatalog.status.${product.id}`}>{catalog(`status.${product.id}`) || "—"}</td>}
+            </tr>)}</tbody>
+          </table>
         </div>
       </section>
 

@@ -62,10 +62,10 @@ export function LoginForm({
 }) {
   const text = copy[locale];
   const [message, setMessage] = useState(
-    !configured
-      ? text.unavailable
-      : error
-        ? accountCopy[locale].expired
+    error === "expired"
+      ? accountCopy[locale].expired
+      : !configured || error === "unavailable"
+        ? text.unavailable
         : status === "signed-out"
           ? text.signedOut
           : signedIn

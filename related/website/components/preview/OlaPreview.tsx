@@ -1,5 +1,8 @@
 "use client";
 
+import OlaCharacterTryout from "@/components/tryouts/OlaCharacterTryout";
+import {ProductSectionGuide, ProductSpecifications} from "@/components/ProductSectionGuide";
+
 import {useEffect, useRef, useState, type CSSProperties} from "react";
 import Image from "@/components/content/ContentImage";
 import {trustedProductImages} from "@/lib/generated/platform/content-legacy-media";
@@ -218,12 +221,14 @@ export default function OlaPreview() {
       <a href="#design" className={styles.scrollCue} aria-label={c.explore}><ArrowDown size={17}/></a>
     </section>
 
+    <ProductSectionGuide product="ola"/>
     <section id="design" className={styles.designChapter} aria-labelledby="design-title">
       <OlaDesignImages slides={[
-        {image:"/assets/ola-detail/projection-video-20261126/projection-final-1080-poster.png",video:"/assets/ola-detail/projection-video-20261126/projection-final-1080-transparent.webm",projection:true,label:c.projection,alt:c.projectionAlt},
+        {overview:assets.olaHero,image:"/assets/ola-detail/projection-video-20261126/projection-final-1080-poster.png",video:"/assets/ola-detail/projection-video-20261126/projection-final-1080-transparent.webm",projection:true,label:c.projection,alt:c.projectionAlt},
         {image:assets.detailVoice,label:c.voice,alt:c.voiceAlt,transparent:true},
         {image:"/assets/ola-detail/character-composite-20261202/character-poster.png",video:"/assets/ola-detail/character-composite-20261202/character-rotation.webm",label:c.character,alt:c.characterAlt,transparent:true},
       ]}/>
+      <OlaCharacterTryout/>
     </section>
 
     <section id="conversation" className={styles.conversation} aria-labelledby="conversation-title">
@@ -260,5 +265,6 @@ export default function OlaPreview() {
       </div>
     </section>
 
+    <ProductSpecifications product="ola"/>
   </main>;
 }

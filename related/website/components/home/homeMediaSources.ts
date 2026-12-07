@@ -11,6 +11,8 @@ export const homeImageSources = Object.keys(images);
  * the same-origin optimizer; bundled artwork uses committed 480px files. */
 export function homeLowSource(source: string) {
   if (source === '/assets/content/empty-image.svg' || source.startsWith('/api/content/preview-media/')) return source;
+  // These small collection thumbnails are already shipped at their display size.
+  if (source.startsWith('/assets/home-collection-20261207/') || source === '/assets/companions-20261205/six-friends.webp') return source;
   return images[source] ?? (source.startsWith("/")
     ? `/_next/image?url=${encodeURIComponent(source)}&w=480&q=75` : source);
 }

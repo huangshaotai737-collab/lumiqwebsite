@@ -1,3 +1,4 @@
+import {mediaFieldFor} from "@/lib/content/adapter";
 import {readContentAdapter} from "@/lib/content/server-adapter";
 import Heading from "@/components/Heading";
 import Image from "@/components/home/HomeImage";
@@ -12,6 +13,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import {friendsProduct} from "@/lib/friends";
 import { type ProductId } from "@/lib/products";
 import HomeBackgrounds from "@/components/home/HomeBackgrounds";
 import HomeMotion from "@/components/home/HomeMotion";
@@ -33,13 +35,15 @@ import "./home-brand-review.css";
 import "./responsive-layout.css";
 import "./home-safety-principles.css";
 
-const collection: ProductId[] = ["tablet", "ola", "ola-go", "nest", "print"];
-const artwork: Record<ProductId, string> = {
+type CollectionId = ProductId | "friends";
+const collection: CollectionId[] = ["tablet", "ola", "ola-go", "nest", "print", "friends"];
+const artwork: Record<CollectionId, string> = {
   tablet: "home-products-refined-20260907/tablet-pair",
   ola: "home-products-refined-20260907/ola-original-transparent",
   "ola-go": "home-interactive/go",
   nest: "home-products-20260907/nest15-angle-confirmed",
   print: "home-interactive/print",
+  friends: "companions-20261205/six-friends",
 };
 const principles = [
   { key: "children", icon: ShieldCheck, href: "/legal/child-safety" },
@@ -52,6 +56,22 @@ export default async function Home() {
   const cms = await readContentAdapter();
   const t = await getTranslations("HomeRefresh");
   const locale = await getLocale();
+  const discovery = await getTranslations("BrandDiscovery");
+  const friends = await getTranslations("BrandFriendsCard");
+  const collectionCards = collection.map(id => {
+    const isFriends = id === "friends";
+    return {
+      id, name: isFriends ? friends("name") : t(`products.${id}.name`),
+      type: isFriends ? discovery("friendsType") : t(`products.${id}.type`),
+      body: isFriends ? discovery("friendsBody") : t(`products.${id}.body`),
+      action: discovery(`actions.${id}`),
+      href: isFriends ? friendsProduct.href : cms.snapshot.products[id].href,
+      image: cms.url("/assets/" + artwork[id] + ".webp"),
+      typePath: `messages.${locale}.${isFriends ? "BrandDiscovery.friendsType" : "HomeRefresh.products." + id + ".type"}`,
+      bodyPath: `messages.${locale}.${isFriends ? "BrandDiscovery.friendsBody" : "HomeRefresh.products." + id + ".body"}`,
+      namePath: `messages.${locale}.${isFriends ? "BrandFriendsCard.name" : "HomeRefresh.products." + id + ".name"}`,
+    };
+  });
   return (
     <HomeMotion>
       <HomeBackgrounds />
@@ -98,9 +118,9 @@ export default async function Home() {
               <div className="lh-hero-copy">
                 <p className="lh-eyebrow">
                   <span className="lh-dot" /> {cms.text("field_595c7b9755eb3c39")}</p>
-                <Heading as="h1" id="hero-title" data-cms-path={`messages.${locale}.HomeRefresh.hero1 messages.${locale}.HomeRefresh.hero2 messages.${locale}.HomeRefresh.hero3`}>
+                <Heading as="h1" preservePunctuation id="hero-title" data-cms-path={`messages.${locale}.HomeRefresh.hero1 messages.${locale}.HomeRefresh.hero2 messages.${locale}.HomeRefresh.hero3`}>
                   <span className="lh-hero-line" data-cms-path={`messages.${locale}.HomeRefresh.hero1`}>{t("hero1")}</span>
-                  <span className="lh-hero-line" data-cms-path={`messages.${locale}.HomeRefresh.hero2`}>{t("hero2")}</span>
+                  {t("hero2") && <span className="lh-hero-line" data-cms-path={`messages.${locale}.HomeRefresh.hero2`}>{t("hero2")}</span>}
                   <span className="lh-hero-line lh-hero-accent" data-cms-path={`messages.${locale}.HomeRefresh.hero3`}>{t("hero3")}</span>
                 </Heading>
                 <p className="lh-lead">{t("heroBody")}</p>
@@ -122,13 +142,13 @@ export default async function Home() {
             <div className="lh-wrap lh-ola-layout">
               <div className="lh-ola-copy" data-home-reveal>
                 <p className="lh-eyebrow">{t("olaKicker")}</p>
-                <Heading as="h2" id="ola-title">
+                <Heading as="h2" preservePunctuation id="ola-title">
                   {t("brandTitle")}
                   <br />
                   <span className="lh-muted">{t("brandAccent")}</span>
                 </Heading>
                 <p className="lh-lead">{t("brandBody")}</p>
-                <Link prefetch={false} className="lh-text-link" href="/products/ola">
+                <Link prefetch={false} className="lh-text-link" href="/products">
                   {t("meetOla")}
                   <ArrowRight size={18} />
                 </Link>
@@ -145,14 +165,18 @@ export default async function Home() {
                 />
               </div>
               <div className="lh-rhythm-cards">
-                {(["learn", "connect", "care"] as const).map((key) => (
+                {(["learn", "connect", "care"] as const).map((key) => {
+                  const photo = `/assets/home-collection-20261207/${locale}-${key}.webp`;
+                  const field = mediaFieldFor(photo);
+                  return (
                   <article
                     className={"lh-rhythm-card lh-rhythm-" + key}
                     key={key}
                   >
-                    <div className="lh-rhythm-photo">
+                    <div className="lh-rhythm-photo" data-cms-path={field}>
                       <Image
-                        src={cms.url("/assets/home-video/" + key + ".webp")}
+                        src={cms.url(photo)}
+                        unoptimized
                         alt={t(`rhythms.${key}.alt`)}
                         fill
                         loading="eager"
@@ -164,7 +188,7 @@ export default async function Home() {
                       <p>{t(`rhythms.${key}.body`)}</p>
                     </div>
                   </article>
-                ))}
+                );})}
               </div>
             </div>
           </section>
@@ -179,31 +203,30 @@ export default async function Home() {
         <div className="lh-products-stage">
           <div className="lh-products-heading">
             <Heading as="h2" id="products-title">{t("productsHeading")}</Heading>
+            <p data-cms-path={`messages.${locale}.HomeRefresh.collectionBody`}>{t("collectionBody")}</p>
           </div>
-          <HomeGlassProducts products={collection.map(id => ({
-            name: t(`products.${id}.name`), body: t(`products.${id}.body`),
-            image: cms.url("/assets/" + artwork[id] + ".webp"), href: `/${locale}${cms.snapshot.products[id].href}`, explore: t("explore"),
-          }))} />
+          <HomeGlassProducts products={collectionCards} />
           <div className="lh-products-carousel">
           <div className="lh-products-viewport" id="home-products-rail">
             <div className="lh-products-track">
-              {collection.map((id) => (
+              {collectionCards.map(({id, name, type, body, image, href, action, namePath, typePath, bodyPath}) => (
                 <div
                   className={"lh-product-slot lh-product-slot-" + id}
                   key={id}
                 >
                   <Link
                     prefetch={false}
-                    href={cms.snapshot.products[id].href}
+                    href={href}
                     className={"lh-product lh-product-" + id}
                   >
                     <div className="lh-product-art">
                       <div className="lh-product-float">
                         <Image
                           src={
-                            cms.url("/assets/" + artwork[id] + ".webp")
+                            image
                           }
-                          alt={t(`products.${id}.name`)}
+                          alt={name}
+                          unoptimized={id === "friends"}
                           fill
                           style={{objectFit: "contain"}}
                           loading="eager"
@@ -213,14 +236,14 @@ export default async function Home() {
                       </div>
                     </div>
                     <div className="lh-product-copy">
-                      <span className="lh-product-type">
-                        {t(`products.${id}.type`)}
+                      <span className="lh-product-type" data-cms-path={typePath}>
+                        {type}
                       </span>
-                      <Heading as="h3">{t(`products.${id}.name`)}</Heading>
-                      <p>{t(`products.${id}.body`)}</p>
+                      <Heading as="h3" data-cms-path={namePath}>{name}</Heading>
+                      <p data-cms-path={bodyPath}>{body}</p>
                     </div>
                     <span className="lh-product-bottom">
-                      <span>{t("explore")}</span>
+                      <span data-cms-path={`messages.${locale}.BrandDiscovery.actions.${id}`}>{action}</span>
                       <span className="lh-product-arrow">
                         <ArrowUpRight size={19} />
                       </span>
@@ -232,9 +255,10 @@ export default async function Home() {
                       <div className="lh-product-float">
                         <Image
                           src={
-                            cms.url("/assets/" + artwork[id] + ".webp")
+                            image
                           }
                           alt=""
+                          unoptimized={id === "friends"}
                           fill
                           style={{objectFit: "contain"}}
                           sizes="(max-width: 520px) 78vw, 440px"
@@ -244,13 +268,13 @@ export default async function Home() {
                     </div>
                     <div className="lh-product-copy">
                       <span className="lh-product-type">
-                        {t(`products.${id}.type`)}
+                        {type}
                       </span>
-                      <div className="lh-reflection-title">{t(`products.${id}.name`)}</div>
-                      <p>{t(`products.${id}.body`)}</p>
+                      <div className="lh-reflection-title">{name}</div>
+                      <p>{body}</p>
                     </div>
                     <span className="lh-product-bottom">
-                      <span>{t("explore")}</span>
+                      <span>{action}</span>
                       <span className="lh-product-arrow">
                         <ArrowUpRight size={19} />
                       </span>
@@ -358,7 +382,7 @@ export default async function Home() {
             </div>
             <div className="lh-wrap lh-safety-copy">
               <p className="lh-eyebrow">{t("safetyKicker")}</p>
-              <Heading as="h2" id="safety-title">
+              <Heading as="h2" preservePunctuation id="safety-title">
                 {t("safetyTitle")}
                 <br />
                 <span className="lh-muted">{t("safetyAccent")}</span>
@@ -376,7 +400,7 @@ export default async function Home() {
                     <span className="lh-principle-top" aria-hidden="true">
                       <Icon size={44} strokeWidth={1.6} />
                     </span>
-                    <Heading as="h3">{t(`trust.${key}.title`)}</Heading>
+                    <Heading as="h3" preservePunctuation>{t(`trust.${key}.title`)}</Heading>
                     <p>
                       {t(`trust.${key}.body`)}
                       <span className="lh-principle-sheen" aria-hidden="true">

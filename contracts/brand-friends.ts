@@ -283,7 +283,7 @@ export const brandFriendsMessages = {
         "places": "プラネタリウム・創作工房・目標の庭・集中図書室"
       },
       "kabi": {
-        "name": "カビ Kabi",
+        "name": "キビ（Kibi）",
         "core": "Remember · ワーキングメモリ",
         "quote": "君が話した小さなことも覚えていたい。",
         "person": "思い出を大切にする優しい子。忘れることもあるので工夫して覚える。",

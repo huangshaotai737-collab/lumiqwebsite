@@ -53,7 +53,7 @@ test("desktop products pin, move sideways, release and reverse", async ({
       .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
   expect(await transformX()).toBeCloseTo(-stride, -1);
   await scroll(start + distance);
-  const last = (await page.locator(".lh-product").last().boundingBox())!;
+  const last = (await page.locator(".lh-product-slot > a").last().boundingBox())!;
   const viewport = (await page.locator(".lh-products-viewport").boundingBox())!;
   expect(last.x + last.width).toBeLessThanOrEqual(
     viewport.x + viewport.width + 2,
@@ -66,9 +66,9 @@ test("desktop products pin, move sideways, release and reverse", async ({
   ).toBeLessThan(-240);
   await scroll(start);
   expect(await transformX()).toBeCloseTo(0, 0);
-  await page.locator(".lh-product").last().focus();
+  await page.locator(".lh-product-slot > a").last().focus();
   await page.waitForTimeout(850);
-  const focused = (await page.locator(".lh-product").last().boundingBox())!;
+  const focused = (await page.locator(".lh-product-slot > a").last().boundingBox())!;
   expect(focused.x).toBeGreaterThanOrEqual(viewport.x - 2);
   expect(focused.x + focused.width).toBeLessThanOrEqual(
     viewport.x + viewport.width + 2,
@@ -97,7 +97,7 @@ test("products stay accessible across sizes and languages", async ({
         () => document.documentElement.scrollWidth - innerWidth,
       ),
     ).toBeLessThanOrEqual(1);
-    await expect(page.locator(".lh-product")).toHaveCount(5);
+    await expect(page.locator(".lh-product-slot > a")).toHaveCount(6);
     if (width > 1100) {
       await expect(page.locator(".lh-products")).toHaveAttribute(
         "data-pinned",
@@ -118,7 +118,7 @@ test("products stay accessible across sizes and languages", async ({
   for (const locale of ["zh-hant", "ja"]) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/${locale}`, { waitUntil: "domcontentloaded" });
-    await expect(page.locator(".lh-product")).toHaveCount(5);
+    await expect(page.locator(".lh-product-slot > a")).toHaveCount(6);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth - innerWidth,
@@ -151,7 +151,7 @@ test("reduced motion uses native scrolling with working controls", async ({
     .toBe(0);
 });
 
-test("without JavaScript all five product links remain usable", async ({
+test("without JavaScript all six product links remain usable", async ({
   browser,
 }, info) => {
   test.skip(info.project.name !== "desktop");
@@ -163,7 +163,7 @@ test("without JavaScript all five product links remain usable", async ({
   await page.goto("http://127.0.0.1:4191/en", {
     waitUntil: "domcontentloaded",
   });
-  await expect(page.locator(".lh-product")).toHaveCount(5);
+  await expect(page.locator(".lh-product-slot > a")).toHaveCount(6);
   expect(
     await page
       .locator(".lh-products-viewport")
@@ -189,6 +189,6 @@ test("phone shows a swipeable rail without pinning", async ({ page }, info) => {
       page.locator(".lh-products-viewport").evaluate((el) => el.scrollLeft),
     )
     .toBeGreaterThan(800);
-  const final = (await page.locator(".lh-product").last().boundingBox())!;
+  const final = (await page.locator(".lh-product-slot > a").last().boundingBox())!;
   expect(final.x + final.width).toBeLessThanOrEqual(391);
 });

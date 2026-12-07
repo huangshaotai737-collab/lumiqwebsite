@@ -1,3 +1,5 @@
+import {brandDiscoveryMessages, brandCatalogMessages, brandDetailNavigationMessages} from './brand-discovery';
+import {withDiscoveryCopy} from './brand-discovery-upgrade';
 import {brandSceneDetailsMessages} from './brand-scene-details';
 import {brandPresentationMessages, brandPrintPresentationMessages} from './brand-presentation';
 import type {ContentSnapshot, MessageTree} from './content';
@@ -17,6 +19,7 @@ import {brandPlansOverviewMessages} from './brand-plans-overview';
 import {brandFriendsCardMessages} from './brand-friends-card';
 import {brandFriendsMessages} from './brand-friends';
 import {brandTabletDetailMessages} from './brand-tablet-detail';
+import {brandTryoutMessages} from './brand-tryouts';
 import {brandOlaGoDetailMessages} from './brand-olago-detail';
 import {brandMembersMessages, withCurrentProductHeadings} from './brand-editor-headings';
 import {withProductHeadings} from './brand-product-headings';
@@ -32,7 +35,8 @@ function brandMessages(locale: Locale) {
     BrandPlansOverview: brandPlansOverviewMessages[locale], BrandFriends: brandFriendsMessages[locale],
     BrandFriendsCard: brandFriendsCardMessages[locale],
     BrandTabletDetail: brandTabletDetailMessages[locale], BrandOlaGoDetail: brandOlaGoDetailMessages[locale],
-    BrandMembers: brandMembersMessages[locale],
+    BrandMembers: brandMembersMessages[locale], BrandDiscovery: brandDiscoveryMessages[locale],
+    BrandTryout: brandTryoutMessages[locale], BrandCatalog: brandCatalogMessages[locale], BrandDetailNavigation: brandDetailNavigationMessages[locale],
   };
 }
 
@@ -62,7 +66,10 @@ export function withBrandContent(snapshot:ContentSnapshot):ContentSnapshot {
   const products = snapshot.products.nest.price.kind === 'pending' && !Object.values(snapshot.messages).some(language => language.BrandPlansOverview)
     ? {...snapshot.products, nest: {...snapshot.products.nest, price: {kind: 'usd' as const, amount: 289}}}
     : snapshot.products;
-  const result={...snapshot,products,messages,media:{...structuredClone(brandMediaDefaults),...snapshot.media}};
+  const settings = snapshot.settings.siteUrl === 'https://lumiqstudio.com' && !Object.values(snapshot.messages).some(language => language.BrandDiscovery)
+    ? {...snapshot.settings, siteUrl: 'https://www.lumiq.studio'}
+    : snapshot.settings;
+  const result={...snapshot,settings,products,messages,media:{...structuredClone(brandMediaDefaults),...snapshot.media}};
   for(const replacement of brandContentReplacements) {
     const [,locale,namespace,...keys]=replacement.pathTo.split('.');
     const language=locale as keyof typeof messages;
@@ -91,6 +98,7 @@ export function withBrandContent(snapshot:ContentSnapshot):ContentSnapshot {
     // Once saved in that version, even an intentional return to a former title is an edit.
     messages[locale] = Object.hasOwn(saved, 'BrandPlansOverview')
       ? productCopy : withCurrentProductHeadings(productCopy, locale);
+    if (!Object.hasOwn(saved, 'BrandDiscovery')) messages[locale] = withDiscoveryCopy(messages[locale], locale);
     const faq = messages[locale].BrandFaq as MessageTree;
     if (faq.a8 === oldPricing[locale].faq) messages[locale].BrandFaq = {...faq, a8: brandFaqMessages[locale].a8};
     const plans = messages[locale].BrandPlans as MessageTree;

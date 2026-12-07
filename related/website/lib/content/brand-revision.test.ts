@@ -8,6 +8,15 @@ import {withBrandContent} from '../../../../contracts/brand-content';
 import {isActiveBrandContentField} from '../../../../contracts/brand-replacements';
 
 describe('brand revision content compatibility', () => {
+  it('updates the original website address and preserves editor-selected domains', () => {
+    const old = parseSnapshot(seed);
+    expect(withBrandContent(old).settings.siteUrl).toBe('https://www.lumiq.studio');
+    old.settings.siteUrl = 'https://brand.example';
+    const edited = withBrandContent(old);
+    expect(edited.settings.siteUrl).toBe('https://brand.example');
+    edited.settings.siteUrl = 'https://lumiqstudio.com';
+    expect(withBrandContent(edited).settings.siteUrl).toBe('https://lumiqstudio.com');
+  });
   it('accepts the approved 17-question FAQ without changing legacy content', () => {
     const input = structuredClone(seed);
     for (const locale of ['en', 'zh-hant', 'ja'] as const) {
@@ -61,6 +70,30 @@ describe('brand revision content compatibility', () => {
     expect(isActiveBrandContentField('messages.en.BrandTablet.hero.body')).toBe(true);
     expect(isActiveBrandContentField('messages.en.Tablet.conceptNotice')).toBe(true);
     expect(isActiveBrandContentField('messages.en.BrandFaq.q17')).toBe(true);
+  });
+  it('keeps custom home copy and media across collection upgrades, previews and repeat reads', () => {
+    const previous = structuredClone(parseSnapshot(seed));
+    const home = previous.messages.en.HomeRefresh as import('../../../../contracts/content').MessageTree;
+    home.hero1 = 'My own heading';
+    home.hero2 = '';
+    home.explore = 'Open my edition';
+    const prior = structuredClone(previous);
+    const upgraded = withBrandContent(previous);
+    expect(previous).toEqual(prior);
+    expect(upgraded.messages.en.HomeRefresh).toMatchObject({hero1:'My own heading', hero2:''});
+    expect(upgraded.messages.en.BrandDiscovery).toMatchObject({actions:{tablet:'Open my edition', ola:'Open my edition', friends:'Meet the six friends'}});
+    expect(upgraded.messages.ja.BrandFriends).toMatchObject({characters:{kabi:{name:'キビ（Kibi）'}}});
+    expect(() => parseSnapshot(upgraded)).not.toThrow();
+    const current = upgraded.messages.en.HomeRefresh as typeof home;
+    current.hero1 = (seed.messages.en.HomeRefresh).hero1;
+    expect(withBrandContent(upgraded).messages.en.HomeRefresh).toMatchObject({hero1:current.hero1});
+    const group = upgraded.messages.en.BrandCatalog as typeof home;
+    (group.status as typeof home).tablet = 'Available locally';
+    const photo = Object.values(upgraded.media).find(slot => slot.url.endsWith('/en-learn.webp'))!;
+    photo.hidden = true;
+    const saved = withBrandContent(parseSnapshot(upgraded));
+    expect(saved.messages.en.BrandCatalog).toMatchObject({status:{tablet:'Available locally', friends:''}});
+    expect(Object.values(saved.media).find(slot => slot.url === photo.url)?.hidden).toBe(true);
   });
   it('rejects partial, executable and unknown content in the new namespace', () => {
     const input = structuredClone(seed);

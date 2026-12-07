@@ -1,20 +1,19 @@
 'use client';
 import {useEffect, useState, type FormEvent} from 'react';
-import type {Locale, Profile, ShippingAddress, ApiResult} from '@/lib/generated/platform/core';
+import type {Locale, Profile, ShippingAddress} from '@/lib/generated/platform/core';
 import {notifyAccountChange} from './session-event';
 import {orderCopy} from '@/features/orders/copy';
 import {accountCopy, accountError} from './copy';
 
 const emptyAddress: ShippingAddress = {name:'', country:'', region:'', city:'', postalCode:'', line1:'', line2:'', phone:''};
 
-export function AccountPanel({locale, initial, onProfileSaved, generation, isCurrent, onInvalidIdentity}: {locale:Locale; initial:ApiResult<Profile>; generation:number; isCurrent:(generation:number)=>boolean; onInvalidIdentity:()=>void; onProfileSaved?:(profile:Profile)=>void}) {
+export function AccountPanel({locale, initial, sessionExpired, unavailable, onProfileSaved, generation, isCurrent, onInvalidIdentity}: {locale:Locale; initial:Profile | null; sessionExpired:boolean; unavailable:boolean; generation:number; isCurrent:(generation:number)=>boolean; onInvalidIdentity:()=>void; onProfileSaved?:(profile:Profile)=>void}) {
   const t = accountCopy[locale];
-  const [profile, setProfile] = useState(initial.ok ? initial.data : null);
-  const [address, setAddress] = useState(initial.ok && initial.data.shippingAddress ? initial.data.shippingAddress : emptyAddress);
-  const [enabled, setEnabled] = useState(Boolean(initial.ok && initial.data.shippingAddress));
-  const [message, setMessage] = useState(initial.ok ? '' : accountError(locale, initial.error));
+  const [profile, setProfile] = useState(initial);
+  const [address, setAddress] = useState(initial?.shippingAddress ?? emptyAddress);
+  const [enabled, setEnabled] = useState(Boolean(initial?.shippingAddress));
+  const [message, setMessage] = useState('');
   const [pending, setPending] = useState(false);
-  const [expired, setExpired] = useState(false);
 
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
@@ -33,7 +32,6 @@ export function AccountPanel({locale, initial, onProfileSaved, generation, isCur
       if (result.ok) { setProfile(result.data); onProfileSaved?.(result.data); }
       else if (result.error === 'UNAUTHENTICATED' || result.error === 'FORBIDDEN') {
         onInvalidIdentity();
-        setExpired(true);
         setProfile(null);
       }
     } catch { if (isCurrent(generation)) setMessage(t.unavailable); }
@@ -56,7 +54,7 @@ export function AccountPanel({locale, initial, onProfileSaved, generation, isCur
 
   if (!profile) return (
     <section className="members-panel">
-      <p>{t.noAccount}</p><p role="status">{expired ? t.expired : message}</p>
+      <p>{t.noAccount}</p><p role="status">{sessionExpired ? t.expired : message || (unavailable ? t.unavailable : '')}</p>
       <a className="members-primary" href={`/${locale}/login`}>{t.signIn}</a>
       <a href={`/${locale}/register`}>{t.register}</a>
     </section>

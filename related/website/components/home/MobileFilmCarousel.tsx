@@ -100,32 +100,43 @@ export default function MobileFilmCarousel({films, active, onChange}: {
     const clip = video.current;
     setPlaying(false);
     setFailed(false);
-    if (requested) clip?.load();
     return () => {clip?.pause();};
+  }, [active, mediaDependency]);
+  useEffect(() => {
+    const clip = video.current;
+    if (requested && clip?.paused && !clip.hasAttribute("src")) clip.load();
   }, [active, requested, mediaDependency]);
 
   const toggle = async () => {
     const clip = video.current;
     if (!clip) return;
+    if (!requested || !clip.currentSrc) {
+      setRequested(true);
+      clip.src = cms.url(`/assets/films-20260908/${films[active]}.mp4`);
+    }
     if (!clip.paused) clip.pause();
     else {
-      try {await clip.play(); setFailed(false);} catch {setPlaying(false); setFailed(true);}
+      try {
+        await clip.play();
+      } catch (error) {
+        if (clip === video.current && !(error instanceof DOMException && error.name === 'AbortError')) setFailed(true);
+      }
     }
   };
 
   return <div className="lh-mobile-films">
     <div ref={track} className="lh-mobile-films-track" aria-label={t('carousel')}>
       {films.map((film, index) => <article key={film} className="lh-mobile-film-card" aria-label={`${index + 1} / ${films.length}: ${t(`${film}.title`)}`}>
-        <div className="lh-mobile-film-media">
+        <div className={`lh-mobile-film-media${film === "welcome-home" ? " lh-film-card-portrait" : ""}`}>
           {index === active ? <>
             <video key={film} ref={video} playsInline preload={requested ? 'metadata' : 'none'} poster={filmPoster}
-              aria-label={t(`${film}.title`)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setFailed(true)}>
+              aria-label={t(`${film}.title`)} onLoadedMetadata={() => setFailed(false)} onPlay={() => {setPlaying(true); setFailed(false);}} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setFailed(true)}>
               {requested && <source src={cms.url(`/assets/films-20260908/${film}.mp4`)} type="video/mp4" onError={() => setFailed(true)} />}
             </video>
             <button className="lh-mobile-film-toggle" data-playing={playing} type="button" onClick={toggle} aria-label={t(playing ? 'pause' : 'play')}>
               {playing ? <Pause size={24} /> : <Play size={26} fill="currentColor" />}
             </button>
-            {failed && <a className="lh-film-open" href={cms.url(`/assets/films-20260908/${film}.mp4`)} target="_blank" rel="noopener noreferrer">{t('open')} {cms.text("field_3e2795a1de57d032")}</a>}
+            {failed ? <a className="lh-film-open" href={cms.url(`/assets/films-20260908/${film}.mp4`)} target="_blank" rel="noopener noreferrer">{t('open')} {cms.text("field_3e2795a1de57d032")}</a> : !playing && <button type="button" className="lh-film-open" onClick={toggle}>{t('open')} <span aria-hidden="true">↗</span></button>}
           </> : <button className="lh-mobile-film-poster" type="button" onClick={() => moveTo(index)} aria-label={`${t('next')}: ${t(`${film}.title`)}`}>
             <Image src={cms.url(`/assets/films-20260908/${film}.jpg`)} alt="" width={1280} height={720} unoptimized loading={requested ? "eager" : "lazy"} sizes="100vw" />
           </button>}

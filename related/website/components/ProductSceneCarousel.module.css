@@ -45,3 +45,6 @@
  .chapter .controls button { width:32px; height:32px; flex-shrink:0; }
 }
 @media(prefers-reduced-motion:reduce) { .chapter *, .chapter *::before,.chapter *::after { transition:none!important; animation:none!important; scroll-behavior:auto!important; } }
+
+.card figure[data-rendered-scene] { display:grid; place-items:center; }
+.card figure[data-rendered-scene] > :global(.orb-device-scene) { height:100%; width:auto; max-width:100%; }
