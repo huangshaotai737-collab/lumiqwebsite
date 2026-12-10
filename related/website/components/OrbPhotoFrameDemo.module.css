@@ -1,0 +1,366 @@
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #ffffff;
+  overflow: hidden;
+  user-select: none;
+  container-type: inline-size;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ink: #1e2430;
+  --muted: #6c7482;
+  --border: #edeff3;
+  --grad: linear-gradient(135deg, #f39a4e 0%, #de6fa5 52%, #9774f2 100%);
+}
+
+.frameImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.screen {
+  position: absolute;
+  left: 19.74%;
+  top: 20.56%;
+  width: 60.42%;
+  height: 58.8%;
+  background: #fafafc;
+  display: grid;
+  grid-template-columns: 10.8% 1fr;
+  overflow: hidden;
+  font-family: "Lumiq Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 0.08cqw rgba(23, 36, 56, 0.06);
+}
+
+/* Left sidebar matching reference */
+.sidebar {
+  background: #ffffff;
+  border-right: 0.08cqw solid var(--border);
+  padding: 1.15cqw 0.45cqw 0.95cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7cqw;
+}
+
+.brandMark {
+  font-size: 0.98cqw;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.navList {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navItem {
+  width: 100%;
+  padding: 0.48cqw 0.15cqw;
+  border-radius: 0.72cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2cqw;
+  color: #3d4554;
+  font-size: 0.56cqw;
+  font-weight: 550;
+  line-height: 1.1;
+}
+
+.navIcon {
+  width: 1.12cqw;
+  height: 1.12cqw;
+  display: grid;
+  place-items: center;
+}
+
+.navIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.navItemActive {
+  position: relative;
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 650;
+  padding-block: 0.62cqw;
+  box-shadow: 0 0.22cqw 0.7cqw rgba(151, 116, 242, 0.14);
+}
+
+.navItemActive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 0.09cqw;
+  border-radius: inherit;
+  background: var(--grad);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Full-bleed enlarged photo area occupying the entire right side */
+.main {
+  padding: 1.05cqw;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.photoCard {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.15cqw;
+  overflow: hidden;
+  background: #f6f7fa;
+  border: 0.09cqw solid var(--border);
+  box-shadow: 0 0.25cqw 0.9cqw rgba(23, 36, 56, 0.04);
+}
+
+/* Initial empty state with enlarged centered "+" button */
+.emptyState {
+  position: absolute;
+  inset: 0.9cqw;
+  border-radius: 0.85cqw;
+  border: 0.13cqw dashed #d5dbe6;
+  background: #fafbfd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75cqw;
+  z-index: 1;
+}
+
+.plusButton {
+  position: relative;
+  width: 5.2cqw;
+  height: 5.2cqw;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0.12cqw solid #e5e8f0;
+  box-shadow: 0 0.4cqw 1.3cqw rgba(23, 36, 56, 0.08);
+  display: grid;
+  place-items: center;
+}
+
+.plusRipple {
+  position: absolute;
+  inset: -0.2cqw;
+  border-radius: 50%;
+  border: 0.18cqw solid #de6fa5;
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.plusSvg {
+  width: 2.35cqw;
+  height: 2.35cqw;
+  stroke: url(#orb-photo-grad);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.emptyLabel {
+  font-size: 1.05cqw;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Enlarged photo carousel overlay */
+.carouselLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(0.97);
+  overflow: hidden;
+  will-change: opacity, transform;
+}
+
+.carouselTrack {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  transform: translateX(0%);
+  will-change: transform;
+}
+
+.carouselSlide {
+  width: 33.3333%;
+  height: 100%;
+  flex: 0 0 33.3333%;
+  position: relative;
+}
+
+.carouselSlide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carouselDots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.95cqw;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.52cqw;
+  padding: 0.34cqw 0.72cqw;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(8px);
+}
+
+.dot {
+  width: 0.5cqw;
+  height: 0.5cqw;
+  border-radius: 50%;
+  background: #d2d6df;
+  transition: transform 200ms var(--ease-out), background-color 200ms ease;
+}
+
+.dot1 { background: #f28c43; }
+.dot2 { background: #d2d6df; }
+.dot3 { background: #d2d6df; }
+
+/* 8.4s Animation Cycle: Empty "+" -> Click Ripple -> Photo Fade In -> Slide 1 -> Slide 2 -> Slide 3 */
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-active="true"] .plusButton {
+    animation: plusClickCycle 8.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .plusRipple {
+    animation: plusRippleCycle 8.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .carouselLayer {
+    animation: carouselRevealCycle 8.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .carouselTrack {
+    animation: carouselSlideCycle 8.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .dot1 {
+    animation: dot1Cycle 8.4s linear infinite;
+  }
+
+  .stage[data-active="true"] .dot2 {
+    animation: dot2Cycle 8.4s linear infinite;
+  }
+
+  .stage[data-active="true"] .dot3 {
+    animation: dot3Cycle 8.4s linear infinite;
+  }
+}
+
+@keyframes plusClickCycle {
+  0%, 14% {
+    transform: scale(1);
+    border-color: #e5e8f0;
+  }
+  18% {
+    transform: scale(0.9);
+    border-color: #de6fa5;
+  }
+  22%, 100% {
+    transform: scale(1);
+    border-color: #e5e8f0;
+  }
+}
+
+@keyframes plusRippleCycle {
+  0%, 16% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  19% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+  26%, 100% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+@keyframes carouselRevealCycle {
+  0%, 20% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  29%, 92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  98%, 100% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes carouselSlideCycle {
+  0%, 48% {
+    transform: translateX(0%);
+  }
+  56%, 71% {
+    transform: translateX(-33.3333%);
+  }
+  79%, 96% {
+    transform: translateX(-66.6666%);
+  }
+  99%, 100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes dot1Cycle {
+  0%, 51% { background: #f28c43; transform: scale(1.18); }
+  53%, 100% { background: #d2d6df; transform: scale(1); }
+}
+
+@keyframes dot2Cycle {
+  0%, 51% { background: #d2d6df; transform: scale(1); }
+  53%, 74% { background: #e06b9a; transform: scale(1.18); }
+  76%, 100% { background: #d2d6df; transform: scale(1); }
+}
+
+@keyframes dot3Cycle {
+  0%, 74% { background: #d2d6df; transform: scale(1); }
+  76%, 97% { background: #9a6cf0; transform: scale(1.18); }
+  98%, 100% { background: #d2d6df; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carouselLayer {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .carouselTrack {
+    transform: translateX(0%);
+  }
+  .dot1 {
+    background: #f28c43;
+    transform: scale(1.18);
+  }
+}

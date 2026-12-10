@@ -14,7 +14,7 @@ export function previewOrigin(input:unknown):string|null {
 export function acceptsCanvasMessage(event:{origin:string;source:unknown;data:unknown},origin:string,source:unknown,channel:string):boolean {
  const data=event.data;
  return Boolean(source)&&visualChannel.test(channel)&&event.origin===origin&&event.source===source&&Boolean(data)&&typeof data==='object'&&
-  (data as {channel?:unknown}).channel===channel&&['ready','applied','update','asset','select','navigate','status','focus'].some(type=>(data as {type?:unknown}).type===`lumiq.visual.${type}`);
+  (data as {channel?:unknown}).channel===channel&&['ready','applied','update','asset','select','navigate','status','focus','placement'].some(type=>(data as {type?:unknown}).type===`lumiq.visual.${type}`);
 }
 export function canvasMediaType(mime: string): boolean {
  return ['image/png','image/jpeg','image/webp','video/mp4','video/webm'].includes(mime);

@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  distDir: process.env.LUMIQ_NEXT_DIST_DIR ?? '.next',
   devIndicators: { position: 'bottom-right' },
   turbopack: { root: path.resolve(import.meta.dirname) },
   outputFileTracingIncludes: {

@@ -15,10 +15,18 @@ export function previewMediaUrl(url:string,preview:boolean) {
   return preview ? url.replace(/^\/api\/media\//,'/api/content/preview-media/') : url;
 }
 export function createContentAdapter(snapshot:ContentSnapshot,locale:Locale,preview=false) {
-  const hidden=(original:string)=>original === emptyImageUrl || Boolean(byUrl[original] && resolveMediaSlot(snapshot,byUrl[original]).hidden);
-  const url=(original:string)=>hidden(original) ? emptyImageUrl : previewMediaUrl(byUrl[original] ? resolveMediaSlot(snapshot,byUrl[original]).url : original,preview);
+  const currentUrls=Object.fromEntries(Object.entries(snapshot.media).filter(([,slot])=>slot.assetId).flatMap(([id,slot])=>[[slot.url,id],[previewMediaUrl(slot.url,preview),id]]));
+  const slotId=(original:string)=>byUrl[original]??currentUrls[original];
+  const hidden=(original:string)=>original === emptyImageUrl || Boolean(slotId(original) && resolveMediaSlot(snapshot,slotId(original)).hidden);
+  const url=(original:string)=>hidden(original) ? emptyImageUrl : previewMediaUrl(slotId(original) ? resolveMediaSlot(snapshot,slotId(original)).url : original,preview);
   return {
     snapshot,locale,preview,url,hidden,
+    field:(original:string)=>slotId(original)?`media.${slotId(original)}.assetId`:undefined,
+    media:(original:string)=>slotId(original) ? resolveMediaSlot(snapshot,slotId(original)) : undefined,
+    placement:(original:string):CSSProperties=>{
+      const value=slotId(original) ? resolveMediaSlot(snapshot,slotId(original)).placement : undefined;
+      return value ? {translate:`${value.x}% ${value.y}%`,scale:value.scale} : {};
+    },
     slot:(id:string)=>({...resolveMediaSlot(snapshot,id),url:resolveMediaSlot(snapshot,id).hidden ? emptyImageUrl : previewMediaUrl(resolveMediaSlot(snapshot,id).url,preview)}),
     text:(key:string)=>{
       const value=(snapshot.messages[locale].CmsStatic as Record<string,string>)[key];

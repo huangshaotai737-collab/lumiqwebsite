@@ -19,6 +19,7 @@ import styles from "./OrbDetail.module.css";
 const features = [
   {key:"recipes", screen:"cook", scene:"kitchen"},
   {key:"calendar", screen:"calendar", scene:"calendar"},
+  {key:"chores", screen:"tasks", scene:"calendar"},
   {key:"photos", screen:"gallery", scene:"closeup"},
 ] as const;
 
@@ -30,6 +31,8 @@ const pageCopy = {
     explore:"探索 Orb", price:"建議售價",
     photoFrame:"常亮家庭相框",
     photoFrameBody:"螢幕日夜常亮，讓家人的照片一直陪在身邊。",
+    checkInBoard:"打卡看板",
+    checkInBoardBody:"可自訂日常項目，完成後按規則集點並獲得獎勵。",
   },
   en: {
     features:"A shared place for everyday life.", gallery:"At home, together.",
@@ -37,6 +40,8 @@ const pageCopy = {
     explore:"Explore Orb", price:"Suggested price",
     photoFrame:"Always-On Family Photo Frame",
     photoFrameBody:"The screen stays on day and night, keeping family photos in view.",
+    checkInBoard:"Check-in Board",
+    checkInBoardBody:"Customize everyday tasks, earn points by your rules, and unlock rewards.",
   },
   ja: {
     features:"家族の毎日を、この画面に。", gallery:"家の中で、一緒に過ごす時間に。",
@@ -44,6 +49,8 @@ const pageCopy = {
     explore:"Orbを見る", price:"希望小売価格",
     photoFrame:"常時表示の家族フォトフレーム",
     photoFrameBody:"昼も夜も画面を表示し続け、家族の写真をいつでも楽しめます。",
+    checkInBoard:"チェックインボード",
+    checkInBoardBody:"毎日の項目を自由に設定し、ルールに沿ってポイントを貯めてごほうびを獲得できます。",
   },
 };
 
@@ -88,10 +95,10 @@ export default function OrbDetail() {
 
     <ProductFeatureShowcase id="orb-features" title={copy.features} label={t("overview.navigation")} slides={features.map(feature => ({
       id:feature.key,
-      label:feature.key === "photos" ? copy.photoFrame : t(`${feature.key}.label`),
-      description:<p><strong>{t(`${feature.key}.cardTitle`)}</strong><br/>{feature.key === "photos" ? copy.photoFrameBody : t(`${feature.key}.cardBody`)}</p>,
+      label:feature.key === "photos" ? copy.photoFrame : feature.key === "chores" ? copy.checkInBoard : t(`${feature.key}.label`),
+      description:<p><strong>{t(`${feature.key}.cardTitle`)}</strong><br/>{feature.key === "photos" ? copy.photoFrameBody : feature.key === "chores" ? copy.checkInBoardBody : t(`${feature.key}.cardBody`)}</p>,
       media:!visualPreview
-        ? (active:boolean) => <OrbDetailFeatureVideo kind={feature.key} active={active} label={feature.key === "photos" ? copy.photoFrame : t(`${feature.key}.label`)}/>
+        ? (active:boolean) => <OrbDetailFeatureVideo kind={feature.key} active={active} label={feature.key === "photos" ? copy.photoFrame : feature.key === "chores" ? copy.checkInBoard : t(`${feature.key}.label`)}/>
         : <div className={styles.featureMedia}><OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/></div>,
     }))}/>
 

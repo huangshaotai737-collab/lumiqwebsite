@@ -1,7 +1,6 @@
 "use client";
 
-import {useRef} from "react";
-import {useProductVideo} from "@/hooks/useProductVideo";
+import ProductFeatureVideo from "./ProductFeatureVideo";
 import styles from "./PrintDetail.module.css";
 
 const media = {
@@ -16,12 +15,5 @@ const media = {
 };
 
 export default function PrintDetailStoryVideo({active, label, kind}: {active: boolean; label: string; kind: keyof typeof media}) {
-  const ref = useRef<HTMLVideoElement>(null);
-
-  useProductVideo(ref,active,media[kind].src);
-
-  return <video ref={ref} className={styles.featureVideo}
-    poster={media[kind].poster}
-    width={1112} height={834} muted playsInline preload="auto"
-    controls={false} disablePictureInPicture aria-label={label}/>;
+  return <div className={styles.featureVideo}><ProductFeatureVideo src={media[kind].src} poster={media[kind].poster} active={active} label={label} fit="contain"/></div>;
 }

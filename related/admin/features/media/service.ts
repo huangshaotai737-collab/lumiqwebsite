@@ -137,10 +137,11 @@ export async function listMediaOptions(input: { usageKey: string; q: string; cur
   });
 }
 
-export async function previewAsset(assetId: string) {
+export async function previewAsset(assetId: string, headOnly = false) {
   await requireStaff(['admin', 'editor']); identity(assetId);
   const asset = (await assets(assetId))[0];
   if (!asset || asset.status === 'pending') throw new HttpError('NOT_FOUND', 404);
+  if (headOnly) return new Response(null, {headers:{'Content-Type':asset.mime,'Cache-Control':'private, no-store, max-age=0','X-Content-Type-Options':'nosniff'}});
   const service = trusted(); await hostLimit(service);
   const signed = await service.storage.from('media-originals').createSignedUrl(asset.original_path, 600);
   if (signed.error || !signed.data) throw new HttpError('UNAVAILABLE', 503);

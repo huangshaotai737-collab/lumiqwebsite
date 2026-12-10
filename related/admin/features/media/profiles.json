@@ -30,10 +30,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_05a64ae32028cee9": {
     "kind": "image",
@@ -78,10 +81,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_1469a0e144ef7e2a": {
     "kind": "video",
@@ -132,10 +138,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_1ea544f965add638": {
     "kind": "image",
@@ -144,10 +153,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_20f8d29a9929cb10": {
     "kind": "image",
@@ -156,10 +168,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_210077b6875ebb01": {
     "kind": "image",
@@ -196,10 +211,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_27bcf70b57b916d5": {
     "kind": "image",
@@ -208,10 +226,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_28eedc556a91dfad": {
     "kind": "image",
@@ -377,10 +398,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_4efa9ac1966010ad": {
     "kind": "image",
@@ -389,10 +413,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_4f5fb66ba7dc95fe": {
     "kind": "image",
@@ -401,10 +428,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_50409433ee3449d3": {
     "kind": "image",
@@ -456,10 +486,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_5b7b23f94b475d0e": {
     "kind": "image",
@@ -496,10 +529,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_6091ade8c5c35bfa": {
     "kind": "image",
@@ -520,10 +556,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_6f36183e6da5cc73": {
     "kind": "video",
@@ -551,10 +590,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_7145d3296daddfe8": {
     "kind": "image",
@@ -575,10 +617,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_7334168c1851117c": {
     "kind": "image",
@@ -587,10 +632,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_74cd3fba98989129": {
     "kind": "image",
@@ -646,10 +694,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_8cca076b45bb13bb": {
     "kind": "image",
@@ -670,10 +721,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_90f01db04a2a0b59": {
     "kind": "image",
@@ -694,10 +748,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_9a83c769ddc9caef": {
     "kind": "image",
@@ -730,10 +787,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_9facedc76c2b867d": {
     "kind": "image",
@@ -754,10 +814,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_a3dc98ea847871b2": {
     "kind": "image",
@@ -766,10 +829,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_a4b2063e90484449": {
     "kind": "video",
@@ -858,10 +924,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_afd527c3bb80dc38": {
     "kind": "video",
@@ -924,10 +993,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_b5b00f7a4189cbc0": {
     "kind": "image",
@@ -936,10 +1008,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_b6773280778a1b03": {
     "kind": "image",
@@ -948,10 +1023,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_b7165aed3c49a200": {
     "kind": "image",
@@ -972,10 +1050,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_b950c7cb7c70aa2d": {
     "kind": "image",
@@ -996,10 +1077,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_ba68d35d82376950": {
     "kind": "image",
@@ -1054,10 +1138,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_c5465b6816a75f09": {
     "kind": "image",
@@ -1082,10 +1169,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_ceeef07a274fb86e": {
     "kind": "image",
@@ -1106,10 +1196,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_cfab6960e3e4fad9": {
     "kind": "image",
@@ -1171,10 +1264,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_d44e0814abbebfad": {
     "kind": "image",
@@ -1183,10 +1279,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_d5fbac1e9755dc9c": {
     "kind": "image",
@@ -1195,10 +1294,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_d6c99816cec8aded": {
     "kind": "image",
@@ -1243,10 +1345,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_db2b43c552f5a337": {
     "kind": "image",
@@ -1255,10 +1360,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_de6d7af49ce01a95": {
     "kind": "image",
@@ -1315,10 +1423,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_e952cecf44ce1cc1": {
     "kind": "image",
@@ -1363,10 +1474,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_eeb12b0a16838df4": {
     "kind": "image",
@@ -1375,10 +1489,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_ef1229bce355c0a5": {
     "kind": "image",
@@ -1387,10 +1504,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_f5b8b5725dbebcd8": {
     "kind": "image",
@@ -1399,10 +1519,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_faca783fe64e017d": {
     "kind": "image",
@@ -1423,10 +1546,13 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
-    "complex": false
+    "complex": false,
+    "flexible": true
   },
   "asset_dc26b27fe3117728": {
     "kind": "image",
@@ -1435,12 +1561,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1920,
-    "height": 1080
+    "height": 1080,
+    "flexible": true
   },
   "asset_f7e2ba338d31371b": {
     "kind": "image",
@@ -1449,12 +1578,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1920,
-    "height": 1080
+    "height": 1080,
+    "flexible": true
   },
   "asset_9ccabb9a31b94ad2": {
     "kind": "image",
@@ -1463,12 +1595,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1920,
-    "height": 1080
+    "height": 1080,
+    "flexible": true
   },
   "asset_a9189b139b2ce05e": {
     "kind": "image",
@@ -1477,12 +1612,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1920,
-    "height": 1080
+    "height": 1080,
+    "flexible": true
   },
   "asset_3dbef3e285441f46": {
     "kind": "image",
@@ -1491,12 +1629,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1920,
-    "height": 1080
+    "height": 1080,
+    "flexible": true
   },
   "asset_dd25b70a62c78f12": {
     "kind": "image",
@@ -1505,12 +1646,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1920,
-    "height": 1080
+    "height": 1080,
+    "flexible": true
   },
   "asset_017e7987ef331c24": {
     "kind": "image",
@@ -1519,12 +1663,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1448,
-    "height": 1086
+    "height": 1086,
+    "flexible": true
   },
   "asset_92fd3c30968cbc37": {
     "kind": "image",
@@ -1533,12 +1680,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1448,
-    "height": 1086
+    "height": 1086,
+    "flexible": true
   },
   "asset_5f21bf6c2f500259": {
     "kind": "image",
@@ -1547,12 +1697,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1448,
-    "height": 1086
+    "height": 1086,
+    "flexible": true
   },
   "asset_4c6856b30cf730cb": {
     "kind": "image",
@@ -1561,12 +1714,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1448,
-    "height": 1086
+    "height": 1086,
+    "flexible": true
   },
   "asset_9a32e01b568635af": {
     "kind": "image",
@@ -1575,12 +1731,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1448,
-    "height": 1086
+    "height": 1086,
+    "flexible": true
   },
   "asset_e58490c8060a2b33": {
     "kind": "image",
@@ -1589,12 +1748,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1448,
-    "height": 1086
+    "height": 1086,
+    "flexible": true
   },
   "asset_94e4cb094cba33cf": {
     "kind": "image",
@@ -1603,12 +1765,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1448,
-    "height": 1086
+    "height": 1086,
+    "flexible": true
   },
   "asset_65fa43c857e9ac70": {
     "kind": "image",
@@ -1617,12 +1782,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1448,
-    "height": 1086
+    "height": 1086,
+    "flexible": true
   },
   "asset_48753baeb1fb59c1": {
     "kind": "image",
@@ -1631,12 +1799,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1448,
-    "height": 1086
+    "height": 1086,
+    "flexible": true
   },
   "asset_036ff7d78dd5ef35": {
     "kind": "image",
@@ -1645,12 +1816,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1448,
-    "height": 1086
+    "height": 1086,
+    "flexible": true
   },
   "asset_60e4bc7ccaae7717": {
     "kind": "image",
@@ -1659,12 +1833,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1448,
-    "height": 1086
+    "height": 1086,
+    "flexible": true
   },
   "asset_7f3006d2b59646e4": {
     "kind": "video",
@@ -1707,12 +1884,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 425,
-    "height": 313
+    "height": 313,
+    "flexible": true
   },
   "asset_39f25a5448ddf332": {
     "kind": "image",
@@ -1721,12 +1901,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 441,
-    "height": 318
+    "height": 318,
+    "flexible": true
   },
   "asset_4d61fd09bdddf461": {
     "kind": "image",
@@ -1735,12 +1918,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 425,
-    "height": 275
+    "height": 275,
+    "flexible": true
   },
   "asset_56d0c629dda0ca58": {
     "kind": "image",
@@ -1749,12 +1935,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 441,
-    "height": 275
+    "height": 275,
+    "flexible": true
   },
   "asset_fddc63767cb96f05": {
     "kind": "image",
@@ -1763,12 +1952,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 425,
-    "height": 250
+    "height": 250,
+    "flexible": true
   },
   "asset_72ac882089c17930": {
     "kind": "image",
@@ -1777,12 +1969,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 441,
-    "height": 250
+    "height": 250,
+    "flexible": true
   },
   "asset_a77327ac26c53644": {
     "kind": "image",
@@ -1791,12 +1986,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "flexible": true
   },
   "asset_764fa06a2b8a0b61": {
     "kind": "image",
@@ -1805,12 +2003,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 784,
-    "height": 1536
+    "height": 1536,
+    "flexible": true
   },
   "asset_9c8bf962b5820dd6": {
     "kind": "image",
@@ -1819,12 +2020,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 784,
-    "height": 1536
+    "height": 1536,
+    "flexible": true
   },
   "asset_dc74de51f93e7c9c": {
     "kind": "image",
@@ -1833,12 +2037,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 784,
-    "height": 1536
+    "height": 1536,
+    "flexible": true
   },
   "asset_c5a9722885a0dab1": {
     "kind": "image",
@@ -1847,12 +2054,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 784,
-    "height": 1536
+    "height": 1536,
+    "flexible": true
   },
   "asset_37cb8adaa666e61b": {
     "kind": "image",
@@ -1861,12 +2071,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 784,
-    "height": 1536
+    "height": 1536,
+    "flexible": true
   },
   "asset_925ea39d1e6b85eb": {
     "kind": "image",
@@ -1875,12 +2088,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 784,
-    "height": 1536
+    "height": 1536,
+    "flexible": true
   },
   "asset_4f2c1ba182903796": {
     "kind": "image",
@@ -1889,12 +2105,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 784,
-    "height": 1536
+    "height": 1536,
+    "flexible": true
   },
   "asset_52be106302fc9ab4": {
     "kind": "image",
@@ -2057,12 +2276,15 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 300,
-    "height": 400
+    "height": 400,
+    "flexible": true
   },
   "asset_1f66db15b93c020d": {
     "kind": "image",
@@ -2071,11 +2293,389 @@
     "mimes": [
       "image/jpeg",
       "image/png",
-      "image/webp"
+      "image/webp",
+      "video/mp4",
+      "video/webm"
     ],
     "companions": [],
     "complex": false,
     "width": 300,
-    "height": 400
+    "height": 400,
+    "flexible": true
+  },
+  "asset_4f2cebcc959a5abf": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/orb-detail/recipe-video-20261201/recipe-ui-1080p.mp4",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_4533ddc8b3d50254": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/orb-detail/calendar-video-20261201/calendar-alpha-1080p.webm",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_9c257fffc0ee83c8": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-go-detail/videos-720p-20261201/sos-gold-codewaves-transparent.webm",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_5723108ad6847863": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-go-detail/videos-720p-20261201/voice-transparent.webm",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_232188be390891f6": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-go-detail/transfer-video-20261208/ola-to-go-transfer-4s-v4.mp4",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_ffdf5cbbf1ff2d17": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/tablet-detail/reading-design-20261202/tablet-turn-transparent.webm",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_1844abe25ab45c7a": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/print-detail/videos-20261201/imagime-story-r3-720p.mp4",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_40dd913d078f8fdd": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/print-detail/videos-20261201/hardcover-close-center-r2-720p.mp4",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_1ebf7d5ab4ccf2f2": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-detail/projection-video-20261126/projection-final-1080-transparent.webm",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_9a5f024165d69f37": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-detail/character-composite-20261202/character-rotation.webm",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_11227fb5e2912161": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/tablet-detail/videos-20261201/classic-stories-720p-transparent.webm",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_0e98cd78902c1773": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/tablet-detail/videos-20261201/imagime-720p.mp4",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_52c509a8ad882315": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-go-detail/videos-720p-20261201/weather-transparent.webm",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_34b3aede365d9e46": {
+    "kind": "video",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-go-detail/videos-720p-20261201/dock-front-flash-transparent.webm",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_e650abfb45f37a0f": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/print-detail/specifications-20261201/book-angle-reference.png",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_b5d6d64a6cf27b95": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/tablet-detail/branching-20261201/forest-tablet.png",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_3769f79088f4f0ea": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-go-detail/cutout-20261202/ola-and-go-transparent.png",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_bfb51a155fbe2ed5": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-detail/generated/ola-hero-b-original-cutout-20261119.png",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_ad6490416e31357e": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-detail/lighting-20261126/conversation-front-bright.png",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_621edc0e53bebe35": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-scenes-20261126/conversation-neutral.png",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_ad66132108f14efa": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/tablet-detail/adfree-20261201/side-reading.png",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_68344d78888c38d9": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/orb-detail/photo-frame-ui-20261208/family-1.jpg",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_b8406137f822bd54": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/orb-detail/photo-frame-ui-20261208/family-2.jpg",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_c00c514fed7261bc": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/orb-detail/photo-frame-ui-20261208/family-3.jpg",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_04c9fb6a10155543": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
   }
 }

@@ -14,15 +14,15 @@ export function uploadProfiles(media: ContentSnapshot['media'], websiteOrigin: s
   const active = Object.entries(profiles).filter(([key]) => isActiveBrandContentField(`media.${key}.assetId`));
   return active.map(([key, value]) => {
     const presentation = mediaPresentation(key);
-    return { key, pages: mediaPageKeys(key), ...presentation, kind: value.kind, profile: value.profile,
+    return { key, pages: mediaPageKeys(key), ...presentation, kind: media[key]?.displayKind ?? value.kind, profile: value.profile,
       label: `${presentation.group} · ${presentation.title}`,
       hidden: Boolean(media[key]?.hidden), published: Boolean(published && media[key]),
       previewUrl: media[key]?.hidden ? null : preview(key), posterUrl: value.kind === 'video' && value.companions.length ? preview(value.companions[0]) : null,
       previewSource: media[key]?.hidden ? '已從官網移除' : published && media[key] ? '官網目前素材' : '原始參考素材',
-      maxBytes: Math.min(hostCap, value.kind === 'image' ? 20971520 : 52428800), mimes: value.mimes as string[],
+      maxBytes: Math.min(hostCap, 'flexible' in value && value.flexible ? 52428800 : value.kind === 'image' ? 20971520 : 52428800), mimes: value.mimes as string[],
       companions: value.companions.map(companion => mediaPresentation(companion).title),
       reason: 'readOnlyReason' in value ? value.readOnlyReason : null,
-      constraints: 'duration' in value ? `${value.width}:${value.height}；${value.duration === null ? '最長 600 秒' : value.duration + ' 秒（±1/24秒）'}；${value.codec}` : `${'width' in value ? `${value.width}:${value.height}；` : ''}JPEG / PNG / WebP`,
+      constraints: 'flexible' in value && value.flexible ? '圖片或影片可互換；保留原始比例；圖片最多 20 MiB，影片最多 50 MiB / 600 秒（受儲存上限限制）' : 'duration' in value ? `${value.width}:${value.height}；${value.duration === null ? '最長 600 秒' : value.duration + ' 秒（±1/24秒）'}；${value.codec}` : `${'width' in value ? `${value.width}:${value.height}；` : ''}JPEG / PNG / WebP`,
     };
   });
 }

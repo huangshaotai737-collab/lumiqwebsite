@@ -53,6 +53,8 @@ export default function HomeImage({wideSource, wideMinWidth = 768, ...input}: Im
   const lowOnly = Boolean(media && (!media.prepared || decoded !== src) && low);
   return <RecoverableImage
     {...input} key={`${typeof src === 'string' ? src : src.toString()}-${lowOnly}`} src={lowOnly ? low! : src} alt={input.alt} home preview={preview}
+    data-cms-path={typeof chosen==="string"?cms.field(chosen):undefined}
+    style={{...input.style,...(typeof chosen==="string"?cms.placement(chosen):{})}}
     loading={media ? "eager" : input.loading}
     data-home-source={typeof src === "string" ? src : undefined}
     data-home-quality={lowOnly ? "480" : "full"}

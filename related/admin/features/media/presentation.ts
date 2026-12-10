@@ -3,6 +3,33 @@ import locations from './locations.json';
 import { pageLabel } from '@/features/content/editor-labels';
 
 const titles: Record<string, string> = {
+  "book-angle-reference": "Print 精裝書角度展示",
+  "forest-tablet": "Tablet 森林故事互動畫面",
+  "ola-and-go-transparent": "Ola 與 Go 組合展示",
+  "ola-hero-b-original-cutout-20261119": "Ola 新版主視覺",
+  "conversation-front-bright": "Ola 對話展示",
+  "conversation-neutral": "Ola 日常對話情境",
+  "tablet-active-story-time-back-muted-20261001": "Tablet 共讀情境",
+  "side-reading": "Tablet 安心閱讀畫面",
+  "family-1": "Orb 家庭相簿照片 1",
+  "family-2": "Orb 家庭相簿照片 2",
+  "family-3": "Orb 家庭相簿照片 3",
+
+  "recipe-ui-1080p": "Orb 食譜操作影片",
+  "calendar-alpha-1080p": "Orb 行事曆影片",
+  "sos-gold-codewaves-transparent": "Go 緊急警報影片",
+  "voice-transparent": "Go 語音互動影片",
+  "ola-to-go-transfer-4s-v4": "Ola 與 Go 角色轉移影片",
+  "tablet-turn-transparent": "Tablet 正反面旋轉影片",
+  "imagime-story-r3-720p": "Print 故事影片",
+  "hardcover-close-center-r2-720p": "Print 精裝細節影片",
+  "projection-final-1080-transparent": "Ola 全息投影影片",
+  "character-rotation": "Ola 角色旋轉影片",
+  "classic-stories-720p-transparent": "Tablet 經典故事影片",
+  "imagime-720p": "Tablet 互動故事影片",
+  "weather-transparent": "Go 天氣資訊影片",
+  "dock-front-flash-transparent": "Go 充電同步影片",
+
   'character-gold': '金髮角色示範', 'character-blue': '藍髮角色示範',
   'six-friends': '六位角色朋友合照',
   'zh-hant-learn': '繁中・親子共讀',

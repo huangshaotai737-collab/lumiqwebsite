@@ -51,7 +51,8 @@ export function validateContentSnapshot(
     const path = field.path.replace(/\.kind$/, '.hidden');
     return { path, type: 'boolean', maxLength: null, icuSignature: null, optionalGroup: path };
   });
-  const rules = [...fields, ...visibilityRules];
+  const kindRules:ContentRule[]=fields.filter(f=>/^media\.[^.]+\.kind$/.test(f.path)).map(f=>({path:f.path.replace(/\.kind$/,'.displayKind'),type:'string',maxLength:5,icuSignature:null,optionalGroup:f.path.replace(/\.kind$/,'.displayKind')}));
+  const rules = [...fields, ...visibilityRules,...kindRules];
   const expected = new Map(rules.map(field => [field.path, field]));
   const values = new Map<string, unknown>();
   const seen = new Set<object>();
@@ -59,6 +60,10 @@ export function validateContentSnapshot(
     if (depth > 20 || (value && typeof value === 'object' && seen.has(value))) { issue(path, 'Invalid recursive content'); return; }
     if (value !== null && typeof value === 'object') {
       if (!Array.isArray(value) && !ownObject(value)) { issue(path, 'Expected JSON content'); return; }
+      if (/^media\.[^.]+\.placement$/.test(path) && expected.has(path.replace(/\.placement$/, '.kind'))) {
+        if (!ownObject(value) || Object.keys(value).sort().join(',') !== 'scale,x,y' || ![value.x,value.y,value.scale].every(v=>typeof v==='number' && Number.isFinite(v)) || Math.abs(Number(value.x))>100 || Math.abs(Number(value.y))>100 || Number(value.scale)<.2 || Number(value.scale)>3) issue(path,'Invalid media placement');
+        return;
+      }
       if (/^products\.[^.]+\.price$/.test(path)) {
         values.set(path, value);
         const productId = path.split('.')[1];
@@ -108,6 +113,7 @@ export function validateContentSnapshot(
       catch { issue(field.path, 'Invalid ICU message'); }
     }
     if (/<\/?(?:script|style|iframe|object|embed)\b|(?:javascript|vbscript|data)\s*:/i.test(value)) issue(field.path, 'Unsafe content');
+    if(field.path.endsWith('.displayKind') && !['image','video'].includes(value)) issue(field.path,'Invalid media type');
     if (field.path.endsWith('.contentStatus') && !['pending_brand_confirmation', 'confirmed'].includes(value)) issue(field.path, 'Unknown content status');
     if ((field.path.startsWith('media.') && field.path.endsWith('.url')) || /^products\.[^.]+\.image$/.test(field.path)) {
       if (!safeContentUrl(value, true, options.allowedStorageOrigins)) issue(field.path, 'Media URL is not allowed');

@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect, useRef, useState, type ReactNode} from "react";
-import Image from "next/image";
+import Image from "@/components/content/ContentImage";
 import {ArrowLeft, ArrowRight} from "lucide-react";
 import styles from "./ProductSceneCarousel.module.css";
 

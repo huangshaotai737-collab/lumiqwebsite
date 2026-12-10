@@ -1,6 +1,6 @@
 "use client";
 import {useLocale, useTranslations} from "next-intl";
-import Image from "next/image";
+import Image from "@/components/content/ContentImage";
 import {Route, House} from "lucide-react";
 import styles from "./TabletDetailBranching.module.css";
 

@@ -82,7 +82,7 @@ export default function TabletDetail() {
         preview: index === 0 ? <Image src={angle} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 50vw" style={{objectFit:"contain",padding:"var(--tablet-preview-inset, 5%)"}}/> : undefined,
         mediaPath: experience.slot && `media.${experience.slot}.assetId`,
         media: index === 2 ? (active:boolean)=><TabletDetailBranching active={active}/> : index === 3
-          ? (active:boolean)=><TabletDetailAdFree active={active} label={brand("stories.story4Title")}><Image src={adFreeImage.assetId || adFreeImage.hidden ? adFreeImage.url : "/assets/tablet-detail/adfree-20261201/side-reading.png"} alt={detail("adFreeAlt")} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit:"contain"}}/></TabletDetailAdFree>
+          ? (active:boolean)=><TabletDetailAdFree active={active} label={brand("stories.story4Title")}><Image data-cms-path="media.asset_27bcf70b57b916d5.assetId" src={adFreeImage.assetId || adFreeImage.hidden ? adFreeImage.url : "/assets/tablet-detail/adfree-20261201/side-reading.png"} alt={detail("adFreeAlt")} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit:"contain"}}/></TabletDetailAdFree>
           : experience.video && cms.url(experience.image) === experience.image
           ? (active:boolean)=><ProductFeatureVideo src={`/assets/tablet-detail/videos-20261201/${experience.video}`} poster={`/assets/tablet-detail/videos-20261201/${experience.poster}`} label={brand(`stories.story${index + 1}Title`)} active={active} fit={index === 0 ? "contain" : "cover"}/>
           : <Image src={experience.image} alt={experience.alt} fill sizes="(max-width: 760px) 88vw, 58vw" style={{objectFit: "contain"}}/>,

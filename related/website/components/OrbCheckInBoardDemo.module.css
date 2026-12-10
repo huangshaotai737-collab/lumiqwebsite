@@ -1,0 +1,726 @@
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #ffffff;
+  overflow: hidden;
+  user-select: none;
+  container-type: inline-size;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ink: #1e2430;
+  --muted: #6c7482;
+  --subtle: #969eab;
+  --border: #eceef2;
+  --accent-orange: #df772d;
+  --grad: linear-gradient(135deg, #f39a4e 0%, #de6fa5 52%, #9774f2 100%);
+}
+
+.frameImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.screen {
+  position: absolute;
+  left: 19.74%;
+  top: 20.56%;
+  width: 60.42%;
+  height: 58.8%;
+  background: #fbfbfd;
+  display: grid;
+  grid-template-columns: 10.6% 1fr;
+  overflow: hidden;
+  font-family: "Lumiq Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 0.08cqw rgba(23, 36, 56, 0.06);
+}
+
+/* Left sidebar matching reference */
+.sidebar {
+  background: #ffffff;
+  border-right: 0.08cqw solid var(--border);
+  padding: 1.35cqw 0.5cqw 1.2cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brandMark {
+  font-size: 0.96cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.navList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55cqw;
+}
+
+.navItem {
+  width: 100%;
+  padding: 0.52cqw 0.2cqw;
+  border-radius: 0.78cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.24cqw;
+  color: #4c5564;
+  font-size: 0.62cqw;
+  font-weight: 550;
+  line-height: 1.1;
+}
+
+.navIcon {
+  width: 1.3cqw;
+  height: 1.3cqw;
+  display: grid;
+  place-items: center;
+}
+
+.navIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.navItemActive {
+  position: relative;
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 650;
+  box-shadow: 0 0.2cqw 0.7cqw rgba(151, 116, 242, 0.14);
+}
+
+.navItemActive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 0.1cqw;
+  border-radius: inherit;
+  background: var(--grad);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Main workspace filling the whole screen cleanly */
+.main {
+  padding: 1.35cqw 1.75cqw 1.35cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95cqw;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Top bar */
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  flex: 0 0 auto;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.72cqw;
+  min-width: 0;
+}
+
+.headerIcon {
+  width: 2.05cqw;
+  height: 2.05cqw;
+  flex: 0 0 auto;
+}
+
+.headerTitle {
+  font-size: 1.48cqw;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 0.85cqw;
+  flex: 0 0 auto;
+}
+
+.statusMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  color: var(--ink);
+}
+
+.wifiIcon {
+  width: 1.15cqw;
+  height: 1.15cqw;
+}
+
+.clock {
+  font-size: 1.18cqw;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  font-size: 0.78cqw;
+  color: var(--muted);
+}
+
+.pointsBadge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36cqw;
+  padding: 0.38cqw 0.88cqw;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.92cqw;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0.16cqw 0.6cqw rgba(151, 116, 242, 0.12);
+}
+
+.pointsBadge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 0.09cqw;
+  border-radius: inherit;
+  background: var(--grad);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.pointsStar {
+  width: 1cqw;
+  height: 1cqw;
+  flex: 0 0 auto;
+}
+
+.pointsRoller {
+  display: inline-block;
+  height: 1.08em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.pointsTrack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08em;
+  transform: translateY(0%);
+}
+
+/* Full-width large tasks card filling the main area */
+.tasksCard {
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+  border: 0.09cqw solid var(--border);
+  border-radius: 1.25cqw;
+  padding: 1.05cqw 1.35cqw;
+  box-shadow: 0 0.25cqw 0.95cqw rgba(23, 36, 56, 0.035);
+  display: flex;
+  flex-direction: column;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85cqw;
+  flex: 0 0 auto;
+}
+
+.cardTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  font-size: 1.05cqw;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.cardIcon {
+  width: 1.22cqw;
+  height: 1.22cqw;
+}
+
+.cardAction {
+  font-size: 0.84cqw;
+  font-weight: 600;
+  color: var(--accent-orange);
+}
+
+/* Task viewport showing 3 large rows cleanly with 4th sliding in */
+.taskViewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+}
+
+.taskRow {
+  position: relative;
+  height: 4.95cqw;
+  flex: 0 0 auto;
+  padding: 0 1.35cqw;
+  border-radius: 1.02cqw;
+  background: #ffffff;
+  border: 0.1cqw solid #e9ecf1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  box-shadow: 0 0.15cqw 0.55cqw rgba(23, 36, 56, 0.03);
+  will-change: transform, opacity;
+}
+
+.taskLeft {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  min-width: 0;
+}
+
+.checkCircle {
+  position: relative;
+  width: 2.35cqw;
+  height: 2.35cqw;
+  border-radius: 50%;
+  border: 0.15cqw solid #cfd5df;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.checkFill {
+  position: absolute;
+  inset: -0.15cqw;
+  border-radius: 50%;
+  background: var(--grad);
+  opacity: 0;
+  transform: scale(0.86);
+  box-shadow: 0 0.25cqw 0.85cqw rgba(222, 111, 165, 0.35);
+}
+
+.checkSvg {
+  position: relative;
+  z-index: 1;
+  width: 1.3cqw;
+  height: 1.3cqw;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+}
+
+.taskDot {
+  width: 0.54cqw;
+  height: 0.54cqw;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.dotOrange { background: #f28c43; }
+.dotPink { background: #e06b9a; }
+.dotPurple { background: #9a6cf0; }
+
+.taskMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12cqw;
+  min-width: 0;
+}
+
+.taskName {
+  font-size: 1.24cqw;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskSub {
+  font-size: 0.78cqw;
+  color: var(--subtle);
+  line-height: 1.1;
+}
+
+.taskRight {
+  display: flex;
+  align-items: center;
+  gap: 0.65cqw;
+  flex: 0 0 auto;
+}
+
+.doneTag {
+  font-size: 0.84cqw;
+  font-weight: 650;
+  color: #cf6b96;
+  opacity: 0;
+  transform: translateX(0.35cqw);
+}
+
+.taskPoints {
+  padding: 0.38cqw 0.92cqw;
+  border-radius: 999px;
+  background: #fdf3ea;
+  color: var(--accent-orange);
+  font-size: 0.98cqw;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bottom score & completion display bar */
+.bottomScoreDock {
+  position: relative;
+  height: 5.55cqw;
+  flex: 0 0 auto;
+  border-radius: 1.2cqw;
+  background: #ffffff;
+  border: 0.09cqw solid var(--border);
+  box-shadow: 0 0.25cqw 0.95cqw rgba(23, 36, 56, 0.035);
+  overflow: hidden;
+}
+
+/* Idle progress view filling the bottom bar */
+.scoreProgressLayer {
+  position: absolute;
+  inset: 0;
+  padding: 0 1.45cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5cqw;
+}
+
+.progressLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.85cqw;
+  flex: 0 0 auto;
+}
+
+.progressIconBox {
+  width: 2.75cqw;
+  height: 2.75cqw;
+  border-radius: 0.82cqw;
+  background: #faf6fc;
+  display: grid;
+  place-items: center;
+}
+
+.progressIconBox svg {
+  width: 1.55cqw;
+  height: 1.55cqw;
+}
+
+.progressLabelGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14cqw;
+}
+
+.progressTitle {
+  font-size: 1.02cqw;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.progressSub {
+  font-size: 0.76cqw;
+  color: var(--muted);
+}
+
+.progressCenter {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38cqw;
+}
+
+.progressTrack {
+  height: 0.68cqw;
+  border-radius: 999px;
+  background: #eff1f6;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--grad);
+  transform-origin: left center;
+  transform: scaleX(0.6);
+}
+
+.progressRight {
+  display: flex;
+  align-items: center;
+  gap: 0.72cqw;
+  flex: 0 0 auto;
+}
+
+.progressDelta {
+  font-size: 1.48cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(0.35cqw) scale(0.92);
+}
+
+.progressScoreText {
+  font-size: 1.45cqw;
+  font-weight: 750;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 0.25cqw;
+}
+
+.progressScoreTotal {
+  font-size: 0.88cqw;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+/* Active 4.4s loop animation (GPU transform/opacity/stroke only) */
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-active="true"] .taskHero {
+    animation: heroTaskCycle 4.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .checkFill {
+    animation: checkFillCycle 4.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .checkSvg {
+    animation: checkDrawCycle 4.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .doneTag {
+    animation: doneTagCycle 4.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .taskShift {
+    animation: taskShiftUpCycle 4.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .progressDelta {
+    animation: deltaPopCycle 4.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .pointsTrack {
+    animation: pointsRollCycle 4.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .pointsBadge {
+    animation: badgePulseCycle 4.4s var(--ease-out) infinite;
+  }
+
+  .stage[data-active="true"] .progressFill {
+    animation: barAdvanceCycle 4.4s var(--ease-out) infinite;
+  }
+}
+
+@keyframes heroTaskCycle {
+  0%, 18% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    border-color: #e9ecf1;
+    background: #ffffff;
+  }
+  24% {
+    opacity: 1;
+    transform: translateY(0) scale(0.985);
+    border-color: #e79bc5;
+    background: #fff9f6;
+  }
+  34% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    border-color: #e79bc5;
+    background: #fff9f6;
+  }
+  45%, 86% {
+    opacity: 0;
+    transform: translateY(-0.8cqw) scale(0.96);
+    border-color: #e79bc5;
+    background: #fff9f6;
+  }
+  94%, 100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    border-color: #e9ecf1;
+    background: #ffffff;
+  }
+}
+
+@keyframes checkFillCycle {
+  0%, 18% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  26%, 86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes checkDrawCycle {
+  0%, 20% {
+    stroke-dashoffset: 22;
+  }
+  30%, 86% {
+    stroke-dashoffset: 0;
+  }
+  92%, 100% {
+    stroke-dashoffset: 22;
+  }
+}
+
+@keyframes doneTagCycle {
+  0%, 21% {
+    opacity: 0;
+    transform: translateX(0.35cqw);
+  }
+  28%, 38% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  45%, 100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+@keyframes taskShiftUpCycle {
+  0%, 39% {
+    transform: translateY(0);
+  }
+  51%, 86% {
+    transform: translateY(-5.75cqw);
+  }
+  95%, 100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes deltaPopCycle {
+  0%, 38% {
+    opacity: 0;
+    transform: translateY(0.35cqw) scale(0.92);
+  }
+  47%, 70% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82%, 100% {
+    opacity: 0;
+    transform: translateY(-0.25cqw) scale(0.96);
+  }
+}
+
+@keyframes pointsRollCycle {
+  0%, 44% {
+    transform: translateY(0%);
+  }
+  54%, 86% {
+    transform: translateY(-50%);
+  }
+  95%, 100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes badgePulseCycle {
+  0%, 44% {
+    transform: scale(1);
+  }
+  51% {
+    transform: scale(1.06);
+  }
+  60%, 100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes barAdvanceCycle {
+  0%, 44% {
+    transform: scaleX(0.6);
+  }
+  58%, 86% {
+    transform: scaleX(0.675);
+  }
+  95%, 100% {
+    transform: scaleX(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkFill {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .checkSvg {
+    stroke-dashoffset: 0;
+  }
+  .doneTag {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .progressDelta {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .pointsTrack {
+    transform: translateY(-50%);
+  }
+  .progressFill {
+    transform: scaleX(0.675);
+  }
+}

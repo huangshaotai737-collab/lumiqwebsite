@@ -230,6 +230,18 @@
       {
         "kind": "ProductFeatureVideo",
         "property": "src",
+        "source": "\"/assets/ola-go-detail/transfer-video-20261208/ola-to-go-transfer-4s-v4.mp4\"",
+        "alt": null
+      },
+      {
+        "kind": "ProductFeatureVideo",
+        "property": "poster",
+        "source": "\"/assets/ola-go-detail/transfer-video-20261208/ola-to-go-transfer-poster.png\"",
+        "alt": null
+      },
+      {
+        "kind": "ProductFeatureVideo",
+        "property": "src",
         "source": "{`/assets/ola-go-detail/videos-720p-20261201/${video}-transparent.webm`}",
         "alt": null
       },
@@ -596,6 +608,12 @@
       "cms.url(props.src)": 1
     },
     "uses": [
+      {
+        "kind": "video",
+        "property": "src",
+        "source": "{String(src)}",
+        "alt": null
+      },
       {
         "kind": "Image",
         "property": "src",

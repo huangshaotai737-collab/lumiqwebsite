@@ -29164,7 +29164,7 @@ const fields9: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.en.BrandOlaGoDetail",
-    "initialValue": "Record a thought with one touch, and interact with friends and your character."
+    "initialValue": "Press once to record, play back anytime, and browse your voice notes."
   },
   {
     "path": "messages.en.BrandOlaGoDetail.features.charging",
@@ -29681,7 +29681,7 @@ const fields9: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.zh-hant.BrandOlaGoDetail",
-    "initialValue": "按一下錄下聲音，記下沿途的想法，也能與朋友及角色互動。"
+    "initialValue": "按一下即可錄音、隨時回聽，也能整理並查看語音筆記。"
   },
   {
     "path": "messages.zh-hant.BrandOlaGoDetail.features.charging",
@@ -30200,7 +30200,7 @@ const fields10: readonly (ContentField & {optionalGroup:string})[] = [
     "editable": true,
     "owner": "snapshot",
     "optionalGroup": "messages.ja.BrandOlaGoDetail",
-    "initialValue": "ワンタッチで思いついたことを録音。友人やキャラクターとの交流にも。"
+    "initialValue": "ワンタッチで録音し、いつでも聞き返し。音声メモの確認もかんたんです。"
   },
   {
     "path": "messages.ja.BrandOlaGoDetail.features.charging",
@@ -34423,6 +34423,2208 @@ const fields11: readonly (ContentField & {optionalGroup:string})[] = [
   },
   {
     "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_e650abfb45f37a0f",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_e650abfb45f37a0f",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_e650abfb45f37a0f",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_e650abfb45f37a0f.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_e650abfb45f37a0f",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_e650abfb45f37a0f.url",
+    "type": "string",
+    "initialValue": "/assets/print-detail/specifications-20261201/book-angle-reference.png"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_e650abfb45f37a0f",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_e650abfb45f37a0f.alt",
+    "type": "string",
+    "initialValue": "Print 精裝書角度展示"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_e650abfb45f37a0f",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_e650abfb45f37a0f.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_e650abfb45f37a0f",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_e650abfb45f37a0f.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_b5d6d64a6cf27b95",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_b5d6d64a6cf27b95",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_b5d6d64a6cf27b95",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_b5d6d64a6cf27b95.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_b5d6d64a6cf27b95",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_b5d6d64a6cf27b95.url",
+    "type": "string",
+    "initialValue": "/assets/tablet-detail/branching-20261201/forest-tablet.png"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_b5d6d64a6cf27b95",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_b5d6d64a6cf27b95.alt",
+    "type": "string",
+    "initialValue": "Tablet 森林故事互動畫面"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_b5d6d64a6cf27b95",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_b5d6d64a6cf27b95.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_b5d6d64a6cf27b95",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_b5d6d64a6cf27b95.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_3769f79088f4f0ea",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_3769f79088f4f0ea",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_3769f79088f4f0ea",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_3769f79088f4f0ea.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_3769f79088f4f0ea",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_3769f79088f4f0ea.url",
+    "type": "string",
+    "initialValue": "/assets/ola-go-detail/cutout-20261202/ola-and-go-transparent.png"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_3769f79088f4f0ea",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_3769f79088f4f0ea.alt",
+    "type": "string",
+    "initialValue": "Ola 與 Go 組合展示"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_3769f79088f4f0ea",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_3769f79088f4f0ea.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_3769f79088f4f0ea",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_3769f79088f4f0ea.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_bfb51a155fbe2ed5",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_bfb51a155fbe2ed5",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_bfb51a155fbe2ed5",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_bfb51a155fbe2ed5.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_bfb51a155fbe2ed5",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_bfb51a155fbe2ed5.url",
+    "type": "string",
+    "initialValue": "/assets/ola-detail/generated/ola-hero-b-original-cutout-20261119.png"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_bfb51a155fbe2ed5",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_bfb51a155fbe2ed5.alt",
+    "type": "string",
+    "initialValue": "Ola 新版主視覺"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_bfb51a155fbe2ed5",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_bfb51a155fbe2ed5.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_bfb51a155fbe2ed5",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_bfb51a155fbe2ed5.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_ad6490416e31357e",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ad6490416e31357e",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_ad6490416e31357e",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ad6490416e31357e.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_ad6490416e31357e",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_ad6490416e31357e.url",
+    "type": "string",
+    "initialValue": "/assets/ola-detail/lighting-20261126/conversation-front-bright.png"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_ad6490416e31357e",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_ad6490416e31357e.alt",
+    "type": "string",
+    "initialValue": "Ola 對話展示"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_ad6490416e31357e",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ad6490416e31357e.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_ad6490416e31357e",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ad6490416e31357e.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_621edc0e53bebe35",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_621edc0e53bebe35",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_621edc0e53bebe35",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_621edc0e53bebe35.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_621edc0e53bebe35",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_621edc0e53bebe35.url",
+    "type": "string",
+    "initialValue": "/assets/ola-scenes-20261126/conversation-neutral.png"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_621edc0e53bebe35",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_621edc0e53bebe35.alt",
+    "type": "string",
+    "initialValue": "Ola 日常對話情境"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_621edc0e53bebe35",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_621edc0e53bebe35.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_621edc0e53bebe35",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_621edc0e53bebe35.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_04c9fb6a10155543",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_04c9fb6a10155543",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_04c9fb6a10155543",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_04c9fb6a10155543.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_04c9fb6a10155543",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_04c9fb6a10155543.url",
+    "type": "string",
+    "initialValue": "/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_04c9fb6a10155543",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_04c9fb6a10155543.alt",
+    "type": "string",
+    "initialValue": "Tablet 共讀情境"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_04c9fb6a10155543",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_04c9fb6a10155543.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_04c9fb6a10155543",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_04c9fb6a10155543.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ad66132108f14efa",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ad66132108f14efa",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ad66132108f14efa",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ad66132108f14efa.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ad66132108f14efa",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_ad66132108f14efa.url",
+    "type": "string",
+    "initialValue": "/assets/tablet-detail/adfree-20261201/side-reading.png"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ad66132108f14efa",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_ad66132108f14efa.alt",
+    "type": "string",
+    "initialValue": "Tablet 安心閱讀畫面"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ad66132108f14efa",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ad66132108f14efa.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ad66132108f14efa",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ad66132108f14efa.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_68344d78888c38d9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_68344d78888c38d9",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_68344d78888c38d9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_68344d78888c38d9.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_68344d78888c38d9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_68344d78888c38d9.url",
+    "type": "string",
+    "initialValue": "/assets/orb-detail/photo-frame-ui-20261208/family-1.jpg"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_68344d78888c38d9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_68344d78888c38d9.alt",
+    "type": "string",
+    "initialValue": "Orb 家庭相簿照片 1"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_68344d78888c38d9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_68344d78888c38d9.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_68344d78888c38d9",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_68344d78888c38d9.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_b8406137f822bd54",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_b8406137f822bd54",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_b8406137f822bd54",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_b8406137f822bd54.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_b8406137f822bd54",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_b8406137f822bd54.url",
+    "type": "string",
+    "initialValue": "/assets/orb-detail/photo-frame-ui-20261208/family-2.jpg"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_b8406137f822bd54",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_b8406137f822bd54.alt",
+    "type": "string",
+    "initialValue": "Orb 家庭相簿照片 2"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_b8406137f822bd54",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_b8406137f822bd54.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_b8406137f822bd54",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_b8406137f822bd54.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_c00c514fed7261bc",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_c00c514fed7261bc",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_c00c514fed7261bc",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_c00c514fed7261bc.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_c00c514fed7261bc",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_c00c514fed7261bc.url",
+    "type": "string",
+    "initialValue": "/assets/orb-detail/photo-frame-ui-20261208/family-3.jpg"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_c00c514fed7261bc",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_c00c514fed7261bc.alt",
+    "type": "string",
+    "initialValue": "Orb 家庭相簿照片 3"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_c00c514fed7261bc",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_c00c514fed7261bc.kind",
+    "type": "string",
+    "fixedValue": "image"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_c00c514fed7261bc",
+    "owner": "snapshot",
+    "mediaPurpose": "image",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_c00c514fed7261bc.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_11227fb5e2912161",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_11227fb5e2912161",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_11227fb5e2912161",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_11227fb5e2912161.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_11227fb5e2912161",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_11227fb5e2912161.url",
+    "type": "string",
+    "initialValue": "/assets/tablet-detail/videos-20261201/classic-stories-720p-transparent.webm"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_11227fb5e2912161",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_11227fb5e2912161.alt",
+    "type": "string",
+    "initialValue": "classic-stories-720p-transparent"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_11227fb5e2912161",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_11227fb5e2912161.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_11227fb5e2912161",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_11227fb5e2912161.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_0e98cd78902c1773",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_0e98cd78902c1773",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_0e98cd78902c1773",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_0e98cd78902c1773.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_0e98cd78902c1773",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_0e98cd78902c1773.url",
+    "type": "string",
+    "initialValue": "/assets/tablet-detail/videos-20261201/imagime-720p.mp4"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_0e98cd78902c1773",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_0e98cd78902c1773.alt",
+    "type": "string",
+    "initialValue": "imagime-720p"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_0e98cd78902c1773",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_0e98cd78902c1773.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_0e98cd78902c1773",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_0e98cd78902c1773.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_52c509a8ad882315",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_52c509a8ad882315",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_52c509a8ad882315",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_52c509a8ad882315.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_52c509a8ad882315",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_52c509a8ad882315.url",
+    "type": "string",
+    "initialValue": "/assets/ola-go-detail/videos-720p-20261201/weather-transparent.webm"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_52c509a8ad882315",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_52c509a8ad882315.alt",
+    "type": "string",
+    "initialValue": "weather-transparent"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_52c509a8ad882315",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_52c509a8ad882315.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_52c509a8ad882315",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_52c509a8ad882315.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_34b3aede365d9e46",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_34b3aede365d9e46",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_34b3aede365d9e46",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_34b3aede365d9e46.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_34b3aede365d9e46",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_34b3aede365d9e46.url",
+    "type": "string",
+    "initialValue": "/assets/ola-go-detail/videos-720p-20261201/dock-front-flash-transparent.webm"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_34b3aede365d9e46",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_34b3aede365d9e46.alt",
+    "type": "string",
+    "initialValue": "dock-front-flash-transparent"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_34b3aede365d9e46",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_34b3aede365d9e46.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_34b3aede365d9e46",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_34b3aede365d9e46.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  }
+];
+const fields12: readonly (ContentField & {optionalGroup:string})[] = [
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4f2cebcc959a5abf",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4f2cebcc959a5abf",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4f2cebcc959a5abf",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4f2cebcc959a5abf.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4f2cebcc959a5abf",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_4f2cebcc959a5abf.url",
+    "type": "string",
+    "initialValue": "/assets/orb-detail/recipe-video-20261201/recipe-ui-1080p.mp4"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4f2cebcc959a5abf",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_4f2cebcc959a5abf.alt",
+    "type": "string",
+    "initialValue": "recipe-ui-1080p"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4f2cebcc959a5abf",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4f2cebcc959a5abf.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4f2cebcc959a5abf",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4f2cebcc959a5abf.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4533ddc8b3d50254",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4533ddc8b3d50254",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4533ddc8b3d50254",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4533ddc8b3d50254.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4533ddc8b3d50254",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_4533ddc8b3d50254.url",
+    "type": "string",
+    "initialValue": "/assets/orb-detail/calendar-video-20261201/calendar-alpha-1080p.webm"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4533ddc8b3d50254",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_4533ddc8b3d50254.alt",
+    "type": "string",
+    "initialValue": "calendar-alpha-1080p"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4533ddc8b3d50254",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4533ddc8b3d50254.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/nest"
+    ],
+    "optionalGroup": "media.asset_4533ddc8b3d50254",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_4533ddc8b3d50254.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_9c257fffc0ee83c8",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9c257fffc0ee83c8",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_9c257fffc0ee83c8",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9c257fffc0ee83c8.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_9c257fffc0ee83c8",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_9c257fffc0ee83c8.url",
+    "type": "string",
+    "initialValue": "/assets/ola-go-detail/videos-720p-20261201/sos-gold-codewaves-transparent.webm"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_9c257fffc0ee83c8",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_9c257fffc0ee83c8.alt",
+    "type": "string",
+    "initialValue": "sos-gold-codewaves-transparent"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_9c257fffc0ee83c8",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9c257fffc0ee83c8.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_9c257fffc0ee83c8",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9c257fffc0ee83c8.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_5723108ad6847863",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_5723108ad6847863",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_5723108ad6847863",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_5723108ad6847863.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_5723108ad6847863",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_5723108ad6847863.url",
+    "type": "string",
+    "initialValue": "/assets/ola-go-detail/videos-720p-20261201/voice-transparent.webm"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_5723108ad6847863",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_5723108ad6847863.alt",
+    "type": "string",
+    "initialValue": "voice-transparent"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_5723108ad6847863",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_5723108ad6847863.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_5723108ad6847863",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_5723108ad6847863.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_232188be390891f6",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_232188be390891f6",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_232188be390891f6",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_232188be390891f6.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_232188be390891f6",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_232188be390891f6.url",
+    "type": "string",
+    "initialValue": "/assets/ola-go-detail/transfer-video-20261208/ola-to-go-transfer-4s-v4.mp4"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_232188be390891f6",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_232188be390891f6.alt",
+    "type": "string",
+    "initialValue": "ola-to-go-transfer-4s-v4"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_232188be390891f6",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_232188be390891f6.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/ola-go"
+    ],
+    "optionalGroup": "media.asset_232188be390891f6",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_232188be390891f6.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ffdf5cbbf1ff2d17",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ffdf5cbbf1ff2d17",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ffdf5cbbf1ff2d17",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ffdf5cbbf1ff2d17.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ffdf5cbbf1ff2d17",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_ffdf5cbbf1ff2d17.url",
+    "type": "string",
+    "initialValue": "/assets/tablet-detail/reading-design-20261202/tablet-turn-transparent.webm"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ffdf5cbbf1ff2d17",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_ffdf5cbbf1ff2d17.alt",
+    "type": "string",
+    "initialValue": "tablet-turn-transparent"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ffdf5cbbf1ff2d17",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ffdf5cbbf1ff2d17.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/tablet"
+    ],
+    "optionalGroup": "media.asset_ffdf5cbbf1ff2d17",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_ffdf5cbbf1ff2d17.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_1844abe25ab45c7a",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_1844abe25ab45c7a",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_1844abe25ab45c7a",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_1844abe25ab45c7a.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_1844abe25ab45c7a",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_1844abe25ab45c7a.url",
+    "type": "string",
+    "initialValue": "/assets/print-detail/videos-20261201/imagime-story-r3-720p.mp4"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_1844abe25ab45c7a",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_1844abe25ab45c7a.alt",
+    "type": "string",
+    "initialValue": "imagime-story-r3-720p"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_1844abe25ab45c7a",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_1844abe25ab45c7a.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_1844abe25ab45c7a",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_1844abe25ab45c7a.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_40dd913d078f8fdd",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_40dd913d078f8fdd",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_40dd913d078f8fdd",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_40dd913d078f8fdd.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_40dd913d078f8fdd",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_40dd913d078f8fdd.url",
+    "type": "string",
+    "initialValue": "/assets/print-detail/videos-20261201/hardcover-close-center-r2-720p.mp4"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_40dd913d078f8fdd",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_40dd913d078f8fdd.alt",
+    "type": "string",
+    "initialValue": "hardcover-close-center-r2-720p"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_40dd913d078f8fdd",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_40dd913d078f8fdd.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/print"
+    ],
+    "optionalGroup": "media.asset_40dd913d078f8fdd",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_40dd913d078f8fdd.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_1ebf7d5ab4ccf2f2",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_1ebf7d5ab4ccf2f2",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_1ebf7d5ab4ccf2f2",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_1ebf7d5ab4ccf2f2.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_1ebf7d5ab4ccf2f2",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_1ebf7d5ab4ccf2f2.url",
+    "type": "string",
+    "initialValue": "/assets/ola-detail/projection-video-20261126/projection-final-1080-transparent.webm"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_1ebf7d5ab4ccf2f2",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_1ebf7d5ab4ccf2f2.alt",
+    "type": "string",
+    "initialValue": "projection-final-1080-transparent"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_1ebf7d5ab4ccf2f2",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_1ebf7d5ab4ccf2f2.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_1ebf7d5ab4ccf2f2",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_1ebf7d5ab4ccf2f2.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_9a5f024165d69f37",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9a5f024165d69f37",
+    "type": "object"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_9a5f024165d69f37",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9a5f024165d69f37.assetId",
+    "type": "assetId"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_9a5f024165d69f37",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_9a5f024165d69f37.url",
+    "type": "string",
+    "initialValue": "/assets/ola-detail/character-composite-20261202/character-rotation.webm"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_9a5f024165d69f37",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": true,
+    "maxLength": 2000,
+    "icuSignature": null,
+    "path": "media.asset_9a5f024165d69f37.alt",
+    "type": "string",
+    "initialValue": "character-rotation"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_9a5f024165d69f37",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9a5f024165d69f37.kind",
+    "type": "string",
+    "fixedValue": "video"
+  },
+  {
+    "pages": [
+      "/products/ola"
+    ],
+    "optionalGroup": "media.asset_9a5f024165d69f37",
+    "owner": "snapshot",
+    "mediaPurpose": "video",
+    "adminOnly": false,
+    "editable": false,
+    "maxLength": null,
+    "icuSignature": null,
+    "path": "media.asset_9a5f024165d69f37.profile",
+    "type": "string",
+    "fixedValue": "product-media"
+  },
+  {
+    "pages": [
       "/about"
     ],
     "optionalGroup": "media.asset_7f3006d2b59646e4",
@@ -35740,9 +37942,7 @@ const fields11: readonly (ContentField & {optionalGroup:string})[] = [
     "path": "media.asset_52be106302fc9ab4.profile",
     "type": "string",
     "fixedValue": "public-content"
-  }
-];
-const fields12: readonly (ContentField & {optionalGroup:string})[] = [
+  },
   {
     "pages": [
       "/products/friends"
@@ -36474,7 +38674,9 @@ const fields12: readonly (ContentField & {optionalGroup:string})[] = [
     "icuSignature": null,
     "path": "media.asset_9c8bf962b5820dd6.assetId",
     "type": "assetId"
-  },
+  }
+];
+const fields13: readonly (ContentField & {optionalGroup:string})[] = [
   {
     "pages": [
       "/products/friends"
@@ -38560,5 +40762,5 @@ const fields12: readonly (ContentField & {optionalGroup:string})[] = [
     "fixedValue": "asset_60e4bc7ccaae7717"
   }
 ];
-export const brandContentFields: readonly (ContentField & {optionalGroup:string})[] = [...fields0,...fields1,...fields2,...fields3,...fields4,...fields5,...fields6,...fields7,...fields8,...fields9,...fields10,...fields11,...fields12];
+export const brandContentFields: readonly (ContentField & {optionalGroup:string})[] = [...fields0,...fields1,...fields2,...fields3,...fields4,...fields5,...fields6,...fields7,...fields8,...fields9,...fields10,...fields11,...fields12,...fields13];
 export const brandContentPolicy: readonly ContentRule[] = brandContentFields;

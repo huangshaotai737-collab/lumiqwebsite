@@ -11,7 +11,7 @@ export const brandOlaGoDetailMessages = {
       },
       "voice": {
         "title": "One-touch voice",
-        "body": "Record a thought with one touch, and interact with friends and your character."
+        "body": "Press once to record, play back anytime, and browse your voice notes."
       },
       "charging": {
         "title": "Charge and sync",
@@ -54,7 +54,7 @@ export const brandOlaGoDetailMessages = {
       },
       "voice": {
         "title": "一鍵語音",
-        "body": "按一下錄下聲音，記下沿途的想法，也能與朋友及角色互動。"
+        "body": "按一下即可錄音、隨時回聽，也能整理並查看語音筆記。"
       },
       "charging": {
         "title": "磁吸充電與同步",
@@ -97,7 +97,7 @@ export const brandOlaGoDetailMessages = {
       },
       "voice": {
         "title": "ワンタッチ音声録音",
-        "body": "ワンタッチで思いついたことを録音。友人やキャラクターとの交流にも。"
+        "body": "ワンタッチで録音し、いつでも聞き返し。音声メモの確認もかんたんです。"
       },
       "charging": {
         "title": "充電と同期",

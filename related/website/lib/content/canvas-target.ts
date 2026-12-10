@@ -8,7 +8,7 @@ export function findCanvasSelection(target: Element, fields: readonly CanvasFiel
   const marked = target.closest('[data-cms-path]');
   if (marked) {
     const paths = canvasCandidates(fields, snapshot, locale, page, {marker: marked.getAttribute('data-cms-path')!});
-    return paths.length ? {element: marked, paths} : null;
+    return paths.length ? {element: target.matches('img,video') ? target : marked, paths} : null;
   }
   if (target instanceof HTMLImageElement) {
     const paths = canvasCandidates(fields, snapshot, locale, page, {src: target.currentSrc || target.src});

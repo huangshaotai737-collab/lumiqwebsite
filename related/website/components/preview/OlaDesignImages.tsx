@@ -2,7 +2,9 @@
 
 import {useEffect, useRef, useState, type CSSProperties, type KeyboardEvent} from "react";
 import {useLocale} from "next-intl";
-import Image from "next/image";
+import {useContentAdapter} from "@/components/content/useContentAdapter";
+import {mediaFieldFor} from "@/lib/content/adapter";
+import Image from "@/components/content/ContentImage";
 import {Plus} from "lucide-react";
 import {useProductVideo} from "../../hooks/useProductVideo";
 import {olaCopy} from "./ola-copy";
@@ -12,6 +14,7 @@ import styles from "./OlaPreview.module.css";
 type DetailSlide = {image:string; overview?:string; alternative?:string; video?:string; projection?:boolean; character?:string; label:string; alt:string; transparent?:boolean};
 
 export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
+  const cms=useContentAdapter();
   const c = olaCopy[useLocale() as Locale];
   const [selected,setSelected] = useState(0);
   const [expanded,setExpanded] = useState<number|null>(null);
@@ -38,7 +41,10 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
     video.setAttribute("x5-video-player-fullscreen", "false");
     video.setAttribute("x-webkit-airplay", "deny");
   },[selected,playingDemo]);
-  useProductVideo(movie,playingDemo,playingDemo ? slides[selected].video || "" : "",restartOnEnter);
+  const movieSource=slides[selected].video||"";
+  const movieSlot=cms.media(movieSource);
+  const movieIsImage=(movieSlot?.displayKind??movieSlot?.kind)==='image';
+  useProductVideo(movie,playingDemo&&!movieIsImage,playingDemo&&!movieIsImage ? cms.url(movieSource) : "",restartOnEnter);
   const slide = slides[selected];
   const ready = [slide.image,slide.alternative,slide.character].every(src=>!src || loaded[src]);
 
@@ -85,9 +91,9 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
       <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>
         {slides.map((slide,index)=><div key={slide.label} id={`detail-panel-${index}`} role="region" aria-labelledby={`detail-tab-${index}`} aria-hidden={selected!==index} className={styles.detailImage} data-active={selected===index} data-revealed={selected===index&&revealed} data-projection={slide.projection} data-character={index===2} data-video={!!slide.video} data-voice={index===1}>
           <div className={styles.detailProduct}>
-            {slide.overview && !playingDemo && selected === index ? <Image className={styles.completeDevice} src={slide.overview} alt={slide.alt} fill sizes="(max-width:600px) 84vw, 42vw"/> : slide.video ? (selected===index && <video ref={movie} className={styles.characterMovie} poster={slide.image} muted controls={false} controlsList="nodownload nofullscreen noremoteplayback" tabIndex={-1} loop={!slide.projection} playsInline disablePictureInPicture disableRemotePlayback preload="auto" aria-label={slide.alt}/>) : <><Image className={styles.detailOriginal} src={slide.image} alt={slide.character?"":slide.alt} fill loading="eager" unoptimized={slide.transparent} sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.image)}/>
-            {slide.alternative&&<Image className={styles.detailAlternative} src={slide.alternative} alt="" aria-hidden="true" fill loading="eager" unoptimized sizes="(max-width:600px) 85vw, 70vw" onLoad={()=>markLoaded(slide.alternative!)}/>}
-            {slide.character&&<div className={styles.detailCharacter}><Image src={slide.character} alt={slide.alt} fill loading="eager" unoptimized sizes="(max-width:600px) 60vw, 40vw" onLoad={()=>markLoaded(slide.character!)}/></div>}</>}
+            {slide.overview && !playingDemo && selected === index ? <Image className={styles.completeDevice} src={slide.overview} alt={slide.alt} fill sizes="(max-width:600px) 84vw, 42vw"/> : slide.video ? (selected===index && !cms.hidden(slide.video) && (movieIsImage ? <img data-cms-path={mediaFieldFor(slide.video)} src={cms.url(slide.video)} className={styles.characterMovie} style={{...cms.placement(slide.video),objectFit:"contain"}} alt={slide.alt}/> : <video data-cms-path={mediaFieldFor(slide.video)} style={cms.placement(slide.video)} ref={movie} className={styles.characterMovie} poster={slide.image} muted controls={false} controlsList="nodownload nofullscreen noremoteplayback" tabIndex={-1} loop={!slide.projection} playsInline disablePictureInPicture disableRemotePlayback preload="auto" aria-label={slide.alt}/>)) : <><Image className={styles.detailOriginal} src={slide.image} alt={slide.character?"":slide.alt} fill loading="eager" unoptimized={slide.transparent} sizes="(max-width:600px) 85vw, 70vw" onMediaReady={()=>markLoaded(slide.image)}/>
+            {slide.alternative&&<Image className={styles.detailAlternative} src={slide.alternative} alt="" aria-hidden="true" fill loading="eager" unoptimized sizes="(max-width:600px) 85vw, 70vw" onMediaReady={()=>markLoaded(slide.alternative!)}/>}
+            {slide.character&&<div className={styles.detailCharacter}><Image src={slide.character} alt={slide.alt} fill loading="eager" unoptimized sizes="(max-width:600px) 60vw, 40vw" onMediaReady={()=>markLoaded(slide.character!)}/></div>}</>}
           </div>
           {index===1&&<div className={styles.detailVoice} aria-label={c.speaks} aria-hidden={selected!==1 || !revealed}>
             {[c.bubble1, c.bubble2, c.bubble3].map((message,i)=><p key={message} className={styles.voiceBubble} style={{"--bubble-order":i} as CSSProperties}>{message}</p>)}

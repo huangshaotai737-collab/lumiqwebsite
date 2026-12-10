@@ -4,10 +4,10 @@ import type {ContentSnapshot} from '@/lib/generated/platform/content';
 import {acceptsCanvasMessage,canvasFields,canvasMediaType,isVisualPage,readCanvasSelection,visualPages,type CanvasField} from '@/lib/generated/platform/visual-editor';
 import {pageLabel} from './editor-labels';
 import {savedPreviewHref} from './saved-preview';
-type Props={draftId:string;initialChannel:string;fields:CanvasField[];savedOnly?:boolean;snapshot:ContentSnapshot;websiteOrigin:string|null|undefined;page:string;locale:string;hash:string;busy:boolean;device:'desktop'|'tablet'|'mobile';mode:'edit'|'browse';onDevice:(device:'desktop'|'tablet'|'mobile')=>void;onMode?:(mode:'edit'|'browse')=>void;onPage:(page:string,hash?:string)=>void;onLocale:(locale:string)=>void;onSelect?:(paths:string[])=>void};
+type Props={draftId:string;initialChannel:string;fields:CanvasField[];savedOnly?:boolean;snapshot:ContentSnapshot;websiteOrigin:string|null|undefined;page:string;locale:string;hash:string;busy:boolean;device:'desktop'|'tablet'|'mobile';mode:'edit'|'browse';onDevice:(device:'desktop'|'tablet'|'mobile')=>void;onMode?:(mode:'edit'|'browse')=>void;onPage:(page:string,hash?:string)=>void;onLocale:(locale:string)=>void;onPlacement?:(path:string,value:{x:number;y:number;scale:number})=>void;onSelect?:(paths:string[])=>void};
 const devices={desktop:{width:1440,height:900,label:'電腦'},tablet:{width:820,height:1040,label:'平板'},mobile:{width:390,height:844,label:'手機'}};
 type AppliedPreview={snapshot:ContentSnapshot;mode:string;hash:string;channel:string;revision:number};
-export default function VisualPreview({draftId,initialChannel,fields,savedOnly=false,snapshot,websiteOrigin,page,locale,hash,busy,device,mode,onDevice,onMode,onPage,onLocale,onSelect}:Props){
+export default function VisualPreview({draftId,initialChannel,fields,savedOnly=false,snapshot,websiteOrigin,page,locale,hash,busy,device,mode,onDevice,onMode,onPage,onLocale,onSelect,onPlacement}:Props){
  const [channel,setChannel]=useState(initialChannel),[connection,setConnection]=useState(0),[applied,setApplied]=useState<AppliedPreview|null>(null),[timedOut,setTimedOut]=useState(false);
  const [note,setNote]=useState('正在連接員工預覽…'),[available,setAvailable]=useState(900);
  const frame=useRef<HTMLIFrameElement>(null),stage=useRef<HTMLDivElement>(null),revision=useRef(0);
@@ -26,6 +26,7 @@ export default function VisualPreview({draftId,initialChannel,fields,savedOnly=f
  },[applied,pageFields]);
  const effectiveMode=busy?'edit':mode;
  const connected=applied?.snapshot===snapshot&&applied.mode===effectiveMode&&applied.hash===hash&&applied.channel===channel;
+ const placement=useRef(onPlacement);placement.current=onPlacement;
  const selection=useRef(onSelect),navigation=useRef(onPage),language=useRef(onLocale);
  const reload=()=>{onSelect?.([]);sent.current=null;setChannel(crypto.randomUUID());setConnection(0);setApplied(null);setTimedOut(false);setNote('正在連接員工預覽…');};
  useEffect(()=>{selection.current=onSelect;navigation.current=onPage;language.current=onLocale;},[onSelect,onPage,onLocale]);
@@ -40,6 +41,10 @@ export default function VisualPreview({draftId,initialChannel,fields,savedOnly=f
    const message=event.data;
    if(message.type==='lumiq.visual.ready'){selection.current?.([]);delivered.current.clear();setMediaError(false);sent.current=null;setApplied(null);setConnection(value=>value+1);setTimedOut(false);setNote('正在同步預覽和操作模式…');}
    if(message.type==='lumiq.visual.applied'&&sent.current&&message.revision===sent.current.revision){setApplied(sent.current);setTimedOut(false);setNote(savedOnly?'已連接 · 已保存的草稿':'已連接 · 修改只在預覽中展示');}
+   if(message.type==='lumiq.visual.placement' && !savedOnly && sent.current?.mode==='edit' && message.revision===sent.current.revision && message.page===page && message.locale===locale && pageFields.some(f=>f.path===message.path && f.type==='assetId')){
+    const v=message.value;
+    if(v && [v.x,v.y,v.scale].every(n=>typeof n==='number'&&Number.isFinite(n)) && Math.abs(v.x)<=100 && Math.abs(v.y)<=100 && v.scale>=.2 && v.scale<=3)placement.current?.(message.path.replace(/\.assetId$/,'.placement'),v);
+   }
    const paths=readCanvasSelection(message,page,locale,sent.current);
    if(message.type==='lumiq.visual.select'){
     selection.current?.(paths ?? []);
@@ -50,7 +55,7 @@ export default function VisualPreview({draftId,initialChannel,fields,savedOnly=f
   };
   window.addEventListener('message',receive);
   return()=>window.removeEventListener('message',receive);
- },[channel,websiteOrigin,page,locale,savedOnly]);
+ },[channel,websiteOrigin,page,locale,savedOnly,pageFields]);
  useEffect(()=>{
   if(connected||!websiteOrigin||!channel)return;
   const timeout=setTimeout(()=>setTimedOut(true),8000);
@@ -59,7 +64,7 @@ export default function VisualPreview({draftId,initialChannel,fields,savedOnly=f
  useEffect(()=>{
   if(!connection||!websiteOrigin||!channel)return;
   const pending={channel,revision:++revision.current,snapshot,mode:busy?'edit':mode,hash};sent.current=pending;
-  const timeout=setTimeout(()=>frame.current?.contentWindow?.postMessage({type:'lumiq.visual.update',...pending,fields:pageFields},websiteOrigin),80);
+  const timeout=setTimeout(()=>frame.current?.contentWindow?.postMessage({type:'lumiq.visual.update',...pending,fields:pageFields,canPlace:!savedOnly&&!busy},websiteOrigin),80);
   return()=>clearTimeout(timeout);
  },[snapshot,mode,connection,websiteOrigin,channel,busy,hash,pageFields]);
  useEffect(()=>{
@@ -104,7 +109,7 @@ export default function VisualPreview({draftId,initialChannel,fields,savedOnly=f
    {url?<div className="visual-frame-wrap" style={{width:size.width*scale,height:size.height*scale}}><iframe key={channel} ref={frame} title="官網內容實時預覽" src={url} width={size.width} height={size.height} style={{width:size.width,height:size.height,transform:`scale(${scale})`}} sandbox="allow-scripts allow-same-origin" referrerPolicy="same-origin"/></div>:<div className="visual-connection">{websiteOrigin?'正在準備預覽…':'尚未配置官網預覽地址。下方仍可編輯和保存原有內容。'}</div>}
    {(busy||(url&&!connected))&&<div className="visual-busy">{busy?'正在處理草稿，請稍候…':timedOut?<div className="visual-connection-card" role="status"><h3>官網預覽連線逾時</h3><p>請重新載入預覽。如果仍無法連線，請管理員確認官網與後臺的預覽網址。</p><div><button type="button" onClick={reload}>重新載入預覽</button>{!savedOnly&&<a href={savedPreviewUrl} target="_blank" rel="noopener noreferrer">獨立窗口預覽已保存草稿</a>}</div>{!savedOnly&&<small>你可以繼續編輯和保存目前的修改。</small>}</div>:'正在連接官網預覽…'}</div>}
   </div>
-  <div className="visual-browser-status"><span className={connected?'visual-connected':''}>{note}</span><small>{mode==='edit'?'點擊文字或圖片，在下方編輯':'可以瀏覽頁面和輪播，業務提交已關閉'}</small></div>
+  <div className="visual-browser-status"><span className={connected?'visual-connected':''}>{note}</span><small>{mode==='edit'?'點選素材後拖動位置；拖右下角等比縮放':'可以瀏覽頁面和輪播，業務提交已關閉'}</small></div>
   {mediaError&&<p role="status">部分草稿素材載入失敗，請重新載入預覽。</p>}
  </section>;
 }

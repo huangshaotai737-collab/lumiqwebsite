@@ -17,6 +17,21 @@ import ProductFeatureVideo from "./ProductFeatureVideo";
 import OlaGoDetailSos from "./OlaGoDetailSos";
 import ProductSceneCarousel from "./ProductSceneCarousel";
 
+const companionCopy = {
+  "zh-hant": {
+    title: "角色隨行",
+    body: "可將角色從 Ola 帶到 OlaGo 並帶回；電子寵物僅支援在 Go 上餵養。",
+  },
+  en: {
+    title: "Character transfer",
+    body: "Bring your character from Ola to OlaGo and back. Virtual pets are fed exclusively on OlaGo.",
+  },
+  ja: {
+    title: "キャラクター連携",
+    body: "キャラクターを Ola から OlaGo へ連れ出して戻せます。バーチャルペットのお世話は Go 専用です。",
+  },
+} as const;
+
 export default function OlaGoDetail() {
   const cms = useContentAdapter();
   const prices = useTranslations("BrandPlans.hardware");
@@ -28,7 +43,8 @@ export default function OlaGoDetail() {
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
   const product = cms.snapshot.products["ola-go"];
   const features = [
-    {id: "today", video: "weather"}, {id: "voice", video: "voice"},
+    {id: "today", video: "weather"}, {id: "companion", video: "transfer"},
+    {id: "voice", video: "voice"},
     {id: "charging", video: "dock-front-flash"}, {id: "sos", video: "sos"},
   ];
   const pairImage = cms.url("/assets/product-scenes-20261103/olago-home.webp");
@@ -57,12 +73,16 @@ export default function OlaGoDetail() {
 
     <ProductFeatureShowcase id="olago-design" title={detail("features.title")} titlePath={path("features.title")} label={detail("features.label")}
       slides={features.map(({id, video}) => {
+        const isCompanion = id === "companion";
+        const extra = companionCopy[(locale as keyof typeof companionCopy) in companionCopy ? (locale as keyof typeof companionCopy) : "en"];
         const titleKey = `features.${id}.title`;
         const bodyKey = `features.${id}.body`;
-        const label = detail(titleKey);
-        return {id, label, labelPath: path(titleKey), description: <p>{detail(bodyKey)}</p>, descriptionPath: path(bodyKey),
+        const label = isCompanion ? extra.title : detail(titleKey);
+        return {id, label, labelPath: isCompanion ? undefined : path(titleKey), description: <p>{isCompanion ? extra.body : detail(bodyKey)}</p>, descriptionPath: isCompanion ? undefined : path(bodyKey),
           media: (active:boolean) => <div className={id === "sos" ? styles.sosVideo : styles.featureVideo}>
             {id === "sos" ? <OlaGoDetailSos active={active} label={label}/> : id === "voice" ? <OlaGoVoice active={active} label={label}/> :
+              id === "companion" ? <ProductFeatureVideo src="/assets/ola-go-detail/transfer-video-20261208/ola-to-go-transfer-4s-v4.mp4"
+                poster="/assets/ola-go-detail/transfer-video-20261208/ola-to-go-transfer-poster.png" label={label} active={active} fit="contain"/> :
               <ProductFeatureVideo src={`/assets/ola-go-detail/videos-720p-20261201/${video}-transparent.webm`}
                 poster={`/assets/ola-go-detail/videos-720p-20261201/${video}-transparent.png`} label={label} active={active} fit="contain"/>}
           </div>,

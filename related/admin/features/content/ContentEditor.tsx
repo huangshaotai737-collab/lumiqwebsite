@@ -65,6 +65,8 @@ export function ContentEditor({ initial, initialChannel, fields, admin, legacyMe
   }, [focusTarget]);
   useEffect(()=>{
     if(!selection.length)return;
+    // Keep the canvas stationary while the pointer is positioning a media item.
+    if(selection.some(path=>/^media\.[^.]+\.assetId$/.test(path)))return;
     selectionPanel.current?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     if(selection.length===1){
       const price=selection[0].match(/^(products\.[^.]+\.price)\.kind$/);
@@ -189,7 +191,7 @@ export function ContentEditor({ initial, initialChannel, fields, admin, legacyMe
     <VisualPreview key={`${selectedPage}:${locale}`} draftId={initial.id} initialChannel={initialChannel} fields={fields} snapshot={snapshot} websiteOrigin={websiteOrigin} page={previewPage} locale={locale} hash={previewHash} busy={busy} device={previewDevice} mode={previewMode} onDevice={value=>{setSelection([]);setPreviewDevice(value);}} onMode={value=>{setSelection([]);setPreviewMode(value);}}
       onPage={(value,hash='')=>{setSelectedPage(value);setPreviewHash(hash);setPage(0);setSelection([]);setQuery('');setSearchSnapshot(displayed);}}
       onLocale={value=>{setLocale(value);setSelection([]);setSearchSnapshot(displayed);}}
-      onSelect={selectPaths}/>
+      onPlacement={change} onSelect={selectPaths}/>
     <section ref={selectionPanel} className="visual-selection panel" aria-label="選中內容" aria-busy={busy}>
       <div className="visual-section-heading"><div><small>當前編輯</small><h2>{selection.length?'選中內容':'從網頁中選擇內容'}</h2></div>{selection.length>0&&<button type="button" onClick={()=>setSelection([])}>取消選擇</button>}</div>
       {selection.length===0?<p>在上方預覽中選取標題、段落或圖片，此處會顯示對應的編輯項目。其他內容可在下方「全部內容與更多設置」中查看。</p>:

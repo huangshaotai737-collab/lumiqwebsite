@@ -14,7 +14,7 @@ export function validateUpload(input: UploadInput, hostCap: number) {
   const profile = typeof input?.profile === 'string' && Object.hasOwn(profiles, input.profile) ? profiles[input.profile as keyof typeof profiles] : undefined;
   if (!profile || ('readOnlyReason' in profile) || typeof input.fileName !== 'string' || !input.fileName.trim() || input.fileName.length > 200 || /[\x00-\x1f/\\]/.test(input.fileName) || !Number.isSafeInteger(hostCap) || hostCap <= 0)
     throw new HttpError('INVALID_INPUT', 400);
-  const maxBytes = Math.min(hostCap, profile.kind === 'image' ? 20 * 1024 * 1024 : 50 * 1024 * 1024);
+  const maxBytes = Math.min(hostCap, input.mime.startsWith('image/') ? 20 * 1024 * 1024 : 50 * 1024 * 1024);
   if (!Number.isSafeInteger(input.size) || input.size <= 0 || input.size > maxBytes || !(profile.mimes as string[]).includes(input.mime)) throw new HttpError('INVALID_INPUT', 400);
   return { profile, maxBytes };
 }
@@ -50,9 +50,11 @@ export async function inspectMedia(bytes: Buffer, input: UploadInput, hostCap = 
     const streams = probe.streams?.filter((stream: { codec_type: string }) => stream.codec_type === 'video');
     const stream = streams?.[0];
     if (streams?.length !== 1 || !Number.isSafeInteger(stream.width) || !Number.isSafeInteger(stream.height) || stream.width <= 0 || stream.height <= 0 || stream.width * stream.height > 67108864) throw new HttpError('INVALID_INPUT', 400);
-    const duration = profile.kind === 'video' ? Number(probe.format?.duration) : null;
+    const duration = input.mime.startsWith('video/') ? Number(probe.format?.duration) : null;
     const alpha = stream.tags?.alpha_mode === '1' || /a(?:rgb|bgr)|yuva|rgba|bgra/.test(stream.pix_fmt || '');
-    if (profile.kind === 'video') {
+    if ('flexible' in profile && profile.flexible) {
+      if(input.mime.startsWith('video/') ? !['h264','vp9'].includes(stream.codec_name) || !Number.isFinite(duration) || duration!<=0 || duration!>600 : !['png','mjpeg','webp'].includes(stream.codec_name)) throw new HttpError('INVALID_INPUT',400);
+    } else if (profile.kind === 'video') {
       const videoProfile = profile as typeof profiles.asset_a4b2063e90484449;
       const rate = String(stream.avg_frame_rate || '').split('/').map(Number);
       const frameRate = rate[0] / rate[1];
