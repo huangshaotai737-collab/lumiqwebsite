@@ -57,3 +57,19 @@
 - 資料庫媒體用途共 183 個，其中 100 個允許圖片／影片互換；未變更帳號、密碼、已發佈內容或原發佈策略版本。
 - 備份與可回復 SQL 位於 `docs/media-rules-20261210/`；未包含金鑰。
 - 測試期間上傳的三份媒體已歸檔，不出現在可選素材清單；保留歷史與審計記錄。
+
+## 線上發布準備（2026-12-10）
+
+- GitHub 發布分支：`codex/admin-media-release-20261210`；程式提交 `19a8af27d0c1851186fc09a50f7aa262451bd37e`。保留既有 main 與協作分支。
+- 本輪重跑：官網 329 項、中台 190 項測試通過，共用契約與中台邊界 4 項通過。
+- 正式兩站使用既有 Supabase 專案與金鑰，未重設密碼；中台預覽與官網 frame-ancestors 指向既有正式來源。
+- 資料庫發布校驗版本由 `brand-content-v4-20261021` 對齊 `site-editor-v6-20261207`，更新前後驗證憑據均為 0；未刪除草稿、發布記錄或帳號。此為既有 12 月 6–7 日遷移的策略設定補齊，未回寫未完整套用的遷移歷史。
+- Vercel Git 來源部署在克隆階段失敗，改由已登入 CLI 直接上傳相同 Git 提交的完整原始檔及真實 LFS 媒體，先以 `--prod --skip-domain` 建置。
+
+## 線上發布結果
+
+- 中台部署 `dpl_E6cJRaAwJAxycKiUihfFEXVNfzW9`、官網部署 `dpl_4LiF9rFWadNQHA6dR45vAGsDwdSd` 均為 READY，來源程式提交均為 `19a8af27d0c1851186fc09a50f7aa262451bd37e`。
+- 既有正式別名已切換至新版：[員工登入](https://lumiq-admin-cccircccle-s-projects.vercel.app/login)、[正式網站](https://lumiq-parallax-collab-public.vercel.app/zh-hant)。匿名 HTTP 檢查均回應 200。
+- 中台雲端 `/api/media/complete` 與 `/api/content/publish` 的 Linux FFprobe 打包測試均通過。
+- 正式中台郵箱／密碼表單與 Tablet 產品頁正常渲染；`editor-canvas` 回應 200，frame-ancestors 精確指向中台正式來源；新增 OlaGo MP4 回應 200、video/mp4、2,227,879 bytes。
+- 圖片／影片互換、拖動、等比縮放與保存後重開預覽，已在本機連接同一雲端資料庫的真實員工會話中通過；正式網域尚未登入員工會話，本輪未宣稱完成線上登入後全流程實測。使用者可沿用原郵箱與密碼登入測試，未發布測試草稿。
