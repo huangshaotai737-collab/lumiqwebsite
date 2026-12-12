@@ -1,5 +1,6 @@
 import {execFileSync, spawn} from 'node:child_process';
 import {readFile, mkdir, writeFile, chmod, cp, rm, readdir} from 'node:fs/promises';
+import {homedir} from 'node:os';
 import path from 'node:path';
 import {parseEnv} from 'node:util';
 import {fileURLToPath} from 'node:url';
@@ -10,7 +11,7 @@ export function localEnvironment() {
   delete env.NO_COLOR; delete env.FORCE_COLOR;
   if (!env.MEDIA_FFPROBE_PATH || env.MEDIA_FFPROBE_PATH === 'ffprobe') env.MEDIA_FFPROBE_PATH = execFileSync('which',['ffprobe'],{encoding:'utf8'}).trim();
   if (!path.isAbsolute(env.MEDIA_FFPROBE_PATH)) throw Error('MEDIA_FFPROBE_PATH must be an absolute installed binary path');
-  if (!env.DOCKER_HOST && process.platform === 'darwin') env.DOCKER_HOST = 'unix:///Users/huangshaotai/.colima/lumiq-platform/docker.sock';
+  if (!env.DOCKER_HOST && process.platform === 'darwin') env.DOCKER_HOST = `unix://${path.join(homedir(), '.colima', 'lumiq-platform', 'docker.sock')}`;
   return env;
 }
 export function assertLocal(config) {
