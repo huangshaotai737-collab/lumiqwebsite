@@ -3,6 +3,8 @@ import locations from './locations.json';
 import { pageLabel } from '@/features/content/editor-labels';
 
 const titles: Record<string, string> = {
+  "family-v2": "家庭交流", "conversation-v2": "餐桌使用", "work-v2": "居家辦公", "reading-v2": "閱讀陪伴",
+  "solo-reading": "獨自閱讀", "bookshelf": "書架上的繪本", "table-reading": "翻閱故事", "tablet-book": "平板與書本",
   "book-angle-reference": "Print 精裝書角度展示",
   "forest-tablet": "Tablet 森林故事互動畫面",
   "ola-and-go-transparent": "Ola 與 Go 組合展示",
@@ -113,7 +115,7 @@ export function mediaPresentation(key: string) {
     : /orb-ui|nest-detail|nest15-|product-scenes[^/]*\/orb-/.test(path) ? 'Orb'
     : /ola-go-detail|product-scenes[^/]*\/olago-|western-scenes[^/]*\/ola-go-/.test(path) ? 'Ola Go'
     : /tablet-detail|product-scenes[^/]*\/tablet-|western-scenes[^/]*\/tablet-/.test(path) ? 'Tablet'
-    : /ola-detail|western-scenes[^/]*\/ola-/.test(path) ? 'Ola'
+    : /ola-detail|ola-scenes|western-scenes[^/]*\/ola-/.test(path) ? 'Ola'
     : /print-detail/.test(path) ? 'Print'
     : path.startsWith('/assets/story/review-20261205/') ? '關於我們'
     : path.startsWith('/assets/companions-20261205/') ? 'LUMIQ Friends'

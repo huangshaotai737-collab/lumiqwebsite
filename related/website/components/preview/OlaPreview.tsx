@@ -9,7 +9,7 @@ import {useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, MessageCircle} from "lucide-react";
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
-import {olaCopy} from "./ola-copy";
+import {useOlaCopy} from "./ola-copy";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import {useCartCopy} from "@/components/content/useCartCopy";
 import styles from "./OlaPreview.module.css";
@@ -38,7 +38,7 @@ export default function OlaPreview() {
     work:cms.url("/assets/ola-scenes-20261124/work-v2.webp"),
     reading:cms.url("/assets/ola-scenes-20261124/reading-v2.webp"),
   };
-  const c = olaCopy[locale];
+  const c = useOlaCopy();
   const prices = useTranslations("BrandPlans.hardware");
   const root = useRef<HTMLElement>(null);
   useOlaCoverLayout(root);
@@ -231,7 +231,7 @@ export default function OlaPreview() {
     </section>
 
     <section id="conversation" className={styles.conversation} aria-labelledby="conversation-title">
-      <div className={styles.conversationHeading}><p className={styles.eyebrow} data-scroll-copy="">{c.interaction}</p><h2 id="conversation-title">{c.conversationLine1}{locale === "en" && " "}<br className={styles.mobileBreak}/>{c.conversationLine2}</h2></div>
+      <div className={styles.conversationHeading}><p className={styles.eyebrow} data-scroll-copy="">{c.interaction}</p><h2 id="conversation-title" data-cms-path={`messages.${locale}.BrandOlaPage.conversationLine1 messages.${locale}.BrandOlaPage.conversationLine2`}><span data-cms-path={`messages.${locale}.BrandOlaPage.conversationLine1`}>{c.conversationLine1}</span>{locale === "en" && " "}<br className={styles.mobileBreak}/><span data-cms-path={`messages.${locale}.BrandOlaPage.conversationLine2`}>{c.conversationLine2}</span></h2></div>
       <div className={styles.conversationStage}>
         <figure className={styles.conversationPhoto}><Image src={assets.living} width={1448} height={1086} alt={c.conversationAlt} sizes="(max-width:900px) 60vw, 40vw"/></figure>
         <div className={styles.conversationConsole} data-reveal="">
@@ -245,7 +245,7 @@ export default function OlaPreview() {
     </section>
 
     <section id="everyday" className={styles.everyday} aria-labelledby="everyday-title">
-      <div className={styles.galleryHeading}><div><p className={styles.eyebrow} data-scroll-copy="">{c.sceneEyebrow}</p><h2 id="everyday-title">{c.sceneLine1}{locale === "en" && " "}<br className={styles.mobileBreak}/>{c.sceneLine2}</h2></div></div>
+      <div className={styles.galleryHeading}><div><p className={styles.eyebrow} data-scroll-copy="">{c.sceneEyebrow}</p><h2 id="everyday-title" data-cms-path={`messages.${locale}.BrandOlaPage.sceneLine1 messages.${locale}.BrandOlaPage.sceneLine2`}><span data-cms-path={`messages.${locale}.BrandOlaPage.sceneLine1`}>{c.sceneLine1}</span>{locale === "en" && " "}<br className={styles.mobileBreak}/><span data-cms-path={`messages.${locale}.BrandOlaPage.sceneLine2`}>{c.sceneLine2}</span></h2></div></div>
       <div className={styles.rail} ref={rail} tabIndex={0} role="region" aria-label={c.galleryAria} onKeyDown={event=>{if(event.key === "ArrowLeft" || event.key === "ArrowRight") {event.preventDefault();moveScene(event.key === "ArrowLeft" ? -1 : 1,false);}}}>
         {loopingScenes.map((item,index)=><article key={`${index}-${item.title}`} className={styles.scene} aria-hidden={index < scenes.length || index >= scenes.length * 2}><figure><Image src={item.image} alt={item.alt} width={1664} height={936} sizes="(max-width:900px) 94vw, (max-width:1739px) 72vw, 1248px"/></figure></article>)}
       </div>
@@ -254,7 +254,7 @@ export default function OlaPreview() {
 
     <section id="olago" className={styles.pairing} aria-labelledby="pairing-title">
       <div className={styles.pairStage}>
-        <div className={styles.pairHeading}><p className={styles.eyebrow} data-scroll-copy="">04 / LumiqOlaGo</p><h2 id="pairing-title">{c.pairLine1}<br/>{c.pairLine2}</h2><a className={styles.textLink} href={`/${locale}/products/ola-go`}>{c.meetGo}<ArrowUpRight size={17}/></a></div>
+        <div className={styles.pairHeading}><p className={styles.eyebrow} data-scroll-copy="">04 / LumiqOlaGo</p><h2 id="pairing-title" data-cms-path={`messages.${locale}.BrandOlaPage.pairLine1 messages.${locale}.BrandOlaPage.pairLine2`}><span data-cms-path={`messages.${locale}.BrandOlaPage.pairLine1`}>{c.pairLine1}</span><br/><span data-cms-path={`messages.${locale}.BrandOlaPage.pairLine2`}>{c.pairLine2}</span></h2><a className={styles.textLink} href={`/${locale}/products/ola-go`}>{c.meetGo}<ArrowUpRight size={17}/></a></div>
         <div className={styles.pairVisual} role="img" aria-label={c.pairAlt}>
           <canvas data-pair-canvas="" className={styles.pairMovie} width={1664} height={1248} aria-hidden="true"/>
           <Image className={styles.pairPoster} src="/assets/ola-detail/go-scroll-20261201/start.png" width={1664} height={1248} alt="" unoptimized/>

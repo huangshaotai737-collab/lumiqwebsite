@@ -1,7 +1,7 @@
 "use client";
 
 import {useRef, useState, type CSSProperties} from "react";
-import {useLocale, useTranslations} from "next-intl";
+import {useTranslations} from "next-intl";
 import {ArrowDown, ArrowLeft} from "lucide-react";
 import Image from "@/components/content/ContentImage";
 import {mediaFieldFor} from "@/lib/content/adapter";
@@ -23,43 +23,13 @@ const features = [
   {key:"photos", screen:"gallery", scene:"closeup"},
 ] as const;
 
-const pageCopy = {
-  "zh-hant": {
-    features:"一家人的日常，在這裡安排。",
-    gallery:"家中的大小事，一起照顧。",
-    previous:"上一個場景", next:"下一個場景", scenes:"家庭使用場景",
-    explore:"探索 Orb", price:"建議售價",
-    photoFrame:"常亮家庭相框",
-    photoFrameBody:"螢幕日夜常亮，讓家人的照片一直陪在身邊。",
-    checkInBoard:"打卡看板",
-    checkInBoardBody:"可自訂日常項目，完成後按規則集點並獲得獎勵。",
-  },
-  en: {
-    features:"A shared place for everyday life.", gallery:"At home, together.",
-    previous:"Previous scene", next:"Next scene", scenes:"Family scenes",
-    explore:"Explore Orb", price:"Suggested price",
-    photoFrame:"Always-On Family Photo Frame",
-    photoFrameBody:"The screen stays on day and night, keeping family photos in view.",
-    checkInBoard:"Check-in Board",
-    checkInBoardBody:"Customize everyday tasks, earn points by your rules, and unlock rewards.",
-  },
-  ja: {
-    features:"家族の毎日を、この画面に。", gallery:"家の中で、一緒に過ごす時間に。",
-    previous:"前のシーン", next:"次のシーン", scenes:"家族の利用シーン",
-    explore:"Orbを見る", price:"希望小売価格",
-    photoFrame:"常時表示の家族フォトフレーム",
-    photoFrameBody:"昼も夜も画面を表示し続け、家族の写真をいつでも楽しめます。",
-    checkInBoard:"チェックインボード",
-    checkInBoardBody:"毎日の項目を自由に設定し、ルールに沿ってポイントを貯めてごほうびを獲得できます。",
-  },
-};
-
 export default function OrbDetail() {
   const root = useRef<HTMLElement>(null);
   const cms = useContentAdapter();
   const visualPreview = useVisualPreview();
-  const locale = useLocale() as keyof typeof pageCopy;
-  const copy = pageCopy[locale];
+  const locale = cms.locale;
+  const copy = cms.snapshot.messages[locale].BrandOrbPage as Record<string,string>;
+  const path = (key:string) => `messages.${locale}.BrandOrbPage.${key}`;
   const t = useTranslations("BrandOrb");
   const screens = useTranslations("BrandUpdate.screens");
   const [finishMotion, setFinishMotion] = useState(true);
@@ -93,16 +63,19 @@ export default function OrbDetail() {
       <a className={styles.scrollCue} href="#orb-features" aria-label={copy.explore}><ArrowDown size={17}/></a>
     </section>
 
-    <ProductFeatureShowcase id="orb-features" title={copy.features} label={t("overview.navigation")} slides={features.map(feature => ({
+    <ProductFeatureShowcase id="orb-features" titlePath={path("features")} title={copy.features} label={t("overview.navigation")} slides={features.map(feature => ({
       id:feature.key,
+      labelPath:feature.key === "photos" ? path("photoFrame") : feature.key === "chores" ? path("checkInBoard") : `messages.${locale}.BrandOrb.${feature.key}.label`,
+      descriptionPath:`messages.${locale}.BrandOrb.${feature.key}.cardTitle ${feature.key === "photos" ? path("photoFrameBody") : feature.key === "chores" ? path("checkInBoardBody") : `messages.${locale}.BrandOrb.${feature.key}.cardBody`}`,
       label:feature.key === "photos" ? copy.photoFrame : feature.key === "chores" ? copy.checkInBoard : t(`${feature.key}.label`),
       description:<p><strong>{t(`${feature.key}.cardTitle`)}</strong><br/>{feature.key === "photos" ? copy.photoFrameBody : feature.key === "chores" ? copy.checkInBoardBody : t(`${feature.key}.cardBody`)}</p>,
-      media:!visualPreview
+      media:!visualPreview && !cms.media(`/assets/orb-ui-20261102/${feature.screen}.webp`)?.assetId &&
+        !(feature.key === "calendar" && cms.media("/assets/product-scenes-20261103/orb-calendar.webp")?.assetId)
         ? (active:boolean) => <OrbDetailFeatureVideo kind={feature.key} active={active} label={feature.key === "photos" ? copy.photoFrame : feature.key === "chores" ? copy.checkInBoard : t(`${feature.key}.label`)}/>
         : <div className={styles.featureMedia}><OrbDeviceScene screen={cms.url(`/assets/orb-ui-20261102/${feature.screen}.webp`)} label={screens(feature.screen)} scene={feature.scene}/></div>,
     }))}/>
 
-    <ProductSceneCarousel id="orb-gallery" eyebrow={t("overview.eyebrow")} title={copy.gallery} label={copy.scenes} previousLabel={copy.previous} nextLabel={copy.next} slides={[
+    <ProductSceneCarousel id="orb-gallery" titlePath={path("gallery")} eyebrow={t("overview.eyebrow")} title={copy.gallery} label={copy.scenes} previousLabel={copy.previous} nextLabel={copy.next} slides={[
       {id:"recipes", src:cms.url("/assets/nest-detail/generated/nest-family-kitchen-v2.png"), alt:t("recipes.label"),
         hidden:cms.hidden("/assets/nest-detail/generated/nest-family-kitchen-v2.png"),
         media:cms.url("/assets/nest-detail/generated/nest-family-kitchen-v2.png") === "/assets/nest-detail/generated/nest-family-kitchen-v2.png" && !cms.hidden("/assets/orb-ui-20261102/cook.webp")
@@ -118,7 +91,7 @@ export default function OrbDetail() {
       </figure>
       <div className={styles.finishCopy}>
         <p className={styles.eyebrow}>{t("finishes.eyebrow")}</p>
-        <h2 id="orb-finishes-title">{locale === "zh-hant" ? <><span className={styles.titleLine}>找到家庭空間</span><span className={styles.titleLine}>合適的配色</span></> : t("finishes.title")}</h2>
+        <h2 id="orb-finishes-title" data-cms-path={`messages.${locale}.BrandOrb.finishes.title`}>{t("finishes.title").split("\n").map((line,index) => <span className={styles.titleLine} key={index}>{line}</span>)}</h2>
         <div className={styles.finishPicker} role="group" aria-label={t("finishes.choose")}>
           {finishes.map(item => <button key={item.id} type="button" aria-label={t("finishes.show", {name:t(`finishes.${item.id}`)})} aria-pressed={finish === item.id} onClick={event => {setFinishMotion(event.detail > 0);setFinish(item.id);}}><span style={{background:item.swatch}}/></button>)}
         </div>

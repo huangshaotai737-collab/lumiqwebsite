@@ -79,7 +79,8 @@ export default function StoryHeroVideo({
       data-playing={hasStarted ? "" : undefined}
     >
       <video
-        data-cms-path={mediaSlots && `media.${hasStarted ? mediaSlots.video : mediaSlots.poster}.assetId`}
+        data-cms-path={mediaSlots && `media.${inlineOnly || hasStarted ? mediaSlots.video : mediaSlots.poster}.assetId`}
+        key={src}
         ref={videoRef}
         aria-label={label}
         controls={hasStarted}

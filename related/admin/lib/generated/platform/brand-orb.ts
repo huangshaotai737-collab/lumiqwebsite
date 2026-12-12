@@ -178,7 +178,7 @@ export const brandOrbMessages: Record<"en" | "zh-hant" | "ja", BrandOrbMessageTr
     },
     finishes: {
       eyebrow: "自然融入家中",
-      title: "找到適合你家空間的配色",
+      title: "找到家庭空間\n合適的配色",
       body: "無論家人在哪裡相聚，都能選擇自在融入生活的外觀。",
       choose: "選擇配色",
       show: "顯示{name}",

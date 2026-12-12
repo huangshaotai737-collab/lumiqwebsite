@@ -82,7 +82,7 @@
 }
 @media(min-width:901px), (min-width:601px) and (pointer:fine) {
   .page .hero { height:100svh; min-height:100svh; padding:0; display:block; }
-  .heroStage { position:absolute; left:50%; top:calc(50% + clamp(14px,calc(168px - 6vw),72px)); width:min(max(100%,calc(70vw + 768px)),calc((100svh - 120px) * 2560 / 900)); height:auto; aspect-ratio:2560/1300; display:block; container-type:inline-size; transform:translate(-50%,-50%); }
+  .heroStage { position:absolute; left:50%; max-width:140vw; top:calc(50% + clamp(14px,calc(168px - 6vw),72px)); width:min(max(100%,calc(70vw + 768px)),calc((100svh - 120px) * 2560 / 900)); height:auto; aspect-ratio:2560/1300; display:block; container-type:inline-size; transform:translate(-50%,-50%); }
   .heroVisual { position:absolute; left:22.5%; top:10.8%; width:34%; height:68%; margin:0!important; min-height:0; transform:scale(.85); transform-origin:center; }
   .heroVisual img { width:100%; height:100%; object-fit:contain; }
   .heroHeading { position:absolute; left:58.9%; top:37%; width:34%; padding:0; text-align:left; }
@@ -94,7 +94,8 @@
 
 /* Keep translated titles and purchase controls in one flowing text column. */
 @media (min-width:901px), (min-width:601px) and (pointer:fine) {
- .heroCopy { position:absolute; left:58.9%; top:37%; width:34%; max-width:none; padding:0; margin:0; display:flex; flex-direction:column; align-items:flex-start; gap:1.4cqw; text-align:left; }
+ /* The centred artwork can be wider than the window. Reserve a 20px gutter after the CTA. */
+ .heroCopy { position:absolute; left:58.9%; top:37%; width:min(34%,calc(50vw - 8.9cqw - 20px)); max-width:none; padding:0; margin:0; display:flex; flex-direction:column; align-items:flex-start; gap:1.4cqw; text-align:left; }
  .heroHeading { position:static; width:100%; padding:0; }
  .page .hero h1 { max-width:none; white-space:normal; overflow-wrap:break-word; }
  .purchase { position:static; margin:0; flex-wrap:wrap; max-width:100%; }

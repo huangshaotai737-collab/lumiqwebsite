@@ -1,0 +1,33 @@
+﻿序號,頁面,路徑,元素,原畫面內容或素材,原走查,修復後,欄位,繁中後臺實測,操作結果,儲存再開啟,三語預覽,三語發布,三語回滾,註記
+1,首頁,/,VIDEO,首頁開場捲動影片,未定位,已定位,media.asset_a4b2063e90484449.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,使用「首頁開場影片」，須配套首尾圖
+2,首頁,/,VIDEO,認識 LumiqTablet。,未定位,已定位,media.asset_1469a0e144ef7e2a.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,影片須搭配封面
+3,Ola,/products/ola,H2,全息投影，一體成型。,未定位,已定位,messages.zh-hant.BrandOlaPage.designTitle,改字並撤銷,通過,通過,通過,通過,通過,
+4,Ola,/products/ola,H2,用語音，與角色對話。,未定位,已定位,messages.zh-hant.BrandOlaPage.conversationLine1 | messages.zh-hant.BrandOlaPage.conversationLine2,改字並撤銷,通過,通過,通過,通過,通過,兩個欄位已分別試改
+5,Ola,/products/ola,H2,適用多種居家場景。,未定位,已定位,messages.zh-hant.BrandOlaPage.sceneLine1 | messages.zh-hant.BrandOlaPage.sceneLine2,改字並撤銷,通過,通過,通過,通過,通過,兩個欄位已分別試改
+6,Ola,/products/ola,IMG,成人與長輩在客廳使用 LumiqOla,未定位,已定位,media.asset_341ef7b702c55829.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,
+7,Ola,/products/ola,H2,隨身攜帶， 方便出門。,未定位,已定位,messages.zh-hant.BrandOlaPage.pairLine1 | messages.zh-hant.BrandOlaPage.pairLine2,改字並撤銷,通過,通過,通過,通過,通過,兩個欄位已分別試改
+8,OlaGo,/products/ola-go,BUTTON,角色隨行,未定位,已定位,messages.zh-hant.BrandCompanion.title,改字並撤銷,通過,通過,通過,通過,通過,
+9,OlaGo,/products/ola-go,IMG,在玄關查看 OlaGo 的女性,未定位,已定位,media.asset_94e4cb094cba33cf.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,
+10,OlaGo,/products/ola-go,IMG,戶外手持 OlaGo 查看資訊的女性,未定位,已定位,media.asset_92fd3c30968cbc37.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,
+11,OlaGo,/products/ola-go,IMG,在沙發旁手持 OlaGo 的男性,未定位,已定位,media.asset_5f21bf6c2f500259.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,
+12,OlaGo,/products/ola-go,IMG,在家中將 OlaGo 帶回 Ola 主機旁的女性,未定位,已定位,media.asset_017e7987ef331c24.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,
+13,Print,/products/print,H2,把自己的故事， 捧在手心。,未定位,已定位,messages.zh-hant.BrandPrintPage.detailTitle,改字並撤銷,通過,通過,通過,通過,通過,
+14,Print,/products/print,BUTTON,ImagiMe 專屬故事,未定位,已定位,messages.zh-hant.BrandPrintPage.storyTitle,改字並撤銷,通過,通過,通過,通過,通過,
+15,Print,/products/print,BUTTON,高品質精裝,未定位,已定位,messages.zh-hant.BrandPrintPage.hardcoverTitle,改字並撤銷,通過,通過,通過,通過,通過,
+16,Print,/products/print,BUTTON,配送到家,未定位,已定位,messages.zh-hant.BrandPrintPage.deliveryTitle,改字並撤銷,通過,通過,通過,通過,通過,
+17,Print,/products/print,H2,留住一個故事， 珍藏一段回憶。,未定位,已定位,messages.zh-hant.BrandPrintPage.galleryTitle,改字並撤銷,通過,通過,通過,通過,通過,
+18,Print,/products/print,IMG,女孩坐在窗邊，獨自閱讀冰雪故事書,未定位,已定位,media.asset_d5013e20783f6a2b.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,
+19,Print,/products/print,IMG,冰雪故事書與其他書籍一起陳列在木書架上,未定位,已定位,media.asset_756634a1be11f056.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,
+20,Print,/products/print,IMG,攤放在木桌上的故事書，跨頁呈現女孩與冰雪城堡,未定位,已定位,media.asset_d45bfe2a37d1e2e5.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,
+21,Orb,/products/nest,H2,一家人的日常，在這裡安排。,未定位,已定位,messages.zh-hant.BrandOrbPage.features,改字並撤銷,通過,通過,通過,通過,通過,
+22,Orb,/products/nest,IMG,食譜首頁,未定位,已定位,media.asset_dc26b27fe3117728.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,
+23,Orb,/products/nest,IMG,家中 LumiqOrb 裝置上的家庭日曆,未定位,已定位,media.asset_9a32e01b568635af.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,
+24,Orb,/products/nest,IMG,家庭日曆,未定位,已定位,media.asset_9ccabb9a31b94ad2.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,
+25,Orb,/products/nest,BUTTON,打卡看板,未定位,已定位,messages.zh-hant.BrandOrbPage.checkInBoard,改字並撤銷,通過,通過,通過,通過,通過,
+26,Orb,/products/nest,BUTTON,常亮家庭相框,未定位,已定位,messages.zh-hant.BrandOrbPage.photoFrame,改字並撤銷,通過,通過,通過,通過,通過,
+27,Orb,/products/nest,H2,家中的大小事，一起照顧。,未定位,已定位,messages.zh-hant.BrandOrbPage.gallery,改字並撤銷,通過,通過,通過,通過,通過,
+28,Orb,/products/nest,H2,找到家庭空間 合適的配色,未定位,已定位,messages.zh-hant.BrandOrb.finishes.title,改字並撤銷,通過,通過,通過,通過,通過,
+29,品牌故事,/story,VIDEO,LUMIQ Studio 品牌影片,未定位,已定位,media.asset_3f0e57544d2610e7.assetId,選取素材並撤銷,通過,通過,通過,通過,通過,影片須搭配封面
+30,關於我們,/about,H2,生活的點滴，有人記得。 每一種心情，都值得被接住。,未定位,已定位,messages.zh-hant.BrandAbout.closingLine1 | messages.zh-hant.BrandAbout.closingLine2,改字並撤銷,通過,通過,通過,通過,通過,兩個欄位已分別試改
+31,會員,/members,H2,個人資料,未定位,已定位,messages.zh-hant.BrandMemberHeadings.profile,改字並撤銷,通過,通過,通過,通過,通過,
+32,隱私政策,/legal/privacy,H2,照片、聲音與家庭成員資料,未定位,已定位,messages.zh-hant.BrandUpdate.privacy.title,改字並撤銷,通過,通過,通過,通過,通過,

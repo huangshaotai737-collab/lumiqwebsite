@@ -26,8 +26,12 @@ import {brandMembersMessages, withCurrentProductHeadings, withOlaTagline} from '
 import {withProductHeadings} from './brand-product-headings';
 import type {Locale} from './core';
 
+import {olaCopy, companionCopy, orbPageCopy, printFieldsByLocale, memberHeadings} from './brand-quick-edit';
+
 function brandMessages(locale: Locale) {
   return {
+    BrandOlaPage: olaCopy[locale], BrandCompanion: companionCopy[locale],
+    BrandOrbPage: orbPageCopy[locale], BrandPrintPage: printFieldsByLocale[locale], BrandMemberHeadings: memberHeadings[locale],
     BrandAbout: brandAboutMessages[locale], BrandAboutFilm: brandAboutFilmMessages[locale], BrandSceneDetails: brandSceneDetailsMessages[locale],
     BrandPrintPresentation: brandPrintPresentationMessages[locale], BrandPresentation: brandPresentationMessages[locale],
     BrandFaq: brandFaqMessages[locale], BrandStoryFaq: brandStoryFaqMessages[locale], BrandTablet: brandTabletMessages[locale],
@@ -61,6 +65,15 @@ export function withBrandContent(snapshot:ContentSnapshot):ContentSnapshot {
   const messages={...snapshot.messages};
   for(const locale of ['en','zh-hant','ja'] as const) {
     messages[locale] = fillDefaults(brandContentMessages[locale], snapshot.messages[locale]);
+  }
+  // Older snapshots stored the former heading while the page displayed a two-line revision.
+  // Only upgrade the exact old default, leaving edits and explicit blanks untouched.
+  if (!Object.hasOwn(snapshot.messages['zh-hant'], 'BrandOrbPage')) {
+    const orb = messages['zh-hant'].BrandOrb as MessageTree;
+    const finishes = orb.finishes as MessageTree;
+    if (finishes.title === '找到適合你家空間的配色') {
+      finishes.title = (brandOrbMessages['zh-hant'].finishes as MessageTree).title;
+    }
   }
   // The brand confirmed Orb's suggested price on 2026-12-06. Upgrade only the
   // former pending value; retain separately edited prices and stored releases.

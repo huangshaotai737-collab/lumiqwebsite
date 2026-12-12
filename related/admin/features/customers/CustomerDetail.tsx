@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import {formatAdminDateTime} from '@/lib/date-time';
 import { useEffect, useState } from "react";
 import type { CustomerSummary, CustomerNote } from "./service";
@@ -72,6 +73,12 @@ export function CustomerDetail({
       <h2>{customer.displayName || "未填寫姓名"}</h2>
       <p>{customer.email}</p>
       <p>註冊時間：{formatAdminDateTime(customer.createdAt)}</p>
+      <p>
+        <Link className="secondary-button" prefetch={false}
+          href={{ pathname: "/orders", query: { customerId: customer.id } }}>
+          查看此會員的訂單
+        </Link>
+      </p>
       <form method="POST" onSubmit={save} className="content-field">
         <label htmlFor="customer-note">新增內部備註（最多2000字）</label>
         <textarea

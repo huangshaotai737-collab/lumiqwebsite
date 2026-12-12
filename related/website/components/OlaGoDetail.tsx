@@ -17,21 +17,6 @@ import ProductFeatureVideo from "./ProductFeatureVideo";
 import OlaGoDetailSos from "./OlaGoDetailSos";
 import ProductSceneCarousel from "./ProductSceneCarousel";
 
-const companionCopy = {
-  "zh-hant": {
-    title: "角色隨行",
-    body: "可將角色從 Ola 帶到 OlaGo 並帶回；電子寵物僅支援在 Go 上餵養。",
-  },
-  en: {
-    title: "Character transfer",
-    body: "Bring your character from Ola to OlaGo and back. Virtual pets are fed exclusively on OlaGo.",
-  },
-  ja: {
-    title: "キャラクター連携",
-    body: "キャラクターを Ola から OlaGo へ連れ出して戻せます。バーチャルペットのお世話は Go 専用です。",
-  },
-} as const;
-
 export default function OlaGoDetail() {
   const cms = useContentAdapter();
   const prices = useTranslations("BrandPlans.hardware");
@@ -42,6 +27,7 @@ export default function OlaGoDetail() {
   const root = useRef<HTMLElement>(null);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
   const product = cms.snapshot.products["ola-go"];
+  const extra = useTranslations("BrandCompanion");
   const features = [
     {id: "today", video: "weather"}, {id: "companion", video: "transfer"},
     {id: "voice", video: "voice"},
@@ -74,11 +60,10 @@ export default function OlaGoDetail() {
     <ProductFeatureShowcase id="olago-design" title={detail("features.title")} titlePath={path("features.title")} label={detail("features.label")}
       slides={features.map(({id, video}) => {
         const isCompanion = id === "companion";
-        const extra = companionCopy[(locale as keyof typeof companionCopy) in companionCopy ? (locale as keyof typeof companionCopy) : "en"];
         const titleKey = `features.${id}.title`;
         const bodyKey = `features.${id}.body`;
-        const label = isCompanion ? extra.title : detail(titleKey);
-        return {id, label, labelPath: isCompanion ? undefined : path(titleKey), description: <p>{isCompanion ? extra.body : detail(bodyKey)}</p>, descriptionPath: isCompanion ? undefined : path(bodyKey),
+        const label = isCompanion ? extra("title") : detail(titleKey);
+        return {id, label, labelPath: isCompanion ? `messages.${locale}.BrandCompanion.title` : path(titleKey), description: <p>{isCompanion ? extra("body") : detail(bodyKey)}</p>, descriptionPath: isCompanion ? `messages.${locale}.BrandCompanion.body` : path(bodyKey),
           media: (active:boolean) => <div className={id === "sos" ? styles.sosVideo : styles.featureVideo}>
             {id === "sos" ? <OlaGoDetailSos active={active} label={label}/> : id === "voice" ? <OlaGoVoice active={active} label={label}/> :
               id === "companion" ? <ProductFeatureVideo src="/assets/ola-go-detail/transfer-video-20261208/ola-to-go-transfer-4s-v4.mp4"

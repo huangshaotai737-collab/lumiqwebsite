@@ -1,5 +1,6 @@
 "use client";
 
+import {printCopy, type printFieldsByLocale} from "@/lib/generated/platform/brand-quick-edit";
 import {Fragment, useRef, type CSSProperties} from "react";
 import Image from "@/components/content/ContentImage";
 import {useLocale, useTranslations} from "next-intl";
@@ -14,44 +15,18 @@ import ProductFeatureShowcase from "./ProductFeatureShowcase";
 import ProductSceneCarousel from "./ProductSceneCarousel";
 import PrintDetailStoryVideo from "./PrintDetailStoryVideo";
 
-const copy = {
-  "zh-hant": {
-    price: "建議售價", explore: "探索 Lumiq Print",
-    detailLabel: "01 / 專屬故事書", detailTitle: "把自己的故事，\n捧在手心。",
-    labels: ["ImagiMe 專屬故事", "高品質精裝", "配送到家"],
-    descriptions: ["以孩子為故事主角，將 LumiqTablet 上的 ImagiMe 故事印成實體書。熟悉的身影，也出現在喜歡的跨頁裡。", "彩色插畫從封面延續到內頁，以精裝裝幀保存孩子的故事。", "將專屬故事製作成精裝書，配送到家。"],
-    galleryLabel: "02 / 閱讀時光", galleryTitle: "留住一個故事，\n珍藏一段回憶。", galleryIntro: "和家人一起翻閱，也把喜歡的故事留在書架上。", scenes: ["一起翻閱", "送給故事裡的主角", "重溫喜歡的跨頁"],
-    galleryAria: "閱讀場景，可橫向滑動或使用左右方向鍵", previous: "上一個閱讀場景", next: "下一個閱讀場景",
-    galleryAlts: ["女孩坐在窗邊，獨自閱讀冰雪故事書", "冰雪故事書與其他書籍一起陳列在木書架上", "攤放在木桌上的故事書，跨頁呈現女孩與冰雪城堡", "方形精裝故事書與橙色邊框的 LumiqTablet 並排平放在木桌上"],
-    specsLabel: "03 / 製作與規格", specsTitle: "一冊精裝，\n收藏孩子的想像。", specs: ["裝幀", "故事來源", "個人化", "交付方式", "書本尺寸", "頁數"], values: ["高品質精裝", "LumiqTablet 上的 ImagiMe", "以孩子為故事主角", "配送到家", "19.5 × 19.5 cm*", "20 頁*"], note: "* 以上為初步規格。正式生產前，最終書本尺寸與頁數可能調整。",
-    heroAlt: "Lumiq Print 精裝故事書，封面是孩子與冰雪城堡", alts: ["攤開的個人化故事書與彩色跨頁插畫", "精裝書封面、書脊與內頁細節", "孩子收到以自己為主角的 Lumiq Print 故事書", "家長和孩子一起閱讀 Lumiq Print 故事書"],
-  },
-  en: {
-    price: "Suggested price", explore: "Explore Lumiq Print",
-    detailLabel: "01 / A PERSONAL STORY", detailTitle: "Their own story.\nIn their hands.", labels: ["An ImagiMe story", "Quality hardcover", "Delivered to your door"], descriptions: ["Make your child the main character in a printed ImagiMe story from LumiqTablet, with a familiar face on every spread.", "Keep their story in hardcover, with colorful illustrations from the cover through the pages.", "Your personalized story is made into a hardcover book and delivered to your door."],
-    galleryLabel: "02 / READING TOGETHER", galleryTitle: "Keep a story.\nSave a memory.", galleryIntro: "Read together, revisit a favorite page, and give the story a place on the bookshelf.", scenes: ["Read together", "A gift for the story’s star", "Return to a favorite spread"], galleryAria: "Reading scenes, swipe or use left and right arrow keys", previous: "Previous reading scene", next: "Next reading scene",
-    galleryAlts: ["A girl reading her winter storybook alone by a window", "The winter storybook displayed beside other books on a wooden shelf", "A storybook open on a wooden table, showing a girl and an ice castle across the pages", "A square hardcover storybook and an orange-edged LumiqTablet lying side by side on a wooden table"],
-    specsLabel: "03 / CRAFT & SPECIFICATIONS", specsTitle: "A hardcover for\ntheir imagination.", specs: ["Binding", "Story source", "Personalization", "Delivery", "Book size", "Pages"], values: ["Quality hardcover", "ImagiMe on LumiqTablet", "Your child as the main character", "Home delivery", "19.5 × 19.5 cm*", "20 pages*"], note: "* Preliminary specifications. Final book size and page count may change before production.", heroAlt: "Lumiq Print hardcover featuring a child and an ice castle", alts: ["An open personalized book with full-color illustrated pages", "Hardcover, spine and page details", "A child receiving a personalized Lumiq Print book", "A parent and child reading Lumiq Print together"],
-  },
-  ja: {
-    price: "参考価格", explore: "Lumiq Print を見る",
-    detailLabel: "01 / 自分だけの物語", detailTitle: "自分の物語を、\n手のひらに。", labels: ["ImagiMe の物語", "上質なハードカバー", "ご自宅へお届け"], descriptions: ["LumiqTablet の ImagiMe の物語を、お子さまが主人公の本に。お気に入りの見開きにも、見慣れた顔が登場します。", "表紙から本文まで続くカラーイラストを、ハードカバーの一冊に仕立てます。", "お子さまだけの物語をハードカバーに仕立て、ご自宅へお届けします。"],
-    galleryLabel: "02 / 一緒に読む時間", galleryTitle: "物語を残し、\n思い出をしまう。", galleryIntro: "家族でページをめくり、お気に入りの物語を本棚に。", scenes: ["一緒に読む", "主人公への贈りもの", "好きなページをもう一度"], galleryAria: "読書シーン。横スワイプまたは左右の矢印キーで移動", previous: "前の読書シーン", next: "次の読書シーン",
-    galleryAlts: ["窓辺で一人、雪の物語の絵本を読む女の子", "木の本棚にほかの本と並べられた雪の物語の絵本", "木のテーブルに開かれ、女の子と氷の城が見開きに描かれた絵本", "木のテーブルに並べて置かれた正方形の絵本とオレンジ色の縁の LumiqTablet"],
-    specsLabel: "03 / 製作と仕様", specsTitle: "想像の世界を、\n一冊の本に。", specs: ["製本", "物語", "パーソナライズ", "お届け方法", "本のサイズ", "ページ数"], values: ["上質なハードカバー", "LumiqTablet の ImagiMe", "お子さまが物語の主人公に", "ご自宅へ配送", "19.5 × 19.5 cm*", "20 ページ*"], note: "* 初期仕様です。正式な生産前に、本のサイズやページ数が変更される場合があります。", heroAlt: "子どもと氷の城が描かれた Lumiq Print のハードカバー", alts: ["開いた絵本とカラーイラストの見開き", "表紙、背表紙、本文の仕上がり", "自分が主人公の Lumiq Print を受け取る子ども", "親子で Lumiq Print を読む様子"],
-  },
-};
-
 function PrintDetailTitle({text}: {text: string}) {
   return text.split("\n").map((phrase, index) => <Fragment key={phrase}>{index > 0 && <br/>}<span className={styles.titlePhrase}>{phrase}</span></Fragment>);
 }
 
 export default function PrintDetail() {
   const locale = useLocale() as Locale;
-  const c = copy[locale];
+  const cms = useContentAdapter();
+  const c = printCopy(locale, cms.snapshot.messages[locale].BrandPrintPage as typeof printFieldsByLocale[Locale]);
+  const path = (key:string) => `messages.${locale}.BrandPrintPage.${key}`;
+  const panelKeys = ["story", "hardcover", "delivery"];
   const t = useTranslations("Book");
   const cartCopy = useCartCopy();
-  const cms = useContentAdapter();
   const product = cms.snapshot.products.print;
   const root = useRef<HTMLElement>(null);
   useProductTextReveal(root, "h1, h2, [data-scroll-copy]");
@@ -68,15 +43,15 @@ export default function PrintDetail() {
     "/assets/print-detail/scenes-wide-20261201/bookshelf.webp",
     "/assets/print-detail/scenes-wide-20261201/table-reading.webp",
   ];
-  const scenes = [
+  const scenes: import("./ProductSceneCarousel").ProductSceneSlide[] = [
     {id: "reading", src: asset("reading"), alt: c.alts[3]},
     {id: "gift", src: asset("gift"), alt: c.alts[2]},
     {id: "pages", src: originalPages, alt: c.alts[0]},
   ].map((item, index) => {
-    const useGalleryImage = item.src === `/assets/print-detail/consistent-20260907/${item.id}.webp`;
-    return {...item, src: useGalleryImage ? galleryImages[index] : item.src, alt: useGalleryImage ? c.galleryAlts[index] : item.alt};
+    const useGalleryImage = Boolean(cms.media(galleryImages[index])?.assetId) || item.src === `/assets/print-detail/consistent-20260907/${item.id}.webp`;
+    return {...item, mediaPath: cms.field(galleryImages[index]), src: useGalleryImage ? cms.url(galleryImages[index]) : item.src, alt: useGalleryImage ? c.galleryAlts[index] : item.alt};
   });
-  scenes.push({id: "tablet-book", src: cms.url("/assets/print-detail/scenes-wide-20261201/tablet-book.webp"), alt: c.galleryAlts[3]});
+  scenes.push({id: "tablet-book", mediaPath: cms.field("/assets/print-detail/scenes-wide-20261201/tablet-book.webp"), src: cms.url("/assets/print-detail/scenes-wide-20261201/tablet-book.webp"), alt: c.galleryAlts[3]});
 
   return <main ref={root} className={styles.page} style={{"--pearl-image": `url("${cms.url("/assets/subpage-backgrounds-20260915/products.webp")}")`} as CSSProperties}>
     <section className={styles.hero} aria-labelledby="print-title">
@@ -95,9 +70,11 @@ export default function PrintDetail() {
       <a className={styles.scrollCue} href="#print-details" aria-label={c.explore}><ArrowDown size={17}/></a>
     </section>
 
-    <ProductFeatureShowcase id="print-details" title={<PrintDetailTitle text={c.detailTitle}/>} label={c.detailLabel}
+    <ProductFeatureShowcase id="print-details" titlePath={path("detailTitle")} title={<PrintDetailTitle text={c.detailTitle}/>} label={c.detailLabel}
       slides={details.map((item, index) => ({
         id: item.id,
+        labelPath: path(panelKeys[index]+"Title"),
+        descriptionPath: path(panelKeys[index]+"Body"),
         label: c.labels[index],
         description: c.descriptions[index],
         media: index < 2 && item.image === `/assets/print-detail/consistent-20260907/${index === 0 ? "pages" : "craft"}.webp`
@@ -105,7 +82,7 @@ export default function PrintDetail() {
           : <Image className={styles.featureImage} src={item.image} alt={item.alt} width={1800} height={1344} unoptimized sizes="(max-width:900px) 92vw, 62vw"/>,
       }))}/>
 
-    <ProductSceneCarousel id="print-gallery" eyebrow={c.galleryLabel} title={<PrintDetailTitle text={c.galleryTitle}/>} label={c.galleryAria}
+    <ProductSceneCarousel id="print-gallery" eyebrow={c.galleryLabel} titlePath={path("galleryTitle")} title={<PrintDetailTitle text={c.galleryTitle}/>} label={c.galleryAria}
       previousLabel={c.previous} nextLabel={c.next} slides={scenes}/>
 
     <section id="print-specifications" className={styles.specifications} aria-label={c.specsLabel}>

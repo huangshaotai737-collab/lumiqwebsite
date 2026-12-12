@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import {useTranslations} from "next-intl";
 import { useCart } from "@/components/cart/CartProvider";
+import { CART_STORAGE_KEY, parseCart, remainingAfterOrder, serializeCart } from "@/lib/cart";
 import {useContentAdapter} from "@/components/content/useContentAdapter";
 import type {
   ApiResult,
@@ -247,9 +248,22 @@ export function CheckoutForm({
       });
       const result = await response.json();
       if (result.ok) {
-        sessionStorage.removeItem(storageKey);
+        const order = result.data.order;
+        try {
+          sessionStorage.removeItem(storageKey);
+          // Read the latest shared cart before the hard redirect, including on a recovered order.
+          if (order.status !== "cancelled") {
+            const current = parseCart(localStorage.getItem(CART_STORAGE_KEY));
+            const remaining = remainingAfterOrder(current, order.items);
+            if (remaining.length !== current.length) {
+              localStorage.setItem(CART_STORAGE_KEY, serializeCart(remaining));
+            }
+          }
+        } catch {
+          // A browser storage error must not turn a confirmed order into another checkout attempt.
+        }
         window.location.assign(
-          `/${locale}/members/orders/${result.data.order.id}`,
+          `/${locale}/members/orders/${order.id}`,
         );
         return;
       }

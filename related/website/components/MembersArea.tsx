@@ -15,7 +15,8 @@ export default function MembersArea({authAvailable = true}: {authAvailable?: boo
   const cms = useContentAdapter();
   const locale = cms.locale;
   const preview = useContentPreview();
-  const t = accountCopy[locale];
+  const headings = useTranslations("BrandMemberHeadings");
+  const t = {...accountCopy[locale],profile: headings("profile"),devices: headings("devices")};
   const members = useTranslations("BrandMembers");
   const [section, setSection] = useState<'profile' | 'devices'>('profile');
   const identity = useAccountIdentity(undefined, !preview && authAvailable);
@@ -51,7 +52,7 @@ export default function MembersArea({authAvailable = true}: {authAvailable?: boo
             <Link href="/faq" className="members-help">{t.help}<ArrowUpRight size={16} aria-hidden/></Link>
           </nav>
           <section className="members-content" data-cms-path={section === "profile" ? "" : undefined} aria-labelledby="members-section-title">
-            <div className="members-section-head"><Heading as="h2" id="members-section-title">{t[section]}</Heading></div>
+            <div className="members-section-head"><Heading as="h2" id="members-section-title" data-cms-path={`messages.${locale}.BrandMemberHeadings.${section}`}>{t[section]}</Heading></div>
             {section === 'profile' ? (
               <AccountPanel key={`${identity.generation}:${identity.profile?.userId || 'unknown'}`} locale={locale} initial={savedProfile} sessionExpired={sessionExpired} unavailable={identity.status === 'unavailable'} generation={identity.generation} isCurrent={identity.current} onInvalidIdentity={() => {setSessionExpired(true); identity.invalidate();}} onProfileSaved={data => identity.save(data,identity.generation)}/>
             ) : (

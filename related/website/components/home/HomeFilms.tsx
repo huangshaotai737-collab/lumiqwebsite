@@ -225,7 +225,7 @@ export default function HomeFilms() {
             <Image src={cms.url(`/assets/films-20260908/${films[index]}.jpg`)} alt="" width={1280} height={720} unoptimized
               loading={mediaRequested ? "eager" : "lazy"} sizes="(max-width: 1199px) 70vw, 46vw" />
           </button> : <article className={`lh-film-card${films[active] === "welcome-home" ? " lh-film-card-portrait" : ""}`} aria-label={`${active + 1} / ${films.length}`} data-playing={playing}>
-          <video key={films[active]} ref={video} playsInline preload={mediaRequested ? "metadata" : "none"} poster={mediaRequested ? filmPoster : undefined}
+          <video data-cms-path={cms.field(`/assets/films-20260908/${films[active]}.mp4`)} key={films[active]} ref={video} playsInline preload={mediaRequested ? "metadata" : "none"} poster={mediaRequested ? filmPoster : undefined}
             aria-label={t(`${films[active]}.title`)} onError={() => setPlaybackError(true)} onLoadedMetadata={() => setPlaybackError(false)} onPlay={() => {setPlaying(true); setPlaybackError(false);}} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}>
             {mediaRequested && <source src={cms.url(`/assets/films-20260908/${films[active]}.mp4`)} type="video/mp4" onError={() => setPlaybackError(true)} />}
             <a href={cms.url(`/assets/films-20260908/${films[active]}.mp4`)}>{t("open")}</a>

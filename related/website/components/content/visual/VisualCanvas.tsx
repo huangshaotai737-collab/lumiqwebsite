@@ -153,7 +153,7 @@ export default function VisualCanvas({initial,locale,page,channel,adminOrigin,fi
  if (!snapshot) return <p data-visual-ui>請從管理後臺開啟草稿預覽。</p>;
  return <NextIntlClientProvider locale={locale} messages={snapshot.messages[locale]} timeZone="UTC" onError={()=>{}} getMessageFallback={({key})=>`〔${key}：請檢查文案格式〕`}>
   <SiteContentProvider snapshot={snapshot} preview visual><CartProvider>
-   {mode==='edit'&&<style>{`img[data-cms-path],video[data-cms-path]{pointer-events:auto!important;touch-action:none;}`}</style>}
+   {mode==='edit'&&<style>{`img[data-cms-path],video[data-cms-path]:not(.lh-opening-video){pointer-events:auto!important;touch-action:none;}`}</style>}
    <SitePageFrame page={page} locale={locale} style={createContentAdapter(snapshot,locale,true).css()}>
      <VisualPage page={page}/>
    </SitePageFrame>

@@ -48,6 +48,14 @@ const slots: {id: string; url: string; alt: string; kind: MediaSlot['kind']; pro
   {id: "asset_97a2d64f0d455ec5", url: "/assets/ola-detail/character-composite-20261202/character-gold.webp", alt: "金髮角色示範", kind: "image", profile: "public-content", page: "/products/ola"},
   {id: "asset_1f66db15b93c020d", url: "/assets/ola-detail/character-composite-20261202/character-blue.webp", alt: "藍髮角色示範", kind: "image", profile: "public-content", page: "/products/ola"},
   {...friendsCardImage, kind: 'image', profile: 'public-content', page: '/products'},
+  {"id": "asset_341ef7b702c55829", "url": "/assets/ola-scenes-20261124/family-v2.webp", "alt": "Ola・家庭交流", "kind": "image", "profile": "product-media", "page": "/products/ola"},
+  {"id": "asset_62e4def76bb22b68", "url": "/assets/ola-scenes-20261124/conversation-v2.webp", "alt": "Ola・餐桌使用", "kind": "image", "profile": "product-media", "page": "/products/ola"},
+  {"id": "asset_d43acc9c69990a25", "url": "/assets/ola-scenes-20261124/work-v2.webp", "alt": "Ola・居家辦公", "kind": "image", "profile": "product-media", "page": "/products/ola"},
+  {"id": "asset_0254cba4e56b1334", "url": "/assets/ola-scenes-20261124/reading-v2.webp", "alt": "Ola・閱讀陪伴", "kind": "image", "profile": "product-media", "page": "/products/ola"},
+  {"id": "asset_d5013e20783f6a2b", "url": "/assets/print-detail/scenes-wide-20261201/solo-reading.webp", "alt": "Print・獨自閱讀", "kind": "image", "profile": "product-media", "page": "/products/print"},
+  {"id": "asset_756634a1be11f056", "url": "/assets/print-detail/scenes-wide-20261201/bookshelf.webp", "alt": "Print・書架", "kind": "image", "profile": "product-media", "page": "/products/print"},
+  {"id": "asset_d45bfe2a37d1e2e5", "url": "/assets/print-detail/scenes-wide-20261201/table-reading.webp", "alt": "Print・翻閱故事", "kind": "image", "profile": "product-media", "page": "/products/print"},
+  {"id": "asset_ce9bab045edb28f5", "url": "/assets/print-detail/scenes-wide-20261201/tablet-book.webp", "alt": "Print・平板與書本", "kind": "image", "profile": "product-media", "page": "/products/print"},
   ...Object.values(friendsImages).map(image => ({...image, kind: 'image' as const, profile: 'public-content', page: '/products/friends'})),
 ];
 

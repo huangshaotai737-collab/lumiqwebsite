@@ -26,10 +26,10 @@ export default function VisualPreview({draftId,initialChannel,fields,savedOnly=f
  },[applied,pageFields]);
  const effectiveMode=busy?'edit':mode;
  const connected=applied?.snapshot===snapshot&&applied.mode===effectiveMode&&applied.hash===hash&&applied.channel===channel;
- const placement=useRef(onPlacement);placement.current=onPlacement;
+ const placement=useRef(onPlacement);
  const selection=useRef(onSelect),navigation=useRef(onPage),language=useRef(onLocale);
  const reload=()=>{onSelect?.([]);sent.current=null;setChannel(crypto.randomUUID());setConnection(0);setApplied(null);setTimedOut(false);setNote('正在連接員工預覽…');};
- useEffect(()=>{selection.current=onSelect;navigation.current=onPage;language.current=onLocale;},[onSelect,onPage,onLocale]);
+ useEffect(()=>{placement.current=onPlacement;selection.current=onSelect;navigation.current=onPage;language.current=onLocale;},[onPlacement,onSelect,onPage,onLocale]);
  useEffect(()=>{
   const element=stage.current;if(!element)return;
  const observer=new ResizeObserver(([entry])=>setAvailable(Math.max(200,entry.contentRect.width-32)));observer.observe(element);return()=>observer.disconnect();
@@ -66,7 +66,7 @@ export default function VisualPreview({draftId,initialChannel,fields,savedOnly=f
   const pending={channel,revision:++revision.current,snapshot,mode:busy?'edit':mode,hash};sent.current=pending;
   const timeout=setTimeout(()=>frame.current?.contentWindow?.postMessage({type:'lumiq.visual.update',...pending,fields:pageFields,canPlace:!savedOnly&&!busy},websiteOrigin),80);
   return()=>clearTimeout(timeout);
- },[snapshot,mode,connection,websiteOrigin,channel,busy,hash,pageFields]);
+ },[snapshot,mode,connection,websiteOrigin,channel,busy,hash,pageFields,savedOnly]);
  useEffect(()=>{
   if(!connection||!websiteOrigin)return;
   const controller=new AbortController();
@@ -102,6 +102,7 @@ export default function VisualPreview({draftId,initialChannel,fields,savedOnly=f
     <label>預覽語言<select aria-label="預覽語言" value={locale} disabled={busy} onChange={e=>onLocale(e.target.value)}><option value="en">英文</option><option value="zh-hant">繁體中文</option><option value="ja">日文</option></select></label></div>
    <div className="visual-device-tabs" aria-label="預覽設備">{Object.entries(devices).map(([key,value])=><button key={key} type="button" aria-pressed={device===key} onClick={()=>onDevice(key as keyof typeof devices)}>{value.label}</button>)}</div>
    {onMode&&<div className="visual-mode-tabs"><button type="button" disabled={busy} aria-pressed={mode==='edit'} onClick={()=>onMode('edit')}>點選編輯</button><button type="button" disabled={busy} aria-pressed={mode==='browse'} onClick={()=>onMode('browse')}>瀏覽交互</button></div>}
+   {page==='/' && onSelect && mode==='edit' && !savedOnly && <button type="button" disabled={busy || !connected} onClick={()=>onSelect(['media.asset_a4b2063e90484449.assetId'])}>首頁開場影片</button>}
    <button type="button" onClick={reload} disabled={busy}>重新載入</button><button type="button" onClick={()=>stage.current?.requestFullscreen?.().catch(()=>setNote('當前瀏覽器不支持全屏，可使用設備切換查看。'))}>全屏</button>
   </div>
   <div className="visual-address"><span aria-hidden>● ● ●</span><span>{pageLabel(page)} · {locale} · {size.width} × {size.height}</span><small>員工私有預覽</small></div>

@@ -129,7 +129,7 @@ export default function MobileFilmCarousel({films, active, onChange}: {
       {films.map((film, index) => <article key={film} className="lh-mobile-film-card" aria-label={`${index + 1} / ${films.length}: ${t(`${film}.title`)}`}>
         <div className={`lh-mobile-film-media${film === "welcome-home" ? " lh-film-card-portrait" : ""}`}>
           {index === active ? <>
-            <video key={film} ref={video} playsInline preload={requested ? 'metadata' : 'none'} poster={filmPoster}
+            <video data-cms-path={cms.field(`/assets/films-20260908/${film}.mp4`)} key={film} ref={video} playsInline preload={requested ? 'metadata' : 'none'} poster={filmPoster}
               aria-label={t(`${film}.title`)} onLoadedMetadata={() => setFailed(false)} onPlay={() => {setPlaying(true); setFailed(false);}} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setFailed(true)}>
               {requested && <source src={cms.url(`/assets/films-20260908/${film}.mp4`)} type="video/mp4" onError={() => setFailed(true)} />}
             </video>

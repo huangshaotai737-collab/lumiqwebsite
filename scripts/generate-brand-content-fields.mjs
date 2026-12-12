@@ -22,6 +22,13 @@ sources.push(
  ['discovery','brandDetailNavigationMessages','BrandDetailNavigation','/products/ola'],
  ['editor-headings','brandMembersMessages','BrandMembers','/members'],
 );
+sources.push(
+ ['quick-edit','olaCopy','BrandOlaPage','/products/ola'],
+ ['quick-edit','companionCopy','BrandCompanion','/products/ola-go'],
+ ['quick-edit','orbPageCopy','BrandOrbPage','/products/nest'],
+ ['quick-edit','printFieldsByLocale','BrandPrintPage','/products/print'],
+ ['quick-edit','memberHeadings','BrandMemberHeadings','/members'],
+);
 const sharedFriendsFields = new Set(['hero.title', 'hero.body', 'friends.title', 'features.care.title', 'features.play.title']);
 const fields=[];
 for(const [name,exportName,namespace,page] of sources) {
@@ -40,7 +47,8 @@ for(const [name,exportName,namespace,page] of sources) {
      : ['reading','languages'].includes(key.slice(group.length + 1)) ? ['/products/tablet'] : ['/products/ola','/products/tablet'];
    const demoProduct = key.slice(group.length + 1).split('.')[0];
    const demoLocations = {ola:['/products/ola'], go:['/products/ola-go'], orb:['/products/nest'], photo:['/products/ola','/products/nest']};
-   const pages = namespace === 'BrandTryout' ? (demoLocations[demoProduct] ?? ['/products/ola','/products/ola-go','/products/nest']) : namespace === 'BrandDetailNavigation' ? detailPages : namespace === 'BrandCatalog' && key === group + '.all' ? ['global/navigation'] : friendsName ? ['/products','global/navigation','global/footer'] : sharedFriendsCopy ? ['/products/friends','/products'] : hardwareLabel ? ['/plans','/products/tablet','/products/ola-go'] : sharedSceneAction ? ['ola','ola-go','tablet','print','nest'].map(slug=>`/products/${slug}`) : product ? [product==='olago'?'/products/ola-go':product==='orb'?'/products/nest':`/products/${product}`] : [page];
+   const pages = namespace === 'BrandUpdate' && key.startsWith(group+'.privacy.') ? ['/legal/privacy'] :
+    namespace === 'BrandTryout' ? (demoLocations[demoProduct] ?? ['/products/ola','/products/ola-go','/products/nest']) : namespace === 'BrandDetailNavigation' ? detailPages : namespace === 'BrandCatalog' && key === group + '.all' ? ['global/navigation'] : friendsName ? ['/products','global/navigation','global/footer'] : sharedFriendsCopy ? ['/products/friends','/products'] : hardwareLabel ? ['/plans','/products/tablet','/products/ola-go'] : sharedSceneAction ? ['ola','ola-go','tablet','print','nest'].map(slug=>`/products/${slug}`) : product ? [product==='olago'?'/products/ola-go':product==='orb'?'/products/nest':`/products/${product}`] : [page];
    fields.push({path:key,pages,type:object?'object':'string',maxLength:object?null:Math.max(2000,value.length),icuSignature:object?null:icuSignature(parse(value)),mediaPurpose:null,adminOnly:false,editable:!object,owner:'snapshot',optionalGroup:group,...(!object?{initialValue:value}:{})});
    if(object)for(const [child,item] of Object.entries(value))walk(item,`${key}.${child}`);
   };

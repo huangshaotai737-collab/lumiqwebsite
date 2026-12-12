@@ -2,6 +2,8 @@ import {reviewMediaDefaults, reviewMediaFields} from './brand-review-media';
 import type {MediaSlot,ContentField} from './content';
 /** Exact historical URLs remain valid for editing and rolling back existing releases. */
 export const brandMediaLegacyUrls: Readonly<Record<string, readonly string[]>> = {
+  asset_27bcf70b57b916d5: ['/assets/tablet-detail/generated/tablet-passive-screen-time-v2.png'],
+  asset_4f5fb66ba7dc95fe: ['/assets/tablet-detail/generated/tablet-active-story-time-back-muted-20261001.png'],
   asset_3dbef3e285441f46: ['/assets/orb-ui-20261102/rewards.webp'],
 };
 /** Additive slots: old releases remain valid; replacements still require controlled assets. */
@@ -160,7 +162,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "optionalGroup": "media.asset_dc26b27fe3117728"
   },
@@ -248,7 +250,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "optionalGroup": "media.asset_f7e2ba338d31371b"
   },
@@ -336,7 +338,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "optionalGroup": "media.asset_9ccabb9a31b94ad2"
   },
@@ -424,7 +426,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "optionalGroup": "media.asset_a9189b139b2ce05e"
   },
@@ -512,7 +514,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "optionalGroup": "media.asset_3dbef3e285441f46"
   },
@@ -600,7 +602,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "optionalGroup": "media.asset_dd25b70a62c78f12"
   },
@@ -684,7 +686,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_1cda2c90e6c65f98.assetId",
     "pages": [
@@ -772,7 +774,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_017e7987ef331c24.assetId",
     "pages": [
@@ -860,7 +862,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_92fd3c30968cbc37.assetId",
     "pages": [
@@ -948,7 +950,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_5f21bf6c2f500259.assetId",
     "pages": [
@@ -1036,7 +1038,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_4c6856b30cf730cb.assetId",
     "pages": [
@@ -1124,7 +1126,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_9a32e01b568635af.assetId",
     "pages": [
@@ -1212,7 +1214,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_e58490c8060a2b33.assetId",
     "pages": [
@@ -1300,7 +1302,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_94e4cb094cba33cf.assetId",
     "pages": [
@@ -1388,7 +1390,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_65fa43c857e9ac70.assetId",
     "pages": [
@@ -1476,7 +1478,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_48753baeb1fb59c1.assetId",
     "pages": [
@@ -1564,7 +1566,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_036ff7d78dd5ef35.assetId",
     "pages": [
@@ -1652,7 +1654,7 @@ export const brandMediaFields: readonly (ContentField & {optionalGroup:string})[
     "icuSignature": null,
     "mediaPurpose": "image",
     "adminOnly": false,
-    "editable": false,
+    "editable": true,
     "owner": "snapshot",
     "path": "media.asset_60e4bc7ccaae7717.assetId",
     "pages": [

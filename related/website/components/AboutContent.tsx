@@ -105,7 +105,7 @@ export default function AboutContent({copy, locale, videoLabels}: {
 
         <section className={styles.closing} aria-labelledby="about-closing">
           <p data-cms-path={field("closingLabel")} className={styles.eyebrow}>{copy.closing.label}</p>
-          <h2 id="about-closing">
+          <h2 id="about-closing" data-cms-path={`${field("closingLine1")} ${field("closingLine2")}`}>
             {copy.closing.lines.map((line, index) => <span data-cms-path={field(`closingLine${index + 1}`)} key={index}>{line}</span>)}
           </h2>
           <Link data-cms-path={field("action")} className={styles.action} href="/products">

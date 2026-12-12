@@ -107,6 +107,7 @@ export default function FaqPage() {
         .faq-search input::-webkit-search-cancel-button { display: none; }
 
         .faq-row { border-bottom: 1px solid var(--border); }
+        .faq-q { scroll-margin-top: 7rem; }
         .faq-q { width: 100%; text-align: left; background: transparent; cursor: pointer; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-family: var(--font-serif); font-size: 1.2rem; color: var(--ink); transition: color .25s; }
         .faq-q:hover { color: var(--gold); }
         .faq-plus { color: var(--gold); font-size: 1.5rem; line-height: 1; transition: transform .35s cubic-bezier(.22,1,.36,1); }

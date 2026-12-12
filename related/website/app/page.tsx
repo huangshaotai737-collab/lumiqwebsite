@@ -86,6 +86,7 @@ export default async function Home() {
                 <div className="lh-video-end-poster" />
                 <video
                   className="lh-opening-video"
+                  data-cms-path="media.asset_a4b2063e90484449.assetId"
                   muted
                   playsInline
                   preload="none"

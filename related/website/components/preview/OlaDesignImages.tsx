@@ -7,7 +7,7 @@ import {mediaFieldFor} from "@/lib/content/adapter";
 import Image from "@/components/content/ContentImage";
 import {Plus} from "lucide-react";
 import {useProductVideo} from "../../hooks/useProductVideo";
-import {olaCopy} from "./ola-copy";
+import {useOlaCopy} from "./ola-copy";
 import type {Locale} from "@/i18n/routing";
 import styles from "./OlaPreview.module.css";
 
@@ -15,7 +15,8 @@ type DetailSlide = {image:string; overview?:string; alternative?:string; video?:
 
 export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   const cms=useContentAdapter();
-  const c = olaCopy[useLocale() as Locale];
+  const locale = useLocale() as Locale;
+  const c = useOlaCopy();
   const [selected,setSelected] = useState(0);
   const [expanded,setExpanded] = useState<number|null>(null);
   const details = [
@@ -85,7 +86,7 @@ export default function OlaDesignImages({slides}:{slides:DetailSlide[]}) {
   }
 
   return <>
-    <h2 id="design-title" className={styles.designHeading}>{c.designTitle}</h2>
+    <h2 id="design-title" data-cms-path={`messages.${locale}.BrandOlaPage.designTitle`} className={styles.designHeading}>{c.designTitle}</h2>
     <div className={styles.design} data-view={selected}>
     <div className={styles.designVisual}>
       <div ref={images} className={styles.detailImages} data-animate={animate} data-in-view={inView} data-transparent={slides[selected].transparent}>

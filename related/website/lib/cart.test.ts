@@ -1,7 +1,20 @@
 import { describe, expect, test } from "vitest";
-import { cartReducer, parseCart, serializeCart, summarizeCart } from "./cart";
+import { cartReducer, parseCart, serializeCart, summarizeCart, remainingAfterOrder } from "./cart";
 
 describe("local product selections", () => {
+  test("a confirmed order removes only unchanged rows, including after retry", () => {
+    const ordered = [{ productId: "ola", quantity: 2 }];
+    expect(remainingAfterOrder([{ id: "ola", quantity: 2 }], ordered)).toEqual([]);
+    expect(remainingAfterOrder([], ordered)).toEqual([]);
+    expect(remainingAfterOrder([{ id: "ola", quantity: 2 }, { id: "print", quantity: 1 }], ordered))
+      .toEqual([{ id: "print", quantity: 1 }]);
+  });
+  test("a quantity edited in another tab is not discarded", () => {
+    for (const quantity of [1, 3]) {
+      expect(remainingAfterOrder([{ id: "ola", quantity }], [{ productId: "ola", quantity: 2 }]))
+        .toEqual([{ id: "ola", quantity }]);
+    }
+  });
   test("adding the same product increments its quantity without duplicate rows", () => {
     const first = cartReducer([], { type: "add", id: "tablet" });
     expect(first).toEqual([{ id: "tablet", quantity: 1 }]);

@@ -43,6 +43,7 @@ export default async function StoryPage() {
 
         <StoryHeroVideo
           inlineOnly
+          mediaSlots={{video:"asset_3f0e57544d2610e7",poster:"asset_c5465b6816a75f09"}}
           eyebrow={t("principlesEyebrow")}
           label={t("heroVideoLabel")}
           playLabel={t("heroVideoPlay")}

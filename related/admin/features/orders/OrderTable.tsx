@@ -3,25 +3,27 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import type { Page } from "@/lib/generated/platform/core";
 import type { Order } from "@/lib/generated/platform/commerce";
-export function OrderTable({ initial }: { initial: Page<Order> }) {
+export function OrderTable({ initial, initialSearch = "" }: { initial: Page<Order>; initialSearch?: string }) {
   const [data, setData] = useState(initial),
-    [search, setSearch] = useState(""),
+    [search, setSearch] = useState(initialSearch),
+    [applied, setApplied] = useState({ search: initialSearch, status: "all" }),
     [status, setStatus] = useState("all"),
     [message, setMessage] = useState(""),
     [pending, setPending] = useState(false);
   const busy = useRef(false);
-  async function load(page: number) {
+  async function load(page: number, filters = applied) {
     if (busy.current) return;
     busy.current = true;
     setPending(true);
     try {
       const r = await (
         await fetch(
-          `/api/orders?${new URLSearchParams({ search, status, page: String(page), pageSize: "25" })}`,
+          `/api/orders?${new URLSearchParams({ ...filters, page: String(page), pageSize: "25" })}`,
           { cache: "no-store" },
         )
       ).json();
       if (r.ok) {
+        setApplied(filters);
         setData(r.data);
         setMessage("");
       } else {
@@ -36,10 +38,13 @@ export function OrderTable({ initial }: { initial: Page<Order> }) {
   }
   function submit(e: FormEvent) {
     e.preventDefault();
-    void load(1);
+    void load(1, { search, status });
   }
   return (
     <section className="panel order-workspace">
+      {initialSearch && applied.search === initialSearch && (
+        <p>已按會員編號篩選 · <Link href="/orders">查看全部訂單</Link></p>
+      )}
       <form onSubmit={submit}>
         <fieldset disabled={pending}>
           <label>

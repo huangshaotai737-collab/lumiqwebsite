@@ -2677,5 +2677,125 @@
     "companions": [],
     "complex": false,
     "flexible": true
+  },
+  "asset_341ef7b702c55829": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-scenes-20261124/family-v2.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_62e4def76bb22b68": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-scenes-20261124/conversation-v2.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_d43acc9c69990a25": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-scenes-20261124/work-v2.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_0254cba4e56b1334": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/ola-scenes-20261124/reading-v2.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_d5013e20783f6a2b": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/print-detail/scenes-wide-20261201/solo-reading.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_756634a1be11f056": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/print-detail/scenes-wide-20261201/bookshelf.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_d45bfe2a37d1e2e5": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/print-detail/scenes-wide-20261201/table-reading.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
+  },
+  "asset_ce9bab045edb28f5": {
+    "kind": "image",
+    "profile": "product-media",
+    "legacyUrl": "/assets/print-detail/scenes-wide-20261201/tablet-book.webp",
+    "mimes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "video/mp4",
+      "video/webm"
+    ],
+    "companions": [],
+    "complex": false,
+    "flexible": true
   }
 }

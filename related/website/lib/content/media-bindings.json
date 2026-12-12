@@ -167,6 +167,12 @@
         "alt": null
       },
       {
+        "kind": "object",
+        "property": "poster",
+        "source": "\"asset_c5465b6816a75f09\"",
+        "alt": null
+      },
+      {
         "kind": "Image",
         "property": "src",
         "source": "{product.image}",
@@ -371,6 +377,12 @@
         "property": "src",
         "source": "{screen}",
         "alt": "{label}"
+      },
+      {
+        "kind": "Image",
+        "property": "src",
+        "source": "{screen}",
+        "alt": "{label}"
       }
     ]
   },
@@ -404,7 +416,7 @@
       {
         "kind": "object",
         "property": "src",
-        "source": "useGalleryImage ? galleryImages[index] : item.src",
+        "source": "useGalleryImage ? cms.url(galleryImages[index]) : item.src",
         "alt": "useGalleryImage ? c.galleryAlts[index] : item.alt"
       },
       {

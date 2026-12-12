@@ -49,6 +49,16 @@ export function serializeCart(items: CartItem[]): string {
   return JSON.stringify({ version: 1, items: items.map(({ id, quantity }) => ({ id, quantity })) });
 }
 
+// A retry may finish after the customer has edited the cart in another tab.
+export function remainingAfterOrder(
+  current: CartItem[],
+  ordered: ReadonlyArray<{ productId: string; quantity: number }>,
+): CartItem[] {
+  return current.filter(({ id, quantity }) =>
+    !ordered.some(line => line.productId === id && line.quantity === quantity)
+  );
+}
+
 export function summarizeCart(items: CartItem[], products: Record<ProductId, Pick<ProductPresentation,"price">> = PRODUCT_BY_ID) {
   return items.reduce((summary, item) => {
     const price = products[item.id].price;
