@@ -1,5 +1,11 @@
 # LumiQ 官网
 
+## 2026-12-12 · R2 前後臺交付版
+
+[下載完整程式包和校驗檔](https://github.com/huangshaotai737-collab/lumiqwebsite/releases/tag/lumiq-r2-20261212) · [接收方技術部署指南](docs/acceptance-20261212/LumiQ-R2-Setup.zh-TW.md) · [功能驗收紀錄](docs/acceptance-20261212/驗收紀錄.md)
+
+本分支合併團隊首頁影片版面調整與 R2 編輯器、會員查單及購物車修正。接收方自行部署，請使用 Release 附件中的完整 ZIP。此說明對應交付版本，不代表目前線上環境已更新。
+
 官网位于 `related/website/`，独立控制中台位于 `related/admin/`，两站共用根目录的合约与数据库迁移。生产分支为 `main`。
 
 ## 官網快捷編輯與舊草稿核驗（2026-12-06）
